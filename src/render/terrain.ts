@@ -18,7 +18,7 @@ export async function buildTerrain(m: MapData) {
 float tid(vec2 q){ return floor(texelFetch(uId,ivec2(clamp(floor(q),vec2(0),uSz-1.)),0).r*255.+.5); }
 vec2 wob(vec2 p){ return uIn>.5?vec2(0):(vec2(vno(p*1.7),vno(p*1.7+31.))-.5)*.75+(vec2(vno(p*6.),vno(p*6.+13.))-.5)*.32; }`)
       .replace('#include <map_fragment>', `
-  seeThrough(vec3(vW.x,vW.y,vT.x>.5?vW.z:-99.),gl_FragCoord.xy/vec2(textureSize(uId,0))*0.+vT.zz*0.+uPScr.xy*0.+9.);
+  
   vec4 tc; float lit=0.;
   if(vT.x>2.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; tc=texture(uG,vec3(p*.5,vT.y)); }
   else if(vT.x<.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; vec2 q=p+wob(p); float i0=tid(q); if(i0==uPl||tid(p)==uPl){q=p;i0=tid(p);} vec2 uvp=p; if(i0==uLava){uvp+=vec2(sin(uTime*.25+p.y)*.12,uTime*.035);uvp=floor(uvp*32.)/32.;}
@@ -31,7 +31,6 @@ vec2 wob(vec2 p){ return uIn>.5?vec2(0):(vec2(vno(p*1.7),vno(p*1.7+31.))-.5)*.75
     if(uIn<.5){ float lip=.09+.2*vno(vec2(along*5.,vT.z*3.))+.12*vno(vec2(along*17.,1.)); lip=floor(lip*32.)/32.; vec2 b=vW.xz-vN2.xz*.2; if(d<lip) tc=texture(uG,vec3(p*.5,tid(b))); else if(d<lip+.07) tc.rgb*=.5; else { tc.rgb*=.86+.2*vno(vec2(along*.4,p.y*.5)); float mo=vno(vec2(along*1.3,p.y*1.6+5.)); if(mo>.66) tc.rgb=mix(tc.rgb,vec3(.2,.34,.12),.55); } } }
   diffuseColor.rgb*=tc.rgb*vT.w*cloudShade(vW); float emi=step(.9,tc.a)*step(tc.a,.992);`)
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=tc.rgb*emi*1.5;');
-    sh.fragmentShader = sh.fragmentShader.replace(/\n\s*seeThrough\(vec3\(vW\.x[^\n]*/, '');
   };
   const group = new THREE.Group(), CH = 16, PLK = G('plancher');
   for (let cz = 0; cz < H; cz += CH) for (let cx = 0; cx < W; cx += CH) {

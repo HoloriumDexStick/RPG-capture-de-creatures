@@ -35,7 +35,7 @@ garde-corps 0,8 · chêne 4 à 5 · pont : 3 de large, 7 de portée, flèche 0,4
 ## 4. Densité de pixels
 
 **32 pixels par unité partout** : sols, murs, meubles, arbres, falaises, eau. Un meuble est un volume de cubes de
-1/32 d'unité ; aucune texture n'est agrandie. Les Nimbes de combat sont rendus dans une cellule de 168 × 152.
+1/32 d'unité ; aucune texture n'est agrandie. Les Nimbes redessinés sont rendus en combat à 112–132 px par unité de sculpture, sans agrandissement.
 
 ## 5. Matière, couleur, lumière
 
@@ -54,28 +54,39 @@ Exemple, la **Plaine des Rosées** : la Rosée naît d'une source sur le plateau
 dans l'étang des Lotus, traverse la plaine puis descend vers la mer. Les trois ponts existent parce que trois routes la
 croisent. Les saules et les roseaux suivent la berge, les éboulis le pied des falaises, le pré clos le village.
 
+Contrôle automatique : `node tools/audit-cartes.mjs` signale objets imbriqués, arbres sur un chemin, au bord du vide ou devant une porte.
+La végétation semée au hasard cède toujours la place aux chemins, aux passages et aux objets utiles (`range()` dans `builder.ts`).
+
 ## 7. Intérieurs
 
 Coupe de maison de poupée : murs épais, soubassement, poteaux et sablières, seuil et marche. Chaque pièce raconte un usage
 par **zones** (dormir, manger, se chauffer ; étudier, observer). Les chaises regardent la table, le lit est adossé, la lunette
 est près de la fenêtre. La lumière des fenêtres entre pour de bon et suit l'heure.
 
-## 8. Créatures : des êtres, pas des images
+## 8. Créatures et personnages
 
-Chaque espèce de référence possède sept clips, joués de face et de dos :
+Méthode, squelettes, gestes et grille de refus : [`CREATURES.md`](CREATURES.md). En résumé :
 
-| Clip | Images | Rôle |
-|---|---|---|
-| `idle` | 16 à 18 | respiration, regard, oreilles, queue, clignement |
-| `tic` | 16 à 18 | une manie propre à l'espèce (brouter, hurler, grignoter, se cacher dans son seau…) |
-| `atk` / `mag` | 12 à 15 | **anticipation lente → frappe brève → récupération souple** |
-| `hit` / `ko` / `win` | 6 / 10 / 10 à 16 | réaction, abandon, joie |
+- anatomie d'abord, matière ensuite, un seul trait fantastique intégré au corps ;
+- neuf gestes par espèce redessinée, propres à son caractère ;
+- oreilles, queue, feuilles et eau suivent le corps **en retard** (ressort amorti calculé) ;
+- en combat, l'angle de rendu est déduit de la position des deux adversaires et de la caméra : **ils se regardent** ;
+- un sauvage sort de l'herbe, de l'eau ou du ciel ; il n'apparaît jamais d'un coup.
 
-- L'attaque dit qui on est : le faon se cabre et charge des bois, le pangolin roule en boule, l'axolotl fouette de la queue.
-- Oreilles, queue, feuilles et eau suivent le corps **en retard** (ressort amorti calculé, jamais dessiné à la main).
-- En combat, l'angle de rendu est déduit de la position réelle des deux adversaires et de la caméra : **ils se regardent**.
+## 9. Interface « Cadran »
 
-## 9. Du croquis au jeu
+Un seul système pour tout le jeu (`src/ui/style.css`, `src/ui/kit.ts`) : encre bleu nuit, filet de laiton, coins coupés.
+
+| Élément | Règle |
+|---|---|
+| Police | Cadran, 10 ou 20 px, jamais d'autre taille |
+| Couleurs | cyan = toi, corail = l'adversaire, or = sélection et récompense |
+| Pictogrammes | 11 × 11, une encre, dessinés dans `tools/art/pictos.mjs` |
+| Boutons | même hauteur, même état choisi, flèche dorée au clavier |
+| Combat | les bords seulement : ta plaque en bas à gauche, l'adversaire en haut à droite, commandes en bas à droite ; le centre appartient aux créatures |
+| Cadran des heures | bandeau fin ; le grand cadran ne descend que lorsque l'heure change |
+
+## 10. Du croquis au jeu
 
 1. Étudier des références · 2. écrire l'intention en une phrase · 3. plusieurs essais · 4. les comparer côte à côte ·
 5. garder, pousser · 6. intégrer · 7. regarder **dans le jeu**, de jour et de nuit · 8. corriger ou jeter.
@@ -89,7 +100,7 @@ Grille de refus — un seul « non » et on recommence :
 - [ ] Un être vivant n'est jamais parfaitement immobile.
 - [ ] Rien ne ressemble à un motif répété.
 
-## 10. Outils
+## 11. Outils
 
 Tout est produit par du code versionné (`npm run art`) : aucun fichier d'une bibliothèque tierce, chaque image peut être refaite.
-`sculpt.mjs` sculpte et rend en pixels, `voxel.mjs` transforme une sculpture en volume, `anime.mjs` calcule les poses.
+`sculpt.mjs` (ancien) et `sculpt2.mjs` (relief orienté, moteur C compilé en WebAssembly) sculptent et rendent en pixels, `voxel.mjs` transforme une sculpture en volume, `anime.mjs` calcule les poses.

@@ -40,7 +40,7 @@ export default {
     C.at(b, b => {
       b.ell([0, y - .06, .0], [.135, .1, .24], BE, { k: .03, rel: pli(.006, .05) });
       // carapace : la courbe va de la nuque au bout de la queue, un rang recouvre le suivant
-      const u = a.tp * .004 - a.le * .003, w = (a.tw + a.lt) * .0045, K = [[0, y + .04, .25], [0, y + .085, .1], [0, y + .1, -.06], [0, y + .05, -.22], [w * .6, y - .03 + u, -.37], [w * 1.5, y - .02 + u * 2.4, -.52], [w * 2.4, y + .09 + u * 4, -.63]];
+      const u = .075 * Math.tanh(a.tp * .004 / .075) - a.le * .003, w = (a.tw + a.lt) * .0045, K = [[0, y + .04, .25], [0, y + .085, .1], [0, y + .1, -.06], [0, y + .05, -.22], [w * .6, y - .03 + u, -.37], [w * 1.5, y - .02 + u * 2.4, -.52], [w * 2.4, y + .09 + u * 4, -.63]];
       const cr = t => { const x = t * (K.length - 1), i = min(Math.floor(x), K.length - 2), f = x - i, g = k => K[max(0, min(K.length - 1, k))], [A, B, D2_, E_] = [g(i - 1), g(i), g(i + 1), g(i + 2)]; return [0, 1, 2].map(j => .5 * (2 * B[j] + (D2_[j] - A[j]) * f + (2 * A[j] - 5 * B[j] + 4 * D2_[j] - E_[j]) * f * f + (3 * B[j] - A[j] - 3 * D2_[j] + E_[j]) * f * f * f)); }, Rt = t => t < .5 ? .098 + .062 * sin(min(1, t * 2.1) * PI * .72 + .2) : .148 - (t - .5) * .2;
       b.tube(K, t => Rt(t) * .93, hot ? E1 : D2, { k: .02, n: 16, rel: null, em: 0 });
       cuirasse(b, cr, Rt, 15, 7, { arc: t => t < .55 ? 205 : 205 + (t - .55) * 330, long: .098, ech: t => 1 - max(0, t - .55) * .75, bord: hot ? E2 : '#c07a4e', leve: 13 + max(0, a.er) * .25 + a.gl * 10, col: (i, j) => ['#8a4a3a', '#7a3d34', '#96543e', '#6e3632'][(i * 3 + j * 5) % 4] });
