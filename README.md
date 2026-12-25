@@ -10,7 +10,7 @@ RPG d’exploration et de capture de créatures en pixel art 2,5D, entièrement 
 
 Le Grand Cadran qui règle les heures de Cadrane s’est brisé. Autour de chaque heure vivent les **Nimbes**, des créatures couronnées d’un anneau de lumière. Tu es Veilleur : tu les accueilles dans tes lanternes, tu réunis les Sceaux et tu empêches Noctar d’arrêter le temps sur la nuit.
 
-Tout est original : univers, créatures, graphismes, musiques et sons sont produits par le code de ce dépôt.
+Tout est original : univers, créatures, graphismes, musiques et sons sont produits par le code de ce dépôt. Une exception : les dessins sources du héros (nouveau standard, en validation) viennent d’un générateur d’images, à partir de descriptions écrites pour ce projet, puis sont convertis, corrigés et assemblés ici (voir `ART.md`, § 12).
 
 ## Jouer sous Windows
 

@@ -107,11 +107,16 @@ Tout est produit par du code versionné (`npm run art`) : aucun fichier d'une bi
 
 ## 12. Nouveau standard des personnages (en validation : le héros seulement)
 
-Étude des planches de DiegoWT, dans le style des jeux DS (aucune image reprise) :
-- la tête occupe plus de la moitié de la hauteur, le corps est court et posé ;
-- les cheveux ou le chapeau forment **une** grande forme graphique, reconnaissable en silhouette ;
-- contour presque noir à l'extérieur, teinté à l'intérieur ; trois ou quatre tons par matière, en amas, jamais de pixels isolés ;
-- grands yeux francs : cil sombre, blanc à l'extérieur, iris en deux tons.
+**Format** : 64 px par unité, donc un pixel du dessin = un pixel d’écran en 720p. Le héros mesure environ 93 px, soit trois têtes. Huit directions : cinq dessinées (face, 3/4 face, profil, 3/4 dos, dos), trois obtenues par miroir. La lanterne et la sacoche changent donc de côté vers la gauche : limite acceptée.
 
-Application : `tools/art/heros_main.mjs` (sprite d'environ 25 × 40 px, posé pixel à pixel, poses de marche dessinées), `tools/art/heros.mjs` (portrait de trois quarts, 11 expressions, tracé avec `plume.mjs`). Méthode abandonnée : membres calculés par articulations (« tubes »), proportions allongées.
-Intégration : `src/render/sprite.ts` pose un liseré du côté du soleil (il suit l'heure), une ombre propre à l'opposé, et assombrit les pieds. Les 24 autres personnages (`pnj.mjs`, `pnj2.mjs`) sont encore à l'ancienne méthode.
+**Ce que le dessin doit réussir**
+- une silhouette lisible en noir : mèche dressée, écharpe, manteau ouvert, bottes larges ;
+- des vêtements en couches, avec volume et usure (genou rapiécé, sacoche, lanterne) ;
+- un contour sombre teinté, jamais uniformément noir ;
+- un visage expressif : 12 portraits (`docs/heros_expressions.png`) où seul le visage change.
+
+**Animation** : respiration et clignement ; marche et course de 8 images par direction (`docs/heros_marche.gif`, `docs/heros_course.gif`). Contrôle obligatoire : les deux jambes alternent réellement, les bras s’opposent aux jambes, la course a deux phases de vol, les accessoires restent du bon côté.
+
+**Fabrication, en toute transparence** : les planches sources (`tools/art/fin/heros_a/`) viennent d’un générateur d’images (ElevenLabs), à partir de descriptions écrites pour ce projet. Aucune image d’un autre artiste n’a été transmise. `tools/art/fin/natif.py` et `monter.py` les ramènent ensuite à une vraie grille de pixels et à une palette commune, détourent, corrigent les erreurs, remettent les images dans l’ordre et assemblent `assets/hd/`. Commande : `python3 tools/art/fin/monter.py heros_a`.
+
+**Pas encore fait** : gestes (parler, donner, lancer) ; deuxième héros et 24 autres personnages, encore à l’ancien format, visiblement en dessous à côté de lui.

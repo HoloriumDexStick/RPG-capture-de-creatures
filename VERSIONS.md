@@ -10,6 +10,11 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.2.0 | [`d17caf472f`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/d17caf472f968e3b12e2d8741b504caa4db201ff) |
 | v0.3.0 | le commit « v0.3.0 » de cette branche |
 
+## En cours, non publié — Prototype du nouveau standard des personnages
+
+- Héros refait entièrement : 8 directions, marche et course de 8 images, respiration, clignement, 12 expressions. **Seul ce personnage est concerné**, dans l’attente d’une validation.
+- Combat : le Cadran central est de nouveau affiché en permanence en haut de l’écran ; il tourne au changement de phase.
+
 ## v0.3.0 — L’exigence : décors en volume et créatures vivantes
 
 Version d’exigence : moins de contenu nouveau, un niveau de qualité à faire valider avant de le généraliser. Le menu propose une **Visite de démonstration**.
