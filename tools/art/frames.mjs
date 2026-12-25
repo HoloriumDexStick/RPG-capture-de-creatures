@@ -30,7 +30,11 @@ export function frame(c, view, i) {
 // ---- acteurs : cellules rognées, rangées par étagères ; une planche par vue
 export const AW = 320, AH = 296, SOL = 44, CLIPS = ['idle', 'tic', 'tic2', 'atk', 'mag', 'hit', 'ko', 'win', 'faible'];
 export const listePoses = c => CLIPS.flatMap(k => poses({ ...c.clips[k], nom: k }));
-export const metaActeur = c => { let s = 0; return Object.fromEntries(CLIPS.map(k => { const q = c.clips[k], r = { s, d: Array.from({ length: q.n }, (_, i) => duree(q, i)), ...(q.hit !== undefined && { hit: q.hit }) }; s += q.n; return [k, r]; })); };
+/** position de la tête au repos (px depuis l'axe et depuis le sol), déduite des yeux : l'auréole s'y pose */
+const tete = (c, view) => { const v = VIEWS[view], b = build(c, listePoses(c)[0]), E = b.bouches, d = Math.PI / 180, sy = Math.sin(v.yaw * d), cy = Math.cos(v.yaw * d), sp = Math.sin(v.pitch * d), cp = Math.cos(v.pitch * d), m = [0, 1, 2].map(i => E.reduce((s, e) => s + e.c[i], 0) / E.length); return [Math.round((m[0] * cy - m[2] * sy) * c.ech), Math.round((-m[0] * sy * sp + m[1] * cp - m[2] * cy * sp) * c.ech)]; };
+/** vignette 32x32 de trois quarts : tête et épaules pour les espèces redessinées, corps entier sinon */
+export function vignette(c) { const v = VIEWS.front; if (!c.v2) { const g = fit(c, 'front'), k = 30 / 110; return render(build(c, pose({})), { w: 32, h: 32, yaw: v.yaw, pitch: v.pitch, scale: g.scale * k, cx: 16, base: 31 }); } const [x, y] = tete(c, 'front'), k = c.vig ?? .46; return render2(build(c, pose({})), { w: 32, h: 32, yaw: v.yaw, pitch: v.pitch, scale: c.ech * k, cx: 17 - x * k, base: 17 + y * k }); }
+export const metaActeur = c => { let s = 0; const T = { tf: tete(c, 'front'), td: tete(c, 'back') }; return Object.assign(T, Object.fromEntries(CLIPS.map(k => { const q = c.clips[k], r = { s, d: Array.from({ length: q.n }, (_, i) => duree(q, i)), ...(q.hit !== undefined && { hit: q.hit }) }; s += q.n; return [k, r]; }))); };
 export function acte(c, view, a) { const v = VIEWS[view]; return render2(build(c, a), { w: AW, h: AH, yaw: v.yaw, pitch: v.pitch, scale: c.ech, base: AH - SOL }); }
 /** rogne et range : { im, r: [[x, y, w, h, ox, oy]…] } (ox, oy = position dans la cellule AW×AH) */
 export function ranger(L, noms = []) {

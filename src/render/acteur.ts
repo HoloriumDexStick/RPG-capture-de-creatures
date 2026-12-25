@@ -9,12 +9,12 @@ export class Acteur {
   static async cree(nom: string, dos: boolean) {
     const a = new Acteur(), M = PACK.meta.acteurs?.[nom];
     const P = M ? await planche(nom).catch(e => { console.error(e); return null; }) : null;
-    if (M && P) { a.C = Object.fromEntries(Object.entries(M).map(([k, q]) => [k, { f: q.d.map((_, i) => q.s + i), d: q.d, hit: q.hit ?? 0 }])) as Record<Clip, C>; a.R = dos ? P.rd : P.rf; a.s = new Sprite(await texture(dos ? P.d : P.f), AW, AH, { shadow: 1 }); const r = a.R[a.C.idle.f[0]]; a.haut = (AH - SOL - r[5]) / PPU; a.large = r[2] / PPU; a.s.shadow.scale.set(a.large * .42, a.large * .25, 1); a.neuf = true; }
+    if (M && P) { a.C = Object.fromEntries(Object.entries(M).filter(([k]) => k.length > 2).map(([k, q]) => [k, { f: q.d.map((_, i) => q.s + i), d: q.d, hit: q.hit ?? 0 }])) as Record<Clip, C>; a.R = dos ? P.rd : P.rf; a.s = new Sprite(await texture(dos ? P.d : P.f), AW, AH, { shadow: 1 }); const r = a.R[a.C.idle.f[0]]; { const [tx, ty] = (M as any)[dos ? 'td' : 'tf'] as [number, number]; a.tx = tx / PPU; a.haut = Math.max((ty + 26) / PPU, Math.min((AH - SOL - r[5]) / PPU, (ty + 58) / PPU)); } a.large = r[2] / PPU; a.s.shadow.scale.set(a.large * .42, a.large * .25, 1); a.neuf = true; }
     else { a.C = COMMUN; a.row = dos ? 1 : 0; a.s = new Sprite(await texture(PACK.creature[nom]), 128, 128, { pad: 6, stretch: 1.06, shadow: 1 }); a.mesure(128, 128, 6); }
     a.t = Math.random() * 90; a.dessine(); return a;
   }
   /** hauteur du sommet du sprite au repos, en unités : l'auréole s'y pose */
-  haut = 2.6; large = 2; /** espèce redessinée : taille propre, un pixel de planche = deux pixels d'écran en 720p */ neuf = false;
+  haut = 2.6; tx = 0; large = 2; /** espèce redessinée : taille propre, un pixel de planche = deux pixels d'écran en 720p */ neuf = false;
   /** à bout de forces : la respiration devient lourde */
   set faible(v: boolean) { if (this.bas === v) return; this.bas = v; if (this.clip === 'idle' || this.clip === 'faible') { this.clip = this.repos; this.i = 0; } }
   private get repos(): Clip { return this.bas ? 'faible' : 'idle'; }

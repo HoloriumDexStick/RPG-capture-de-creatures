@@ -7,7 +7,7 @@ const pack = { creature: dir('assets/creature'), marche: dir('assets/marche'), h
 // planches de combat : un fichier par espèce, chargé seulement quand elle entre en scène (balise <script> : fonctionne aussi par double-clic)
 const slug = n => n.normalize('NFD').replace(/[^\w]/g, ''), J = f => JSON.parse(fs.readFileSync(p(f))); fs.rmSync(p('dist/nimbes/'), { recursive: true, force: true }); fs.mkdirSync(p('dist/nimbes/')); let po = 0;
 for (const n in pack.meta.acteurs) { const t = `(globalThis.NIMBES_PLANCHES??={})[${JSON.stringify(n)}]=${JSON.stringify({ f: b64(`assets/acteur/${n}.png`), d: b64(`assets/acteur/dos_${n}.png`), rf: J(`assets/acteur/${n}.json`), rd: J(`assets/acteur/dos_${n}.json`) })};`; po += t.length; fs.writeFileSync(p(`dist/nimbes/${slug(n)}.js`), t); }
-for (const f of ['logo', 'ui', 'icons', 'pictos']) if (fs.existsSync(p(`assets/${f}.png`))) pack[f] = b64(`assets/${f}.png`);
+for (const f of ['logo', 'ui', 'icons', 'pictos', 'vignettes']) if (fs.existsSync(p(`assets/${f}.png`))) pack[f] = b64(`assets/${f}.png`);
 fs.writeFileSync(p('dist/ressources.js'), 'globalThis.NIMBES_ASSETS=' + JSON.stringify(pack) + ';');
 const V = JSON.parse(fs.readFileSync(p('package.json'))).version;
 const r = await esbuild.build({ entryPoints: [fileURLToPath(p('src/main.ts'))], bundle: true, minify: true, format: 'iife', target: 'es2021', outfile: fileURLToPath(p('dist/jeu.js')), define: { VERSION: JSON.stringify(V) }, loader: { '.css': 'text' }, legalComments: 'none', metafile: true, logLevel: 'warning' });
