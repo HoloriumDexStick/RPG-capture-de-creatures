@@ -31,3 +31,6 @@ export function meches(q, p, d, n, l, r, col, o = {}) { const D = hypot(...d), u
 /** articulation : applique f dans un repère tourné autour de p */
 export const joint = (b, p, rot, f) => b.at(p, rot, q => q.at(fois(p, -1), null, f));
 export { rotM };
+/** rangs d'écailles réelles posées sur une courbe : f(t) centre, R(t) rayon, n rangs, m écailles par rang, arc couvert (deg) */
+export function cuirasse(b, f, R, n, m, o) { for (let i = 0; i < n; i++) { const t = i / (n - 1), p = f(t), q = f(min(1, t + .02)), p0 = f(max(0, t - .02)), d = [q[0] - p0[0], q[1] - p0[1], q[2] - p0[2]], r = R(t), arc = typeof o.arc === 'function' ? o.arc(t) : o.arc, k = i & 1, M = m - k, tang = Math.atan2(d[1], -d[2]) * 180 / PI, lac = Math.atan2(d[0], -d[2]) * 180 / PI, long = o.long * (o.ech ? o.ech(t) : 1), lar = r * arc / 57.3 / m * .62;
+  b.at(p, [tang, -lac, 0], B => { for (let j = 0; j < M; j++) { const g = (j - (M - 1) / 2) * arc / m; B.at([0, 0, 0], [0, 0, g], s => s.ell([0, r * .97, -long * .25], [lar, .02 * (o.ep ?? 1), long * .78], o.col(i, j, t), { rot: [-(o.leve ?? 11), 0, 0], k: 0, rel: null, pat: l => l.z < -.8 || (abs(l.x) > .84 && l.y > 0) ? { c: o.bord ?? o.col(i, j, t), d: 1 } : abs(l.x) < .1 && l.y > 0 && l.z < .5 ? { c: o.col(i, j, t), d: -1 } : o.pat ? o.pat(l, i, j) : null })); } }); } }

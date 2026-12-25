@@ -1,18 +1,19 @@
 // Fabrique tous les sprites -> assets/ (avec cache et workers). Usage : npm run art
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs'; import os from 'node:os'; import crypto from 'node:crypto'; import { Worker, isMainThread, parentPort } from 'node:worker_threads';
-import { loadCreatures, frame, acte, marche, listePoses, metaActeur, BF, WF, NC, AW, AH, AC } from './frames.mjs'; import H from './humans.mjs'; import { PROPS } from './props.mjs'; import { Sculpt, render } from './sculpt.mjs'; import { pose } from './kit.mjs'; import { Img } from './png.mjs'; import { voxelize } from './voxel.mjs'; import { ARBRES, FEUILLES, feuillage } from './arbres.mjs'; import { MOBILIER } from './mobilier.mjs';
+import { loadCreatures, frame, acte, marche, listePoses, metaActeur, ranger, BF, WF, NC, MW, MH } from './frames.mjs'; import H from './humans.mjs'; import { PROPS } from './props.mjs'; import { Sculpt, render } from './sculpt.mjs'; import { pose } from './kit.mjs'; import { Img } from './png.mjs'; import { voxelize } from './voxel.mjs'; import { ARBRES, FEUILLES, feuillage } from './arbres.mjs'; import { MOBILIER } from './mobilier.mjs';
 const root = new URL('../../', import.meta.url), A = new URL('assets/', root), rd = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 export const HW = 48, HH = 60, PW = 80, PH = 80;
 const sculptOf = (d, a) => { const b = new Sculpt(); d.draw(b, a); return b; };
 // décors en volume : tout sauf la végétation basse, qui reste en touffes
 const PLAT = new Set(['herbe', 'herbe2', 'herbe_seche', 'herbe_marais', 'herbe_neige', 'herbe_cendre', 'herbe_reve', 'ble', 'fleurs', 'fleurs_b', 'fleurs_r', 'roseaux', 'fougere', 'petits_champi', 'nenuphar', 'coquillage', 'algues']);
 const VOX = {}; for (const n in PROPS) if (!PLAT.has(n)) VOX[n] = { draw: PROPS[n].draw }; for (const n in MOBILIER) VOX[n] = { draw: MOBILIER[n] }; for (const n in ARBRES) VOX[n] = { draw: ARBRES[n].tronc, arbre: 1 };
+const TOUT = await loadCreatures(), D = n => TOUT[n.replace('dos_', '')];
 const jobs = {
   vox: async n => { const S = new Sculpt(); VOX[n].draw(S, pose({})); const v = voxelize(S), A = ARBRES[n]; if (A) { v.e = Object.keys(FEUILLES).indexOf(A.essence); v.c = A.cartes().map(([x, y, z, s, N, l, k]) => { const h = Math.hypot(...N) || 1; return [x, y, z, s, N[0] / h, N[1] / h, N[2] / h, l, k].map(q => +q.toFixed(3)); }); } return { png: () => JSON.stringify(v), w: v.n, h: v.d.length }; },
   creature: async n => { const c = (await loadCreatures())[n], im = new Img(BF * NC, BF * 2 + WF); ['front', 'back'].forEach((v, y) => { for (let i = 0; i < NC; i++) im.blit(frame(c, v, i), i * BF, y * BF); }); ['wd', 'wu', 'ws'].forEach((v, k) => { for (let i = 0; i < 4; i++) im.blit(frame(c, v, i), (k * 4 + i) * WF, BF * 2); }); return im; },
-  acteur: async n => { const c = (await loadCreatures())[n], L = listePoses(c), R = Math.ceil(L.length / AC), im = new Img(AW * AC, AH * R * 2); ['front', 'back'].forEach((v, y) => L.forEach((a, i) => im.blit(acte(c, v, a), (i % AC) * AW, ((i / AC | 0) + y * R) * AH))); return im; },
-  marche: async n => { const c = (await loadCreatures())[n], im = new Img(WF * 16, WF * 3); ['wd', 'wu', 'ws'].forEach((v, y) => { for (let i = 0; i < 16; i++) im.blit(marche(c, v, i), i * WF, y * WF); }); return im; },
+  acteur: async n => { const v = n.startsWith('dos_') ? 'back' : 'front', L = listePoses(D(n)).map(a => acte(D(n), v, a)); const R = ranger(L, listePoses(D(n)).map((a, i) => n + ' ' + a.clip + ' ' + i)), im = new Img(R.w, R.h); for (const i of R.pos) { const [x, y, w, h, ox, oy] = R.r[i]; for (let q = 0; q < h; q++) for (let p = 0; p < w; p++) { const s = ((oy + q) * L[i].w + ox + p) * 4, t = ((y + q) * im.w + x + p) * 4; for (let k = 0; k < 4; k++) im.d[t + k] = L[i].d[s + k]; } } fs.writeFileSync(new URL(`acteur/${n}.json`, A), JSON.stringify(R.r)); return im; },
+  marche: async n => { const c = (await loadCreatures())[n], im = new Img(MW * 24, MH * 3); ['wd', 'wu', 'ws'].forEach((v, y) => { for (let i = 0; i < 24; i++) im.blit(marche(c, v, i), i * MW, y * MH); }); return im; },
   human: async n => { const h = H[n], im = new Img(HW * 15, HH + PH); [0, 180, 90].forEach((yaw, v) => { for (let i = 0; i < 5; i++) im.blit(render(sculptOf(h, pose(i ? { t: (i - 1) / 4, walk: 1 } : {})), { w: HW, h: HH, yaw, pitch: 24, scale: 33, base: HH - 5, amb: .05 }), (v * 5 + i) * HW, 0); }); im.blit(render(sculptOf(h, pose({})), { w: PW, h: PH, yaw: -14, pitch: 6, scale: 104, base: h.o.small ? 126 : 154, amb: .05 }), 0, HH); return im; },
   prop: async n => { const p = PROPS[n], w = Math.ceil(p.w * 32), h = Math.ceil(p.h * 32); return render(sculptOf(p, pose({})), { w, h, pitch: 28, scale: 32, base: h - Math.min(14, p.w * 5), outline: !p.soft }); },
 };
@@ -23,20 +24,23 @@ else {
   const add = (k, n, src) => { const h = crypto.createHash('md5').update(base + src).digest('hex').slice(0, 12), f = new URL(`${k}/${n}.${k === 'vox' ? 'json' : 'png'}`, A); now[k + '/' + n] = h; if (old[k + '/' + n] !== h || !fs.existsSync(f)) q.push([k, n, fileURLToPath(f)]); };
   // Le fichier entier entre dans la clé : une aide locale modifiée invalide ses créatures.
   const files = {}; for (const f of fs.readdirSync(new URL('creatures/', import.meta.url))) for (const n of Object.keys((await import(new URL('creatures/' + f, import.meta.url))).default)) files[n] = rd('creatures/' + f).split(/^export default/m)[0];
-  for (const n in C) add('creature', n, rd('frames.mjs') + files[n] + C[n].draw + C[n].fill);
-  for (const n in C) if (C[n].clips) for (const k of ['acteur', 'marche']) add(k, n, rd('frames.mjs') + rd('anime.mjs') + rd('acteurs.mjs').split('export const ACTEURS')[0] + C[n].draw + C[n].fill + JSON.stringify(C[n].clips));
+  const mot = ['sculpt2.mjs', 'anime.mjs', 'squelette.mjs', 'moteur/sdf.c'].map(rd).join('');
+  // espèces redessinées : la clé couvre le moteur, le squelette, les aides du fichier et le dessin ; les gestes ne touchent que les planches de combat
+  const cle = n => mot + rd('especes/' + C[n].fichier).split(/^export default/m)[0] + C[n].draw + C[n].ech;
+  for (const n in C) add('creature', n, C[n].v2 ? 'c1' + cle(n) : 'v1' + files[n] + C[n].draw + C[n].fill);
+  for (const n in C) if (C[n].v2) { for (const k of ['', 'dos_']) add('acteur', k + n, 'a1' + cle(n) + JSON.stringify(C[n].clips)); add('marche', n, 'm1' + cle(n) + JSON.stringify(C[n].clips.idle)); }
   for (const n in H) add('human', n, rd('humans.mjs').split('export const HUMANS')[0] + JSON.stringify(H[n].o) + 1);
   for (const n in PROPS) add('prop', n, rd('props.mjs').split('export const PROPS')[0] + PROPS[n].draw + PROPS[n].w + PROPS[n].h + PROPS[n].soft);
   const mo = f => rd(f).split(/^export const (?:MOBILIER|ARBRES|PROPS)/m)[0]; for (const n in VOX) add('vox', n, rd('voxel.mjs') + (VOX[n].arbre ? rd('arbres.mjs').replace(/^  \.\.\.E\(.*$/gm, '') + ARBRES[n].tronc + ARBRES[n].cartes : MOBILIER[n] ? mo('mobilier.mjs') + MOBILIER[n] + (n.startsWith('chaise') ? rd('mobilier.mjs').split('const chaise =')[1] : '') : mo('props.mjs') + VOX[n].draw));
   console.log(q.length, 'planches à produire'); const T = Date.now(); let done = 0;
-  await Promise.all(Array.from({ length: Math.min(os.cpus().length, q.length) }, () => new Promise((ok, ko) => { const w = new Worker(new URL(import.meta.url)); const nx = () => { const j = q.shift(); if (j) w.postMessage(j); else { w.terminate(); ok(); } }; w.on("message", ([k, n]) => { done++; old[k + "/" + n] = now[k + "/" + n]; if (done % 8 === 0) fs.writeFileSync(cf, JSON.stringify(old)); nx(); }); w.on('error', ko); nx(); })));
+  await Promise.all(Array.from({ length: Math.min(os.cpus().length, q.length) }, () => new Promise((ok, ko) => { const w = new Worker(new URL(import.meta.url)); const nx = () => { const j = q.shift(); if (j) w.postMessage(j); else { w.terminate(); ok(); } }; w.on("message", ([k, n]) => { done++; old[k + "/" + n] = now[k + "/" + n]; if (done % 8 === 0) fs.writeFileSync(cf, JSON.stringify(old)); nx(); }); w.on('error', e => { console.log('ERREUR', e.message); ok(); }); nx(); })));
   fs.writeFileSync(cf, JSON.stringify(now, null, 0)); console.log(done, 'faites en', ((Date.now() - T) / 1000).toFixed(1), 's');
 }
 if (isMainThread) { // étapes rapides : sols, bâtiments, police, atlas des décors
   const { GROUND, BUILD, strip, details } = await import('./ground.mjs'), { ttf } = await import('./font.mjs'), w = (f, d) => fs.writeFileSync(new URL(f, A), d);
   w('ground.png', strip(GROUND).png()); w('build.png', strip(BUILD).png()); w('details.png', details().png()); w('cadran.ttf', ttf()); w('feuilles.png', feuillage().png());
   const { decodeProps } = await import('./atlas.mjs'); const { img, meta } = decodeProps(new URL('prop/', A), PROPS); w('props.png', img.png()); 
-  const ui = await import('./ui.mjs'); w('ui.png', ui.frames().png()); w('logo.png', ui.logo().png());
+  const ui = await import('./ui.mjs'); w('ui.png', ui.frames().png()); const { pictos } = await import('./pictos.mjs'), pi = pictos(); w('pictos.png', pi.im.png()); w('logo.png', ui.logo().png());
   const src = (await import('esbuild')).default, ts = await src.build({ entryPoints: [fileURLToPath(new URL('../../src/data/items.ts', import.meta.url))], bundle: true, write: false, format: 'esm' }), { ITEMS } = await import('data:text/javascript;base64,' + Buffer.from(ts.outputFiles[0].contents).toString('base64')), ic = ui.icons(ITEMS); w('icons.png', ic.im.png());
-  w('meta.json', JSON.stringify({ icons: ic.map, ground: Object.keys(GROUND), build: Object.keys(BUILD), props: meta, acteurs: Object.fromEntries(Object.entries(await loadCreatures()).filter(([, c]) => c.clips).map(([n, c]) => [n, metaActeur(c)])) }));
+  w('meta.json', JSON.stringify({ icons: ic.map, pictos: pi.noms, ground: Object.keys(GROUND), build: Object.keys(BUILD), props: meta, acteurs: Object.fromEntries(Object.entries(await loadCreatures()).filter(([, c]) => c.v2).map(([n, c]) => [n, metaActeur(c)])) }));
 }

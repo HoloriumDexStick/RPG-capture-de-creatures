@@ -1,11 +1,15 @@
 // Cadres d'interface (9 tranches) et logo, dessinés au pixel.
 import { Img } from './png.mjs'; import { hex2rgb } from './color.mjs'; import { Sculpt, render } from './sculpt.mjs';
 const px = (im, x, y, c, a = 255) => im.set(x, y, ...hex2rgb(c), a);
-/** planche 32x32 par cadre : nuit, parchemin, bouton, bouton actif, plaque, creux */
+/**
+ * Système d'interface « Cadran » — six cadres 32x32 (9 tranches) : 0 panneau, 1 parchemin, 2 bouton, 3 bouton choisi, 4 plaque, 5 creux.
+ * Une seule grammaire : coins coupés, filet unique d'un pixel, lumière venue du haut. Les ornements restent aux angles des panneaux.
+ */
 export function frames() {
-  const S = [['#1d1838', '#5a3f2c', '#e8b85a', '#fff0b0', '#2a2450', 1], ['#f2e2be', '#7a4e34', '#c8934e', '#f8dc9a', '#e2cc9c', 1], ['#2c2654', '#17122e', '#5a4f94', '#7a6fb8', '#352e64', 0], ['#7a3f5c', '#2a1430', '#f0c060', '#fff4c0', '#96506a', 0], ['#3a2c58', '#1a1230', '#e8b85a', '#fff0b0', '#46366a', 0], ['#120e26', '#0a0818', '#3a3268', '#120e26', '#120e26', 0]], im = new Img(32 * S.length, 32);
-  S.forEach(([bg, dk, md, li, hi, orn], k) => { const X = k * 32; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const e = Math.min(x, y, 31 - x, 31 - y), cx = Math.min(x, 31 - x), cy = Math.min(y, 31 - y), c = cx + cy; if (c < (orn ? 3 : 2)) continue; let col = bg; if (e === 0 || c === (orn ? 3 : 2)) col = dk; else if (e === 1) col = y < 16 && y === 1 || x === 1 ? li : md; else if (e === 2) col = orn ? dk : (y === 2 ? hi : bg); else if (orn && e === 3) col = hi; px(im, X + x, y, col, k === 0 && e > 2 ? 244 : 255); }
-    if (orn) for (const [ox, oy, sx, sy] of [[0, 0, 1, 1], [31, 0, -1, 1], [0, 31, 1, -1], [31, 31, -1, -1]]) for (const [x, y, c] of [[4, 4, md], [5, 4, li], [4, 5, li], [5, 5, md], [6, 4, dk], [4, 6, dk], [6, 5, dk], [5, 6, dk], [7, 4, md], [4, 7, md], [3, 3, li], [8, 4, dk], [4, 8, dk]]) px(im, X + ox + sx * x, oy + sy * y, c); });
+  // fond, contour, filet haut, filet bas, coupe des angles, opacité
+  const S = [['#1c1739', '#0d0a1c', '#d9ab5c', '#8a6038', 5, 240], ['#f0e0bc', '#4a2e2c', '#fff6dc', '#c09a68', 5, 255], ['#2a2350', '#141030', '#453b78', '#221b44', 2, 235], ['#54397c', '#141030', '#ffe28a', '#d8944a', 2, 255], ['#1c1739', '#0d0a1c', '#d9ab5c', '#8a6038', 3, 245], ['#120e28', '#0d0a1c', '#1a1436', '#2e2658', 2, 225]], im = new Img(32 * S.length, 32);
+  S.forEach(([bg, dk, hi, lo, cut, al], k) => { const X = k * 32; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const e = Math.min(x, y, 31 - x, 31 - y), c = Math.min(x, 31 - x) + Math.min(y, 31 - y); if (c < cut) continue; const d = Math.min(e, c - cut); if (d === 0) px(im, X + x, y, dk); else if (d === 1) px(im, X + x, y, y < 16 ? hi : lo); else px(im, X + x, y, k < 2 && d === 2 ? (k ? '#e2cc9c' : '#120e28') : bg, al); }
+    if (k < 2) for (const [ox, oy, sx, sy] of [[0, 0, 1, 1], [31, 0, -1, 1], [0, 31, 1, -1], [31, 31, -1, -1]]) for (const [x, y, c] of [[5, 5, hi], [6, 5, lo], [5, 6, lo], [6, 6, dk]]) px(im, X + ox + sx * x, oy + sy * y, k ? '#c09a68' : c); });
   return im;
 }
 const L = { N: ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'], I: ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'], M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'], B: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'], E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'], S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'] };

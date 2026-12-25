@@ -21,11 +21,15 @@ export class Sprite {
   }
   /** cellule en pixels (x,y) dans la planche */
   frame(x: number, y: number, w = this.w, h = this.h, flip = this.flip) { const f = this.f; if (f[0] === x && f[1] === y && f[2] === flip && f[3] === w) return; this.f = [x, y, flip, w]; const uv = this.geo.attributes.uv as THREE.BufferAttribute, e = .01, a = (x + e) / this.tw, b = (x + w - e) / this.tw, t = 1 - (y + e) / this.th, d = 1 - (y + h - e) / this.th, [l, r] = flip ? [b, a] : [a, b]; uv.setXY(0, l, t); uv.setXY(1, r, t); uv.setXY(2, l, d); uv.setXY(3, r, d); uv.needsUpdate = true; }
+  /** cellule rognée : rectangle [x, y, l, h, ox, oy] d'une cellule L×(sol) ; ppu = pixels par unité */
+  cell(r: number[], L: number, sol: number, ppu: number) { if (this.f[0] === r) return; this.f = [r, 0, 0, 0, 0]; const [x, y, w, h, ox, oy] = r, uv = this.geo.attributes.uv as THREE.BufferAttribute, po = this.geo.attributes.position as THREE.BufferAttribute, a = x / this.tw, b = (x + w) / this.tw, t = 1 - y / this.th, d = 1 - (y + h) / this.th, l = (ox - L / 2) / ppu, R = l + w / ppu, T = (sol - oy) / ppu, B = T - h / ppu; uv.setXY(0, a, t); uv.setXY(1, b, t); uv.setXY(2, a, d); uv.setXY(3, b, d); uv.needsUpdate = true; po.setXY(0, l, T); po.setXY(1, R, T); po.setXY(2, l, B); po.setXY(3, R, B); po.needsUpdate = true; }
   flash(c: number | string, a: number) { const k = new THREE.Color(c); this.u.uFlash.value.set(k.r, k.g, k.b, a); }
   dispose() { this.geo.dispose(); this.mat.dispose(); this.shadow.geometry.dispose(); (this.shadow.material as any).dispose(); this.group.removeFromParent(); }
 }
+/** cellule d'exploration : accordée à tools/art/frames.mjs */
+const MW = 88, MH = 80;
 import type { Dir } from '../world/dir';
 export async function humanSprite(look: string) { return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), 48, 60, { pad: 5, shadow: .34 }); }
 export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; s.frame((v * 5 + (walk ? 1 + (Math.floor(t * 8) & 3) : 0)) * 48, 0); }
-export async function walkSprite(name: string) { const m = PACK.marche[name], s = new Sprite(await texture(m ?? PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); (s as any).acteur = !!m; return s; }
-export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; if ((s as any).acteur) return s.frame((walk ? Math.floor(t * sp * 1.7) & 7 : 8 + (Math.floor(t * 4.2) & 7)) * 64, v * 64); s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }
+export async function walkSprite(name: string) { const m = PACK.marche[name], s = m ? new Sprite(await texture(m), MW, MH, { pad: 10, shadow: .5 }) : new Sprite(await texture(PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); (s as any).acteur = !!m; return s; }
+export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; if ((s as any).acteur) return s.frame((walk ? (Math.floor(t * sp * 1.5) & 7) + (sp > 9 ? 8 : 0) : 16 + (Math.floor(t * 4.2) & 7)) * MW, v * MH); s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }

@@ -2,8 +2,13 @@
 import * as THREE from 'three';
 export interface Rect { x: number; y: number; w: number; h: number; pad: number }
 export interface Vox { n: number; r: number; o: number[]; p: string; d: string; e?: number; c?: number[][] }
-interface Pack { vox: Record<string, Vox>; feuilles: string; creature: Record<string, string>; acteur: Record<string, string>; marche: Record<string, string>; human: Record<string, string>; ground: string; build: string; details: string; props: string; font: string; logo?: string; meta: { ground: string[]; build: string[]; props: Record<string, number[]>; acteurs: Record<string, Record<string, { s: number; d: number[]; hit?: number }>> } }
+interface Pack { vox: Record<string, Vox>; feuilles: string; creature: Record<string, string>; marche: Record<string, string>; human: Record<string, string>; ground: string; build: string; details: string; props: string; font: string; logo?: string; meta: { ground: string[]; build: string[]; props: Record<string, number[]>; acteurs: Record<string, Record<string, { s: number; d: number[]; hit?: number }>> } }
 export const PACK: Pack = (globalThis as any).NIMBES_ASSETS;
+/** planche de combat d'une espèce redessinée : images de face (f) et de dos (d), rectangles rognés [x, y, l, h, ox, oy] */
+export interface Planche { f: string; d: string; rf: number[][]; rd: number[][] }
+const planches = new Map<string, Promise<Planche>>();
+/** charge (une fois) dist/nimbes/<espèce>.js */
+export function planche(nom: string): Promise<Planche> { let p = planches.get(nom); if (!p) { p = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = `nimbes/${nom.normalize('NFD').replace(/[^\w]/g, '')}.js`; s.onload = () => { const q = (globalThis as any).NIMBES_PLANCHES?.[nom]; q ? ok(q) : ko(new Error('Planche vide : ' + nom)); }; s.onerror = () => { planches.delete(nom); ko(new Error('Planche introuvable : ' + nom)); }; document.head.append(s); }); planches.set(nom, p); } return p; }
 export const url = (b64: string) => 'data:image/png;base64,' + b64;
 const imgs = new Map<string, Promise<HTMLImageElement>>();
 export function image(b64: string): Promise<HTMLImageElement> {
