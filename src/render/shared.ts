@@ -1,6 +1,8 @@
 // Uniformes et fragments GLSL communs à tous les matériaux du monde.
 import * as THREE from 'three';
 export const U = {
+  /** soleil vu par les panneaux : x = côté d'où vient la lumière (-1 gauche … 1 droite), yzw = couleur du liseré */
+  uSoleil: { value: new THREE.Vector4(-.5, .3, .28, .2) },
   uTime: { value: 0 }, uPlayer: { value: new THREE.Vector3() }, uGlow: { value: 1.6 }, uCloud: { value: .25 }, uWind: { value: 1 }, uAspect: { value: 1.77 },
 };
 export const NOISE = /* glsl */`

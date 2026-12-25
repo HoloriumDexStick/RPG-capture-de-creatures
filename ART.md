@@ -104,3 +104,14 @@ Grille de refus — un seul « non » et on recommence :
 
 Tout est produit par du code versionné (`npm run art`) : aucun fichier d'une bibliothèque tierce, chaque image peut être refaite.
 `sculpt.mjs` (ancien) et `sculpt2.mjs` (relief orienté, moteur C compilé en WebAssembly) sculptent et rendent en pixels, `voxel.mjs` transforme une sculpture en volume, `anime.mjs` calcule les poses.
+
+## 12. Nouveau standard des personnages (en validation : le héros seulement)
+
+Étude des planches de DiegoWT, dans le style des jeux DS (aucune image reprise) :
+- la tête occupe plus de la moitié de la hauteur, le corps est court et posé ;
+- les cheveux ou le chapeau forment **une** grande forme graphique, reconnaissable en silhouette ;
+- contour presque noir à l'extérieur, teinté à l'intérieur ; trois ou quatre tons par matière, en amas, jamais de pixels isolés ;
+- grands yeux francs : cil sombre, blanc à l'extérieur, iris en deux tons.
+
+Application : `tools/art/heros_main.mjs` (sprite d'environ 25 × 40 px, posé pixel à pixel, poses de marche dessinées), `tools/art/heros.mjs` (portrait de trois quarts, 11 expressions, tracé avec `plume.mjs`). Méthode abandonnée : membres calculés par articulations (« tubes »), proportions allongées.
+Intégration : `src/render/sprite.ts` pose un liseré du côté du soleil (il suit l'heure), une ombre propre à l'opposé, et assombrit les pieds. Les 24 autres personnages (`pnj.mjs`, `pnj2.mjs`) sont encore à l'ancienne méthode.
