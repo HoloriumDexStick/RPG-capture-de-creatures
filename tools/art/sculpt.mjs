@@ -59,7 +59,7 @@ Sculpt.parts = 0;
 
 const nz = (x, y, z) => sin(x * 1.3 + 1.7 * sin(y * 1.1 + z * .6)) * sin(y * 1.5 + 1.3 * sin(z * 1.2 + x * .5)) * .6 + sin(z * 1.7 + 1.1 * sin(x * 1.4 - y * .8)) * .4;
 
-function sd(q, X, Y, Z) {
+export function sd(q, X, Y, Z) {
   if (q.t === CAP) {
     const a = q.a, b = q.b, px = X - a[0], py = Y - a[1], pz = Z - a[2]; let h = (px * b[0] + py * b[1] + pz * b[2]) / q.l2; h = h < 0 ? 0 : h > 1 ? 1 : h;
     const dx = px - b[0] * h, dy = py - b[1] * h, dz = pz - b[2] * h, d = sqrt(dx * dx + dy * dy + dz * dz) - (q.x + (q.y - q.x) * h);
@@ -85,7 +85,7 @@ function sd(q, X, Y, Z) {
   return q.ba ? d - q.ba * nz(X * q.bf, Y * q.bf, Z * q.bf) : d;
 }
 /** coordonnées locales fournies aux motifs : x,y,z normalisés, t le long d'un tube, e distance au bord d'une membrane */
-function local(q, X, Y, Z) {
+export function local(q, X, Y, Z) {
   if (q.t === CAP) { const a = q.a, b = q.b, px = X - a[0], py = Y - a[1], pz = Z - a[2], h = max(0, min(1, (px * b[0] + py * b[1] + pz * b[2]) / q.l2)), r = q.x + (q.y - q.x) * h || 1e-6; return { x: (px - b[0] * h) / r, y: (py - b[1] * h) / r, z: (pz - b[2] * h) / r, t: q.t0 + (q.t1 - q.t0) * h, X, Y, Z, e: 0 }; }
   const m = q.m, c = q.c, px = X - c[0], py = Y - c[1], pz = Z - c[2], x = m[0] * px + m[3] * py + m[6] * pz, y = m[1] * px + m[4] * py + m[7] * pz, z = m[2] * px + m[5] * py + m[8] * pz;
   if (q.t === FIN) { const v = q.q; let dd = 1e9; for (let i = 0, n = v.length, j = n - 2; i < n; j = i, i += 2) { const ex = v[j] - v[i], ey = v[j + 1] - v[i + 1], wx = x - v[i], wy = y - v[i + 1], t = max(0, min(1, (wx * ex + wy * ey) / (ex * ex + ey * ey || 1e-9))); dd = min(dd, (wx - ex * t) ** 2 + (wy - ey * t) ** 2); } return { x: x / q.br, y: y / q.br, z, t: 0, e: sqrt(dd), X, Y, Z }; }

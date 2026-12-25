@@ -1,7 +1,8 @@
 // Accès aux ressources embarquées (images et police en base64, voir tools/build.mjs).
 import * as THREE from 'three';
 export interface Rect { x: number; y: number; w: number; h: number; pad: number }
-interface Pack { creature: Record<string, string>; human: Record<string, string>; ground: string; build: string; details: string; props: string; font: string; logo?: string; meta: { ground: string[]; build: string[]; props: Record<string, number[]> } }
+export interface Vox { n: number; r: number; o: number[]; p: string; d: string; e?: number; c?: number[][] }
+interface Pack { vox: Record<string, Vox>; feuilles: string; creature: Record<string, string>; human: Record<string, string>; ground: string; build: string; details: string; props: string; font: string; logo?: string; meta: { ground: string[]; build: string[]; props: Record<string, number[]> } }
 export const PACK: Pack = (globalThis as any).NIMBES_ASSETS;
 export const url = (b64: string) => 'data:image/png;base64,' + b64;
 const imgs = new Map<string, Promise<HTMLImageElement>>();

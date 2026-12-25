@@ -6,7 +6,7 @@ import { hash2 } from '../core/rng';
 import { bind, HEAD, U } from './shared';
 let mats: any = null;
 export const NIGHT = { value: 0 };
-async function materials() {
+export async function buildMaterials() {
   if (mats) return mats; const tex = await layers(PACK.build, PACK.meta.build.length), det = await texture(PACK.details);
   const wall = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   wall.onBeforeCompile = sh => { bind(sh); sh.uniforms.uG = { value: tex }; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aT; varying vec4 vT; varying vec3 vW; varying vec4 vC;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=aT; vW=position;').replace('#include <project_vertex>', '#include <project_vertex>\nvC=gl_Position;');
@@ -16,9 +16,9 @@ async function materials() {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vL; varying vec3 vW; varying vec4 vC; uniform float uNight;\n' + HEAD).replace('#include <map_fragment>', 'seeThrough(vW,vC.xy/vC.w); vec4 tx=texture2D(map,vMapUv+vec2(vL>0.&&uNight>vL?32./192.:0.,0.)); diffuseColor*=tx;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=tx.rgb*step(.9,tx.a)*step(tx.a,.992)*(vL>0.?1.5:.5+uNight);'); };
   return mats = { wall, dm };
 }
-const LAY = (n: string) => { const i = PACK.meta.build.indexOf(n); if (i < 0) throw new Error('Texture bâtiment ? ' + n); return i; };
+export const LAY = (n: string) => { const i = PACK.meta.build.indexOf(n); if (i < 0) throw new Error('Texture bâtiment ? ' + n); return i; };
 export async function buildBuildings(m: MapData, list: Building[]) {
-  if (!list.length) return new THREE.Group(); const M = await materials(), P: number[] = [], T: number[] = [], I: number[] = [], DP: number[] = [], DU: number[] = [], DL: number[] = [], DI: number[] = [];
+  if (!list.length) return new THREE.Group(); const M = await buildMaterials(), P: number[] = [], T: number[] = [], I: number[] = [], DP: number[] = [], DU: number[] = [], DL: number[] = [], DI: number[] = [];
   const poly = (v: number[][], uv: number[][], lay: number, sh = 1) => { const b = P.length / 3; v.forEach((q, i) => { P.push(...q); T.push(uv[i][0], uv[i][1], lay, Array.isArray(sh) ? (sh as any)[i] : sh); }); for (let i = 1; i < v.length - 1; i++) I.push(b, b + i, b + i + 1); };
   const det = (x: number, y: number, z: number, w: number, h: number, px: number, pw: number, ph: number, lit = 0) => { const b = DP.length / 3; DP.push(x, y, z, x + w, y, z, x + w, y + h, z, x, y + h, z); const u0 = px / 192, u1 = (px + pw) / 192, v1 = 1 - ph / 48; DU.push(u0, v1, u1, v1, u1, 1, u0, 1); DL.push(lit, lit, lit, lit); DI.push(b, b + 1, b + 2, b, b + 2, b + 3); };
   const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, lay: number, top = lay, s = 1) => { const h = y1 - y0; poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [[0, h], [x1 - x0, h], [x1 - x0, 0], [0, 0]], lay, [.72, .72, 1, 1].map(q => q * s) as any); poly([[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], [[0, h], [z1 - z0, h], [z1 - z0, 0], [0, 0]], lay, .85 * s); poly([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], [[0, h], [z1 - z0, h], [z1 - z0, 0], [0, 0]], lay, .85 * s); poly([[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], [[0, h], [x1 - x0, h], [x1 - x0, 0], [0, 0]], lay, .8 * s); poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], [[0, z1 - z0], [x1 - x0, z1 - z0], [x1 - x0, 0], [0, 0]], top, s); };

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { MapData, PropInst, groundY } from '../world/types';
 import { PACK, prop, texture } from '../core/assets';
 import { hash2 } from '../core/rng';
-import { bind, HEAD } from './shared';
+import { bind, HEAD } from './shared'; import { buildVoxels } from './voxels';
 export const STRETCH = 1.22;
 const SWAY: Record<string, number> = { chene: .05, chene2: .05, automne: .05, bouleau: .07, cerisier: .06, pin: .035, pin_neige: .03, ancien: .03, saule: .09, palmier: .08, onirique: .06, buisson: .03, buisson_baies: .03, herbe: .13, herbe2: .13, herbe_seche: .14, herbe_marais: .12, herbe_neige: .1, herbe_cendre: .1, herbe_reve: .14, roseaux: .13, ble: .13, fleurs: .08, fleurs_b: .08, fleurs_r: .08, fougere: .07, algues: .1 };
 export const LOW = new Set(['herbe', 'herbe2', 'herbe_seche', 'herbe_marais', 'herbe_neige', 'herbe_cendre', 'herbe_reve', 'ble', 'fleurs', 'fleurs_b', 'fleurs_r', 'roseaux', 'fougere', 'petits_champi', 'nenuphar', 'coquillage', 'algues']);
@@ -18,7 +18,8 @@ export async function propMaterial() {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vB; varying vec4 vC;\n' + HEAD).replace('#include <map_fragment>', '#include <map_fragment>\nseeThrough(vB,vC.xy/vC.w); float e_=step(.9,diffuseColor.a)*step(diffuseColor.a,.992); diffuseColor.rgb*=cloudShade(vB);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*e_*uGlow;').replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'); };
   d.onBeforeCompile = vs; return mats = { m, d };
 }
-export async function buildProps(map: MapData, list: PropInst[], CH = 14) {
+export async function buildProps(map: MapData, list: PropInst[]) { const g = new THREE.Group(), vol = list.filter(p => PACK.vox[p.id]), plat = list.filter(p => !PACK.vox[p.id]); if (vol.length) g.add(await buildVoxels(map, vol)); if (plat.length) g.add(await buildTufts(map, plat)); return g; }
+async function buildTufts(map: MapData, list: PropInst[], CH = 14) {
   const { m, d } = await propMaterial(), [AW, AH] = PACK.meta.props._ as any, g = new THREE.Group(), ch = new Map<string, PropInst[]>();
   for (const p of list) { const k = Math.floor(p.x / CH) + ',' + Math.floor(p.z / CH); (ch.get(k) ?? ch.set(k, []).get(k)!).push(p); }
   for (const L of ch.values()) {

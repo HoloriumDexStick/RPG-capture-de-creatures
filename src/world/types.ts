@@ -11,11 +11,15 @@ export interface MapData {
   id: string; name: string; sub?: string; biome: string; w: number; h: number; indoor?: boolean; dark?: number; music: string; amb?: string;
   height: Uint8Array; ground: Uint8Array; side: Uint8Array; water: Uint8Array; ramp: Uint8Array; solid: Uint8Array; zone: Uint8Array; path: Uint8Array;
   props: PropInst[]; buildings: Building[]; warps: Warp[]; npcs: NpcDef[]; chests: Chest[]; obstacles: Obstacle[]; signs: Sign[]; lights: Light[]; beacons: { x: number; z: number; id: string }[];
-  spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number;
+  spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; pont?: Uint8Array; flow?: Float32Array;
 }
+export interface Pont { x: number; z: number; w: number; d: number; axe: 'ns' | 'eo' }
+/** cambrure du tablier d'un pont */
+export const cambre = (t: number) => .42 * Math.sin(Math.PI * Math.max(0, Math.min(1, t))) ** .8;
 export const LV = 1; // hauteur d'un niveau
 /** ramp : 0 = aucune, sinon 1..4 = monte vers N,E,S,O (la case est au niveau bas) */
 export function groundY(m: MapData, x: number, z: number) {
   const i = Math.max(0, Math.min(m.w - 1, Math.floor(x))), j = Math.max(0, Math.min(m.h - 1, Math.floor(z))), k = j * m.w + i, h = m.height[k], r = m.ramp[k], u = x - i, v = z - j;
+  if (m.pont?.[k]) for (const p of m.ponts!) if (x >= p.x && x < p.x + p.w && z >= p.z && z < p.z + p.d) return h * LV + cambre(p.axe === 'ns' ? (z - p.z) / p.d : (x - p.x) / p.w);
   if (!r) return h * LV - (m.water[k] ? .28 : 0); return (h + Math.max(0, Math.min(1, r === 1 ? 1 - v : r === 2 ? u : r === 3 ? v : 1 - u))) * LV;
 }

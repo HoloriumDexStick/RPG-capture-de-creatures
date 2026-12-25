@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs'; import esbuild from 'esbuild';
 const R = new URL('../', import.meta.url), p = f => new URL(f, R), b64 = f => fs.readFileSync(p(f)).toString('base64'), dir = d => Object.fromEntries(fs.readdirSync(p(d)).filter(f => f.endsWith('.png')).sort().map(f => [f.slice(0, -4), b64(d + '/' + f)]));
 fs.mkdirSync(p('dist/'), { recursive: true });
-const pack = { creature: dir('assets/creature'), human: dir('assets/human'), ground: b64('assets/ground.png'), build: b64('assets/build.png'), details: b64('assets/details.png'), props: b64('assets/props.png'), font: b64('assets/cadran.ttf'), meta: JSON.parse(fs.readFileSync(p('assets/meta.json'))) };
+const pack = { creature: dir('assets/creature'), human: dir('assets/human'), ground: b64('assets/ground.png'), build: b64('assets/build.png'), feuilles: b64('assets/feuilles.png'), vox: Object.fromEntries(fs.readdirSync(p('assets/vox')).sort().map(f => [f.slice(0, -5), JSON.parse(fs.readFileSync(p('assets/vox/' + f)))])), details: b64('assets/details.png'), props: b64('assets/props.png'), font: b64('assets/cadran.ttf'), meta: JSON.parse(fs.readFileSync(p('assets/meta.json'))) };
 for (const f of ['logo', 'ui', 'icons']) if (fs.existsSync(p(`assets/${f}.png`))) pack[f] = b64(`assets/${f}.png`);
 fs.writeFileSync(p('dist/ressources.js'), 'globalThis.NIMBES_ASSETS=' + JSON.stringify(pack) + ';');
 const V = JSON.parse(fs.readFileSync(p('package.json'))).version;
