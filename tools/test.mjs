@@ -19,7 +19,7 @@ await sec('données', () => {
 });
 await sec('acteurs', () => {
   const slug = n => n.normalize('NFD').replace(/[^\w]/g, ''), { listePoses, CLIPS, MW, MH } = ACT, png = b => { const u = Buffer.from(b, 'base64'); return [u.readUInt32BE(16), u.readUInt32BE(20)]; }; for (const [n, b] of Object.entries(A.creature)) T(png(b)[0] === 2048 && png(b)[1] === 320, 'planche commune ' + n);
-  for (const [n, b] of Object.entries(A.human)) T(png(b).join() === '1408,364', 'planche humaine ' + n);
+  for (const [n, b] of Object.entries(A.human)) T(png(b).join() === '1472,364', 'planche humaine ' + n);
   for (const [n, M] of Object.entries(A.meta.acteurs)) { T(D.BY[n], 'acteur inconnu ' + n); const N = CLIPS.reduce((s, k) => { const c = M[k]; T(c && c.s === s && c.d.length > 4 && c.d.every(x => x >= 40), `${n} : clip ${k}`); return s + c.d.length; }, 0);
     T(png(A.marche[n]).join() === `${MW * 24},${MH * 3}`, n + ' : marche'); for (const k of ['atk', 'mag']) { const c = M[k], a = c.d.slice(0, c.hit).reduce((x, y) => x + y, 0); T(c.hit > 3 && c.hit < c.d.length - 3 && a > 400 && a < 1000, `${n} : ${k} sans anticipation ou récupération (${a} ms)`); }
     T(ACT.C[n] && listePoses(ACT.C[n]).length === N && listePoses(ACT.C[n]).every(p => Object.values(p).every(v => typeof v !== 'number' || Number.isFinite(v))), n + ' : poses');

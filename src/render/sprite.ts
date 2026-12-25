@@ -10,7 +10,7 @@ export class Sprite {
   constructor(public tex: THREE.Texture, public w: number, public h: number, o: { stretch?: number; shadow?: number; pad?: number } = {}) {
     const im: any = tex.image; this.tw = im.width; this.th = im.height; const st = o.stretch ?? STRETCH;
     this.mat = new THREE.MeshLambertMaterial({ map: tex, alphaTest: .5, side: THREE.DoubleSide }); const u = this.u;
-    this.mat.onBeforeCompile = sh => { bind(sh); Object.assign(sh.uniforms, u); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
+    this.mat.onBeforeCompile = sh => { bind(sh); Object.assign(sh.uniforms, u); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz; { vec4 o_=modelViewMatrix*vec4(0.,0.,0.,1.); transformed.x-=transformed.y*length(modelMatrix[1].xyz)/length(modelMatrix[0].xyz)*(o_.x/-o_.z)*viewMatrix[1].z; } /* reste d\'aplomb aux bords de l\'écran */');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec4 uFlash; uniform float uDis,uSink,uHue,uLit;\n' + HEAD + 'vec3 hue(vec3 c,float a){vec3 k=vec3(.57735);float q=cos(a);return c*q+cross(k,c)*sin(a)+k*dot(k,c)*(1.-q);}')
         .replace('#include <map_fragment>', '#include <map_fragment>\nif(vW.y<uSink)discard; float e_=step(.9,diffuseColor.a)*step(diffuseColor.a,.992); if(uDis>0.){ float n=h21(floor(vMapUv*vec2(textureSize(map,0)))); if(n<uDis)discard; if(n<uDis+.12)e_=2.; } if(uHue!=0.)diffuseColor.rgb=max(vec3(0),hue(diffuseColor.rgb,uHue)); diffuseColor.rgb*=cloudShade(vW);')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*(e_*uGlow+uLit); ')
@@ -29,9 +29,16 @@ export class Sprite {
 /** cellule d'exploration : accordée à tools/art/frames.mjs */
 const MW = 88, MH = 80;
 import type { Dir } from '../world/dir';
-/** planche humaine : colonnes 0-3 repos, 4-11 marche, 12-19 course, 20-21 geste ; lignes face, dos, profil (voir tools/art/humains2.mjs) */
-export const HW = 64, HH = 84, HN = 22;
+/** planche humaine : colonnes 0-3 repos, 4-11 marche, 12-19 course, 20-21 geste, 22 clignement ; lignes face, dos, profil (voir tools/art/pnj.mjs) */
+export const HW = 64, HH = 84, HN = 23;
 export async function humanSprite(look: string) { return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), HW, HH, { pad: 8, shadow: .34 }); }
-export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number, o: { run?: boolean; main?: number } = {}) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; const c = walk ? o.run ? 12 + (Math.floor(t * 13) & 7) : 4 + (Math.floor(t * 9.5) & 7) : o.main ? o.main > .5 ? 21 : 20 : [0, 1, 2, 3][Math.floor(t * 2.4) & 3]; s.frame(c * HW, v * HH); }
+export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number, o: { run?: boolean; main?: number } = {}) {
+  const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2, q = s as any; s.flip = dir === 'o'; let c: number;
+  if (walk) { if (!q.pas) { q.pas = 1; q.t0 = t - .16; } q.fin = t + .1; c = o.run ? 12 + (Math.floor((t - q.t0) * 13) & 7) : 4 + (Math.floor((t - q.t0) * 9.5) & 7); }
+  else if (q.pas && t < q.fin) c = 6; // les pieds se rejoignent avant l'arrêt
+  else { q.pas = 0; c = o.main ? o.main > .5 ? 21 : 20 : (t + s.w * (q.ph ??= Math.random())) % 3.9 < .13 ? 22 : Math.floor(t * 2.4) & 3; }
+  s.frame(c * HW, v * HH);
+}
 export async function walkSprite(name: string) { const m = PACK.marche[name], s = m ? new Sprite(await texture(m), MW, MH, { pad: 10, shadow: .5 }) : new Sprite(await texture(PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); (s as any).acteur = !!m; return s; }
-export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; if ((s as any).acteur) return s.frame((walk ? (Math.floor(t * sp * 1.5) & 7) + (sp > 9 ? 8 : 0) : 16 + (Math.floor(t * 4.2) & 7)) * MW, v * MH); s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }
+/** les Nimbes sont dessinés de profil tournés vers la gauche, les humains vers la droite */
+export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'e'; if ((s as any).acteur) return s.frame((walk ? (Math.floor(t * sp * 1.5) & 7) + (sp > 9 ? 8 : 0) : 16 + (Math.floor(t * 4.2) & 7)) * MW, v * MH); s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }

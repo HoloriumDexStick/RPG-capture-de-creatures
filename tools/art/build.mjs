@@ -1,7 +1,7 @@
 // Fabrique tous les sprites -> assets/ (avec cache et workers). Usage : npm run art
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs'; import os from 'node:os'; import crypto from 'node:crypto'; import { Worker, isMainThread, parentPort } from 'node:worker_threads';
-import { loadCreatures, frame, acte, marche, listePoses, metaActeur, vignette, ranger, BF, WF, NC, MW, MH } from './frames.mjs'; import { HUMAINS, humain, GESTES_H, VISAGES } from './humains2.mjs'; import { Sculpt2, render2 } from './sculpt2.mjs'; import { REPOS } from './anime.mjs'; import { PROPS } from './props.mjs'; import { Sculpt, render } from './sculpt.mjs'; import { pose } from './kit.mjs'; import { Img } from './png.mjs'; import { voxelize } from './voxel.mjs'; import { ARBRES, FEUILLES, feuillage } from './arbres.mjs'; import { MOBILIER } from './mobilier.mjs';
+import { loadCreatures, frame, acte, marche, listePoses, metaActeur, vignette, ranger, BF, WF, NC, MW, MH } from './frames.mjs'; import { GENS, GESTES_H, dessiner, portrait } from './pnj.mjs'; import { Sculpt2, render2 } from './sculpt2.mjs'; import { REPOS } from './anime.mjs'; import { PROPS } from './props.mjs'; import { Sculpt, render } from './sculpt.mjs'; import { pose } from './kit.mjs'; import { Img } from './png.mjs'; import { voxelize } from './voxel.mjs'; import { ARBRES, FEUILLES, feuillage } from './arbres.mjs'; import { MOBILIER } from './mobilier.mjs';
 const root = new URL('../../', import.meta.url), A = new URL('assets/', root), rd = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 export const HW = 64, HH = 84, PW = 96, PH = 112;
 const sculptOf = (d, a) => { const b = new Sculpt(); d.draw(b, a); return b; };
@@ -15,8 +15,7 @@ const jobs = {
   acteur: async n => { const v = n.startsWith('dos_') ? 'back' : 'front', L = listePoses(D(n)).map(a => acte(D(n), v, a)); const R = ranger(L, listePoses(D(n)).map((a, i) => n + ' ' + a.clip + ' ' + i)), im = new Img(R.w, R.h); for (const i of R.pos) { const [x, y, w, h, ox, oy] = R.r[i]; for (let q = 0; q < h; q++) for (let p = 0; p < w; p++) { const s = ((oy + q) * L[i].w + ox + p) * 4, t = ((y + q) * im.w + x + p) * 4; for (let k = 0; k < 4; k++) im.d[t + k] = L[i].d[s + k]; } } fs.writeFileSync(new URL(`acteur/${n}.json`, A), JSON.stringify(R.r)); return im; },
   marche: async n => { const c = (await loadCreatures())[n], im = new Img(MW * 24, MH * 3); ['wd', 'wu', 'ws'].forEach((v, y) => { for (let i = 0; i < 24; i++) im.blit(marche(c, v, i), i * MW, y * MH); }); return im; },
   ico: async n => vignette(D(n)),
-  human: async n => { const o = HUMAINS[n], N = GESTES_H.length, im = new Img(HW * N, HH * 3 + PH), sc = a => { const p = pose({ ...REPOS, ...a }), b = new Sculpt2(); b.ey = p.ey; b.jaw = p.jaw; humain(b, p, o); return b; };
-    [0, 180, 90].forEach((yaw, v) => GESTES_H.forEach((a, i) => im.blit(render2(sc(a), { w: HW, h: HH, yaw, pitch: 24, scale: 33, base: HH - 8 }), i * HW, v * HH))); VISAGES.forEach((a, i) => im.blit(render2(sc({ ...a, fin: 1 }), { w: PW, h: PH, yaw: -20, pitch: 5, scale: 134, base: (o.T - .2 - (o.vo ?? 0) * .075) * 134 + 62 }), i * PW, HH * 3)); return im; },
+  human: async n => { const N = GESTES_H.length, im = new Img(HW * N, HH * 3 + PH); ['s', 'n', 'e'].forEach((v, l) => GESTES_H.forEach((a, i) => dessiner(n, v, a).dans(im, i * HW, l * HH))); for (let h = 0; h < 8; h++) portrait(n, h).dans(im, h * PW, HH * 3); return im; },
   prop: async n => { const p = PROPS[n], w = Math.ceil(p.w * 32), h = Math.ceil(p.h * 32); return render(sculptOf(p, pose({})), { w, h, pitch: 28, scale: 32, base: h - Math.min(14, p.w * 5), outline: !p.soft }); },
 };
 if (!isMainThread) parentPort.on('message', async ([k, n, out]) => { const im = await jobs[k](n); fs.writeFileSync(out, im.png()); parentPort.postMessage([k, n, im.w, im.h]); });
@@ -32,7 +31,7 @@ else {
   for (const n in C) add('creature', n, C[n].v2 ? 'c1' + cle(n) : 'v1' + files[n] + C[n].draw + C[n].fill);
   for (const n in C) add('ico', n, 'i1' + (C[n].v2 ? cle(n) + C[n].vig : files[n] + C[n].draw));
   for (const n in C) if (C[n].v2) { for (const k of ['', 'dos_']) add('acteur', k + n, 'a1' + cle(n) + JSON.stringify(C[n].clips)); add('marche', n, 'm1' + cle(n) + JSON.stringify(C[n].clips.idle)); }
-  const hs = rd('humains2.mjs').split('export const HUMAINS')[0], src = o => JSON.stringify(o, (k, v) => typeof v === 'function' ? String(v) : v); for (const n in HUMAINS) add('human', n, 'h1' + rd('sculpt2.mjs') + rd('squelette.mjs') + hs + src(HUMAINS[n]) + src([GESTES_H, VISAGES]));
+  const hs = ['trait', 'corps', 'visage', 'pnj', 'pnj2'].map(f => rd(f + '.mjs')).join(''); for (const n in GENS) add('human', n, 'h3' + hs);
   for (const n in PROPS) add('prop', n, rd('props.mjs').split('export const PROPS')[0] + PROPS[n].draw + PROPS[n].w + PROPS[n].h + PROPS[n].soft);
   const mo = f => rd(f).split(/^export const (?:MOBILIER|ARBRES|PROPS)/m)[0]; for (const n in VOX) add('vox', n, rd('voxel.mjs') + (VOX[n].arbre ? rd('arbres.mjs').replace(/^  \.\.\.E\(.*$/gm, '') + ARBRES[n].tronc + ARBRES[n].cartes : MOBILIER[n] ? mo('mobilier.mjs') + MOBILIER[n] + (n.startsWith('chaise') ? rd('mobilier.mjs').split('const chaise =')[1] : '') : mo('props.mjs') + VOX[n].draw));
   console.log(q.length, 'planches à produire'); const T = Date.now(); let done = 0;
