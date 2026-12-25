@@ -117,7 +117,7 @@ export class World implements GScene {
   }
   falls: [number, number, number][] = [];
   /** embruns au pied des cascades */
-  vie(dt: number) { const m = this.m; for (const [x, z, y] of this.falls) if (Math.abs(x - this.f.x) < 15 && Math.abs(z - this.f.z) < 12) { if (Math.random() < dt * 16) this.ps.add({ x: x + Math.random(), y: y + .02, z: z + .5 + Math.random() * .35, vx: (Math.random() - .5) * .8, vy: .35 + Math.random() * .6, vz: .25, g: 1.2, life: .7 + Math.random() * .5, size: .1 + Math.random() * .1, grow: 1.2, c: MIST, glow: .25 }); } void m; }
+  vie(dt: number) { const m = this.m; for (const [x, z, y] of this.falls) if (Math.abs(x - this.f.x) < 15 && Math.abs(z - this.f.z) < 12) { if (Math.random() < dt * 26) this.ps.add({ x: x + Math.random(), y: y + .02, z: z + .5 + Math.random() * .35, vx: (Math.random() - .5) * .8, vy: .35 + Math.random() * .6, vz: .25, g: 1.2, life: .6 + Math.random() * .5, size: .05 + Math.random() * .05, grow: .7, c: MIST, glow: .05 }); } void m; }
   enter() { setScene(this); this.hud.show(true); music(this.m.music); this.setAmb(); this.setFollower(); }
 }
 export { ITEMS, toast, itemIcon, give, root };

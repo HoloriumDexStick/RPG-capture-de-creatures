@@ -2,7 +2,11 @@
 
 RPG d’exploration et de capture de créatures en pixel art 2,5D, entièrement en français, solo et hors ligne.
 
-![Clairval](docs/capture-clairval.png)
+![La Plaine des Rosées](docs/capture-plaine.png)
+
+| Maison | Combat |
+|---|---|
+| ![Maison](docs/capture-maison.png) | ![Combat](docs/capture-combat.png) |
 
 Le Grand Cadran qui règle les heures de Cadrane s’est brisé. Autour de chaque heure vivent les **Nimbes**, des créatures couronnées d’un anneau de lumière. Tu es Veilleur : tu les accueilles dans tes lanternes, tu réunis les Sceaux et tu empêches Noctar d’arrêter le temps sur la nuit.
 
@@ -12,6 +16,7 @@ Tout est original : univers, créatures, graphismes, musiques et sons sont produ
 
 1. Récupère le dépôt (bouton **Code → Download ZIP** sur GitHub, ou `git clone`) et décompresse-le.
 2. Double-clique sur **`JOUER.bat`**. Le jeu s’ouvre dans sa propre fenêtre avec Edge ou Chrome, déjà présents sur Windows. Rien à installer, aucune connexion nécessaire.
+   Pour voir tout de suite le niveau visuel visé, choisis **Visite de démonstration** (jamais enregistrée automatiquement).
 3. Autre possibilité : ouvre `dist/index.html` dans un navigateur récent.
 
 Pour rejouer une ancienne version, suis les liens de [VERSIONS.md](VERSIONS.md) : chaque version est complète et prête à lancer.
@@ -42,4 +47,4 @@ Un combat se joue au tour par tour sous un cadran à quatre heures. Il avance to
 
 Node 20 ou plus : `npm install`, puis `npm run build` (produit `dist/`), `npm test`, `npm run check`, `npm run art` (graphismes), `npm run docs` (bestiaire).
 
-Voir [VERSIONS.md](VERSIONS.md), [ROADMAP.md](ROADMAP.md), [BESTIARY.md](BESTIARY.md) et [TECHNICAL.md](TECHNICAL.md).
+Voir [ART.md](ART.md) (charte artistique), [VERSIONS.md](VERSIONS.md), [ROADMAP.md](ROADMAP.md), [BESTIARY.md](BESTIARY.md) et [TECHNICAL.md](TECHNICAL.md).

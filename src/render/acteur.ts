@@ -8,10 +8,13 @@ export class Acteur {
   s!: Sprite; C!: Record<Clip, C>; clip: Clip = 'idle'; i = 0; t = 0; vit = 1; fige = false; private r = 0; private w = 128; private row = 0; private last = performance.now(); private onHit?: () => void; private onEnd?: () => void; private boucle = 0;
   static async cree(nom: string, dos: boolean) {
     const a = new Acteur(), M = PACK.meta.acteurs?.[nom];
-    if (M && PACK.acteur[nom]) { a.C = Object.fromEntries(Object.entries(M).map(([k, q]) => [k, { f: q.d.map((_, i) => q.s + i), d: q.d, hit: q.hit ?? 0 }])) as Record<Clip, C>; const n = M.win.s + M.win.d.length; a.w = AW; a.row = dos ? Math.ceil(n / AC) : 0; a.s = new Sprite(await texture(PACK.acteur[nom]), AW, AH, { pad: 14, stretch: 1.06, shadow: 1 }); }
-    else { a.C = COMMUN; a.row = dos ? 1 : 0; a.s = new Sprite(await texture(PACK.creature[nom]), 128, 128, { pad: 6, stretch: 1.06, shadow: 1 }); }
+    if (M && PACK.acteur[nom]) { a.C = Object.fromEntries(Object.entries(M).map(([k, q]) => [k, { f: q.d.map((_, i) => q.s + i), d: q.d, hit: q.hit ?? 0 }])) as Record<Clip, C>; const n = M.win.s + M.win.d.length; a.w = AW; a.row = dos ? Math.ceil(n / AC) : 0; a.s = new Sprite(await texture(PACK.acteur[nom]), AW, AH, { pad: 14, stretch: 1.06, shadow: 1 }); a.mesure(AW, AH, 14); }
+    else { a.C = COMMUN; a.row = dos ? 1 : 0; a.s = new Sprite(await texture(PACK.creature[nom]), 128, 128, { pad: 6, stretch: 1.06, shadow: 1 }); a.mesure(128, 128, 6); }
     a.t = Math.random() * 90; a.dessine(); return a;
   }
+  /** hauteur du sommet du sprite au repos, en unités : l'auréole s'y pose */
+  haut = 2.6;
+  private mesure(W: number, H: number, pad: number) { const f = this.C.idle.f[0], im = this.s.tex.image as CanvasImageSource, x = this.w === AW ? (f % AC) * W : f * W, y = (this.w === AW ? Math.floor(f / AC) + this.row : this.row) * H, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(im, x, y, W, H, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data; for (let j = 0; j < H; j++) { let n = 0; for (let i = 0; i < W; i++) if (d[(j * W + i) * 4 + 3] > 128) n++; if (n > 5) { this.haut = (H - pad - j) / 32 * 1.06; return; } } }
   private dessine() { const f = this.C[this.clip].f[this.i]; if (this.w === AW) this.s.frame((f % AC) * AW, (Math.floor(f / AC) + this.row) * AH); else this.s.frame(f * 128, this.row * 128); }
   /** joue un clip ; `coup` se résout à l'image d'impact, `fin` à la dernière */
   joue(k: Clip, o: { fige?: boolean; boucle?: number } = {}) { this.onHit?.(); this.onEnd?.(); this.clip = k; this.i = 0; this.t = 0; this.fige = !!o.fige; this.boucle = o.boucle ?? 0; this.last = performance.now(); this.dessine(); const coup = new Promise<void>(ok => { this.onHit = ok; }), fin = new Promise<void>(ok => { this.onEnd = ok; }); if (!this.C[k].hit) this.touche(); return { coup, fin }; }

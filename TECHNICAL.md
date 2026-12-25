@@ -19,11 +19,19 @@ TypeScript, rendu WebGL par Three.js, assemblage par esbuild. Aucune ressource e
 
 ## Graphismes
 
-Chaque Nimbe, personnage ou décor est une petite sculpture mathématique (champs de distance) rendue en pixel art : palette réduite, contour, ombrage à étapes, poses animées. `npm run art` ne refait que ce qui a changé (cache par empreinte). Le jeu place ces images dans un décor 3D à texels alignés, avec lumière dynamique, ombres, flou de profondeur et halo.
+Le parti pris est décrit dans [ART.md](ART.md). Tout part de sculptures mathématiques (champs de distance, `sculpt.mjs`), exploitées de deux façons :
+
+- **décor** : `voxel.mjs` les convertit en volumes de cubes de 1/32 u (faces fusionnées, normales lissées, occlusion précalculée), instanciés par secteur dans `src/render/voxels.ts` ; les feuillages sont des bouquets de cartes (`arbres.mjs`) ; les pièces ont leur coque dans `src/render/rooms.ts` ;
+- **vivants** : elles sont rendues en sprites. `acteurs.mjs` contient les sculptures articulées et les clips des espèces de référence, `anime.mjs` interpole les images-clés puis ajoute l’inertie, `src/render/acteur.ts` joue le tout en combat. Les autres espèces utilisent les gestes communs de `frames.mjs`.
+
+`npm run art` ne refait que ce qui a changé (cache par empreinte). Toucher `sculpt.mjs`, `kit.mjs` ou `frames.mjs` refait les cent espèces : compter une douzaine de minutes.
+
+Une rivière se déclare par sa source et ses méandres (`river`), un pont par sa case et son axe (`pont`) : berges, courant, cascades et hauteur du tablier en découlent.
 
 ## Ajouter…
 
 - **un Nimbe** : une ligne dans `src/data/species.ts`, une sculpture dans `tools/art/creatures/`, puis `npm run art && npm run build && npm run docs` ;
+- **son jeu d’acteur** : une entrée dans `tools/art/acteurs.mjs` avec sept clips (`idle tic atk mag hit ko win`) ; `npm test` vérifie anticipation, impact et récupération ;
 - **une capacité** : une ligne dans `src/data/moves.ts` ;
 - **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, et une table dans `encounters.ts` ;
 - **une scène** : une fonction dans un fichier de `src/story/`, importé par `tout.ts`.

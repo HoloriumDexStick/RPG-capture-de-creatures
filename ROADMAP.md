@@ -2,10 +2,14 @@
 
 - [x] **v0.1.0** — Clairval, Plaine des Rosées, Vergers de Rosépine ; moteur, combat, accueil, menus.
 - [x] **v0.2.0** — Sylvombre et la Grotte des Échos ; première Gardienne, Ysaure.
-- [ ] **v0.3.0** — Crêtes d’Ardoise, Hautécaille et ses mines ; Bastan.
-- [ ] **v0.4.0** — Côte de Nacre (récif, abysses) et Désert d’Ambrelune (temple).
-- [ ] **v0.5.0** — Marais de Fangeline et Mont Fournaise.
-- [ ] **v0.6.0** — Névé d’Aubegivre et Jardin des Songes.
-- [ ] **v1.0.0** — Le Grand Cadran, Noctar, les cinq légendaires et l’après-histoire.
+- [x] **v0.3.0** — Refonte artistique : charte, décors en volume, Plaine et intérieurs de référence, dix espèces animées, combat remis en scène. Crêtes d’Ardoise en avant-goût.
 
-Ensuite : équilibrage après de vraies parties, défis d’après-histoire, exécutable Windows autonome (demande l’accord du propriétaire du projet pour ajouter Electron).
+**Étape de validation** : les références de la v0.3.0 sont à approuver par le propriétaire du projet avant d’être généralisées.
+
+- [ ] **v0.4.0** — Généralisation : Clairval, Vergers, Sylvombre et Crêtes au niveau de la Plaine ; jeu d’acteur des espèces de ces régions.
+- [ ] **v0.5.0** — Côte de Nacre et Désert d’Ambrelune.
+- [ ] **v0.6.0** — Marais de Fangeline et Mont Fournaise.
+- [ ] **v0.7.0** — Névé d’Aubegivre et Jardin des Songes.
+- [ ] **v1.0.0** — Le Grand Cadran, Noctar, les cinq légendaires et l’après-histoire ; cent espèces avec leur jeu d’acteur.
+
+Demandent un accord préalable : exécutable Windows autonome (Electron), Blender ou Aseprite, sons et musiques produits par ElevenLabs.

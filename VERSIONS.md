@@ -7,7 +7,36 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | Version | Commit |
 |---|---|
 | v0.1.0 | [`8f2b5d9b7b`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/8f2b5d9b7b621b57fb16df36a1d19bde55608f3d) |
-| v0.2.0 | le commit « v0.2.0 » de cette branche |
+| v0.2.0 | [`d17caf472f`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/d17caf472f968e3b12e2d8741b504caa4db201ff) |
+| v0.3.0 | le commit « v0.3.0 » de cette branche |
+
+## v0.3.0 — L’exigence : décors en volume et créatures vivantes
+
+Version d’exigence : moins de contenu nouveau, un niveau de qualité à faire valider avant de le généraliser. Le menu propose une **Visite de démonstration**.
+
+**Direction**
+- `ART.md` : charte artistique et technique (perspective, proportions, densité de pixels, matières, lumière, géographie, jeu d’acteur, grille de refus).
+
+**Décors en volume**
+- Meubles, instruments, rochers, arbres et objets sont de vrais volumes éclairés, avec épaisseur, faces, ombres et contact au sol ; plus aucune image plate, hormis les petites plantes et un coquillage.
+- Feuillages en bouquets, rivières à courant, cascades, ponts cambrés sur lesquels on marche, falaises en relief, sols sans répétition visible, maisons avec auvents, volets, charpente et jardinières.
+
+**Lieux de référence**
+- Plaine des Rosées redessinée : une rivière avec sa source, ses cascades, son étang et son issue ; trois ponts là où trois routes la croisent.
+- Maison et Observatoire recomposés : murs épais, tapis, cadran incrusté, lunette sur trépied, globe, bureau, lumière des fenêtres selon l’heure.
+
+**Créatures et combat**
+- Dix espèces ont leur jeu d’acteur complet (repos, manie, attaque, sort, coup reçu, abandon, victoire), de face et de dos, plus marche et repos en exploration : Mousselin, Tisonnet, Lotlune, Louvio, Grignotin, Plumiau, Chenillume, Abeillon, Têtarseau, Hiboulette.
+- Les cent espèces sont réorientées : elles tournaient le dos à leur adversaire. Les quatre-vingt-dix autres ont des réactions communes, plus simples.
+- Assauts avec élan, traversée, impact et retour ; recul dans l’axe du coup ; esquive visible.
+- Auréole posée à la hauteur de chaque espèce.
+
+**Technique**
+- Rendu allégé : 2,7 → 0,4 million de triangles par image dans la Plaine, 7,8 → 2,0 en forêt, à image égale. La fluidité reste à mesurer sur un vrai PC.
+- 16 834 vérifications automatiques, dont celles des clips d’animation et de l’ordre d’ouverture des régions.
+
+**Aussi dans cette version**
+- Crêtes d’Ardoise et mines de Hautécaille, accessibles mais pas encore au niveau de la Plaine.
 
 ## v0.2.0 — La forêt qui se souvient
 
