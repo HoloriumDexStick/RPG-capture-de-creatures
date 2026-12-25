@@ -2,6 +2,7 @@
 import { def } from './scripts'; import { S, take, has } from '../core/state'; import { nomDe } from '../creatures/creature'; import { cry } from '../core/audio'; import { phaseAt } from '../render/env';
 const Y = 'Ysaure';
 def({
+  async arrivee_cretes(g) { await g.quest('cadran', 7); await g.say(null, 'Le vent claque comme un drapeau. Là-haut, des toits d’ardoise s’accrochent à la falaise : Hautécaille.'); },
   async arrivee_foret(g) { await g.say(null, 'L’air change d’un coup. Il sent la mousse, la pluie et quelque chose de très ancien.'); await g.look(24, 40, 1300); await g.say(null, 'Une file de champignons bleus s’allume, un à un, vers le nord.'); await g.look(null); await g.quest('cadran', 5); },
   async ysaure(g, n) {
     const t = (...L: string[]) => g.talk(n!, Y, ...L);

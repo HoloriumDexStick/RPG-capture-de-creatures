@@ -10,5 +10,7 @@ q('ruches', 'Le bourdon de Rosépine', '2 miels de Ruchelle et 400 éclats', ['D
 q('faon', 'Le faon égaré', '3 lanternes d’argent et un miel', ['Ondine, à Sylvombre, a perdu son Mousselin. Il aime l’herbe haute, à l’est, au-delà du ruisseau.', 'Raccompagne le faon : retourne voir Ondine dans la cabane moussue.']);
 q('soie', 'Le fil de lumière', '3 lanternes des heures', ['La tisserande de Sylvombre veut voir un Cocolampe. Une Chenillume en devient un en grandissant.']);
 q('enigme', 'L’homme qui parle deux fois', 'Éclat de sagesse', ['Réponds à l’énigme du vieil homme, dans la Grotte des Échos.']);
+q('cerfvolant', 'Le cerf-volant qui clignait de l’œil', '2 lanternes d’or', ['Le cerf-volant de Martin s’est posé sur la butte, au pied de l’escalier de Hautécaille, à l’est.', 'Va raconter à Martin ce que tu as vu.']);
+q('mineur', 'Jeannot l’explorateur', '2 éclats de sagesse', ['Jeannot est descendu dans les mines de Hautécaille et a pris la galerie de gauche.', 'Rassure Marthe, au refuge de Hautécaille.']);
 export function currentGoal() { const f = S.g.suivi ? Q[S.g.suivi] : null; for (const x of [f, ...QUESTS.filter(q => q.main)]) if (x) { const s = S.g.quests[x.id] ?? 0; if (s > 0 && s <= x.pas.length) return { nom: x.nom, txt: x.pas[s - 1] }; } return null; }
 export const questState = (q: Quest) => { const s = S.g.quests[q.id] ?? 0; return s === 0 ? 'inconnue' : s > q.pas.length ? 'finie' : 'en cours'; };
