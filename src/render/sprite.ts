@@ -33,13 +33,13 @@ import { Dir, DV, dirOf } from '../world/dir';
 export const HW = 64, HH = 84, HN = 23;
 /** planche fine (64 px par unité), 8 directions : lignes face, 3/4 face, profil, 3/4 dos, dos (droite ; la gauche est en miroir), sol à y = HDS */
 export const DW = 96, DH = 120, DS = 112;
-export async function humanSprite(look: string) { if (PACK.hd[look]) { const s = new Sprite(await texture(PACK.hd[look]), DW, DH, { pad: DH - DS, shadow: .36, ppu: 64 }); (s as any).hd = 1; return s; } return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), HW, HH, { pad: 8, shadow: .34 }); }
+export async function humanSprite(look: string) { if (PACK.hd[look]) { const t = await texture(PACK.hd[look]), im: any = t.image, s = new Sprite(t, im.width / 23, im.height / 5, { pad: DH - DS, shadow: .36, ppu: 64 }); (s as any).hd = 1; return s; } return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), HW, HH, { pad: 8, shadow: .34 }); }
 export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number, o: { run?: boolean; main?: number; /** direction exacte du regard */ v?: [number, number] } = {}) {
   const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2, q = s as any; s.flip = dir === 'o'; let c: number;
   if (walk) { if (!q.pas) { q.pas = 1; q.t0 = t - .16; } q.fin = t + .1; c = o.run ? 12 + (Math.floor((t - q.t0) * 13) & 7) : 4 + (Math.floor((t - q.t0) * 9.5) & 7); }
   else if (q.pas && t < q.fin) c = 6; // les pieds se rejoignent avant l'arrêt
   else { q.pas = 0; c = o.main ? o.main > .5 ? 21 : 20 : (t + s.w * (q.ph ??= Math.random())) % 3.9 < .13 ? 22 : Math.floor(t * 2.4) & 3; }
-  if (q.hd) { const [x, z] = o.v && dirOf(o.v[0], o.v[1]) === dir ? o.v : DV[dir]; s.flip = x < -.01; const r = Math.round(Math.atan2(Math.abs(x), z) / (Math.PI / 4)); return s.frame((c * DW) % s.tw, r * DH); }
+  if (q.hd) { const [x, z] = o.v && dirOf(o.v[0], o.v[1]) === dir ? o.v : DV[dir]; s.flip = x < -.01; const r = Math.round(Math.atan2(Math.abs(x), z) / (Math.PI / 4)); return s.frame((c * s.w) % s.tw, r * s.h); }
   s.frame(c * HW, v * HH);
 }
 export async function walkSprite(name: string) { const m = PACK.marche[name], s = m ? new Sprite(await texture(m), MW, MH, { pad: 10, shadow: .5 }) : new Sprite(await texture(PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); (s as any).acteur = !!m; return s; }

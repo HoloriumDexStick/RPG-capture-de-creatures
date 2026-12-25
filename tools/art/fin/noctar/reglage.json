@@ -1,0 +1,13 @@
+{
+ "taille": 138,
+ "couleurs": 44,
+ "portraits": {
+  "hauteur": 108,
+  "couleurs": 80
+ },
+ "cellule": [
+  128,
+  152,
+  144
+ ]
+}
