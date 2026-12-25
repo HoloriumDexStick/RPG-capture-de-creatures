@@ -21,7 +21,7 @@ const KEY = 'nimbes.save.', store = { get: (k: string) => { try { return localSt
 export type Slot = 'auto' | '1' | '2' | '3';
 export const SLOTS: Slot[] = ['auto', '1', '2', '3'];
 const sum = (s: string) => { let h = 5381; for (let i = 0; i < s.length; i++) h = h * 33 ^ s.charCodeAt(i); return (h >>> 0).toString(36); };
-export function save(slot: Slot) { S.g.date = Date.now(); const d = JSON.stringify(S.g), old = store.get(KEY + slot); if (old) store.set(KEY + slot + '.bak', old); return store.set(KEY + slot, sum(d) + '|' + d); }
+export function save(slot: Slot) { if (slot === 'auto' && S.g.flags.demo) return true; S.g.date = Date.now(); const d = JSON.stringify(S.g), old = store.get(KEY + slot); if (old) store.set(KEY + slot + '.bak', old); return store.set(KEY + slot, sum(d) + '|' + d); }
 function parse(t: string | null): Save | null { if (!t) return null; const i = t.indexOf('|'), d = t.slice(i + 1); if (sum(d) !== t.slice(0, i)) return null; try { return migrate(JSON.parse(d)); } catch { return null; } }
 export const peek = (slot: Slot) => parse(store.get(KEY + slot)) ?? parse(store.get(KEY + slot + '.bak'));
 export function load(slot: Slot) { const g = peek(slot); if (!g) return false; S.g = g; return true; }

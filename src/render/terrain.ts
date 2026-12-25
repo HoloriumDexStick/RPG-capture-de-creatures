@@ -12,9 +12,9 @@ export async function buildTerrain(m: MapData) {
   const pr = new Float32Array(40); names.forEach((k, i) => pr[i] = PRIO[k] ?? 0);
   const mat = new THREE.MeshLambertMaterial({ side: THREE.FrontSide }); (mat as any).defines = { NIM: 1 };
   mat.onBeforeCompile = sh => {
-    bind(sh); sh.uniforms.uG = { value: tex }; sh.uniforms.uId = { value: id }; sh.uniforms.uSz = { value: new THREE.Vector2(W, H) }; sh.uniforms.uPr = { value: pr }; sh.uniforms.uIn = { value: m.indoor ? 1 : 0 }; sh.uniforms.uPl = { value: PLK }; sh.uniforms.uLava = { value: names.indexOf('lave') };
+    bind(sh); sh.uniforms.uG = { value: tex }; sh.uniforms.uId = { value: id }; sh.uniforms.uSz = { value: new THREE.Vector2(W, H) }; sh.uniforms.uPr = { value: pr }; sh.uniforms.uNat = { value: Array.from({ length: 40 }, (_, i) => +NAT.has(names[i])) }; sh.uniforms.uIn = { value: m.indoor ? 1 : 0 }; sh.uniforms.uPl = { value: PLK }; sh.uniforms.uLava = { value: names.indexOf('lave') };
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aT; varying vec4 vT; varying vec3 vW; varying vec3 vN2;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=aT; vW=position; vN2=normal;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray; varying vec4 vT; varying vec3 vW; varying vec3 vN2; uniform sampler2DArray uG; uniform sampler2D uId; uniform vec2 uSz; uniform float uPr[40]; uniform float uIn,uLava,uPl;\n' + HEAD + `
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray; varying vec4 vT; varying vec3 vW; varying vec3 vN2; uniform sampler2DArray uG; uniform sampler2D uId; uniform vec2 uSz; uniform float uPr[40]; uniform float uNat[40]; uniform float uIn,uLava,uPl;\n' + HEAD + `
 float tid(vec2 q){ return floor(texelFetch(uId,ivec2(clamp(floor(q),vec2(0),uSz-1.)),0).r*255.+.5); }
 vec2 wob(vec2 p){ return uIn>.5?vec2(0):(vec2(vno(p*1.7),vno(p*1.7+31.))-.5)*.75+(vec2(vno(p*6.),vno(p*6.+13.))-.5)*.32; }`)
       .replace('#include <map_fragment>', `
@@ -22,6 +22,7 @@ vec2 wob(vec2 p){ return uIn>.5?vec2(0):(vec2(vno(p*1.7),vno(p*1.7+31.))-.5)*.75
   vec4 tc; float lit=0.;
   if(vT.x>2.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; tc=texture(uG,vec3(p*.5,vT.y)); }
   else if(vT.x<.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; vec2 q=p+wob(p); float i0=tid(q); if(i0==uPl||tid(p)==uPl){q=p;i0=tid(p);} vec2 uvp=p; if(i0==uLava){uvp+=vec2(sin(uTime*.25+p.y)*.12,uTime*.035);uvp=floor(uvp*32.)/32.;}
+    if(uNat[int(i0)]>.5){ vec2 ce=floor(p*.5+vec2(vno(p*1.9),vno(p*1.9+7.))*.7); uvp+=floor(vec2(h21(ce),h21(ce+3.7))*64.)/32.; } // brise la répétition des sols naturels
     tc=texture(uG,vec3(uvp*.5,i0)); float pa=uPr[int(i0)];
     float n1=uPr[int(tid(q+vec2(0.,-.07)))], n2=uPr[int(tid(q+vec2(-.05,0.)))], n3=uPr[int(tid(q+vec2(0.,.05)))];
     if(uIn<.5){ if(max(n1,n2)>pa) tc.rgb*=.66; else if(n3<pa) tc.rgb*=1.1; tc.rgb*=.86+.28*vno(p*.19); float mv=vno(p*.075+11.); tc.rgb*=mix(vec3(.9,1.02,1.06),vec3(1.12,1.02,.82),floor(smoothstep(.25,.75,mv+(vno(p*2.6)-.5)*.16)*5.)/5.); }
@@ -64,6 +65,7 @@ vec2 wob(vec2 p){ return uIn>.5?vec2(0):(vec2(vno(p*1.7),vno(p*1.7+31.))-.5)*.75
   if (m.indoor && !m.dark && m.void !== undefined) group.add(await buildRoom(m)); const wm = buildWater(m); if (wm) group.add(wm); return group;
 }
 const WATER: Record<string, [string, string, string]> = { defaut: ['#2f7fc0', '#58c0d8', '#f0fbff'], marais: ['#3f6a50', '#6f9a5c', '#c8dc9a'], lagune: ['#1f86b8', '#5fe0d4', '#ffffff'], reve: ['#5a4ac0', '#b48cf0', '#fff0ff'], grotte: ['#22407a', '#3f7ab8', '#b0e8ff'], neige: ['#4a86b8', '#9ad4ec', '#ffffff'], desert: ['#2a90a8', '#6fd8c8', '#ffffff'] };
+const NAT = new Set(['herbe', 'foret', 'savane', 'terre', 'sable', 'boue', 'neige', 'cendre', 'grotte', 'reve', 'galets', 'ruine']);
 export function buildWater(m: MapData) {
   const W = m.w, H = m.h, P: number[] = [], S: number[] = [], F: number[] = [], I: number[] = [], VP: number[] = [], VU: number[] = [], VI: number[] = []; let any = false; const wet = (k: number) => m.water[k] || m.pont?.[k] === 2;
   const d = new Float32Array((W + 1) * (H + 1)), land = (x: number, z: number) => x < 0 || z < 0 || x >= W || z >= H ? false : !wet(z * W + x);

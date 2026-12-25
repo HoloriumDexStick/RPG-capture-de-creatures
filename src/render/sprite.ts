@@ -27,6 +27,5 @@ export class Sprite {
 import type { Dir } from '../world/dir';
 export async function humanSprite(look: string) { return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), 48, 60, { pad: 5, shadow: .34 }); }
 export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; s.frame((v * 5 + (walk ? 1 + (Math.floor(t * 8) & 3) : 0)) * 48, 0); }
-export async function walkSprite(name: string) { return new Sprite(await texture(PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); }
-export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }
-export async function battleSprite(name: string, back: boolean) { const s = new Sprite(await texture(PACK.creature[name]), 128, 128, { pad: 6, stretch: 1.06, shadow: 1 }); (s as any).row = back ? 128 : 0; s.frame(0, back ? 128 : 0); return s; }
+export async function walkSprite(name: string) { const m = PACK.marche[name], s = new Sprite(await texture(m ?? PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); (s as any).acteur = !!m; return s; }
+export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; if ((s as any).acteur) return s.frame((walk ? Math.floor(t * sp * 1.7) & 7 : 8 + (Math.floor(t * 4.2) & 7)) * 64, v * 64); s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }

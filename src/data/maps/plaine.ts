@@ -28,6 +28,8 @@ export const plaine = () => {
   // berges : rochers dans le courant, roseaux, nénuphars seulement en eau calme
   const pres = (s: any) => (x: number, z: number) => { for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) if (s(x + i, z + j)) return true; return false; };
   b.scatter([['roseaux', 1]], .42, and(pres(eau), not(eau)), { on: ['herbe', 'sable'] }).scatter([['rocher2', 4], ['rocher', 1]], .13, and(pres(eau), not(eau)), { edge: true, gap: 1 }).scatter([['nenuphar', 1]], .2, or(E(74, 30, 5.4, 3.4, 0), E(19, 43, 5.4, 3.6, 0)), { water: true });
+  // chemins : l'herbe reprend sur les bords, quelques pierres repoussées par les pas
+  const terre = (x: number, z: number) => x > 0 && z > 0 && x < 83 && z < 65 && b.m.path[b.i(x, z)] === 1, lisiere = (x: number, z: number) => !terre(x, z) && (terre(x + 1, z) || terre(x - 1, z) || terre(x, z + 1) || terre(x, z - 1)); b.scatter([['herbe', 5], ['herbe2', 3], ['fleurs', 1]], .34, lisiere, { on: ['herbe'], sc: [.5, .8] });
   // pied des falaises : éboulis et buissons
   const pied = (x: number, z: number) => { const h = b.m.height, i = b.i(x, z); return z > 0 && h[b.i(x, z - 1)] > h[i]; }; b.scatter([['rocher2', 4], ['buisson', 3], ['rocher', 1], ['fougere', 3]], .3, pied, { edge: true });
   b.scatter([['chene', 3], ['bouleau', 2], ['chene2', 2]], .03, not(R(43, 2, 11, 10)), { gap: 1, sep: 2 }).scatter([['fleurs', 5], ['fleurs_b', 3], ['fleurs_r', 2]], .06, (x, z) => ((x * 7 + z * 13) >> 4) % 3 !== 0, { on: ['herbe'] }).scatter([['buisson', 3], ['buisson_baies', 2]], .012, undefined, { gap: 1, on: ['herbe'] });

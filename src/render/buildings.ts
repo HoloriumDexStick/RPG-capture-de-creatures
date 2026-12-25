@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Building, MapData, groundY } from '../world/types';
 import { PACK, layers, texture } from '../core/assets';
-import { hash2 } from '../core/rng';
+import { buildProps } from './props'; import { hash2 } from '../core/rng';
 import { bind, HEAD, U } from './shared';
 let mats: any = null;
 export const NIGHT = { value: 0 };
@@ -22,7 +22,7 @@ export async function buildBuildings(m: MapData, list: Building[]) {
   const poly = (v: number[][], uv: number[][], lay: number, sh = 1) => { const b = P.length / 3; v.forEach((q, i) => { P.push(...q); T.push(uv[i][0], uv[i][1], lay, Array.isArray(sh) ? (sh as any)[i] : sh); }); for (let i = 1; i < v.length - 1; i++) I.push(b, b + i, b + i + 1); };
   const det = (x: number, y: number, z: number, w: number, h: number, px: number, pw: number, ph: number, lit = 0) => { const b = DP.length / 3; DP.push(x, y, z, x + w, y, z, x + w, y + h, z, x, y + h, z); const u0 = px / 192, u1 = (px + pw) / 192, v1 = 1 - ph / 48; DU.push(u0, v1, u1, v1, u1, 1, u0, 1); DL.push(lit, lit, lit, lit); DI.push(b, b + 1, b + 2, b, b + 2, b + 3); };
   const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, lay: number, top = lay, s = 1) => { const h = y1 - y0; poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [[0, h], [x1 - x0, h], [x1 - x0, 0], [0, 0]], lay, [.72, .72, 1, 1].map(q => q * s) as any); poly([[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], [[0, h], [z1 - z0, h], [z1 - z0, 0], [0, 0]], lay, .85 * s); poly([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], [[0, h], [z1 - z0, h], [z1 - z0, 0], [0, 0]], lay, .85 * s); poly([[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], [[0, h], [x1 - x0, h], [x1 - x0, 0], [0, 0]], lay, .8 * s); poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], [[0, z1 - z0], [x1 - x0, z1 - z0], [x1 - x0, 0], [0, 0]], top, s); };
-  for (const b of list) {
+  const flo: number[][] = []; for (const b of list) {
     const y = groundY(m, b.x + b.w / 2, b.z + b.d / 2), W = LAY(b.wall), R = LAY(b.roof), x0 = b.x + .1, x1 = b.x + b.w - .1, z0 = b.z + .1, z1 = b.z + b.d - .1, y1 = y + b.h, o = .32, beam = LAY('planches'), sd = b.x * 13 + b.z * 7;
     if (b.stone !== false) box(x0 - .06, y, z0 - .06, x1 + .06, y + .28, z1 + .06, LAY('pierre'));
     box(x0, y, z0, x1, y1, z1, W, W);
@@ -37,10 +37,13 @@ export async function buildBuildings(m: MapData, list: Building[]) {
       poly([[x0 - o, yo - .06, z1 + o], [x1 + o, yo - .06, z1 + o], [x1 + o, yo + .1, z1 + o], [x0 - o, yo + .1, z1 + o]], [[0, .2], [L, .2], [L, 0], [0, 0]], beam, .9); for (const x of [x0 - o, x1 + o]) poly([[x, yo - .06, z1 + o], [x, yo + .1, z1 + o], [x, yt + .12, zm], [x, yt - .08, zm]], [[0, .2], [0, 0], [sl, 0], [sl, .2]], beam, 1); box(x0 - o, yt + .04, zm - .09, x1 + o, yt + .2, zm + .09, beam);
     }
     if (b.chimney) { const cx = x1 - .9, cz = (z0 + z1) / 2 - .2; box(cx, y1, cz - .25, cx + .5, y1 + (z1 - z0) * .5 + .75, cz + .25, LAY('pierre')); }
-    const dx = b.door ?? Math.floor(b.w / 2); if (dx >= 0) { det(b.x + dx, y, z1 + .085, 1, 1.5, (b.doorK ?? 0) * 32, 32, 48); box(b.x + dx - .1, y, z1, b.x + dx + 1.1, y + .07, z1 + .5, LAY('pierre')); }
-    for (let i = 0; i < b.w - .5; i++) { const wx = b.x + i + .1; if (dx >= 0 && Math.abs(i - dx) < 1) continue; if (b.w > 4 && (i + (dx & 1)) % 2 && b.w % 2) continue; const t = .25 + hash2(sd, i) * .35; if (wx + .8 < x1) det(wx, y + .75, z1 + .06, .8, .8, 64, 32, 32, t); if (b.h > 3.2) det(wx, y + 2.35, z1 + .06, .8, .8, 64, 32, 32, t + .1); }
+    // charpente apparente : poteaux d'angle, sablière, chevrons sous l'avant-toit
+    if (b.style !== 'plat') { for (const x of [x0 - .05, x1 - .13]) box(x, y + .28, z1 - .13, x + .18, y1, z1 + .07, beam); box(x0 - .05, y1 - .16, z1 - .05, x1 + .05, y1, z1 + .09, beam); if (b.style !== 'pignon') for (let x = x0 + .2; x < x1; x += .5) box(x, y1 - .1, z1, x + .1, y1 + .02, z1 + .3, beam, beam, .8); }
+    const cadre = (x: number, Y: number, k: number) => { const f = z1 + .13, w = .8; box(x - .07, Y - .02, z1, x + .03, Y + .82, f, beam); box(x + w - .03, Y - .02, z1, x + w + .07, Y + .82, f, beam); box(x - .1, Y + .76, z1, x + w + .1, Y + .87, f + .03, beam); box(x - .12, Y - .1, z1, x + w + .12, Y, f + .09, LAY('pierre')); for (const s of [0, 1]) { const a = s ? x + w + .08 : x - .3; box(a, Y + .02, z1, a + .22, Y + .78, z1 + .07, R, R, .95); } if (k) { box(x, Y - .02, z1 + .1, x + w, Y + .13, f + .17, beam); flo.push([x + .4, Y + .1, f + .1]); } };
+    const dx = b.door ?? Math.floor(b.w / 2); if (dx >= 0) { const q = b.x + dx; box(q - .1, y, z1, q + .06, y + 1.52, z1 + .15, beam); box(q + .94, y, z1, q + 1.1, y + 1.52, z1 + .15, beam); box(q - .16, y + 1.44, z1, q + 1.16, y + 1.6, z1 + .2, beam); if (b.style !== 'plat') { poly([[q - .3, y + 1.62, z1 + .62], [q + 1.3, y + 1.62, z1 + .62], [q + 1.3, y + 1.98, z1], [q - .3, y + 1.98, z1]], [[0, .7], [1.6, .7], [1.6, 0], [0, 0]], R, 1.02); poly([[q - .3, y + 1.54, z1 + .62], [q + 1.3, y + 1.54, z1 + .62], [q + 1.3, y + 1.62, z1 + .62], [q - .3, y + 1.62, z1 + .62]], [[0, .1], [1.6, .1], [1.6, 0], [0, 0]], beam, .9); for (const x of [q - .2, q + 1.12]) box(x, y + 1.3, z1, x + .08, y + 1.6, z1 + .5, beam, beam, .8); } det(b.x + dx, y, z1 + .085, 1, 1.5, (b.doorK ?? 0) * 32, 32, 48); box(b.x + dx - .1, y, z1, b.x + dx + 1.1, y + .07, z1 + .5, LAY('pierre')); }
+    for (let i = 0; i < b.w - .5; i++) { const wx = b.x + i + .1; if (dx >= 0 && Math.abs(i - dx) < 1) continue; if (b.w > 4 && (i + (dx & 1)) % 2 && b.w % 2) continue; const t = .25 + hash2(sd, i) * .35; if (wx + .8 < x1) cadre(wx, y + .75, b.style === 'plat' ? 0 : hash2(sd, i + 50) > .35 ? 1 : 0); if (wx + .8 < x1) det(wx, y + .75, z1 + .06, .8, .8, 64, 32, 32, t); if (b.h > 3.2 && wx + .8 < x1) cadre(wx, y + 2.35, 0); if (b.h > 3.2) det(wx, y + 2.35, z1 + .06, .8, .8, 64, 32, 32, t + .1); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(T, 4)); g.setIndex(I); const flat = g.toNonIndexed(); flat.computeVertexNormals(); const a = new THREE.Mesh(flat, M.wall); a.castShadow = a.receiveShadow = true;
   const d = new THREE.BufferGeometry(); d.setAttribute('position', new THREE.Float32BufferAttribute(DP, 3)); d.setAttribute('uv', new THREE.Float32BufferAttribute(DU, 2)); d.setAttribute('aL', new THREE.Float32BufferAttribute(DL, 1)); d.setIndex(DI); d.computeVertexNormals(); const e = new THREE.Mesh(d, M.dm); e.receiveShadow = true;
-  const o = new THREE.Group(); o.add(a, e); return o;
+  const o = new THREE.Group(); o.add(a, e); if (flo.length) o.add(await buildProps(m, flo.map(([x, Y, z], i) => ({ id: ['fleurs_r', 'fleurs', 'fleurs_b'][i % 3], x, z, y: Y, s: .62, r: 0 })))); return o;
 }

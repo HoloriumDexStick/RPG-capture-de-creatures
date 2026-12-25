@@ -17,7 +17,7 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 export class Sculpt {
-  constructor() { this.p = []; this.eyes = []; this.M = I3; this.T = [0, 0, 0]; this.S = 1; this.st = []; this.part = 0; this.K = .03; }
+  constructor() { this.p = []; this.eyes = []; this.M = I3; this.T = [0, 0, 0]; this.S = 1; this.st = []; this.part = 0; this.K = .03; this.ey = 0; this.jaw = 0; }
   pt(p) { const M = this.M, s = this.S; const [x, y, z] = p; return [this.T[0] + s * (M[0] * x + M[1] * y + M[2] * z), this.T[1] + s * (M[3] * x + M[4] * y + M[5] * z), this.T[2] + s * (M[6] * x + M[7] * y + M[8] * z)]; }
   dir(p) { const M = this.M, [x, y, z] = p; return [M[0] * x + M[1] * y + M[2] * z, M[3] * x + M[4] * y + M[5] * z, M[6] * x + M[7] * y + M[8] * z]; }
   /** groupe transformé : origine, rotation (deg), échelle ; f reçoit le sculpteur en coordonnées locales */
@@ -140,20 +140,22 @@ export function render(S, { w, h, yaw = 0, pitch = 18, scale, cx = w / 2, base =
   }
   for (const e of S.eyes) paintEye(im, e);
   function paintEye(im, e) {
-    const f = dot(e.n, F); if (f < .12) return; const px = cx + dot(e.c, R) * scale, py = base - dot(e.c, U) * scale, ed = dot(e.c, F), ro = dot(e.u, U) / max(.3, abs(dot(e.u, R)));
+    const f = dot(e.n, F); if (f < .12) return; const px = cx + dot(e.c, R) * scale, py = base - dot(e.c, U) * scale, ed = dot(e.c, F), ro = max(-.7, min(.7, dot(e.u, U) / max(.3, abs(dot(e.u, R)))));
     const ok = (x, y) => { const j = y * w + x; return x >= 0 && y >= 0 && x < w && y < h && hit[j] && dep[j] < ed + max(e.rx, .05) * 1.3; };
     const ix = floor(px), iy = floor(py); if (!ok(ix, iy)) return; const pc = (x, y, r, g) => { if (ok(x, y)) im.set(x, y, r[0], r[1], r[2], g ? 250 : 255); };
+    if (e.st === 'mouth' && S.jaw > .12) { const W = max(2, round(e.rx * scale * (.75 + S.jaw * .25) * min(1, f + .15))), H = max(2, round(W * (.5 + S.jaw * .9))), dk = ramp(e.col)[0]; for (let y = -1; y <= H; y++) for (let x = -W; x <= W; x++) { const u = x / (W + .3), v = max(0, y) / (H + .3), r = u * u + v * v; if (r > 1 || (y < 0 && abs(u) > .8)) continue; pc(ix + x, iy + y + round(-x * ro), y < 0 || abs(u) > .8 ? dk : v > .5 && abs(u) < .6 ? [238, 118, 138] : [96, 30, 58]); } return; }
     if (e.st === 'mouth') {
       const W = round(e.rx * scale * min(1, f + .15)), dk = ramp(e.col)[1], k = e.kind; if (W < 2) return;
       for (let x = -W; x <= W; x++) { const u = x / W, y = k === 'smile' ? -round(u * u * W * .45) : k === 'frown' ? round(u * u * W * .4) : k === 'cat' ? round(abs(sin(u * PI)) * W * .3) : k === 'wavy' ? (x & 2 ? 0 : 1) : 0; pc(ix + x, iy + y + round(-x * ro), dk); if (k === 'fang' && abs(x) === max(1, W - 1)) { pc(ix + x, iy + 1, [255, 250, 240]); if (W > 4) pc(ix + x, iy + 2, [255, 250, 240]); } } return;
     }
     const rx = max(.8, e.rx * scale * (.25 + .75 * f)), ry = max(1, e.ry * scale), I = ramp(e.col), gl = e.st === 'glow', wh = ramp(e.w), dk = ramp(e.lc);
+    if (S.ey >= 1 && S.ey < 4 && !gl) { const w = max(2, round(rx * 1.7)), t = rx > 3.4 ? 2 : 1; for (let i = 0; i <= w; i++) { const u = i / w, sd = e.side * (dot(e.u, R) < 0 ? -1 : 1), q = S.ey === 1 ? round((1 - (2 * u - 1) ** 2) * w * .28) : S.ey === 3 ? -round((1 - abs(2 * u - 1)) * w * .42) + 1 : 0; if (S.ey === 2) { const X = ix + (sd > 0 ? -(w >> 1) + i : (w >> 1) - i), d = round(u * w * .42); for (let k = 0; k < t; k++) { pc(X, iy - d + k, dk[0]); pc(X, iy + d + k, dk[0]); } } else for (let k = 0; k < t; k++) pc(ix - (w >> 1) + i, iy + q + k + round(-(i - w / 2) * ro), dk[0]); } return; }
     const W = max(1, round(rx * 2)), H = max(2, round(ry * 2)), x0 = round(px - W / 2), y0 = round(py - H / 2);
     if (H <= 4) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (H > 2 && (x === 0 || x === W - 1) && y === 0 && W > 2) continue; if (e.st === 'closed' && y !== (H >> 1)) continue; if (e.lid > .3 && y === 0 && H > 2) { pc(x0 + x, y0, dk[1]); continue; } pc(x0 + x, y0 + y, gl ? I[5] : e.st === 'closed' ? dk[0] : y === 0 && x === 0 && H > 2 ? [255, 255, 255] : (e.st === 'round' && W > 2 && x === (e.side > 0 ? W - 1 : 0)) ? wh[5] : y === H - 1 && H > 3 ? I[4] : [34, 22, 46], gl); } return; }
     for (let y = -1; y <= H; y++) for (let x = -1; x <= W; x++) {
       const u = (x + .5) / W * 2 - 1, v = (y + .5) / H * 2 - 1, r = u * u + v * v, X = x0 + x, Y = y0 + y + round(-(x - W / 2) * ro); if (r > 1.12) continue;
       if (e.st === 'closed') { if (abs(v - .35 + u * u * .5) < 1.3 / H) pc(X, Y, dk[0]); continue; }
-      const lidY = -1 + e.lid * 2 + e.tilt * -u * e.side; if (e.lid + abs(e.tilt) > 0 && v < lidY) { if (v > lidY - 2.4 / H) pc(X, Y, dk[0]); continue; }
+      const lidY = -1 + max(e.lid, S.ey === 4 ? .34 : 0) * 2 + e.tilt * -u * e.side; if ((e.lid + abs(e.tilt) > 0 || S.ey === 4) && v < lidY) { if (v > lidY - 2.4 / H) pc(X, Y, dk[0]); continue; }
       const edge = r > 1 - 2.34 / min(W, H);
       if (gl) { pc(X, Y, r < .3 ? I[6] : edge ? I[4] : I[5], 1); continue; }
       if (e.st === 'cute') { let c = edge ? dk[0] : v > .35 ? I[5] : v > 0 ? I[4] : I[2]; if (!edge && u * u / .3 + (v + .05) ** 2 / .32 < 1) c = [28, 18, 40]; pc(X, Y, c); continue; }
