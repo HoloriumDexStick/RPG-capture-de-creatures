@@ -1,0 +1,20 @@
+// Accès aux ressources embarquées (images et police en base64, voir tools/build.mjs).
+import * as THREE from 'three';
+export interface Rect { x: number; y: number; w: number; h: number; pad: number }
+interface Pack { creature: Record<string, string>; human: Record<string, string>; ground: string; build: string; details: string; props: string; font: string; logo?: string; meta: { ground: string[]; build: string[]; props: Record<string, number[]> } }
+export const PACK: Pack = (globalThis as any).NIMBES_ASSETS;
+export const url = (b64: string) => 'data:image/png;base64,' + b64;
+const imgs = new Map<string, Promise<HTMLImageElement>>();
+export function image(b64: string): Promise<HTMLImageElement> {
+  let p = imgs.get(b64); if (!p) { p = new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url(b64); }); imgs.set(b64, p); if (imgs.size > 160) imgs.delete(imgs.keys().next().value); } return p;
+}
+const texs = new Map<string, Promise<THREE.Texture>>();
+export function pixelTexture(im: TexImageSource | HTMLImageElement, repeat = false) { const t = new THREE.Texture(im as any); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.premultiplyAlpha = false; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; return t; }
+export function texture(b64: string, repeat = false) { const k = (repeat ? 'r' : '') + b64.slice(-60) + b64.length; let p = texs.get(k); if (!p) { p = image(b64).then(i => pixelTexture(i, repeat)); texs.set(k, p); } return p; }
+export function prop(name: string): Rect { const r = PACK.meta.props[name]; if (!r) throw new Error('Décor inconnu : ' + name); return { x: r[0], y: r[1], w: r[2], h: r[3], pad: r[4] }; }
+/** Texture-tableau : une couche par type de sol. */
+export async function layers(b64: string, n: number, mips = true) {
+  const im = await image(b64), c = document.createElement('canvas'); c.width = 64; c.height = 64 * n; const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(im, 0, 0);
+  const t = new THREE.DataArrayTexture(new Uint8Array(g.getImageData(0, 0, 64, 64 * n).data.buffer), 64, 64, n); t.format = THREE.RGBAFormat; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter; t.minFilter = mips ? THREE.NearestMipmapLinearFilter : THREE.NearestFilter; t.generateMipmaps = mips; t.anisotropy = 4; t.needsUpdate = true; return t;
+}
+export const G = (n: string) => { const i = PACK.meta.ground.indexOf(n); if (i < 0) throw new Error('Sol inconnu : ' + n); return i; };

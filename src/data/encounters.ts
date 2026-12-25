@@ -1,0 +1,28 @@
+// Tables de rencontres : espèce, poids, niveaux, heures et milieu.
+import { BY } from './species'; import { Phase } from '../render/env'; import { PACK } from '../core/assets';
+export interface Enc { sp: string; w: number; lv: [number, number]; h?: Phase[]; eau?: boolean; cond?: string }
+const J: Phase[] = ['aube', 'zenith'], N: Phase[] = ['crepuscule', 'nuit'], T = (lv: [number, number], s: string, d: Record<string, Partial<Enc>> = {}): Enc[] => s.split(' ').map(x => { const [sp, w] = x.split(':'); return { sp, w: +w, lv, h: BY[sp]?.heures, ...d[sp] }; });
+const J2 = J, N2 = N; void J2; void N2;
+export const TABLES: Record<string, Enc[]> = {
+  plaine: T([3, 6], 'Grignotin:28 Plumiau:26 Chenillume:18 Abeillon:16 Têtarseau:8 Louvio:10 Hiboulette:12 Marcaillou:6 Suiechat:3', { Louvio: { h: N } }),
+  mare: T([4, 8], 'Têtarseau:40 Coquiluit:20 Lotlune:1', { Têtarseau: { eau: true } }),
+  verger: T([6, 9], 'Abeillon:26 Grignotin:20 Chenillume:18 Plumiau:18 Champidou:8 Louvio:12 Hiboulette:14 Suiechat:8 Loirgueil:3'),
+  foret: T([8, 13], 'Champidou:28 Chenillume:18 Cocolampe:8 Hiboulette:22 Louvio:14 Coquiluit:12 Plumiau:10 Têtarseau:8 Mousselin:1'),
+  coeur: T([12, 16], 'Champidou:20 Cocolampe:18 Louvio:18 Hiboulette:18 Coquiluit:14 Mycélion:2 Lunombelle:4 Solombelle:4 Nénufée:5 Masquerin:1'),
+  grotte: T([12, 17], 'Chuchauve:34 Marcaillou:26 Taupignon:18 Quartzille:9 Coquiluit:10 Tisonnet:1'),
+  mines: T([17, 22], 'Taupignon:28 Chuchauve:22 Marcaillou:16 Quartzille:12 Sangliroc:6 Murmurion:6 Foretaupe:2 Gravelin:6'),
+  crete: T([15, 21], 'Cabrioche:30 Marcaillou:20 Girouaile:16 Furéclair:14 Cervolant:5 Sangliroc:5 Plumiau:8 Vouivreau:2'),
+  sommet: T([28, 34], 'Spiroc:22 Zéphalcon:12 Tonnermine:12 Cervolant:14 Sangliroc:14 Vouivreau:8 Vouivrage:2'),
+  desert: T([20, 26], 'Scaraboule:26 Cactipic:24 Sabrelin:22 Gerboisable:14 Chacirage:6 Cobrazier:3 Saguerrier:3'),
+  temple: T([24, 29], 'Sabrelin:22 Scaraboule:22 Gravelin:16 Scarasol:5 Cobrazier:8 Chacirage:10 Tictaquin:6'),
+  plage: T([19, 25], 'Pincoffre:28 Coquiluit:18 Tortîlot:10 Têtarseau:8 Hippocorail:14 Médusine:18 Girouaile:8', { Hippocorail: { eau: true }, Médusine: { eau: true, h: N }, Tortîlot: {} }),
+  recif: T([24, 30], 'Hippocorail:26 Médusine:22 Pincoffre:18 Tortîlot:14 Chevalgue:4 Limaphare:5 Crabastion:4 Médorage:3', Object.fromEntries('Hippocorail Médusine Tortîlot Chevalgue Médorage'.split(' ').map(k => [k, { eau: true }]))),
+  abysse: T([27, 33], 'Lanterlotte:32 Chuchauve:12 Médusine:14 Encrelet:18 Abyssaire:3 Murmurion:8 Calligrieuvre:1', { Médusine: { h: undefined } }),
+  marais: T([25, 31], 'Vasouille:26 Follette:20 Roselane:14 Libellame:10 Nénufée:10 Champidou:10 Mycélion:5 Crapuisard:6 Alligorge:3 Feufollaire:3'),
+  volcan: T([32, 38], 'Veaulcan:28 Suiechat:16 Fourmilave:18 Flambrose:8 Fumatou:6 Taurogne:4 Cobrazier:6 Scarasol:5'),
+  neige: T([36, 42], 'Manchotte:24 Lapivre:22 Mammouflon:20 Sanglacial:6 Empergel:5 Renardore:3 Lièvrost:4 Mastoneige:3'),
+  ruines: T([42, 48], 'Gravelin:20 Tictaquin:20 Cadranuit:12 Encrelet:12 Mégalourd:5 Horlogarde:3 Masquerin:9 Calligrieuvre:4 Vesperoup:6'),
+  songes: T([34, 42], 'Somnours:24 Nénufée:18 Masquerin:14 Lunombelle:12 Hiboulette:8 Nébulours:3 Lotusine:3 Lièvrost:6 Encrelet:8'),
+};
+/** seules les espèces réellement sculptées peuvent apparaître */
+export const tableFor = (id: string, ph: Phase, eau: boolean) => (TABLES[id] ?? []).filter(e => PACK.creature[e.sp] && (!e.h || e.h.includes(ph)) && !!e.eau === eau);

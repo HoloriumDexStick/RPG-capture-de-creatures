@@ -1,0 +1,50 @@
+// Kit d'interface : mise à l'échelle, couches modales, navigation clavier/souris/manette unifiée.
+import CSS from './style.css';
+import { PACK, url } from '../core/assets';
+import { TYPES, TypeId } from '../data/types';
+import { STATUS, StatusId } from '../data/moves';
+import { pressed, mouse } from '../core/input';
+import { sound } from '../core/audio';
+export let root: HTMLElement; export let scale = 1; export let VW = 640, VH = 360;
+export type Kid = Node | string | number | null | undefined | false | Kid[];
+export function h(tag: string, cls = '', ...kids: Kid[]): HTMLElement { const [t, id] = tag.split('#'), e = document.createElement(t || 'div'); if (id) e.id = id; if (cls) e.className = cls; add(e, ...kids); return e; }
+export function add(e: Node, ...kids: Kid[]) { for (const k of kids) if (Array.isArray(k)) add(e, ...k); else if (k !== null && k !== undefined && k !== false) e.appendChild(k instanceof Node ? k : document.createTextNode(String(k))); return e; }
+export const st = (e: HTMLElement, s: Partial<CSSStyleDeclaration>) => { Object.assign(e.style, s); return e; };
+export async function initUI() {
+  const ff = new FontFace('Cadran', `url(data:font/ttf;base64,${PACK.font})`); await ff.load(); (document as any).fonts.add(ff); document.head.append(Object.assign(document.createElement('style'), { textContent: CSS })); root = h('div#ui'); document.body.append(root);
+  const im = new Image(); im.src = url((PACK as any).ui); await im.decode(); for (let i = 0; i < 6; i++) { const c = document.createElement('canvas'); c.width = c.height = 32; c.getContext('2d')!.drawImage(im, -i * 32, 0); root.style.setProperty('--f' + i, `url(${c.toDataURL()})`); } root.style.setProperty('--icons', `url(${url((PACK as any).icons)})`);
+  const c = document.createElement('canvas'); c.width = 320; c.height = 180; const g = c.getContext('2d')!; for (let i = 0; i < 90; i++) { g.fillStyle = ['#8a7ad8', '#fff0b0', '#ffffff'][i % 3]; g.globalAlpha = .2 + Math.random() * .6; const x = Math.random() * 320 | 0, y = Math.random() * 180 | 0; g.fillRect(x, y, 1, 1); if (i % 11 === 0) { g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); } } root.style.setProperty('--stars', `url(${c.toDataURL()})`); addEventListener('resize', fit); fit();
+}
+export function fit() { const w = innerWidth, H = innerHeight; scale = Math.max(.75, Math.min(w / 640, H / 360)); scale = scale >= 1 ? Math.floor(scale * 2) / 2 : scale; VW = w / scale; VH = H / scale; st(root, { width: VW + 'px', height: VH + 'px', transform: `scale(${scale})` }); }
+// ---- couches
+export interface Layer { el: HTMLElement; cancel?: () => void; sel?: HTMLElement; tick?: () => void; block: boolean; key?: (a: string) => boolean; free?: boolean }
+export const layers: Layer[] = [];
+export const busy = () => layers.some(l => l.block);
+export const topLayer = () => layers[layers.length - 1];
+export function open(el: HTMLElement, o: { cancel?: () => void; block?: boolean; key?: Layer['key']; tick?: () => void; first?: HTMLElement; free?: boolean } = {}): Layer { const l: Layer = { el, cancel: o.cancel, block: o.block ?? true, key: o.key, tick: o.tick, free: o.free }; if (l.block && !l.free) topLayer()?.sel?.classList.remove('sel'); root.append(el); layers.push(l); refresh(l, o.first); return l; }
+export function close(l: Layer) { const i = layers.indexOf(l); if (i >= 0) layers.splice(i, 1); l.el.remove(); const t = topLayer(); if (t) refresh(t, t.sel?.isConnected ? t.sel : undefined, true); }
+const navs = (l: Layer) => [...l.el.querySelectorAll<HTMLElement>('.nav')].filter(e => e.offsetParent !== null);
+export function refresh(l: Layer, first?: HTMLElement, quiet = true) { const n = navs(l); if (!n.length) return; const w = first && n.includes(first) ? first : l.sel && n.includes(l.sel) ? l.sel : n[0]; select(l, w, quiet); }
+export function select(l: Layer, e: HTMLElement, quiet = false) { if (l.sel !== e) { l.sel?.classList.remove('sel'); if (!quiet) sound('curseur'); } l.sel = e; e.classList.add('sel'); e.scrollIntoView({ block: 'nearest' }); (e as any)._f?.(); }
+export function nav(e: HTMLElement, click: () => void, focus?: () => void) { e.classList.add('nav', 'ui-hit'); (e as any)._f = focus; (e as any)._c = click; e.addEventListener('mousemove', () => { const l = layers.find(l => l.el.contains(e)); if (l && l === topLayer() && l.sel !== e && performance.now() - mouse.moved < 60) select(l, e); }); e.addEventListener('click', ev => { ev.stopPropagation(); const l = layers.find(l => l.el.contains(e)); if (l && l === topLayer()) { select(l, e, true); if (!e.classList.contains('off')) sound('ok'); else sound('refus'); click(); } }); return e; }
+function move(l: Layer, dx: number, dy: number) { const n = navs(l); if (!n.length) return; const c = l.sel ?? n[0], a = c.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best: HTMLElement | null = null, bd = 1e9, wrap: HTMLElement | null = null, wd = -1e9; for (const e of n) { if (e === c) continue; const b = e.getBoundingClientRect(), x = b.left + b.width / 2 - ax, y = b.top + b.height / 2 - ay; const ov = dx ? Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) : Math.min(a.right, b.right) - Math.max(a.left, b.left), f = dx ? x * dx : y * dy, s = Math.abs(dx ? y : x); if (f > 3) { const d = f + (ov > 2 ? 0 : s * 2.6 + 20); if (d < bd) { bd = d; best = e; } } else if (f < -3 && ov > 2 && -f > wd) { wd = -f; wrap = e; } } const t = best ?? (dy ? wrap : null); if (t) select(l, t); }
+let rep = { a: '', t: 0 };
+import { held } from '../core/input';
+export function updateUI() { const l = topLayer(); if (!l || l.free) return; l.tick?.(); if (layers[layers.length - 1] !== l) return; const now = performance.now(); for (const [a, x, y] of [['haut', 0, -1], ['bas', 0, 1], ['gauche', -1, 0], ['droite', 1, 0]] as [string, number, number][]) { let go = pressed(a); if (go) rep = { a, t: now + 320 }; else if (rep.a === a && held(a) && now > rep.t) { go = true; rep.t = now + 85; } if (go) { if (!l.key?.(a)) move(l, x, y); return; } } if (pressed('ok')) { if (!l.key?.('ok') && l.sel) { sound(l.sel.classList.contains('off') ? 'refus' : 'ok'); (l.sel as any)._c?.(); } return; } for (const a of ['menu', 'carte']) if (l.key && pressed(a) && l.key(a)) return; if (pressed('annuler')) { if (l.key?.('annuler')) return; if (l.cancel) { sound('annuler'); l.cancel(); } } }
+// ---- éléments
+export const btn = (t: Kid, click: () => void, o: { off?: boolean; focus?: () => void; cls?: string } = {}) => { const e = h('div', 'bt ' + (o.cls ?? '') + (o.off ? ' off' : ''), t); return nav(e, o.off ? () => { } : click, o.focus); };
+export const typeTag = (t: TypeId) => st(h('span', 'ty', TYPES[t].nom), { background: TYPES[t].col });
+export const stTag = (s?: StatusId | null) => s ? st(h('span', 'stt', STATUS[s].ab), { background: STATUS[s].col }) : null;
+export const bar = (k: number, x = false) => { const p = Math.max(0, Math.min(1, k)); return h('div', 'bar' + (x ? ' x' : ''), st(h('i', x ? '' : p < .22 ? 'b' : p < .5 ? 'g' : ''), { width: (p > 0 ? Math.max(1.5, p * 100) : 0) + '%' })); };
+const urls = new Map<string, string>();
+export function sheetURL(k: 'creature' | 'human', n: string) { const id = k + n; let u = urls.get(id); if (!u) { const b = atob(PACK[k][n]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); u = URL.createObjectURL(new Blob([a], { type: 'image/png' })); urls.set(id, u); } return u; }
+/** petite icône animée d'un Nimbe (32 px) */
+export const icon = (sp: string, k = .5, o: { prisme?: boolean; sil?: boolean } = {}) => st(h('div', 'ic' + (o.sil ? ' sil' : '')), PACK.creature[sp] ? { backgroundImage: `url(${sheetURL('creature', sp)})`, width: 64 * k + 'px', height: 64 * k + 'px', backgroundSize: `${1152 * k}px ${320 * k}px`, backgroundPosition: `0 ${-256 * k}px`, filter: o.prisme && !o.sil ? 'hue-rotate(150deg) saturate(1.2)' : '' } : {});
+/** portrait de face animé (128 px × k) */
+export function figure(sp: string, k = 1, o: { sil?: boolean; prisme?: boolean; anim?: boolean } = {}) { const e = st(h('div', 'px' + (o.sil ? ' sil' : '')), { width: 128 * k + 'px', height: 128 * k + 'px', backgroundImage: `url(${sheetURL('creature', sp)})`, backgroundSize: `${1152 * k}px ${320 * k}px`, imageRendering: 'pixelated', filter: o.prisme && !o.sil ? 'hue-rotate(150deg) saturate(1.2)' : '' }); if (o.anim !== false && !o.sil) { let i = 0; const t = setInterval(() => { if (!e.isConnected && i > 3) { clearInterval(t); return; } i++; e.style.backgroundPosition = `${-(i % 6) * 128 * k}px 0`; }, 150); } return e; }
+export const face = (look: string, k = 1) => st(h('div', 'px'), { width: 80 * k + 'px', height: 80 * k + 'px', backgroundImage: `url(${sheetURL('human', look)})`, backgroundPosition: `0 ${-60 * k}px`, backgroundSize: `${720 * k}px ${140 * k}px` });
+export const itemIcon = (id: string, k = 1) => st(h('div', 'it'), { backgroundPosition: `${-24 * k * (PACK.meta as any).icons.indexOf(id)}px 0`, width: 24 * k + 'px', height: 24 * k + 'px', backgroundSize: `auto ${24 * k}px` });
+export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+export function toast(...k: Kid[]) { root.querySelectorAll('.toast').forEach((e, i) => ((e as HTMLElement).style.top = 26 + (i + 1) * 28 + 'px')); const e = h('div', 'toast pl', ...k); root.append(e); setTimeout(() => e.remove(), 2600); }
+/** remplace le contenu d'un élément (ignore null/false) */
+export function put(e: Element, ...k: Kid[]) { e.replaceChildren(); add(e, ...k); }

@@ -1,0 +1,11 @@
+import { S } from '../core/state';
+export interface Quest { id: string; nom: string; main?: boolean; pas: string[]; gain: string }
+export const QUESTS: Quest[] = [];
+export const Q: Record<string, Quest> = {};
+const q = (id: string, nom: string, gain: string, pas: string[], main = false) => { const o = { id, nom, gain, pas, main }; QUESTS.push(o); Q[id] = o; };
+q('cadran', 'Le Cadran brisé', 'L’aube de Cadrane', ['Rejoins l’Archiviste Maëlle Orso à l’Observatoire, au nord de Clairval.', 'Accueille ton premier Nimbe sauvage dans la Plaine des Rosées, au sud.', 'Retourne montrer ton Nimbe à l’Archiviste.', 'Traverse les Vergers de Rosépine, à l’est de Clairval.', 'Trouve Ysaure, Gardienne de Sève, au cœur de Sylvombre.', 'Tranche les ronces au nord de Sylvombre et traverse la Grotte des Échos.', 'Affronte Bastan, Gardien de Roche, à Hautécaille.', 'Deux Heures appellent : la côte de Nacre au sud de la Plaine, le désert d’Ambrelune à l’ouest.', 'Marche sur l’eau au sud de Sylvombre jusqu’au marais de Fangeline.', 'Traverse les brumes, à l’est du marais, vers le Mont Fournaise.', 'Éteins les feux du col, à l’est des Crêtes, et rejoins le Névé d’Aubegivre.', 'Les sept Heures sont réunies. Le Grand Cadran t’attend, au nord de Clairval.', 'Arrête Noctar au sommet du Grand Cadran.'], true);
+q('panier', 'Le panier de Lise', '3 lanternes d’argent', ['Lise a perdu son panier dans la Plaine des Rosées, près des trois pierres.', 'Rapporte le panier à Lise, à Clairval.']);
+q('nuit_hibou', 'Celui qui veille', 'Lanterne-écho ×3', ['L’ancien de Clairval veut voir un Hiboulette. Ils ne sortent que la nuit, dans les Vergers.', 'Montre le Hiboulette à l’ancien (il doit être dans ton équipe).']);
+q('ruches', 'Le bourdon de Rosépine', '2 miels de Ruchelle et 400 éclats', ['Des Éteigneurs rôdent autour des ruches de Rosépine. Chasse-les.', 'Annonce la nouvelle à l’apicultrice.']);
+export function currentGoal() { const f = S.g.suivi ? Q[S.g.suivi] : null; for (const x of [f, ...QUESTS.filter(q => q.main)]) if (x) { const s = S.g.quests[x.id] ?? 0; if (s > 0 && s <= x.pas.length) return { nom: x.nom, txt: x.pas[s - 1] }; } return null; }
+export const questState = (q: Quest) => { const s = S.g.quests[q.id] ?? 0; return s === 0 ? 'inconnue' : s > q.pas.length ? 'finie' : 'en cours'; };

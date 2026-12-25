@@ -1,0 +1,34 @@
+// Fabrique tous les sprites -> assets/ (avec cache et workers). Usage : npm run art
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import os from 'node:os'; import crypto from 'node:crypto'; import { Worker, isMainThread, parentPort } from 'node:worker_threads';
+import { loadCreatures, frame, BF, WF } from './frames.mjs'; import H from './humans.mjs'; import { PROPS } from './props.mjs'; import { Sculpt, render } from './sculpt.mjs'; import { pose } from './kit.mjs'; import { Img } from './png.mjs';
+const root = new URL('../../', import.meta.url), A = new URL('assets/', root), rd = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+export const HW = 48, HH = 60, PW = 80, PH = 80;
+const sculptOf = (d, a) => { const b = new Sculpt(); d.draw(b, a); return b; };
+const jobs = {
+  creature: async n => { const c = (await loadCreatures())[n], im = new Img(BF * 9, BF * 2 + WF); ['front', 'back'].forEach((v, y) => { for (let i = 0; i < 6; i++) im.blit(frame(c, v, i), i * BF, y * BF); for (let i = 0; i < 3; i++) im.blit(frame(c, y ? 'batk' : 'atk', i), (6 + i) * BF, y * BF); }); ['wd', 'wu', 'ws'].forEach((v, k) => { for (let i = 0; i < 4; i++) im.blit(frame(c, v, i), (k * 4 + i) * WF, BF * 2); }); return im; },
+  human: async n => { const h = H[n], im = new Img(HW * 15, HH + PH); [0, 180, 90].forEach((yaw, v) => { for (let i = 0; i < 5; i++) im.blit(render(sculptOf(h, pose(i ? { t: (i - 1) / 4, walk: 1 } : {})), { w: HW, h: HH, yaw, pitch: 24, scale: 33, base: HH - 5, amb: .05 }), (v * 5 + i) * HW, 0); }); im.blit(render(sculptOf(h, pose({})), { w: PW, h: PH, yaw: -14, pitch: 6, scale: 104, base: h.o.small ? 126 : 154, amb: .05 }), 0, HH); return im; },
+  prop: async n => { const p = PROPS[n], w = Math.ceil(p.w * 32), h = Math.ceil(p.h * 32); return render(sculptOf(p, pose({})), { w, h, pitch: 28, scale: 32, base: h - Math.min(14, p.w * 5), outline: !p.soft }); },
+};
+if (!isMainThread) parentPort.on('message', async ([k, n, out]) => { const im = await jobs[k](n); fs.writeFileSync(out, im.png()); parentPort.postMessage([k, n, im.w, im.h]); });
+else {
+  const C = await loadCreatures(), base = rd('sculpt.mjs') + rd('color.mjs') + rd('kit.mjs'), cf = new URL('.cache.json', A), old = fs.existsSync(cf) ? JSON.parse(fs.readFileSync(cf)) : {}, now = {}, q = [];
+  for (const d of ['creature', 'human', 'prop']) fs.mkdirSync(new URL(d, A), { recursive: true });
+  const add = (k, n, src) => { const h = crypto.createHash('md5').update(base + src).digest('hex').slice(0, 12), f = new URL(`${k}/${n}.png`, A); now[k + '/' + n] = h; if (old[k + '/' + n] !== h || !fs.existsSync(f)) q.push([k, n, fileURLToPath(f)]); };
+  // Le fichier entier entre dans la clé : une aide locale modifiée invalide ses créatures.
+  const files = {}; for (const f of fs.readdirSync(new URL('creatures/', import.meta.url))) for (const n of Object.keys((await import(new URL('creatures/' + f, import.meta.url))).default)) files[n] = rd('creatures/' + f).split(/^export default/m)[0];
+  for (const n in C) add('creature', n, rd('frames.mjs') + files[n] + C[n].draw + C[n].fill);
+  for (const n in H) add('human', n, rd('humans.mjs').split('export const HUMANS')[0] + JSON.stringify(H[n].o) + 1);
+  for (const n in PROPS) add('prop', n, rd('props.mjs').split('export const PROPS')[0] + PROPS[n].draw + PROPS[n].w + PROPS[n].h + PROPS[n].soft);
+  console.log(q.length, 'planches à produire'); const T = Date.now(); let done = 0;
+  await Promise.all(Array.from({ length: Math.min(os.cpus().length, q.length) }, () => new Promise((ok, ko) => { const w = new Worker(new URL(import.meta.url)); const nx = () => { const j = q.shift(); if (j) w.postMessage(j); else { w.terminate(); ok(); } }; w.on("message", ([k, n]) => { done++; old[k + "/" + n] = now[k + "/" + n]; if (done % 8 === 0) fs.writeFileSync(cf, JSON.stringify(old)); nx(); }); w.on('error', ko); nx(); })));
+  fs.writeFileSync(cf, JSON.stringify(now, null, 0)); console.log(done, 'faites en', ((Date.now() - T) / 1000).toFixed(1), 's');
+}
+if (isMainThread) { // étapes rapides : sols, bâtiments, police, atlas des décors
+  const { GROUND, BUILD, strip, details } = await import('./ground.mjs'), { ttf } = await import('./font.mjs'), w = (f, d) => fs.writeFileSync(new URL(f, A), d);
+  w('ground.png', strip(GROUND).png()); w('build.png', strip(BUILD).png()); w('details.png', details().png()); w('cadran.ttf', ttf());
+  const { decodeProps } = await import('./atlas.mjs'); const { img, meta } = decodeProps(new URL('prop/', A), PROPS); w('props.png', img.png()); 
+  const ui = await import('./ui.mjs'); w('ui.png', ui.frames().png()); w('logo.png', ui.logo().png());
+  const src = (await import('esbuild')).default, ts = await src.build({ entryPoints: [fileURLToPath(new URL('../../src/data/items.ts', import.meta.url))], bundle: true, write: false, format: 'esm' }), { ITEMS } = await import('data:text/javascript;base64,' + Buffer.from(ts.outputFiles[0].contents).toString('base64')), ic = ui.icons(ITEMS); w('icons.png', ic.im.png());
+  w('meta.json', JSON.stringify({ icons: ic.map, ground: Object.keys(GROUND), build: Object.keys(BUILD), props: meta }));
+}

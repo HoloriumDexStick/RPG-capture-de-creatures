@@ -1,0 +1,21 @@
+import type { Dir } from './dir';
+export interface PropInst { id: string; x: number; z: number; s?: number; r?: number; flip?: boolean; tag?: string; y?: number }
+export interface Building { x: number; z: number; w: number; d: number; h: number; wall: string; roof: string; door?: number; doorK?: number; style?: 'pignon' | 'plat' | 'tour'; round?: boolean; stone?: boolean; chimney?: boolean; sign?: string }
+export interface Warp { x: number; z: number; w: number; d: number; to: string; tx: number; tz: number; dir?: Dir; cond?: string; msg?: string; sound?: string }
+export interface NpcDef { id: string; look: string; x: number; z: number; dir?: Dir; move?: 'fixe' | 'flane'; talk?: string; trainer?: string; sight?: number; show?: string; name?: string; creature?: string; size?: number }
+export interface Chest { id: string; x: number; z: number; item: string; n?: number; hidden?: boolean }
+export interface Obstacle { id: string; kind: 'ronces' | 'rocher_fele' | 'feu'; x: number; z: number }
+export interface Sign { x: number; z: number; text: string }
+export interface Light { x: number; z: number; y: number; c: number; i: number; r: number; night?: boolean }
+export interface MapData {
+  id: string; name: string; sub?: string; biome: string; w: number; h: number; indoor?: boolean; dark?: number; music: string; amb?: string;
+  height: Uint8Array; ground: Uint8Array; side: Uint8Array; water: Uint8Array; ramp: Uint8Array; solid: Uint8Array; zone: Uint8Array; path: Uint8Array;
+  props: PropInst[]; buildings: Building[]; warps: Warp[]; npcs: NpcDef[]; chests: Chest[]; obstacles: Obstacle[]; signs: Sign[]; lights: Light[]; beacons: { x: number; z: number; id: string }[];
+  spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number;
+}
+export const LV = 1; // hauteur d'un niveau
+/** ramp : 0 = aucune, sinon 1..4 = monte vers N,E,S,O (la case est au niveau bas) */
+export function groundY(m: MapData, x: number, z: number) {
+  const i = Math.max(0, Math.min(m.w - 1, Math.floor(x))), j = Math.max(0, Math.min(m.h - 1, Math.floor(z))), k = j * m.w + i, h = m.height[k], r = m.ramp[k], u = x - i, v = z - j;
+  if (!r) return h * LV - (m.water[k] ? .28 : 0); return (h + Math.max(0, Math.min(1, r === 1 ? 1 - v : r === 2 ? u : r === 3 ? v : 1 - u))) * LV;
+}

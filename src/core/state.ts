@@ -1,0 +1,37 @@
+// État de la partie, sauvegarde (3 emplacements + auto) et réglages.
+import { Creature, make, heal } from '../creatures/creature';
+import { BY } from '../data/species';
+import type { Dir } from '../world/dir';
+export interface Save { v: number; nom: string; look: string; map: string; x: number; z: number; dir: Dir; hour: number; day: number; team: Creature[]; box: Creature[]; bag: Record<string, number>; or: number; flags: Record<string, any>; dex: Record<string, { vu: number; pris: number }>; quests: Record<string, number>; suivi?: string; time: number; beacon: { map: string; x: number; z: number }; vus: Record<string, 1>; date?: number; stats: { combats: number; captures: number; pas: number; bris: number } }
+export const TEAM = 5;
+export const fresh = (nom = 'Alba', look = 'heros_b'): Save => ({ v: 1, nom, look, map: 'maison', x: 6, z: 5, dir: 's', hour: 7.2, day: 1, team: [], box: [], bag: {}, or: 300, flags: {}, dex: {}, quests: {}, time: 0, beacon: { map: 'maison', x: 6, z: 5 }, vus: {}, stats: { combats: 0, captures: 0, pas: 0, bris: 0 } });
+export const S: { g: Save } = { g: fresh() };
+export const has = (i: string, n = 1) => (S.g.bag[i] ?? 0) >= n;
+export const give = (i: string, n = 1) => { S.g.bag[i] = (S.g.bag[i] ?? 0) + n; };
+export const take = (i: string, n = 1) => { S.g.bag[i] = Math.max(0, (S.g.bag[i] ?? 0) - n); if (!S.g.bag[i]) delete S.g.bag[i]; };
+export const flag = (f: string) => S.g.flags[f];
+/** condition textuelle : "a & !b" ou "q:quete>=2" */
+export function cond(c?: string): boolean { if (!c) return true; return c.split('&').every(p => { p = p.trim(); const n = p[0] === '!'; if (n) p = p.slice(1); let v: boolean; const m = p.match(/^q:(\w+)([><=]+)(\d+)$/); if (m) { const a = S.g.quests[m[1]] ?? 0, b = +m[3]; v = m[2] === '>=' ? a >= b : m[2] === '<' ? a < b : m[2] === '==' ? a === b : a > b; } else if (p.startsWith('i:')) v = has(p.slice(2)); else v = !!S.g.flags[p]; return n ? !v : v; }); }
+export const seen = (sp: string) => { (S.g.dex[sp] ??= { vu: 0, pris: 0 }).vu++; };
+/** ajoute à l'équipe ou au Phare ; renvoie true si dans l'équipe */
+export function receive(c: Creature) { (S.g.dex[c.sp] ??= { vu: 1, pris: 0 }).pris++; if (S.g.team.length < TEAM) { S.g.team.push(c); return true; } S.g.box.push(c); return false; }
+export const healAll = () => S.g.team.forEach(heal);
+export const nbSceaux = () => ['seve', 'roche', 'onde', 'sable', 'brume', 'braise', 'givre'].filter(k => has('sceau_' + k)).length;
+const KEY = 'nimbes.save.', store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del: (k: string) => { try { localStorage.removeItem(k); } catch { } } };
+export type Slot = 'auto' | '1' | '2' | '3';
+export const SLOTS: Slot[] = ['auto', '1', '2', '3'];
+const sum = (s: string) => { let h = 5381; for (let i = 0; i < s.length; i++) h = h * 33 ^ s.charCodeAt(i); return (h >>> 0).toString(36); };
+export function save(slot: Slot) { S.g.date = Date.now(); const d = JSON.stringify(S.g), old = store.get(KEY + slot); if (old) store.set(KEY + slot + '.bak', old); return store.set(KEY + slot, sum(d) + '|' + d); }
+function parse(t: string | null): Save | null { if (!t) return null; const i = t.indexOf('|'), d = t.slice(i + 1); if (sum(d) !== t.slice(0, i)) return null; try { return migrate(JSON.parse(d)); } catch { return null; } }
+export const peek = (slot: Slot) => parse(store.get(KEY + slot)) ?? parse(store.get(KEY + slot + '.bak'));
+export function load(slot: Slot) { const g = peek(slot); if (!g) return false; S.g = g; return true; }
+export const erase = (slot: Slot) => { store.del(KEY + slot); store.del(KEY + slot + '.bak'); };
+export const exportSave = () => { const d = JSON.stringify(S.g); return sum(d) + '|' + d; };
+export const importSave = (t: string) => { const g = parse(t.trim()); if (g) S.g = g; return !!g; };
+/** complète les anciennes sauvegardes avec les nouveaux champs */
+function migrate(g: any): Save { const b = fresh(); for (const k in b) if (g[k] === undefined) g[k] = (b as any)[k]; for (const L of ['team', 'box']) g[L] = g[L].filter((c: Creature) => BY[c.sp]); g.v = 1; return g; }
+export interface Settings { musique: number; effets: number; bloom: boolean; flou: boolean; ombres: number; resolution: number; texte: number; secousses: boolean; keys: Record<string, string[]>; course: boolean }
+export const KEYS0: Record<string, string[]> = { haut: ['ArrowUp', 'KeyW'], bas: ['ArrowDown', 'KeyS'], gauche: ['ArrowLeft', 'KeyA'], droite: ['ArrowRight', 'KeyD'], ok: ['Enter', 'KeyE'], annuler: ['Escape', 'Backspace'], courir: ['ShiftLeft', 'ShiftRight'], furtif: ['ControlLeft', 'KeyC'], menu: ['Tab', 'KeyI'], carte: ['KeyM'] };
+export const CFG: Settings = Object.assign({ musique: .6, effets: .8, bloom: true, flou: true, ombres: 2048, resolution: 1, texte: 2, secousses: true, course: false, keys: JSON.parse(JSON.stringify(KEYS0)) }, JSON.parse(store.get('nimbes.cfg') ?? '{}'));
+export const saveCfg = () => store.set('nimbes.cfg', JSON.stringify(CFG));
+export { make };

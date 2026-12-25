@@ -1,0 +1,2 @@
+import fs from 'node:fs'; import { GROUND, BUILD, details } from './ground.mjs'; import { Img } from './png.mjs';
+const A = { ...GROUND, ...BUILD }, n = Object.keys(A), im = new Img(11 * 132, Math.ceil(n.length / 11) * 132 + 100); n.forEach((k, i) => { for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) im.blit(A[k].i, (i % 11) * 132 + a * 64, (i / 11 | 0) * 132 + b * 64); }); im.blit(details(), 0, Math.ceil(n.length / 11) * 132, 2); fs.writeFileSync(process.argv[2], im.png());

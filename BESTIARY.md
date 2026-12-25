@@ -1,0 +1,519 @@
+# BESTIAIRE — Le Luminaire de Cadrane
+
+Fichier produit par `npm run docs` depuis les données réelles du jeu (`src/data/species.ts`, `encounters.ts`). 100 Nimbes, tous sculptés, animés et dotés de caractéristiques.
+
+Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vitesse. L’Âme régit les capacités spéciales.
+
+![Nimbes 1 à 25](docs/luminaire-1.png)
+
+![Nimbes 26 à 50](docs/luminaire-2.png)
+
+![Nimbes 51 à 75](docs/luminaire-3.png)
+
+![Nimbes 76 à 100](docs/luminaire-4.png)
+
+| N° | Nom | Types | Rareté | Caractère | Stats | Nimbe | Évolution | Habitat |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **Mousselin** | Sève | rare | timide | 50 / 48 / 48 / 56 / 52 / 56 | 3 | Sylvandre (niveau 16) | Sylvombre *(à venir)* |
+| 2 | **Sylvandre** | Sève | rare | gardien | 66 / 62 / 62 / 76 / 68 / 71 | 4 | Cervorêt (niveau 34) | Par évolution |
+| 3 | **Cervorêt** | Sève / Lueur | épique | gardien | 86 / 78 / 82 / 102 / 88 / 84 | 5 | — | Par évolution |
+| 4 | **Tisonnet** | Braise | rare | curieux | 52 / 58 / 56 / 48 / 46 / 50 | 3 | Forgolin (niveau 16) | Grotte des Échos *(à venir)* |
+| 5 | **Forgolin** | Braise | rare | joueur | 68 / 78 / 74 / 58 / 60 / 66 | 4 | Pangoforge (niveau 34) | Par évolution |
+| 6 | **Pangoforge** | Braise / Rouage | épique | gardien | 88 / 104 / 104 / 68 / 76 / 80 | 6 | — | Par évolution |
+| 7 | **Lotlune** | Onde | rare | joueur | 54 / 44 / 48 / 58 / 54 / 52 | 3 | Nagelune (niveau 16) | Étangs |
+| 8 | **Nagelune** | Onde | rare | curieux | 70 / 56 / 62 / 80 / 72 / 66 | 4 | Sélénageoire (niveau 34) | Par évolution |
+| 9 | **Sélénageoire** | Onde / Songe | épique | gardien | 94 / 70 / 78 / 106 / 96 / 76 | 5 | — | Par évolution |
+| 10 | **Grignotin** | Fauve | commun | curieux | 45 / 48 / 42 / 34 / 40 / 58 | 2 | Loirgueil (niveau 14) | Plaine des Rosées, Vergers de Rosépine — aube, zénith |
+| 11 | **Loirgueil** | Fauve | peu commun | gardien | 78 / 86 / 66 / 50 / 62 / 84 | 4 | — | Vergers de Rosépine |
+| 12 | **Plumiau** | Rafale | commun | fuyard | 42 / 46 / 38 / 42 / 38 / 62 | 2 | Girouaile (niveau 13) | Plaine des Rosées, Vergers de Rosépine, Sylvombre *(à venir)*, Crêtes d’Ardoise *(à venir)* — aube, zénith |
+| 13 | **Girouaile** | Rafale | peu commun | curieux | 58 / 62 / 52 / 58 / 52 / 82 | 3 | Zéphalcon (niveau 30) | Crêtes d’Ardoise *(à venir)*, Côte de Nacre *(à venir)* |
+| 14 | **Zéphalcon** | Rafale | rare | gardien | 76 / 94 / 68 / 78 / 68 / 112 | 4 | — | Sommet des Crêtes *(à venir)* |
+| 15 | **Chenillume** | Lueur | commun | paisible | 44 / 34 / 42 / 46 / 44 / 34 | 2 | Cocolampe (niveau 9) | Plaine des Rosées, Vergers de Rosépine, Sylvombre *(à venir)* |
+| 16 | **Cocolampe** | Lueur | peu commun | dormeur | 56 / 30 / 78 / 50 / 66 / 20 | 4 | Solombelle (niveau 18, à midi (zénith))<br>Lunombelle (niveau 18, à la nuit)<br>Solombelle (niveau 18, à l’aube)<br>Lunombelle (niveau 18, à la brune (crépuscule)) | Sylvombre *(à venir)*, Cœur de Sylvombre *(à venir)* |
+| 17 | **Solombelle** | Lueur / Braise | rare | joueur | 70 / 56 / 62 / 98 / 74 / 92 | 3 | — | Cœur de Sylvombre *(à venir)* — aube, zénith |
+| 18 | **Lunombelle** | Songe / Lueur | rare | paisible | 74 / 48 / 64 / 100 / 86 / 80 | 3 | — | Cœur de Sylvombre *(à venir)*, Jardin des Songes *(à venir)* — crépuscule, nuit |
+| 19 | **Têtarseau** | Onde | commun | curieux | 52 / 44 / 50 / 42 / 46 / 40 | 2 | Crapuisard (niveau 20) | Plaine des Rosées, Étangs, Sylvombre *(à venir)*, Côte de Nacre *(à venir)* |
+| 20 | **Crapuisard** | Onde / Roche | peu commun | paisible | 98 / 78 / 92 / 62 / 74 / 38 | 5 | — | Marais de Fangeline *(à venir)* |
+| 21 | **Champidou** | Sève / Venin | commun | paisible | 56 / 40 / 48 / 48 / 48 / 36 | 2 | Mycélion (niveau 24) | Vergers de Rosépine, Sylvombre *(à venir)*, Cœur de Sylvombre *(à venir)*, Marais de Fangeline *(à venir)* |
+| 22 | **Mycélion** | Venin / Sève | rare | agressif | 92 / 94 / 76 / 74 / 72 / 70 | 4 | — | Cœur de Sylvombre *(à venir)*, Marais de Fangeline *(à venir)* |
+| 23 | **Louvio** | Ombre | peu commun | rôdeur | 48 / 56 / 42 / 46 / 42 / 62 | 3 | Vesperoup (niveau 26, à la nuit) | Plaine des Rosées, Vergers de Rosépine, Sylvombre *(à venir)*, Cœur de Sylvombre *(à venir)* — crépuscule, nuit |
+| 24 | **Vesperoup** | Ombre | rare | rôdeur | 78 / 104 / 68 / 78 / 68 / 104 | 4 | — | Grand Cadran *(à venir)* — nuit |
+| 25 | **Hiboulette** | Songe | commun | dormeur | 50 / 32 / 46 / 58 / 56 / 42 | 2 | Cadranuit (niveau 25) | Plaine des Rosées, Vergers de Rosépine, Sylvombre *(à venir)*, Cœur de Sylvombre *(à venir)*, Jardin des Songes *(à venir)* — crépuscule, nuit |
+| 26 | **Cadranuit** | Songe / Rouage | rare | gardien | 84 / 58 / 78 / 104 / 90 / 66 | 4 | — | Grand Cadran *(à venir)* — crépuscule, nuit |
+| 27 | **Coquiluit** | Lueur / Onde | commun | paisible | 46 / 30 / 64 / 48 / 50 / 22 | 3 | Limaphare (niveau 22) | Étangs, Sylvombre *(à venir)*, Cœur de Sylvombre *(à venir)*, Grotte des Échos *(à venir)*, Côte de Nacre *(à venir)* |
+| 28 | **Limaphare** | Lueur / Onde | rare | gardien | 88 / 50 / 104 / 88 / 86 / 30 | 6 | — | Récif de Nacre *(à venir)* |
+| 29 | **Marcaillou** | Roche | commun | joueur | 50 / 54 / 58 / 28 / 38 / 44 | 3 | Sangliroc (niveau 22)<br>Sanglacial (avec Cœur de givre) | Plaine des Rosées, Grotte des Échos *(à venir)*, Mines de Hautécaille *(à venir)*, Crêtes d’Ardoise *(à venir)* |
+| 30 | **Sangliroc** | Roche | peu commun | agressif | 92 / 104 / 98 / 44 / 62 / 58 | 5 | — | Mines de Hautécaille *(à venir)*, Crêtes d’Ardoise *(à venir)*, Sommet des Crêtes *(à venir)* |
+| 31 | **Sanglacial** | Givre / Roche | rare | agressif | 88 / 96 / 92 / 66 / 76 / 64 | 5 | — | Névé d’Aubegivre *(à venir)* |
+| 32 | **Abeillon** | Rafale / Venin | commun | agressif | 40 / 54 / 40 / 42 / 38 / 66 | 2 | Ruchelle (niveau 21) | Plaine des Rosées, Vergers de Rosépine — aube, zénith |
+| 33 | **Ruchelle** | Venin / Lueur | peu commun | gardien | 78 / 64 / 84 / 88 / 82 / 60 | 4 | — | Par évolution — aube, zénith |
+| 34 | **Suiechat** | Braise / Ombre | peu commun | joueur | 44 / 52 / 40 / 50 / 42 / 66 | 2 | Fumatou (niveau 25) | Plaine des Rosées, Vergers de Rosépine, Mont Fournaise *(à venir)* — crépuscule, nuit |
+| 35 | **Fumatou** | Braise / Ombre | rare | rôdeur | 72 / 78 / 62 / 94 / 70 / 104 | 3 | — | Mont Fournaise *(à venir)* |
+| 36 | **Cabrioche** | Roche / Rafale | commun | joueur | 50 / 56 / 52 / 32 / 42 / 58 | 3 | Spiroc (niveau 26) | Crêtes d’Ardoise *(à venir)* |
+| 37 | **Spiroc** | Roche / Rafale | rare | gardien | 82 / 102 / 88 / 52 / 66 / 86 | 5 | — | Sommet des Crêtes *(à venir)* |
+| 38 | **Chuchauve** | Ombre / Rafale | commun | fuyard | 42 / 46 / 38 / 48 / 42 / 64 | 2 | Murmurion (niveau 23) | Grotte des Échos *(à venir)*, Mines de Hautécaille *(à venir)*, Grotte des Abysses *(à venir)* |
+| 39 | **Murmurion** | Ombre / Rafale | peu commun | rôdeur | 74 / 74 / 64 / 92 / 72 / 102 | 3 | — | Mines de Hautécaille *(à venir)*, Grotte des Abysses *(à venir)* |
+| 40 | **Taupignon** | Rouage / Roche | commun | curieux | 48 / 56 / 60 / 30 / 40 / 38 | 3 | Foretaupe (niveau 25) | Grotte des Échos *(à venir)*, Mines de Hautécaille *(à venir)* |
+| 41 | **Foretaupe** | Rouage / Roche | rare | agressif | 84 / 110 / 96 / 48 / 60 / 62 | 5 | — | Mines de Hautécaille *(à venir)* |
+| 42 | **Quartzille** | Lueur / Roche | peu commun | timide | 44 / 38 / 58 / 56 / 56 / 46 | 3 | Prismosaure (avec Prisme pur) | Grotte des Échos *(à venir)*, Mines de Hautécaille *(à venir)* |
+| 43 | **Prismosaure** | Lueur / Roche | épique | gardien | 80 / 66 / 98 / 108 / 94 / 56 | 6 | — | Par évolution |
+| 44 | **Scaraboule** | Roche | commun | paisible | 46 / 58 / 62 / 34 / 44 / 38 | 3 | Scarasol (niveau 27, à midi (zénith)) | Désert d’Ambrelune *(à venir)*, Temple enseveli *(à venir)* — aube, zénith |
+| 45 | **Scarasol** | Roche / Braise | rare | gardien | 80 / 98 / 102 / 74 / 76 / 52 | 6 | — | Temple enseveli *(à venir)*, Mont Fournaise *(à venir)* — aube, zénith |
+| 46 | **Gerboisable** | Fauve / Rafale | peu commun | fuyard | 56 / 74 / 54 / 48 / 56 / 112 | 2 | — | Désert d’Ambrelune *(à venir)* |
+| 47 | **Chacirage** | Songe / Braise | rare | rôdeur | 68 / 72 / 60 / 94 / 74 / 96 | 3 | — | Désert d’Ambrelune *(à venir)*, Temple enseveli *(à venir)* — crépuscule, nuit |
+| 48 | **Cactipic** | Sève | commun | timide | 52 / 56 / 56 / 40 / 46 / 32 | 3 | Saguerrier (niveau 28) | Désert d’Ambrelune *(à venir)* |
+| 49 | **Saguerrier** | Sève / Roche | rare | gardien | 90 / 106 / 88 / 58 / 72 / 56 | 5 | — | Désert d’Ambrelune *(à venir)* |
+| 50 | **Sabrelin** | Venin | commun | agressif | 44 / 58 / 42 / 46 / 42 / 62 | 2 | Cobrazier (niveau 27) | Désert d’Ambrelune *(à venir)*, Temple enseveli *(à venir)* |
+| 51 | **Cobrazier** | Venin / Braise | rare | agressif | 78 / 88 / 70 / 98 / 74 / 80 | 4 | — | Désert d’Ambrelune *(à venir)*, Temple enseveli *(à venir)*, Mont Fournaise *(à venir)* |
+| 52 | **Pincoffre** | Onde / Rouage | commun | timide | 46 / 58 / 66 / 30 / 46 / 34 | 3 | Crabastion (niveau 26) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)* |
+| 53 | **Crabastion** | Onde / Rouage | rare | gardien | 82 / 100 / 116 / 48 / 78 / 40 | 6 | — | Récif de Nacre *(à venir)* |
+| 54 | **Médusine** | Onde / Foudre | commun | paisible | 48 / 32 / 42 / 58 / 58 / 50 | 2 | Médorage (niveau 28) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)*, Grotte des Abysses *(à venir)* — crépuscule, nuit |
+| 55 | **Médorage** | Foudre / Onde | rare | agressif | 84 / 50 / 72 / 110 / 96 / 74 | 4 | — | Récif de Nacre *(à venir)* — crépuscule, nuit |
+| 56 | **Hippocorail** | Onde | peu commun | fuyard | 48 / 50 / 52 / 48 / 50 / 56 | 3 | Chevalgue (niveau 27) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)* |
+| 57 | **Chevalgue** | Onde / Sève | rare | gardien | 82 / 90 / 78 / 78 / 80 / 92 | 4 | — | Récif de Nacre *(à venir)* |
+| 58 | **Lanterlotte** | Ombre / Onde | peu commun | rôdeur | 50 / 56 / 46 / 54 / 46 / 48 | 3 | Abyssaire (niveau 30) | Grotte des Abysses *(à venir)* |
+| 59 | **Abyssaire** | Ombre / Onde | épique | agressif | 98 / 104 / 80 / 90 / 72 / 58 | 4 | — | Grotte des Abysses *(à venir)* |
+| 60 | **Tortîlot** | Onde / Sève | peu commun | paisible | 54 / 40 / 66 / 44 / 56 / 24 | 4 | Archipelte (niveau 30) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)* |
+| 61 | **Archipelte** | Onde / Sève | épique | paisible | 118 / 72 / 114 / 76 / 92 / 28 | 6 | — | Par évolution |
+| 62 | **Roselane** | Sève / Rafale | peu commun | timide | 72 / 68 / 60 / 84 / 76 / 88 | 3 | — | Marais de Fangeline *(à venir)* — aube, zénith |
+| 63 | **Vasouille** | Venin / Roche | commun | dormeur | 58 / 58 / 56 / 40 / 44 / 30 | 3 | Alligorge (niveau 28) | Marais de Fangeline *(à venir)* |
+| 64 | **Alligorge** | Venin / Roche | rare | agressif | 102 / 110 / 94 / 60 / 68 / 48 | 5 | — | Marais de Fangeline *(à venir)* |
+| 65 | **Libellame** | Rafale / Rouage | rare | agressif | 62 / 98 / 62 / 62 / 58 / 110 | 3 | — | Marais de Fangeline *(à venir)* — aube, zénith |
+| 66 | **Follette** | Ombre / Braise | commun | curieux | 40 / 30 / 40 / 62 / 54 / 64 | 2 | Feufollaire (niveau 26) | Marais de Fangeline *(à venir)* — nuit |
+| 67 | **Feufollaire** | Ombre / Braise | rare | rôdeur | 70 / 50 / 72 / 112 / 88 / 78 | 4 | — | Marais de Fangeline *(à venir)* — nuit |
+| 68 | **Nénufée** | Sève / Songe | peu commun | joueur | 50 / 32 / 48 / 60 / 60 / 46 | 3 | Lotusine (lien ≥ 120) | Cœur de Sylvombre *(à venir)*, Marais de Fangeline *(à venir)*, Jardin des Songes *(à venir)* — aube, zénith |
+| 69 | **Lotusine** | Sève / Songe | épique | paisible | 82 / 54 / 76 / 108 / 104 / 72 | 4 | — | Jardin des Songes *(à venir)* |
+| 70 | **Veaulcan** | Braise / Roche | commun | paisible | 58 / 58 / 58 / 40 / 44 / 34 | 3 | Taurogne (niveau 30) | Mont Fournaise *(à venir)* |
+| 71 | **Taurogne** | Braise / Roche | rare | agressif | 106 / 112 / 98 / 66 / 68 / 52 | 6 | — | Mont Fournaise *(à venir)* |
+| 72 | **Fourmilave** | Braise / Rouage | peu commun | paisible | 84 / 88 / 82 / 72 / 66 / 62 | 4 | — | Mont Fournaise *(à venir)* |
+| 73 | **Flambrose** | Braise / Rafale | rare | paisible | 70 / 56 / 58 / 98 / 76 / 94 | 3 | — | Mont Fournaise *(à venir)* |
+| 74 | **Manchotte** | Givre | commun | joueur | 54 / 46 / 52 / 48 / 50 / 42 | 3 | Empergel (niveau 29) | Névé d’Aubegivre *(à venir)* |
+| 75 | **Empergel** | Givre | rare | gardien | 92 / 78 / 96 / 88 / 92 / 52 | 5 | — | Névé d’Aubegivre *(à venir)* |
+| 76 | **Lapivre** | Givre | commun | fuyard | 44 / 46 / 42 / 50 / 46 / 68 | 2 | Lièvrost (niveau 28, à l’aube) | Névé d’Aubegivre *(à venir)* |
+| 77 | **Lièvrost** | Givre / Songe | rare | gardien | 74 / 72 / 64 / 100 / 80 / 106 | 3 | — | Névé d’Aubegivre *(à venir)*, Jardin des Songes *(à venir)* — aube |
+| 78 | **Mammouflon** | Givre / Fauve | commun | paisible | 66 / 60 / 56 / 36 / 48 / 34 | 3 | Mastoneige (niveau 31) | Névé d’Aubegivre *(à venir)* |
+| 79 | **Mastoneige** | Givre / Fauve | épique | gardien | 122 / 108 / 96 / 56 / 74 / 46 | 6 | — | Névé d’Aubegivre *(à venir)* |
+| 80 | **Renardore** | Givre / Lueur | épique | fuyard | 76 / 64 / 68 / 106 / 90 / 108 | 4 | — | Névé d’Aubegivre *(à venir)* — nuit |
+| 81 | **Furéclair** | Foudre | peu commun | joueur | 42 / 54 / 38 / 54 / 42 / 72 | 2 | Tonnermine (niveau 27) | Crêtes d’Ardoise *(à venir)* — crépuscule |
+| 82 | **Tonnermine** | Foudre | rare | agressif | 72 / 88 / 62 / 96 / 70 / 118 | 3 | — | Sommet des Crêtes *(à venir)* — crépuscule |
+| 83 | **Cervolant** | Foudre / Rafale | rare | joueur | 66 / 58 / 54 / 96 / 72 / 102 | 3 | — | Crêtes d’Ardoise *(à venir)*, Sommet des Crêtes *(à venir)* |
+| 84 | **Gravelin** | Roche / Rouage | commun | gardien | 50 / 52 / 70 / 34 / 46 / 26 | 4 | Mégalourd (niveau 32) | Mines de Hautécaille *(à venir)*, Temple enseveli *(à venir)*, Grand Cadran *(à venir)* |
+| 85 | **Mégalourd** | Roche / Rouage | épique | gardien | 100 / 114 / 128 / 62 / 76 / 28 | 6 | — | Grand Cadran *(à venir)* |
+| 86 | **Tictaquin** | Rouage | peu commun | joueur | 44 / 46 / 54 / 48 / 48 / 56 | 3 | Horlogarde (12 Nimbes brisés) | Temple enseveli *(à venir)*, Grand Cadran *(à venir)* |
+| 87 | **Horlogarde** | Rouage / Lueur | épique | gardien | 82 / 94 / 100 / 90 / 84 / 68 | 6 | — | Grand Cadran *(à venir)* |
+| 88 | **Encrelet** | Ombre / Onde | peu commun | timide | 46 / 42 / 44 / 60 / 50 / 58 | 2 | Calligrieuvre (niveau 30) | Grotte des Abysses *(à venir)*, Grand Cadran *(à venir)*, Jardin des Songes *(à venir)* |
+| 89 | **Calligrieuvre** | Ombre / Songe | épique | gardien | 80 / 58 / 72 / 114 / 92 / 74 | 4 | — | Grotte des Abysses *(à venir)*, Grand Cadran *(à venir)* |
+| 90 | **Somnours** | Songe | peu commun | dormeur | 66 / 44 / 52 / 54 / 56 / 26 | 3 | Nébulours (niveau 32, à la nuit) | Jardin des Songes *(à venir)* |
+| 91 | **Nébulours** | Songe / Ombre | épique | paisible | 116 / 92 / 84 / 104 / 88 / 48 | 5 | — | Jardin des Songes *(à venir)* |
+| 92 | **Masquerin** | Ombre / Songe | rare | rôdeur | 68 / 90 / 62 / 88 / 68 / 106 | 3 | — | Cœur de Sylvombre *(à venir)*, Grand Cadran *(à venir)*, Jardin des Songes *(à venir)* — crépuscule, nuit |
+| 93 | **Vouivreau** | Rafale | rare | curieux | 50 / 56 / 50 / 54 / 50 / 52 | 3 | Vouivrage (niveau 28) | Crêtes d’Ardoise *(à venir)*, Sommet des Crêtes *(à venir)* |
+| 94 | **Vouivrage** | Rafale / Foudre | épique | agressif | 70 / 78 / 68 / 78 / 68 / 76 | 4 | Tempestriel (niveau 44) | Sommet des Crêtes *(à venir)* |
+| 95 | **Tempestriel** | Rafale / Foudre | épique | gardien | 98 / 108 / 88 / 112 / 88 / 104 | 6 | — | Par évolution |
+| 96 | **Aubelyre** | Sève / Givre | légendaire | gardien | 100 / 82 / 90 / 118 / 108 / 112 | 6 | — | Par évolution — aube |
+| 97 | **Zénithar** | Braise / Lueur | légendaire | gardien | 104 / 114 / 96 / 116 / 90 / 100 | 6 | — | Par évolution — zénith |
+| 98 | **Vesprelle** | Foudre / Venin | légendaire | gardien | 98 / 96 / 88 / 120 / 100 / 114 | 6 | — | Par évolution — crépuscule |
+| 99 | **Minuitaure** | Ombre / Onde | légendaire | gardien | 116 / 122 / 104 / 86 / 92 / 92 | 6 | — | Par évolution — nuit |
+| 100 | **Chronimbe** | Rouage / Lueur | légendaire | gardien | 112 / 100 / 112 / 124 / 112 / 104 | 6 | — | Par évolution |
+
+## Descriptions et capacités
+
+**001 · Mousselin** — La mousse de son dos boit la rosée. Quand il a peur, il s’allonge et devient un talus. *(0,6 m, 7 kg)*
+
+> Feuillard (1) · Charge (1) · Volée de graines (7) · Griffes vives (10) · Racinage (13) · Hurlement (17) · Lame de rosée (20) · Feinte (24) · Photosynthèse (28) · Chute de canopée (38)
+
+**002 · Sylvandre** — Ses bois bourgeonnent au printemps et perdent leurs feuilles à l’automne. On y lit la saison. *(1,3 m, 38 kg)*
+
+> Feuillard (1) · Charge (1) · Volée de graines (7) · Griffes vives (10) · Racinage (13) · Hurlement (17) · Lame de rosée (18) · Feinte (24) · Photosynthèse (28) · Chute de canopée (38)
+
+**003 · Cervorêt** — Là où il se couche, une forêt se lève. Les plus vieux bois de Cadrane sont ses anciens lits. *(2,4 m, 160 kg)*
+
+> Feuillard (1) · Rai de lumière (4) · Volée de graines (7) · Éblouir (10) · Racinage (13) · Halo protecteur (17) · Lame de rosée (20) · Prisme (24) · Photosynthèse (28) · Aurore (33) · Verdoiement (34) · Chute de canopée (38) · Couronne solaire (43)
+
+**004 · Tisonnet** — Ses écailles gardent la chaleur du jour. Roulé en boule, il remplace une bouillotte. *(0,5 m, 9 kg)*
+
+> Flammèche (1) · Charge (1) · Voile de cendres (7) · Griffes vives (10) · Croc-tison (13) · Hurlement (17) · Trempe (20) · Feinte (24) · Fournaise (28) · Éruption (38)
+
+**005 · Forgolin** — Il martèle le minerai de ses griffes et goûte chaque alliage. Il est très difficile. *(1,2 m, 52 kg)*
+
+> Flammèche (1) · Charge (1) · Voile de cendres (7) · Griffes vives (10) · Croc-tison (13) · Hurlement (17) · Trempe (18) · Feinte (24) · Fournaise (28) · Éruption (38)
+
+**006 · Pangoforge** — Un haut-fourneau vivant. Les Aiguilles du Grand Cadran furent forgées sur son dos. *(2,2 m, 240 kg)*
+
+> Flammèche (1) · Engrenage (4) · Voile de cendres (7) · Remontage (10) · Croc-tison (13) · Contretemps (17) · Trempe (20) · Foret (24) · Fournaise (28) · Balancier (33) · Forgeage éternel (34) · Éruption (38) · Marteau-pilon (43)
+
+**007 · Lotlune** — Le croissant de son front suit la vraie lune, celle d’avant. Il est toujours en avance d’un jour. *(0,6 m, 6 kg)*
+
+> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Griffes vives (10) · Ressac (13) · Hurlement (17) · Bain de brume (20) · Feinte (24) · Grande marée (28) · Maelström (38)
+
+**008 · Nagelune** — Ses branchies tracent des arcs argentés dans l’eau noire. Les pêcheurs s’y repèrent. *(1,4 m, 35 kg)*
+
+> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Griffes vives (10) · Ressac (13) · Hurlement (17) · Bain de brume (18) · Feinte (24) · Grande marée (28) · Maelström (38)
+
+**009 · Sélénageoire** — Il porte un éclat de la lune perdue. Les marées lui obéissent par politesse. *(3,1 m, 180 kg)*
+
+> Giclée (1) · Rêverie (4) · Bouclier d’écume (7) · Berceuse (10) · Ressac (13) · Présage (17) · Bain de brume (20) · Miroir d’âme (24) · Grande marée (28) · Dévore-rêve (33) · Lunaison (34) · Maelström (38) · Grand cauchemar (43)
+
+**010 · Grignotin** — Il porte la même noisette sur la tête toute sa vie. La perdre est une affaire d’honneur. *(0,3 m, 2 kg)*
+
+> Charge (1) · Griffes vives (7) · Hurlement (13) · Feinte (20) · Pansement (28) · Ruée sauvage (38)
+
+**011 · Loirgueil** — Sa queue annelée fait office d’étendard. Il accueille les orphelins de toutes les espèces. *(1,3 m, 40 kg)*
+
+> Charge (1) · Griffes vives (7) · Hurlement (13) · Feinte (20) · Pansement (28) · Ruée sauvage (38)
+
+**012 · Plumiau** — Sa houppe indique le vent avec une précision vexante pour les vraies girouettes. *(0,3 m, 1 kg)*
+
+> Brise (1) · Charge (1) · Piqué (7) · Griffes vives (10) · Girouette (13) · Hurlement (17) · Danse du vent (20) · Feinte (24) · Vent cisaille (28) · Cyclone (38)
+
+**013 · Girouaile** — Quand il se perche sur un toit, le temps change dans l’heure. *(0,9 m, 12 kg)*
+
+> Brise (1) · Charge (1) · Piqué (7) · Griffes vives (10) · Girouette (13) · Hurlement (17) · Danse du vent (20) · Feinte (24) · Vent cisaille (28) · Cyclone (38)
+
+**014 · Zéphalcon** — Ses rubans de plumes sifflent un accord différent pour chaque vent. *(1,7 m, 30 kg)*
+
+> Brise (1) · Charge (1) · Piqué (7) · Griffes vives (10) · Girouette (13) · Hurlement (17) · Danse du vent (20) · Feinte (24) · Vent cisaille (28) · Cyclone (38)
+
+**015 · Chenillume** — Chaque anneau s’allume au rythme de sa digestion. Très lumineuse après le dîner. *(0,3 m, 2 kg)*
+
+> Rai de lumière (1) · Charge (1) · Éblouir (7) · Griffes vives (10) · Halo protecteur (13) · Hurlement (17) · Prisme (20) · Feinte (24) · Aurore (28) · Couronne solaire (38)
+
+**016 · Cocolampe** — Une lanterne qui rêve. L’heure à laquelle elle s’ouvre décide de ce qu’elle devient. *(0,7 m, 9 kg)*
+
+> Rai de lumière (1) · Charge (1) · Éblouir (7) · Griffes vives (10) · Halo protecteur (13) · Hurlement (17) · Prisme (20) · Feinte (24) · Aurore (28) · Couronne solaire (38)
+
+**017 · Solombelle** — Née en plein jour. Ses ailes concentrent le soleil : ne jamais la poser sur du papier. *(1,3 m, 11 kg)*
+
+> Rai de lumière (1) · Flammèche (4) · Éblouir (7) · Voile de cendres (10) · Halo protecteur (13) · Croc-tison (17) · Prisme (20) · Trempe (24) · Aurore (28) · Fournaise (33) · Couronne solaire (38) · Éruption (43)
+
+**018 · Lunombelle** — Née dans le noir. La poussière de ses ailes donne des rêves dont on se souvient. *(1,3 m, 11 kg)*
+
+> Rêverie (1) · Rai de lumière (4) · Berceuse (7) · Éblouir (10) · Présage (13) · Halo protecteur (17) · Miroir d’âme (20) · Prisme (24) · Dévore-rêve (28) · Aurore (33) · Grand cauchemar (38) · Couronne solaire (43)
+
+**019 · Têtarseau** — Il a trouvé ce seau et refuse d’en sortir. Personne n’ose lui dire qu’il fuit. *(0,4 m, 6 kg)*
+
+> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Griffes vives (10) · Ressac (13) · Hurlement (17) · Bain de brume (20) · Feinte (24) · Grande marée (28) · Maelström (38)
+
+**020 · Crapuisard** — Le seau est devenu puits. On y jette des pièces ; il les rend, avec des vœux de son choix. *(1,8 m, 210 kg)*
+
+> Giclée (1) · Jet de caillou (4) · Bouclier d’écume (7) · Carapace (10) · Ressac (13) · Sables mouvants (17) · Bain de brume (20) · Fissure (24) · Grande marée (28) · Éboulis (33) · Maelström (38) · Météore (43)
+
+**021 · Champidou** — Il éternue des spores et s’excuse aussitôt. Les spores, elles, ne s’excusent pas. *(0,4 m, 5 kg)*
+
+> Feuillard (1) · Crachat (4) · Volée de graines (7) · Miasmes (10) · Racinage (13) · Crochets (17) · Lame de rosée (20) · Nuée de spores (24) · Photosynthèse (28) · Bain d’acide (33) · Chute de canopée (38) · Fléau pourpre (43)
+
+**022 · Mycélion** — Sa crinière est un champignon unique. Son rugissement sème la forêt de demain. *(1,9 m, 130 kg)*
+
+> Crachat (1) · Feuillard (4) · Miasmes (7) · Volée de graines (10) · Crochets (13) · Racinage (17) · Nuée de spores (20) · Lame de rosée (24) · Bain d’acide (28) · Photosynthèse (33) · Fléau pourpre (38) · Chute de canopée (43)
+
+**023 · Louvio** — La pointe de sa queue brille pour que sa mère le retrouve. Elle le retrouve toujours. *(0,6 m, 10 kg)*
+
+> Griffombre (1) · Charge (1) · Embuscade (7) · Griffes vives (10) · Éclipse (13) · Hurlement (17) · Voracité (20) · Feinte (24) · Rayon noir (28) · Morsure du néant (38)
+
+**024 · Vesperoup** — Un morceau de ciel nocturne en forme de loup. Les constellations de sa crinière n’existent plus ailleurs. *(1,9 m, 70 kg)*
+
+> Griffombre (1) · Charge (1) · Embuscade (7) · Griffes vives (10) · Éclipse (13) · Hurlement (17) · Voracité (20) · Feinte (24) · Rayon noir (28) · Morsure du néant (38)
+
+**025 · Hiboulette** — Parfaitement ronde. Elle roule de sa branche en dormant et ne se réveille pas. *(0,4 m, 3 kg)*
+
+> Rêverie (1) · Charge (1) · Berceuse (7) · Griffes vives (10) · Présage (13) · Hurlement (17) · Miroir d’âme (20) · Feinte (24) · Dévore-rêve (28) · Grand cauchemar (38)
+
+**026 · Cadranuit** — Son ventre donne l’heure exacte d’un pays qu’on n’a pas encore trouvé. *(1,5 m, 45 kg)*
+
+> Rêverie (1) · Engrenage (4) · Berceuse (7) · Remontage (10) · Présage (13) · Contretemps (17) · Miroir d’âme (20) · Foret (24) · Dévore-rêve (28) · Balancier (33) · Grand cauchemar (38) · Marteau-pilon (43)
+
+**027 · Coquiluit** — Sa coquille luit quand il pleut. Les enfants en font des processions. *(0,3 m, 4 kg)*
+
+> Rai de lumière (1) · Giclée (4) · Éblouir (7) · Bouclier d’écume (10) · Halo protecteur (13) · Ressac (17) · Prisme (20) · Bain de brume (24) · Aurore (28) · Grande marée (33) · Couronne solaire (38) · Maelström (43)
+
+**028 · Limaphare** — Un phare qui avance d’un mètre par nuit. Aucun navire n’a jamais coulé sous sa garde. *(2,6 m, 320 kg)*
+
+> Rai de lumière (1) · Giclée (4) · Éblouir (7) · Bouclier d’écume (10) · Halo protecteur (13) · Ressac (17) · Prisme (20) · Bain de brume (24) · Aurore (28) · Grande marée (33) · Couronne solaire (38) · Maelström (43)
+
+**029 · Marcaillou** — Il se roule dans le gravier jusqu’à ce que le gravier reste. *(0,5 m, 18 kg)*
+
+> Jet de caillou (1) · Charge (1) · Carapace (7) · Griffes vives (10) · Sables mouvants (13) · Hurlement (17) · Fissure (20) · Feinte (24) · Éboulis (28) · Météore (38)
+
+**030 · Sangliroc** — Il ouvre les tunnels que les mineurs croient avoir creusés. *(1,8 m, 280 kg)*
+
+> Jet de caillou (1) · Charge (1) · Carapace (7) · Griffes vives (10) · Sables mouvants (13) · Hurlement (17) · Fissure (20) · Ruée sauvage (22) · Feinte (24) · Éboulis (28) · Météore (38)
+
+**031 · Sanglacial** — Ses défenses de glace ne fondent pas : elles se souviennent d’un hiver plus ancien. *(1,9 m, 260 kg)*
+
+> Frimas (1) · Jet de caillou (4) · Verglas (7) · Carapace (10) · Gelure (13) · Sables mouvants (17) · Manteau de neige (20) · Fissure (24) · Stalactite (28) · Éboulis (33) · Blizzard (38) · Météore (43)
+
+**032 · Abeillon** — Rayé d’or, il bourdonne en do. Un essaim fait un accord parfait. *(0,3 m, 1 kg)*
+
+> Brise (1) · Crachat (4) · Piqué (7) · Miasmes (10) · Girouette (13) · Crochets (17) · Danse du vent (20) · Nuée de spores (24) · Vent cisaille (28) · Bain d’acide (33) · Cyclone (38) · Fléau pourpre (43)
+
+**033 · Ruchelle** — Sa robe est une ruche. Elle offre son miel aux polis et le reste aux autres. *(1,2 m, 28 kg)*
+
+> Crachat (1) · Rai de lumière (4) · Miasmes (7) · Éblouir (10) · Crochets (13) · Halo protecteur (17) · Nuée de spores (20) · Prisme (24) · Bain d’acide (28) · Aurore (33) · Fléau pourpre (38) · Couronne solaire (43)
+
+**034 · Suiechat** — Né d’un conduit mal ramoné. Il laisse des empreintes, jamais de traces d’effraction. *(0,4 m, 4 kg)*
+
+> Flammèche (1) · Griffombre (4) · Voile de cendres (7) · Embuscade (10) · Croc-tison (13) · Éclipse (17) · Trempe (20) · Voracité (24) · Fournaise (28) · Rayon noir (33) · Éruption (38) · Morsure du néant (43)
+
+**035 · Fumatou** — Fait de fumée dès qu’on l’ignore, de chat dès qu’on ouvre une boîte. *(1,3 m, 14 kg)*
+
+> Flammèche (1) · Griffombre (4) · Voile de cendres (7) · Embuscade (10) · Croc-tison (13) · Éclipse (17) · Trempe (20) · Voracité (24) · Fournaise (28) · Rayon noir (33) · Éruption (38) · Morsure du néant (43)
+
+**036 · Cabrioche** — Elle saute d’abord et regarde ensuite. Statistiquement, ça marche. *(0,7 m, 20 kg)*
+
+> Jet de caillou (1) · Brise (4) · Carapace (7) · Piqué (10) · Sables mouvants (13) · Girouette (17) · Fissure (20) · Danse du vent (24) · Éboulis (28) · Vent cisaille (33) · Météore (38) · Cyclone (43)
+
+**037 · Spiroc** — Le vent souffle dans ses cornes en spirale : on dit que la montagne chante. *(1,9 m, 140 kg)*
+
+> Jet de caillou (1) · Brise (4) · Carapace (7) · Piqué (10) · Sables mouvants (13) · Girouette (17) · Fissure (20) · Danse du vent (24) · Éboulis (28) · Vent cisaille (33) · Météore (38) · Cyclone (43)
+
+**038 · Chuchauve** — Elle répète tout ce qu’elle entend, avec trois jours de retard. *(0,4 m, 2 kg)*
+
+> Griffombre (1) · Brise (4) · Embuscade (7) · Piqué (10) · Éclipse (13) · Girouette (17) · Voracité (20) · Danse du vent (24) · Rayon noir (28) · Vent cisaille (33) · Morsure du néant (38) · Cyclone (43)
+
+**039 · Murmurion** — Ses ailes gardent les secrets de la grotte. Il les échange contre des fruits. *(1,6 m, 22 kg)*
+
+> Griffombre (1) · Brise (4) · Embuscade (7) · Piqué (10) · Éclipse (13) · Girouette (17) · Voracité (20) · Danse du vent (24) · Rayon noir (28) · Vent cisaille (33) · Morsure du néant (38) · Cyclone (43)
+
+**040 · Taupignon** — Ses pattes sont des pignons. Personne ne sait qui les a posés, lui non plus. *(0,5 m, 24 kg)*
+
+> Engrenage (1) · Jet de caillou (4) · Remontage (7) · Carapace (10) · Contretemps (13) · Sables mouvants (17) · Foret (20) · Fissure (24) · Balancier (28) · Éboulis (33) · Marteau-pilon (38) · Météore (43)
+
+**041 · Foretaupe** — Il fore droit devant. Les cartes des mines sont, en fait, sa biographie. *(1,7 m, 190 kg)*
+
+> Engrenage (1) · Jet de caillou (4) · Remontage (7) · Carapace (10) · Contretemps (13) · Sables mouvants (17) · Foret (20) · Fissure (24) · Balancier (28) · Éboulis (33) · Marteau-pilon (38) · Météore (43)
+
+**042 · Quartzille** — Un lézard dont les cristaux poussent à la lumière. Il collectionne les couchers de soleil. *(0,5 m, 12 kg)*
+
+> Rai de lumière (1) · Jet de caillou (4) · Éblouir (7) · Carapace (10) · Halo protecteur (13) · Sables mouvants (17) · Prisme (20) · Fissure (24) · Aurore (28) · Éboulis (33) · Couronne solaire (38) · Météore (43)
+
+**043 · Prismosaure** — La lumière entre blanche et sort en arc-en-ciel, un peu flattée. *(2,7 m, 300 kg)*
+
+> Rai de lumière (1) · Jet de caillou (4) · Éblouir (7) · Carapace (10) · Halo protecteur (13) · Sables mouvants (17) · Prisme (20) · Fissure (24) · Aurore (28) · Éboulis (33) · Couronne solaire (38) · Météore (43)
+
+**044 · Scaraboule** — Il pousse une bille de sable depuis l’enfance. Il l’appelle Petit Soleil. *(0,4 m, 9 kg)*
+
+> Jet de caillou (1) · Charge (1) · Carapace (7) · Griffes vives (10) · Sables mouvants (13) · Hurlement (17) · Fissure (20) · Feinte (24) · Éboulis (28) · Météore (38)
+
+**045 · Scarasol** — Petit Soleil a grandi. Le désert lui doit la moitié de sa chaleur. *(1,7 m, 170 kg)*
+
+> Jet de caillou (1) · Flammèche (4) · Carapace (7) · Voile de cendres (10) · Sables mouvants (13) · Croc-tison (17) · Fissure (20) · Trempe (24) · Éboulis (28) · Fournaise (33) · Météore (38) · Éruption (43)
+
+**046 · Gerboisable** — Ses oreilles sont des voiles. Par bon vent, il ne touche plus le sol. *(0,5 m, 3 kg)*
+
+> Charge (1) · Brise (4) · Griffes vives (7) · Piqué (10) · Hurlement (13) · Girouette (17) · Feinte (20) · Danse du vent (24) · Pansement (28) · Vent cisaille (33) · Ruée sauvage (38) · Cyclone (43)
+
+**047 · Chacirage** — On le voit là où il n’est pas. Là où il est, on ne voit rien. *(1,4 m, 20 kg)*
+
+> Rêverie (1) · Flammèche (4) · Berceuse (7) · Voile de cendres (10) · Présage (13) · Croc-tison (17) · Miroir d’âme (20) · Trempe (24) · Dévore-rêve (28) · Fournaise (33) · Grand cauchemar (38) · Éruption (43)
+
+**048 · Cactipic** — Il adore les câlins. C’est tout le drame de sa vie. *(0,5 m, 11 kg)*
+
+> Feuillard (1) · Charge (1) · Volée de graines (7) · Griffes vives (10) · Racinage (13) · Hurlement (17) · Lame de rosée (20) · Feinte (24) · Photosynthèse (28) · Chute de canopée (38)
+
+**049 · Saguerrier** — Il monte la garde devant les oasis. Il fleurit une nuit par an, et pleure un peu. *(2,5 m, 180 kg)*
+
+> Feuillard (1) · Jet de caillou (4) · Volée de graines (7) · Carapace (10) · Racinage (13) · Sables mouvants (17) · Lame de rosée (20) · Fissure (24) · Photosynthèse (28) · Éboulis (33) · Chute de canopée (38) · Météore (43)
+
+**050 · Sabrelin** — Il nage sous le sable. Seule la pointe de sa queue dépasse, et ce n’est pas un hasard. *(0,8 m, 5 kg)*
+
+> Crachat (1) · Charge (1) · Miasmes (7) · Griffes vives (10) · Crochets (13) · Hurlement (17) · Nuée de spores (20) · Feinte (24) · Bain d’acide (28) · Fléau pourpre (38)
+
+**051 · Cobrazier** — Sa coiffe est un brasier. Les caravanes s’y réchauffent, à distance raisonnable. *(3,2 m, 90 kg)*
+
+> Crachat (1) · Flammèche (4) · Miasmes (7) · Voile de cendres (10) · Crochets (13) · Croc-tison (17) · Nuée de spores (20) · Trempe (24) · Bain d’acide (28) · Fournaise (33) · Fléau pourpre (38) · Éruption (43)
+
+**052 · Pincoffre** — Il a choisi un coffre au trésor pour coquille. Le trésor était déjà parti. Il insiste. *(0,4 m, 12 kg)*
+
+> Giclée (1) · Engrenage (4) · Bouclier d’écume (7) · Remontage (10) · Ressac (13) · Contretemps (17) · Bain de brume (20) · Foret (24) · Grande marée (28) · Balancier (33) · Maelström (38) · Marteau-pilon (43)
+
+**053 · Crabastion** — Il transporte un château fort. Le pont-levis fonctionne ; le propriétaire est absent. *(2,3 m, 350 kg)*
+
+> Giclée (1) · Engrenage (4) · Bouclier d’écume (7) · Remontage (10) · Ressac (13) · Contretemps (17) · Bain de brume (20) · Foret (24) · Grande marée (28) · Balancier (33) · Maelström (38) · Marteau-pilon (43)
+
+**054 · Médusine** — Elle danse sur les vagues. Applaudir la fait rougir, puis grésiller. *(0,5 m, 2 kg)*
+
+> Giclée (1) · Étincelle (4) · Bouclier d’écume (7) · Survoltage (10) · Ressac (13) · Croc galvanique (17) · Bain de brume (20) · Champ statique (24) · Grande marée (28) · Arc voltaïque (33) · Maelström (38) · Colère d’orage (43)
+
+**055 · Médorage** — Un nuage tombé à l’eau qui n’a jamais pardonné. *(2,4 m, 40 kg)*
+
+> Étincelle (1) · Giclée (4) · Survoltage (7) · Bouclier d’écume (10) · Croc galvanique (13) · Ressac (17) · Champ statique (20) · Bain de brume (24) · Arc voltaïque (28) · Grande marée (33) · Colère d’orage (38) · Maelström (43)
+
+**056 · Hippocorail** — Une petite branche de corail qui a voulu voyager. *(0,5 m, 4 kg)*
+
+> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Griffes vives (10) · Ressac (13) · Hurlement (17) · Bain de brume (20) · Feinte (24) · Grande marée (28) · Maelström (38)
+
+**057 · Chevalgue** — Monture des chevaliers engloutis. Il attend encore les siens devant leurs heaumes vides. *(2 m, 110 kg)*
+
+> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Volée de graines (10) · Ressac (13) · Racinage (17) · Bain de brume (20) · Lame de rosée (24) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
+
+**058 · Lanterlotte** — Son leurre est si joli qu’elle s’y laisse prendre elle-même. *(0,5 m, 8 kg)*
+
+> Griffombre (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
+
+**059 · Abyssaire** — La dernière lumière que voient les imprudents. Elle est magnifique. *(3,6 m, 260 kg)*
+
+> Griffombre (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
+
+**060 · Tortîlot** — Un palmier a pris racine sur son dos. Ils négocient les siestes à l’ombre. *(0,6 m, 22 kg)*
+
+> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Volée de graines (10) · Ressac (13) · Racinage (17) · Bain de brume (20) · Lame de rosée (24) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
+
+**061 · Archipelte** — Figure sur certaines cartes. Les cartographes préfèrent ne plus en parler. *(4,8 m, 900 kg)*
+
+> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Volée de graines (10) · Ressac (13) · Racinage (17) · Bain de brume (20) · Lame de rosée (24) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
+
+**062 · Roselane** — Immobile entre les roseaux, elle en compte un de plus chaque matin. *(1,7 m, 16 kg)*
+
+> Feuillard (1) · Brise (4) · Volée de graines (7) · Piqué (10) · Racinage (13) · Girouette (17) · Lame de rosée (20) · Danse du vent (24) · Photosynthèse (28) · Vent cisaille (33) · Chute de canopée (38) · Cyclone (43)
+
+**063 · Vasouille** — Prend des bains de boue de six jours. Le septième, il se lave. *(0,7 m, 30 kg)*
+
+> Crachat (1) · Jet de caillou (4) · Miasmes (7) · Carapace (10) · Crochets (13) · Sables mouvants (17) · Nuée de spores (20) · Fissure (24) · Bain d’acide (28) · Éboulis (33) · Fléau pourpre (38) · Météore (43)
+
+**064 · Alligorge** — Ce que vous preniez pour une île vous regarde. *(3,8 m, 420 kg)*
+
+> Crachat (1) · Jet de caillou (4) · Miasmes (7) · Carapace (10) · Crochets (13) · Sables mouvants (17) · Nuée de spores (20) · Fissure (24) · Bain d’acide (28) · Éboulis (33) · Fléau pourpre (38) · Météore (43)
+
+**065 · Libellame** — Quatre ailes, quatre lames. Tond la brume chaque matin avec un soin maniaque. *(1,1 m, 8 kg)*
+
+> Brise (1) · Engrenage (4) · Piqué (7) · Remontage (10) · Girouette (13) · Contretemps (17) · Danse du vent (20) · Foret (24) · Vent cisaille (28) · Balancier (33) · Cyclone (38) · Marteau-pilon (43)
+
+**066 · Follette** — Une petite flamme perdue qui propose toujours de montrer le chemin. *(0,3 m, 0,1 kg)*
+
+> Griffombre (1) · Flammèche (4) · Embuscade (7) · Voile de cendres (10) · Éclipse (13) · Croc-tison (17) · Voracité (20) · Trempe (24) · Rayon noir (28) · Fournaise (33) · Morsure du néant (38) · Éruption (43)
+
+**067 · Feufollaire** — Porte la lanterne de quelqu’un qui n’est jamais rentré. Le cherche encore. *(1,7 m, 9 kg)*
+
+> Griffombre (1) · Flammèche (4) · Embuscade (7) · Voile de cendres (10) · Éclipse (13) · Croc-tison (17) · Voracité (20) · Trempe (24) · Rayon noir (28) · Fournaise (33) · Morsure du néant (38) · Éruption (43)
+
+**068 · Nénufée** — Dort dans une fleur fermée. Réveillée trop tôt, elle boude jusqu’au soir. *(0,3 m, 1 kg)*
+
+> Feuillard (1) · Rêverie (4) · Volée de graines (7) · Berceuse (10) · Racinage (13) · Présage (17) · Lame de rosée (20) · Miroir d’âme (24) · Photosynthèse (28) · Dévore-rêve (33) · Chute de canopée (38) · Grand cauchemar (43)
+
+**069 · Lotusine** — Elle n’éclot que pour quelqu’un qui a su attendre avec elle. *(1,4 m, 12 kg)*
+
+> Feuillard (1) · Rêverie (4) · Volée de graines (7) · Berceuse (10) · Racinage (13) · Présage (17) · Lame de rosée (20) · Miroir d’âme (24) · Photosynthèse (28) · Dévore-rêve (33) · Chute de canopée (38) · Grand cauchemar (43)
+
+**070 · Veaulcan** — Broute de la braise et rumine du basalte. Le lait est servi très chaud. *(0,8 m, 60 kg)*
+
+> Flammèche (1) · Jet de caillou (4) · Voile de cendres (7) · Carapace (10) · Croc-tison (13) · Sables mouvants (17) · Trempe (20) · Fissure (24) · Fournaise (28) · Éboulis (33) · Éruption (38) · Météore (43)
+
+**071 · Taurogne** — La bosse de son dos est un volcan en activité. Son humeur aussi. *(2,6 m, 640 kg)*
+
+> Flammèche (1) · Jet de caillou (4) · Voile de cendres (7) · Carapace (10) · Croc-tison (13) · Sables mouvants (17) · Trempe (20) · Fissure (24) · Fournaise (28) · Éboulis (33) · Éruption (38) · Météore (43)
+
+**072 · Fourmilave** — Aspire la lave par une trompe de cuivre et recrache des lingots. *(1,6 m, 95 kg)*
+
+> Flammèche (1) · Engrenage (4) · Voile de cendres (7) · Remontage (10) · Croc-tison (13) · Contretemps (17) · Trempe (20) · Foret (24) · Fournaise (28) · Balancier (33) · Éruption (38) · Marteau-pilon (43)
+
+**073 · Flambrose** — Dort debout sur une patte dans la lave. L’autre a froid. *(1,8 m, 14 kg)*
+
+> Flammèche (1) · Brise (4) · Voile de cendres (7) · Piqué (10) · Croc-tison (13) · Girouette (17) · Trempe (20) · Danse du vent (24) · Fournaise (28) · Vent cisaille (33) · Éruption (38) · Cyclone (43)
+
+**074 · Manchotte** — Glisse sur le ventre pour aller plus vite, et sur le reste par accident. *(0,5 m, 9 kg)*
+
+> Frimas (1) · Charge (1) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Blizzard (38)
+
+**075 · Empergel** — Son manteau est tissé d’aurores gelées. Il ne le prête qu’aux petits. *(1,8 m, 120 kg)*
+
+> Frimas (1) · Charge (1) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Blizzard (38)
+
+**076 · Lapivre** — Ses bonds ne laissent pas d’empreintes : elles s’excusent et rebouchent la neige. *(0,4 m, 3 kg)*
+
+> Frimas (1) · Charge (1) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Blizzard (38)
+
+**077 · Lièvrost** — Ses bois sont du givre de fenêtre. On y devine des paysages. *(1,4 m, 25 kg)*
+
+> Frimas (1) · Rêverie (4) · Verglas (7) · Berceuse (10) · Gelure (13) · Présage (17) · Manteau de neige (20) · Miroir d’âme (24) · Stalactite (28) · Dévore-rêve (33) · Blizzard (38) · Grand cauchemar (43)
+
+**078 · Mammouflon** — Une boule de laine avec une trompe. La trompe est en option par grand froid. *(0,9 m, 70 kg)*
+
+> Frimas (1) · Charge (4) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Pansement (33) · Blizzard (38) · Ruée sauvage (43)
+
+**079 · Mastoneige** — Marche en tête des tempêtes, pour les prévenir de ralentir. *(3,9 m, 1100 kg)*
+
+> Frimas (1) · Charge (4) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Pansement (33) · Blizzard (38) · Ruée sauvage (43)
+
+**080 · Renardore** — Sa queue peint l’aurore. Si vous voyez le ciel onduler, il vient de passer. *(1,5 m, 18 kg)*
+
+> Frimas (1) · Rai de lumière (4) · Verglas (7) · Éblouir (10) · Gelure (13) · Halo protecteur (17) · Manteau de neige (20) · Prisme (24) · Stalactite (28) · Aurore (33) · Blizzard (38) · Couronne solaire (43)
+
+**081 · Furéclair** — Tellement rapide que son ombre a demandé à être payée en heures. *(0,4 m, 2 kg)*
+
+> Étincelle (1) · Charge (1) · Survoltage (7) · Griffes vives (10) · Croc galvanique (13) · Hurlement (17) · Champ statique (20) · Feinte (24) · Arc voltaïque (28) · Colère d’orage (38)
+
+**082 · Tonnermine** — Porte l’orage en écharpe. Prévient d’un seul claquement. *(1,6 m, 17 kg)*
+
+> Étincelle (1) · Charge (1) · Survoltage (7) · Griffes vives (10) · Croc galvanique (13) · Hurlement (17) · Champ statique (20) · Feinte (24) · Arc voltaïque (28) · Colère d’orage (38)
+
+**083 · Cervolant** — Un cerf-volant dont l’enfant a grandi. Il n’a pas coupé la ficelle. *(1,5 m, 1 kg)*
+
+> Étincelle (1) · Brise (4) · Survoltage (7) · Piqué (10) · Croc galvanique (13) · Girouette (17) · Champ statique (20) · Danse du vent (24) · Arc voltaïque (28) · Vent cisaille (33) · Colère d’orage (38) · Cyclone (43)
+
+**084 · Gravelin** — Une statue si petite qu’on oublie qu’elle est censée monter la garde. Pas elle. *(0,6 m, 48 kg)*
+
+> Jet de caillou (1) · Engrenage (4) · Carapace (7) · Remontage (10) · Sables mouvants (13) · Contretemps (17) · Fissure (20) · Foret (24) · Éboulis (28) · Balancier (33) · Météore (38) · Marteau-pilon (43)
+
+**085 · Mégalourd** — Obéit à un ordre donné il y a mille ans. Il aimerait bien une mise à jour. *(3,4 m, 1400 kg)*
+
+> Jet de caillou (1) · Engrenage (4) · Carapace (7) · Remontage (10) · Sables mouvants (13) · Contretemps (17) · Fissure (20) · Foret (24) · Éboulis (28) · Balancier (33) · Météore (38) · Marteau-pilon (43)
+
+**086 · Tictaquin** — Avance de sept secondes chaque jour. Il vit déjà la semaine prochaine. *(0,4 m, 7 kg)*
+
+> Engrenage (1) · Charge (1) · Remontage (7) · Griffes vives (10) · Contretemps (13) · Hurlement (17) · Foret (20) · Feinte (24) · Balancier (28) · Marteau-pilon (38)
+
+**087 · Horlogarde** — Chevalier du temps juste. Il s’éveille en brisant les faux Nimbes. *(2,2 m, 230 kg)*
+
+> Engrenage (1) · Rai de lumière (4) · Remontage (7) · Éblouir (10) · Contretemps (13) · Halo protecteur (17) · Foret (20) · Prisme (24) · Balancier (28) · Aurore (33) · Marteau-pilon (38) · Couronne solaire (43)
+
+**088 · Encrelet** — Écrit sans arrêt, à huit mains. Le début est très bon. *(0,4 m, 3 kg)*
+
+> Griffombre (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
+
+**089 · Calligrieuvre** — Archive tout ce qui sera oublié. Votre nom y est, avec une jolie majuscule. *(2,1 m, 60 kg)*
+
+> Griffombre (1) · Rêverie (4) · Embuscade (7) · Berceuse (10) · Éclipse (13) · Présage (17) · Voracité (20) · Miroir d’âme (24) · Rayon noir (28) · Dévore-rêve (33) · Morsure du néant (38) · Grand cauchemar (43)
+
+**090 · Somnours** — Dort sur un nuage tiré de ses propres rêves. Le nuage ronfle. *(0,7 m, 25 kg)*
+
+> Rêverie (1) · Charge (1) · Berceuse (7) · Griffes vives (10) · Présage (13) · Hurlement (17) · Miroir d’âme (20) · Feinte (24) · Dévore-rêve (28) · Grand cauchemar (38)
+
+**091 · Nébulours** — Une galaxie roulée en boule. Ses câlins ont une gravité certaine. *(3,2 m, 200 kg)*
+
+> Rêverie (1) · Griffombre (4) · Berceuse (7) · Embuscade (10) · Présage (13) · Éclipse (17) · Miroir d’âme (20) · Voracité (24) · Dévore-rêve (28) · Rayon noir (33) · Grand cauchemar (38) · Morsure du néant (43)
+
+**092 · Masquerin** — Porte le masque de la dernière personne qui a eu peur de lui. *(1,2 m, 12 kg)*
+
+> Griffombre (1) · Rêverie (4) · Embuscade (7) · Berceuse (10) · Éclipse (13) · Présage (17) · Voracité (20) · Miroir d’âme (24) · Rayon noir (28) · Dévore-rêve (33) · Morsure du néant (38) · Grand cauchemar (43)
+
+**093 · Vouivreau** — Garde sa coquille sur la tête : c’est la seule chose qui lui aille encore. *(0,7 m, 14 kg)*
+
+> Brise (1) · Charge (1) · Piqué (7) · Griffes vives (10) · Girouette (13) · Hurlement (17) · Danse du vent (20) · Feinte (24) · Vent cisaille (28) · Cyclone (38)
+
+**094 · Vouivrage** — Apprend à voler dans les orages, parce que « le calme, c’est tricher ». *(2 m, 80 kg)*
+
+> Brise (1) · Étincelle (4) · Piqué (7) · Survoltage (10) · Girouette (13) · Croc galvanique (17) · Danse du vent (20) · Champ statique (24) · Vent cisaille (28) · Arc voltaïque (33) · Cyclone (38) · Colère d’orage (43)
+
+**095 · Tempestriel** — Quand il déploie ses ailes, le jour hésite. *(4,2 m, 310 kg)*
+
+> Brise (1) · Étincelle (4) · Piqué (7) · Survoltage (10) · Girouette (13) · Croc galvanique (17) · Danse du vent (20) · Champ statique (24) · Vent cisaille (28) · Arc voltaïque (33) · Cyclone (38) · Colère d’orage (43)
+
+**096 · Aubelyre** — Première Heure. Elle marche devant le matin et accorde les oiseaux. *(2,8 m, 95 kg)*
+
+> Feuillard (1) · Première Heure (1) · Frimas (4) · Volée de graines (7) · Verglas (10) · Racinage (13) · Gelure (17) · Lame de rosée (20) · Manteau de neige (24) · Photosynthèse (28) · Stalactite (33) · Chute de canopée (38) · Blizzard (43)
+
+**097 · Zénithar** — Deuxième Heure. Il ne projette aucune ombre et n’en tolère aucune. *(3,1 m, 260 kg)*
+
+> Flammèche (1) · Heure Haute (1) · Rai de lumière (4) · Voile de cendres (7) · Éblouir (10) · Croc-tison (13) · Halo protecteur (17) · Trempe (20) · Prisme (24) · Fournaise (28) · Aurore (33) · Éruption (38) · Couronne solaire (43)
+
+**098 · Vesprelle** — Troisième Heure. Ce long soupir pourpre est ce qui sépare hier de demain. *(5,4 m, 150 kg)*
+
+> Étincelle (1) · Heure Pourpre (1) · Crachat (4) · Survoltage (7) · Miasmes (10) · Croc galvanique (13) · Crochets (17) · Champ statique (20) · Nuée de spores (24) · Arc voltaïque (28) · Bain d’acide (33) · Colère d’orage (38) · Fléau pourpre (43)
+
+**099 · Minuitaure** — Quatrième Heure. Il garde le labyrinthe où dorment les jours passés. *(3,3 m, 480 kg)*
+
+> Griffombre (1) · Dernière Heure (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
+
+**100 · Chronimbe** — Le Nimbe du monde. Il ne mesure pas le temps : il l’écoute. *(4 m, 0 kg)*
+
+> Engrenage (1) · Hors du temps (1) · Rai de lumière (4) · Remontage (7) · Éblouir (10) · Contretemps (13) · Halo protecteur (17) · Foret (20) · Prisme (24) · Balancier (28) · Aurore (33) · Marteau-pilon (38) · Couronne solaire (43)
+

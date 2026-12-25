@@ -1,0 +1,32 @@
+// Panneau animé pour personnages et créatures (éclairé, ombré, effets de teinte).
+import * as THREE from 'three';
+import { PACK, texture } from '../core/assets';
+import { STRETCH } from './props';
+import { bind, HEAD } from './shared';
+export class Sprite {
+  mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; geo: THREE.PlaneGeometry; shadow: THREE.Mesh; group = new THREE.Group();
+  u = { uFlash: { value: new THREE.Vector4(1, 1, 1, 0) }, uDis: { value: 0 }, uSink: { value: -99 }, uHue: { value: 0 }, uLit: { value: 0 } };
+  tw = 1; th = 1; flip = false; private f = [-1, 0, 0, 0, 0] as any;
+  constructor(public tex: THREE.Texture, public w: number, public h: number, o: { stretch?: number; shadow?: number; pad?: number } = {}) {
+    const im: any = tex.image; this.tw = im.width; this.th = im.height; const st = o.stretch ?? STRETCH;
+    this.mat = new THREE.MeshLambertMaterial({ map: tex, alphaTest: .5, side: THREE.DoubleSide }); const u = this.u;
+    this.mat.onBeforeCompile = sh => { bind(sh); Object.assign(sh.uniforms, u); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec4 uFlash; uniform float uDis,uSink,uHue,uLit;\n' + HEAD + 'vec3 hue(vec3 c,float a){vec3 k=vec3(.57735);float q=cos(a);return c*q+cross(k,c)*sin(a)+k*dot(k,c)*(1.-q);}')
+        .replace('#include <map_fragment>', '#include <map_fragment>\nif(vW.y<uSink)discard; float e_=step(.9,diffuseColor.a)*step(diffuseColor.a,.992); if(uDis>0.){ float n=h21(floor(vMapUv*vec2(textureSize(map,0)))); if(n<uDis)discard; if(n<uDis+.12)e_=2.; } if(uHue!=0.)diffuseColor.rgb=max(vec3(0),hue(diffuseColor.rgb,uHue)); diffuseColor.rgb*=cloudShade(vW);')
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*(e_*uGlow+uLit); ')
+        .replace('#include <opaque_fragment>', 'outgoingLight=mix(outgoingLight,uFlash.rgb,uFlash.a);\n#include <opaque_fragment>').replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'); };
+    this.geo = new THREE.PlaneGeometry(w / 32, h / 32 * st); this.geo.translate(0, h / 64 * st - (o.pad ?? 4) / 32 * st, 0); const n = this.geo.attributes.normal as THREE.BufferAttribute; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, .72, .69);
+    this.mesh = new THREE.Mesh(this.geo, this.mat); this.mesh.castShadow = true; this.group.add(this.mesh);
+    const sr = o.shadow ?? w / 32 * .3; this.shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 18), new THREE.MeshBasicMaterial({ color: 0x140c28, transparent: true, opacity: .32, depthWrite: false })); this.shadow.rotation.x = -Math.PI / 2; this.shadow.scale.set(sr, sr * .6, 1); this.shadow.position.y = .03; this.shadow.renderOrder = 2; this.group.add(this.shadow); this.frame(0, 0);
+  }
+  /** cellule en pixels (x,y) dans la planche */
+  frame(x: number, y: number, w = this.w, h = this.h, flip = this.flip) { const f = this.f; if (f[0] === x && f[1] === y && f[2] === flip && f[3] === w) return; this.f = [x, y, flip, w]; const uv = this.geo.attributes.uv as THREE.BufferAttribute, e = .01, a = (x + e) / this.tw, b = (x + w - e) / this.tw, t = 1 - (y + e) / this.th, d = 1 - (y + h - e) / this.th, [l, r] = flip ? [b, a] : [a, b]; uv.setXY(0, l, t); uv.setXY(1, r, t); uv.setXY(2, l, d); uv.setXY(3, r, d); uv.needsUpdate = true; }
+  flash(c: number | string, a: number) { const k = new THREE.Color(c); this.u.uFlash.value.set(k.r, k.g, k.b, a); }
+  dispose() { this.geo.dispose(); this.mat.dispose(); this.shadow.geometry.dispose(); (this.shadow.material as any).dispose(); this.group.removeFromParent(); }
+}
+import type { Dir } from '../world/dir';
+export async function humanSprite(look: string) { return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), 48, 60, { pad: 5, shadow: .34 }); }
+export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; s.frame((v * 5 + (walk ? 1 + (Math.floor(t * 8) & 3) : 0)) * 48, 0); }
+export async function walkSprite(name: string) { return new Sprite(await texture(PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); }
+export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }
+export async function battleSprite(name: string, back: boolean) { const s = new Sprite(await texture(PACK.creature[name]), 128, 128, { pad: 6, stretch: 1.06, shadow: 1 }); (s as any).row = back ? 128 : 0; s.frame(0, back ? 128 : 0); return s; }

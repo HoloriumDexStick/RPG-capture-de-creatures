@@ -1,0 +1,29 @@
+import { BY, Species, EvoCond } from '../data/species';
+import { MOVES, StatusId } from '../data/moves';
+import { Rng } from '../core/rng';
+import type { Phase } from '../render/env';
+export interface Creature { uid: string; sp: string; surnom?: string; lv: number; xp: number; pv: number; iv: number[]; tp: number; moves: string[]; st?: StatusId | null; stN?: number; lien: number; prisme?: boolean; bris: number; lieu: string; lanterne: string; ot?: string }
+/** Signes de naissance : +10 % / −10 % (indices 1..5 : Atk Déf Âme Rés Vit) */
+export const SIGNES: [string, number, number][] = [['du Cadran', 0, 0], ['du Marteau', 1, 3], ['de la Flèche', 1, 2], ['du Rempart', 2, 1], ['de la Tour', 2, 5], ['de la Plume', 3, 1], ['du Puits', 3, 5], ['du Voile', 4, 1], ['de la Cloche', 4, 5], ['du Lièvre', 5, 2], ['de la Comète', 5, 4]];
+export const STATN = ['PV', 'Attaque', 'Défense', 'Âme', 'Résistance', 'Vitesse'];
+export const xpFor = (lv: number) => lv <= 1 ? 0 : Math.floor(.8 * lv ** 3 + 4 * lv);
+export const LVMAX = 60;
+export const spOf = (c: Creature): Species => BY[c.sp];
+export const nomDe = (c: Creature) => c.surnom || c.sp;
+export function stats(c: Creature) { const b = BY[c.sp].base, [, up, dn] = SIGNES[c.tp]; return b.map((v, i) => { let x = Math.floor((2 * v + c.iv[i]) * c.lv / 100) + (i ? 5 : c.lv + 10); if (i && i === up && up !== dn) x = Math.floor(x * 1.1); if (i && i === dn && up !== dn) x = Math.floor(x * .9); return x; }); }
+export const pvMax = (c: Creature) => stats(c)[0];
+let n = 0;
+export function make(sp: string, lv: number, o: Partial<Creature> & { rng?: Rng } = {}): Creature {
+  const r = o.rng ?? new Rng(), s = BY[sp]; if (!s) throw new Error('Espèce inconnue ' + sp); const c: Creature = { uid: Date.now().toString(36) + (n++).toString(36) + r.int(0, 1e6).toString(36), sp, lv, xp: xpFor(lv), pv: 1, iv: Array.from({ length: 6 }, () => r.int(0, 31)), tp: r.int(0, SIGNES.length - 1), moves: movesAt(sp, lv), st: null, stN: 0, lien: 40, bris: 0, lieu: '', lanterne: 'verre', prisme: r.chance(1 / 160) };
+  const { rng, ...q } = o; Object.assign(c, q); c.pv = pvMax(c); return c;
+}
+export function movesAt(sp: string, lv: number) { return BY[sp].learn.filter(m => m[0] <= lv).slice(-4).map(m => m[1]).concat().sort((a, b) => MOVES[a].cost - MOVES[b].cost); }
+/** garantit une attaque gratuite pour ne jamais être bloqué */
+export function ensureFree(c: Creature) { if (!c.moves.some(m => MOVES[m].cost === 0 && MOVES[m].pow > 0)) { const f = BY[c.sp].learn.find(m => MOVES[m[1]].cost === 0 && MOVES[m[1]].pow > 0)!; if (c.moves.length >= 4) c.moves[0] = f[1]; else c.moves.unshift(f[1]); } return c; }
+export interface LvUp { lv: number; learn: string[]; gains: number[] }
+export function gainXp(c: Creature, xp: number): LvUp[] { const out: LvUp[] = []; if (c.lv >= LVMAX) return out; c.xp += xp; while (c.lv < LVMAX && c.xp >= xpFor(c.lv + 1)) { const a = stats(c); c.lv++; const b = stats(c); if (c.pv > 0) c.pv += b[0] - a[0]; c.lien = Math.min(255, c.lien + 4); out.push({ lv: c.lv, learn: BY[c.sp].learn.filter(m => m[0] === c.lv && !c.moves.includes(m[1])).map(m => m[1]), gains: b.map((v, i) => v - a[i]) }); } return out; }
+export interface EvoCtx { phase: Phase; lieu?: string; item?: string }
+export function condOk(c: Creature, q: EvoCond, x: EvoCtx) { return (!q.lv || c.lv >= q.lv) && (!q.phase || x.phase === q.phase) && (!q.lien || c.lien >= q.lien) && (!q.bris || c.bris >= q.bris) && (!q.lieu || x.lieu === q.lieu) && (q.item ? x.item === q.item : !x.item); }
+export function evolution(c: Creature, x: EvoCtx): string | null { for (const e of BY[c.sp].evo) if (condOk(c, e.c, x)) return e.to; return null; }
+export function evolve(c: Creature, to: string) { const a = pvMax(c), k = c.pv / a; if (c.surnom === c.sp) c.surnom = undefined; c.sp = to; c.pv = Math.max(1, Math.round(pvMax(c) * k)); const nv = BY[to].learn.filter(m => m[0] <= c.lv && !c.moves.includes(m[1])).slice(-1).map(m => m[1]); return nv; }
+export function heal(c: Creature) { c.pv = pvMax(c); c.st = null; c.stN = 0; }

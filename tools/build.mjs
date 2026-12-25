@@ -1,0 +1,15 @@
+// Construit dist/ : index.html + jeu.js + ressources.js (jouable par double-clic, sans serveur).
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import esbuild from 'esbuild';
+const R = new URL('../', import.meta.url), p = f => new URL(f, R), b64 = f => fs.readFileSync(p(f)).toString('base64'), dir = d => Object.fromEntries(fs.readdirSync(p(d)).filter(f => f.endsWith('.png')).sort().map(f => [f.slice(0, -4), b64(d + '/' + f)]));
+fs.mkdirSync(p('dist/'), { recursive: true });
+const pack = { creature: dir('assets/creature'), human: dir('assets/human'), ground: b64('assets/ground.png'), build: b64('assets/build.png'), details: b64('assets/details.png'), props: b64('assets/props.png'), font: b64('assets/cadran.ttf'), meta: JSON.parse(fs.readFileSync(p('assets/meta.json'))) };
+for (const f of ['logo', 'ui', 'icons']) if (fs.existsSync(p(`assets/${f}.png`))) pack[f] = b64(`assets/${f}.png`);
+fs.writeFileSync(p('dist/ressources.js'), 'globalThis.NIMBES_ASSETS=' + JSON.stringify(pack) + ';');
+const V = JSON.parse(fs.readFileSync(p('package.json'))).version;
+const r = await esbuild.build({ entryPoints: [fileURLToPath(p('src/main.ts'))], bundle: true, minify: true, format: 'iife', target: 'es2021', outfile: fileURLToPath(p('dist/jeu.js')), define: { VERSION: JSON.stringify(V) }, loader: { '.css': 'text' }, legalComments: 'none', metafile: true, logLevel: 'warning' });
+fs.writeFileSync(p('dist/index.html'), `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>NIMBES — Le Cadran Brisé</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#0d0a1c;overflow:hidden}</style></head>
+<body><script src="ressources.js"></script><script src="jeu.js"></script></body></html>
+`);
+console.log('v' + V, 'jeu.js', (fs.statSync(p('dist/jeu.js')).size / 1e6).toFixed(2), 'Mo · ressources.js', (fs.statSync(p('dist/ressources.js')).size / 1e6).toFixed(2), 'Mo');

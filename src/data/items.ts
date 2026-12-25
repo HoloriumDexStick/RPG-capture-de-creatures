@@ -1,0 +1,37 @@
+import type { StatusId } from './moves';
+import type { Phase } from '../render/env';
+export type Cat = 'lanternes' | 'soins' | 'tresors' | 'cles';
+export interface Item { id: string; nom: string; cat: Cat; prix: number; desc: string; col: string; icon: 'lanterne' | 'fiole' | 'baie' | 'gemme' | 'cle' | 'plume' | 'livre' | 'aiguille'; soin?: number; full?: boolean; revive?: number; cure?: StatusId | 'tout'; lien?: number; xp?: number; evo?: boolean; bonus?: (x: LanternCtx) => number }
+export interface LanternCtx { phase: Phase; typePhase: boolean; tour: number; connu: boolean; types: string[]; lv: number; brise: boolean; dark: boolean; stat: boolean }
+export const ITEMS: Record<string, Item> = {};
+const I = (id: string, nom: string, cat: Cat, prix: number, icon: Item['icon'], col: string, desc: string, o: Partial<Item> = {}) => { ITEMS[id] = { id, nom, cat, prix, icon, col, desc, ...o }; };
+I('verre', 'Lanterne de verre', 'lanternes', 60, 'lanterne', '#a8d8e8', 'La lanterne du Veilleur débutant. Accueille un Nimbe qui y consent.', { bonus: () => 1 });
+I('argent', 'Lanterne d’argent', 'lanternes', 180, 'lanterne', '#d0d4e4', 'Sa flamme est plus douce. Accueil ×1,6.', { bonus: () => 1.6 });
+I('or', 'Lanterne d’or', 'lanternes', 420, 'lanterne', '#f4c84a', 'Une flamme qu’on ne quitte pas. Accueil ×2,3.', { bonus: () => 2.3 });
+I('heures', 'Lanterne des heures', 'lanternes', 240, 'lanterne', '#f09a6a', '×3,2 si le Cadran est sur l’heure du Nimbe, ×1 sinon.', { bonus: x => x.typePhase ? 3.2 : 1 });
+I('eveil', 'Lanterne d’éveil', 'lanternes', 220, 'lanterne', '#f8a8c8', '×3,5 au premier tour, ×0,9 ensuite.', { bonus: x => x.tour <= 1 ? 3.5 : .9 });
+I('echo', 'Lanterne-écho', 'lanternes', 220, 'lanterne', '#a88af0', '×2,8 si l’espèce figure déjà au Luminaire.', { bonus: x => x.connu ? 2.8 : 1 });
+I('abysse', 'Lanterne des profondeurs', 'lanternes', 220, 'lanterne', '#3a8ad0', '×2,8 sur les Nimbes d’Onde, ou dans les grottes.', { bonus: x => x.types.includes('onde') || x.dark ? 2.8 : 1 });
+I('felure', 'Lanterne fêlée', 'lanternes', 260, 'lanterne', '#e05a6a', '×2 de plus sur un Nimbe brisé, ×0,7 sinon.', { bonus: x => x.brise ? 2 : .7 });
+I('astrale', 'Lanterne astrale', 'lanternes', 0, 'lanterne', '#ffffff', 'Contient un éclat du Cadran. Aucun Nimbe n’y résiste.', { bonus: () => 999 });
+I('baie', 'Baie douce', 'soins', 40, 'baie', '#e85a6a', 'Rend 30 PV.', { soin: 30 });
+I('nectar', 'Nectar de rosée', 'soins', 120, 'fiole', '#6ad0a0', 'Rend 80 PV.', { soin: 80 });
+I('elixir', 'Élixir d’aurore', 'soins', 320, 'fiole', '#f0a0e0', 'Rend tous les PV.', { full: true });
+I('infusion', 'Infusion claire', 'soins', 90, 'fiole', '#f0d86a', 'Soigne toutes les altérations.', { cure: 'tout' });
+I('braisette', 'Braise de vie', 'soins', 260, 'gemme', '#ff9a4a', 'Ranime un Nimbe évanoui avec la moitié de ses PV.', { revive: .5 });
+I('miel', 'Miel de Ruchelle', 'soins', 150, 'baie', '#f4b83a', 'Un délice qui renforce le lien.', { lien: 25 });
+I('eclat_sagesse', 'Éclat de sagesse', 'soins', 600, 'gemme', '#8af0ff', 'Fait gagner un niveau.', { xp: 1 });
+I('coeur_givre', 'Cœur de givre', 'tresors', 900, 'gemme', '#a8ecff', 'Un froid très ancien. Certains Nimbes de pierre y répondent.', { evo: true });
+I('prisme_pur', 'Prisme pur', 'tresors', 900, 'gemme', '#ffd0ff', 'La lumière y tourne sans sortir. Certains Nimbes de cristal y répondent.', { evo: true });
+I('poussiere', 'Poussière d’heure', 'tresors', 300, 'gemme', '#f0d890', 'Du temps en grains. Les marchands en raffolent.');
+I('perle', 'Perle de lune', 'tresors', 700, 'gemme', '#e8ecff', 'Tombée avec l’ancienne lune. Se vend très bien.');
+I('plume_or', 'Plume d’or', 'tresors', 1500, 'plume', '#ffd85a', 'Trop belle pour écrire avec.');
+I('luminaire', 'Le Luminaire', 'cles', 0, 'livre', '#c89aff', 'Le registre de tous les Nimbes de Cadrane.');
+I('aiguille', 'L’Aiguille', 'cles', 0, 'aiguille', '#ffd85a', 'Un fragment du Grand Cadran. Une fois par combat, tourne l’heure d’un cran.');
+I('sceau_seve', 'Lame de sève', 'cles', 0, 'cle', '#7ad05a', 'Tranche les ronces qui barrent les chemins.');
+I('sceau_roche', 'Poing de roche', 'cles', 0, 'cle', '#d0a070', 'Brise les rochers fêlés.');
+I('sceau_onde', 'Marche-onde', 'cles', 0, 'cle', '#5ab0f0', 'Permet de marcher sur l’eau.');
+I('sceau_sable', 'Voile des sables', 'cles', 0, 'cle', '#f0c060', 'Protège des tempêtes et double la course.');
+I('sceau_brume', 'Lanterne de brume', 'cles', 0, 'cle', '#b0e04a', 'Dissipe les brumes empoisonnées et éclaire les grottes.');
+I('sceau_braise', 'Cœur ignifugé', 'cles', 0, 'cle', '#f0603a', 'Permet de traverser la lave refroidie et d’éteindre les feux.');
+I('sceau_givre', 'Souffle d’hiver', 'cles', 0, 'cle', '#a0e0ff', 'La dernière Heure. Le Grand Cadran s’ouvre à toi.');

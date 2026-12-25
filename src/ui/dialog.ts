@@ -1,0 +1,15 @@
+import { h, st, open, close, nav, btn, face, figure, Layer, Kid, refresh } from './kit';
+import { CFG } from '../core/state'; import { sound } from '../core/audio'; import { pressed } from '../core/input';
+let cur: { l: Layer; box: HTMLElement } | null = null;
+export const closeDialog = () => { if (cur) { close(cur.l); cur = null; } };
+/** affiche une réplique ; look = portrait humain, ou « * » + espèce pour un Nimbe */
+export function say(name: string | null, text: string, look?: string, hold = false): Promise<void> {
+  if (cur) { close(cur.l); cur = null; } return new Promise(ok => {
+    const tx = h('div', 'tx'), nx = h('div', 'nx'), box = h('div', 'dlg fr' + (look ? ' por' : ''), look ? h('div', 'po', look[0] === '*' ? st(figure(look.slice(1), .68), { left: '-2px' }) : face(look)) : null, name ? h('div', 'nm pl', name) : null, tx, nx); nx.style.display = 'none'; let i = 0, t = performance.now(), fin = false; const sp = [38, 24, 14, 0][CFG.texte];
+    const all = () => { i = text.length; tx.textContent = text; fin = true; nx.style.display = hold ? 'none' : ''; if (hold) done(); }, done = () => { if (l !== cur?.l) return; if (!hold) { close(l); cur = null; } ok(); }, adv = () => { if (!fin) all(); else if (!hold) { sound('curseur'); done(); } };
+    const l = open(h('div', 'lay', box), { key: a => { if (a === 'ok' || a === 'annuler') { adv(); return true; } return true; }, tick: () => { if (fin) return; if (!sp) return all(); const n = Math.min(text.length, Math.floor((performance.now() - t) / sp)); if (n > i) { if (n % 3 === 0) sound('texte'); i = n; tx.textContent = text.slice(0, i); if (i >= text.length) all(); } } }); cur = { l, box }; box.classList.add('ui-hit'); box.addEventListener('click', adv);
+  });
+}
+export async function ask<T>(name: string | null, text: string, opts: [string, T][], look?: string, cancel?: T): Promise<T> { await say(name, text, look, true); const r = await choose(opts, cancel); closeDialog(); return r; }
+export function choose<T>(opts: [string, T][], cancel?: T): Promise<T> { return new Promise(ok => { const end = (v: T) => { close(l); ok(v); }; const l = open(h('div', 'lay', h('div', 'cho fr col', opts.map(([t, v]) => btn(t, () => end(v))))), { cancel: cancel !== undefined ? () => end(cancel) : undefined }); }); }
+export const confirm = (q: string, oui = 'Oui', non = 'Non') => ask(null, q, [[oui, true], [non, false]], undefined, false);
