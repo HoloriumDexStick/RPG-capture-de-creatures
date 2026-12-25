@@ -1,7 +1,7 @@
 # FEUILLE DE ROUTE
 
 - [x] **v0.1.0** — Clairval, Plaine des Rosées, Vergers de Rosépine ; moteur, combat, accueil, menus.
-- [ ] **v0.2.0** — Sylvombre et la Grotte des Échos ; première Gardienne, Ysaure.
+- [x] **v0.2.0** — Sylvombre et la Grotte des Échos ; première Gardienne, Ysaure.
 - [ ] **v0.3.0** — Crêtes d’Ardoise, Hautécaille et ses mines ; Bastan.
 - [ ] **v0.4.0** — Côte de Nacre (récif, abysses) et Désert d’Ambrelune (temple).
 - [ ] **v0.5.0** — Marais de Fangeline et Mont Fournaise.

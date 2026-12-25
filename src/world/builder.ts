@@ -19,6 +19,8 @@ export class MB {
   }
   i(x: number, z: number) { return z * this.W + x; } in(x: number, z: number) { return x >= 0 && z >= 0 && x < this.W && z < this.H; }
   each(s: Shape, f: (i: number, x: number, z: number) => void) { for (let z = 0; z < this.H; z++) for (let x = 0; x < this.W; x++) if (s(x, z)) f(this.i(x, z), x, z); return this; }
+  /** sommet des parois souterraines : noir, comme les murs vus d'en haut */
+  void() { return this.m.void = G('f_basalte'); }
   level(s: Shape, v: number) { return this.each(s, i => { this.m.height[i] = v; }); }
   paint(s: Shape, g: string) { const k = G(g); return this.each(s, i => { this.m.ground[i] = k; }); }
   side(s: Shape, g: string) { const k = G(g); return this.each(s, i => { this.m.side[i] = k; }); }
@@ -46,6 +48,8 @@ export class MB {
   }
   /** ceinture infranchissable autour de la carte, percée par les chemins */
   border(L: [string, number][], th = 3, o: { sep?: number; dens?: number } = {}) { const m = this.m, s: Shape = (x, z) => { const e = Math.min(x, z, this.W - 1 - x, this.H - 1 - z); return e < th + (noise2(x * .3, z * .3, 5) - .4) * 3; }; this.each(s, (i, x, z) => { if (!m.path[i] && !m.ramp[i]) m.solid[i] = 1; }); const W = L.map(([id, w]) => ({ id, w })); return this.each(s, (i, x, z) => { if (m.path[i] || m.ramp[i] || m.water[i] || !((x + z * 2) % 2 === 0 || this.r.chance(o.dens ?? .25))) return; for (const [a, b] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) if (this.in(x + a, z + b) && m.path[this.i(x + a, z + b)] && this.r.chance(.6)) return; this.prop(this.r.weighted(W).id, x + .5 + (this.r.next() - .5) * .6, z + .5 + (this.r.next() - .5) * .6, { s: .92 + this.r.next() * .25 }); }); }
+  /** masse infranchissable (bosquet, éboulis) : bouche une zone hors des chemins */
+  mass(s: Shape, L: [string, number][], dens = .5) { const m = this.m, W = L.map(([id, w]) => ({ id, w })); return this.each(s, (i, x, z) => { if (m.path[i] || m.ramp[i] || m.water[i]) return; const pre = m.solid[i]; m.solid[i] = 1; m.zone[i] = 0; if (!pre && ((x + z * 2) % 2 === 0 || this.r.chance(dens - .3))) this.prop(this.r.weighted(W).id, x + .5 + (this.r.next() - .5) * .5, z + .5 + (this.r.next() - .5) * .5, { s: .95 + this.r.next() * .25 }); }); }
   house(b: Building, to?: string, tx = 0, tz = 0) { this.m.buildings.push({ round: true, ...b }); this.each(R(b.x, b.z, b.w, b.d), i => { this.m.solid[i] = 1; this.m.path[i] = 0; }); const dx = b.door ?? Math.floor(b.w / 2); if (dx >= 0) { const I = this.i(b.x + dx, b.z + b.d); this.m.path[I] = 1; if (to) this.warp(b.x + dx + .1, b.z + b.d - .05, .8, .42, to, tx, tz, 'n', { sound: 'porte' }); } return this; }
   warp(x: number, z: number, w: number, d: number, to: string, tx: number, tz: number, dir?: Dir, o: any = {}) { this.m.warps.push({ x, z, w, d, to, tx, tz, dir, ...o }); return this; }
   npc(n: Partial<NpcDef> & { id: string; look: string; x: number; z: number }) { this.m.npcs.push({ dir: 's', move: 'fixe', ...n, x: n.x + .5, z: n.z + .5 } as NpcDef); this.m.path[this.i(Math.floor(n.x), Math.floor(n.z))] ||= 2; return this; }

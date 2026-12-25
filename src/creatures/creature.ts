@@ -15,7 +15,7 @@ export const pvMax = (c: Creature) => stats(c)[0];
 let n = 0;
 export function make(sp: string, lv: number, o: Partial<Creature> & { rng?: Rng } = {}): Creature {
   const r = o.rng ?? new Rng(), s = BY[sp]; if (!s) throw new Error('Espèce inconnue ' + sp); const c: Creature = { uid: Date.now().toString(36) + (n++).toString(36) + r.int(0, 1e6).toString(36), sp, lv, xp: xpFor(lv), pv: 1, iv: Array.from({ length: 6 }, () => r.int(0, 31)), tp: r.int(0, SIGNES.length - 1), moves: movesAt(sp, lv), st: null, stN: 0, lien: 40, bris: 0, lieu: '', lanterne: 'verre', prisme: r.chance(1 / 160) };
-  const { rng, ...q } = o; Object.assign(c, q); c.pv = pvMax(c); return c;
+  const { rng, ...q } = o; Object.assign(c, q); ensureFree(c); c.pv = pvMax(c); return c;
 }
 export function movesAt(sp: string, lv: number) { return BY[sp].learn.filter(m => m[0] <= lv).slice(-4).map(m => m[1]).concat().sort((a, b) => MOVES[a].cost - MOVES[b].cost); }
 /** garantit une attaque gratuite pour ne jamais être bloqué */

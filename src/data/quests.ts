@@ -7,5 +7,8 @@ q('cadran', 'Le Cadran brisé', 'L’aube de Cadrane', ['Rejoins l’Archiviste 
 q('panier', 'Le panier de Lise', '3 lanternes d’argent', ['Lise a perdu son panier dans la Plaine des Rosées, près des trois pierres.', 'Rapporte le panier à Lise, à Clairval.']);
 q('nuit_hibou', 'Celui qui veille', 'Lanterne-écho ×3', ['L’ancien de Clairval veut voir un Hiboulette. Ils ne sortent que la nuit, dans les Vergers.', 'Montre le Hiboulette à l’ancien (il doit être dans ton équipe).']);
 q('ruches', 'Le bourdon de Rosépine', '2 miels de Ruchelle et 400 éclats', ['Des Éteigneurs rôdent autour des ruches de Rosépine. Chasse-les.', 'Annonce la nouvelle à l’apicultrice.']);
+q('faon', 'Le faon égaré', '3 lanternes d’argent et un miel', ['Ondine, à Sylvombre, a perdu son Mousselin. Il aime l’herbe haute, à l’est, au-delà du ruisseau.', 'Raccompagne le faon : retourne voir Ondine dans la cabane moussue.']);
+q('soie', 'Le fil de lumière', '3 lanternes des heures', ['La tisserande de Sylvombre veut voir un Cocolampe. Une Chenillume en devient un en grandissant.']);
+q('enigme', 'L’homme qui parle deux fois', 'Éclat de sagesse', ['Réponds à l’énigme du vieil homme, dans la Grotte des Échos.']);
 export function currentGoal() { const f = S.g.suivi ? Q[S.g.suivi] : null; for (const x of [f, ...QUESTS.filter(q => q.main)]) if (x) { const s = S.g.quests[x.id] ?? 0; if (s > 0 && s <= x.pas.length) return { nom: x.nom, txt: x.pas[s - 1] }; } return null; }
 export const questState = (q: Quest) => { const s = S.g.quests[q.id] ?? 0; return s === 0 ? 'inconnue' : s > q.pas.length ? 'finie' : 'en cours'; };

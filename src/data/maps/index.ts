@@ -1,7 +1,7 @@
 import type { MapData } from '../../world/types';
-import { clairval } from './clairval'; import { plaine } from './plaine'; import { verger } from './verger'; import * as int from './interieurs';
+import { clairval } from './clairval'; import { plaine } from './plaine'; import { verger } from './verger'; import { foret } from './foret'; import { grotte } from './grotte'; import * as int from './interieurs';
 import { REG_OF } from '../regions';
-export const MAPS: Record<string, () => MapData> = { clairval, plaine, verger, ...int };
-Object.assign(REG_OF, { maison: 'clairval', observatoire: 'clairval', echoppe: 'clairval', chaumiere: 'clairval', moulin: 'clairval', ferme_ruchelle: 'verger' });
+export const MAPS: Record<string, () => MapData> = { clairval, plaine, verger, foret, grotte, ...int };
+Object.assign(REG_OF, { maison: 'clairval', observatoire: 'clairval', echoppe: 'clairval', chaumiere: 'clairval', moulin: 'clairval', ferme_ruchelle: 'verger', cabane_mousse: 'foret', tisserande: 'foret' });
 const cache = new Map<string, MapData>();
 export function getMap(id: string) { let m = cache.get(id); if (!m) { const f = MAPS[id]; if (!f) throw new Error('Carte inconnue : ' + id); m = f(); cache.set(id, m); } return m; }

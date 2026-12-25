@@ -14,7 +14,7 @@ Tout est original : univers, créatures, graphismes, musiques et sons sont produ
 2. Double-clique sur **`JOUER.bat`**. Le jeu s’ouvre dans sa propre fenêtre avec Edge ou Chrome, déjà présents sur Windows. Rien à installer, aucune connexion nécessaire.
 3. Autre possibilité : ouvre `dist/index.html` dans un navigateur récent.
 
-Pour rejouer une ancienne version, choisis son tag (`v0.1.0`, …) avant de télécharger le ZIP : chaque tag contient la version complète, prête à lancer.
+Pour rejouer une ancienne version, suis les liens de [VERSIONS.md](VERSIONS.md) : chaque version est complète et prête à lancer.
 
 Les sauvegardes sont conservées par le navigateur : utilise toujours le même et le même dossier. Le menu Sauvegarder permet aussi d’exporter une partie.
 
