@@ -1,4 +1,0 @@
-import fs from 'node:fs'; import H from './humans.mjs'; import { Sculpt, render } from './sculpt.mjs'; import { pose } from './kit.mjs'; import { Img } from './png.mjs';
-const N = Object.keys(H), k = 2, im = new Img(9 * 132 * k, Math.ceil(N.length / 9) * 116 * k).fill(120, 150, 118);
-N.forEach((n, i) => { const X = (i % 9) * 132 * k, Y = (i / 9 | 0) * 116 * k; [[0, 0], [180, .25], [90, .25]].forEach(([yaw, t], j) => { const b = new Sculpt(); H[n].draw(b, pose({ t, walk: j ? 1 : 0 })); im.blit(render(b, { w: 48, h: 56, yaw, pitch: 26, scale: 33, base: 50 }), X + (j < 2 ? j * 40 : 0) * k, Y + (j === 2 ? 56 : 0) * k, k); }); const b = new Sculpt(); H[n].draw(b, pose({})); im.blit(render(b, { w: 72, h: 80, yaw: -24, pitch: 8, scale: 92, base: 134 }), X + 50 * k, Y + 48 * k, 1); });
-fs.writeFileSync(process.argv[2], im.png());

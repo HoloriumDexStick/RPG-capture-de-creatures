@@ -29,7 +29,9 @@ export class Sprite {
 /** cellule d'exploration : accordée à tools/art/frames.mjs */
 const MW = 88, MH = 80;
 import type { Dir } from '../world/dir';
-export async function humanSprite(look: string) { return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), 48, 60, { pad: 5, shadow: .34 }); }
-export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; s.frame((v * 5 + (walk ? 1 + (Math.floor(t * 8) & 3) : 0)) * 48, 0); }
+/** planche humaine : colonnes 0-3 repos, 4-11 marche, 12-19 course, 20-21 geste ; lignes face, dos, profil (voir tools/art/humains2.mjs) */
+export const HW = 64, HH = 84, HN = 22;
+export async function humanSprite(look: string) { return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), HW, HH, { pad: 8, shadow: .34 }); }
+export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number, o: { run?: boolean; main?: number } = {}) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; const c = walk ? o.run ? 12 + (Math.floor(t * 13) & 7) : 4 + (Math.floor(t * 9.5) & 7) : o.main ? o.main > .5 ? 21 : 20 : [0, 1, 2, 3][Math.floor(t * 2.4) & 3]; s.frame(c * HW, v * HH); }
 export async function walkSprite(name: string) { const m = PACK.marche[name], s = m ? new Sprite(await texture(m), MW, MH, { pad: 10, shadow: .5 }) : new Sprite(await texture(PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); (s as any).acteur = !!m; return s; }
 export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'o'; if ((s as any).acteur) return s.frame((walk ? (Math.floor(t * sp * 1.5) & 7) + (sp > 9 ? 8 : 0) : 16 + (Math.floor(t * 4.2) & 7)) * MW, v * MH); s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }
