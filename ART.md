@@ -73,7 +73,7 @@ Méthode, squelettes, gestes et grille de refus : [`CREATURES.md`](CREATURES.md)
 - en combat, l'angle de rendu est déduit de la position des deux adversaires et de la caméra : **ils se regardent** ;
 - un sauvage sort de l'herbe, de l'eau ou du ciel ; il n'apparaît jamais d'un coup.
 
-### Nimbes en grain fin (65 espèces sur 101, liste dans `VERSIONS.md`)
+### Nimbes en grain fin (les 101 espèces)
 
 - Même grain que le héros : 64 px par unité en exploration, 44 en combat ; une seule palette par espèce, tirée de ses cinq vues de référence.
 - L'auréole n'est jamais dessinée sur la planche : le jeu la pose, elle peut donc se briser.
@@ -81,7 +81,6 @@ Méthode, squelettes, gestes et grille de refus : [`CREATURES.md`](CREATURES.md)
 - Un Nimbe à bout de forces s'endort en boule ; il n'est jamais montré blessé.
 - **Une évolution change au premier coup d'œil** : silhouette, posture, proportions et couleurs, plus un élément spectaculaire nouveau. On garde les idées de la famille, jamais le même animal « en plus grand » ou « debout ». On compare les stades côte à côte avant d'animer.
 - Volant ou marcheur : le dessin décide. Des pattes qui marchent touchent le sol (`anim: 'marche'` dans `species.ts`).
-- Les 68 autres espèces gardent leur ancien dessin en attendant leur tour.
 
 ## 9. Interface « Cadran »
 

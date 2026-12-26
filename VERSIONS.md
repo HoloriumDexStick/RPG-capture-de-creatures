@@ -15,12 +15,18 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 - Le nouveau héros est validé comme référence. **Trente-quatre modèles** suivent désormais ce standard : héros et héroïne, Sacha, Maëlle, Noctar, les Éteigneurs, les sept Gardiens et vingt et un habitants, chacun avec marche, clignement et douze expressions.
 - Vingt-huit variantes de figurants (tenue, cheveux, barbe) : la mère du héros ne prête plus son visage à six autres femmes.
 - Cinq Gardiens sont dessinés mais pas encore rencontrés : leurs régions restent à construire.
-- **Soixante-cinq Nimbes refaits** au grain du héros : cinq vues, neuf gestes de combat de face et de dos, déplacement dans les quatre directions, repos animé, vignette et portrait des menus. Les 36 autres espèces gardent leur ancien dessin.
+- **Les 101 Nimbes refaits** au grain du héros : cinq vues, neuf gestes de combat de face et de dos, déplacement dans les quatre directions, repos animé, vignette et portrait des menus.
   - Départ et évolutions : Mousselin, Sylvandre, Cervorêt ; Tisonnet, Forgolin, Pangoforge ; Lotlune, Nagelune, Sélénageoire.
   - Plaine, bois et collines : Grignotin, Loirgueil, Sylvaïeul, Plumiau, Girouaile, Zéphalcon, Chenillume, Cocolampe, Solombelle, Lunombelle, Abeillon, Ruchelle, Champidou, Louvio, Vesperoup, Murmurion, Hiboulette, Cadranuit, Têtarseau, Marcaillou, Suiechat.
   - Grottes et montagne : Chuchauve, Taupignon, Foretaupe, Quartzille, Prismosaure, Mycélion, Sangliroc, Sanglacial, Cabrioche, Spiroc, Fumatou.
   - Dunes : Scaraboule, Scarasol, Gerboisable, Chacirage, Cactipic, Saguerrier, Sabrelin, Cobrazier.
   - Lagunes et marais : Pincoffre, Crabastion, Médusine, Médorage, Hippocorail, Chevalgue, Lanterlotte, Abyssaire, Tortîlot, Archipelte, Coquiluit, Limaphare, Vasouille, Crapuisard, Roselane, Alligorge.
+  - Étangs et sous-bois : Libellame, Follette, Feufollaire, Nénufée, Lotusine.
+  - Volcan : Veaulcan, Taurogne, Fourmilave, Flambrose.
+  - Neiges : Manchotte, Empergel, Lapivre, Lièvrost, Mammouflon, Mastoneige, Renardore.
+  - Ciel et orage : Furéclair, Tonnermine, Cervolant, Vouivreau, Vouivrage, Tempestriel.
+  - Ruines, horloges et songes : Gravelin, Mégalourd, Tictaquin, Horlogarde, Encrelet, Calligrieuvre, Somnours, Nébulours, Masquerin.
+  - Légendaires : Aubelyre, Zénithar, Vesprelle, Minuitaure, Chronimbe.
   - Les évolutions changent désormais franchement de silhouette, de posture et de couleurs. Cinq d’entre elles ont reçu un dessin entièrement nouveau pour se distinguer du stade précédent : Cervorêt, Forgolin, Pangoforge, Sélénageoire, Zéphalcon.
 - **Sylvaïeul**, 101ᵉ espèce : troisième stade de Grignotin et Loirgueil, au niveau 32.
 - Hiboulette, Cadranuit, Plumiau et Girouaile marchent désormais au sol, comme leur nouveau dessin ; un Nimbe volant qui s’évanouit se pose avant de s’endormir.
