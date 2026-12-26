@@ -20,6 +20,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.7 | `003f4aa` |
 | v0.5.8 | `f612ba0` |
 | v0.5.9 | `7713cef` |
+| v0.5.10 | `b479f69` |
 
 ## v0.5.10 — Audit du graphisme : plus de textures coupées
 
