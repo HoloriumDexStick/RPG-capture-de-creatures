@@ -79,6 +79,7 @@ Méthode, squelettes, gestes et grille de refus : [`CREATURES.md`](CREATURES.md)
 - L'auréole n'est jamais dessinée sur la planche : le jeu la pose, elle peut donc se briser.
 - La lumière propre (goutte, croissant, bandes, anneaux, flamme) est marquée pixel par pixel ; elle seule brille la nuit. Les tons très clairs sont retenus pour ne pas brûler en plein soleil.
 - Un Nimbe à bout de forces s'endort en boule ; il n'est jamais montré blessé.
+- **Une évolution change au premier coup d'œil** : silhouette, posture, proportions et couleurs, plus un élément spectaculaire nouveau. On garde les idées de la famille, jamais le même animal « en plus grand » ou « debout ». On compare les stades côte à côte avant d'animer.
 - Volant ou marcheur : le dessin décide. Des pattes qui marchent touchent le sol (`anim: 'marche'` dans `species.ts`).
 - Les 75 autres espèces gardent leur ancien dessin en attendant leur tour.
 
