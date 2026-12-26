@@ -17,7 +17,8 @@ export function make(sp: string, lv: number, o: Partial<Creature> & { rng?: Rng 
   const r = o.rng ?? new Rng(), s = BY[sp]; if (!s) throw new Error('Espèce inconnue ' + sp); const c: Creature = { uid: Date.now().toString(36) + (n++).toString(36) + r.int(0, 1e6).toString(36), sp, lv, xp: xpFor(lv), pv: 1, iv: Array.from({ length: 6 }, () => r.int(0, 31)), tp: r.int(0, SIGNES.length - 1), moves: movesAt(sp, lv), st: null, stN: 0, lien: 40, bris: 0, lieu: '', lanterne: 'verre', prisme: r.chance(1 / 160) };
   const { rng, ...q } = o; Object.assign(c, q); ensureFree(c); c.pv = pvMax(c); return c;
 }
-export function movesAt(sp: string, lv: number) { return BY[sp].learn.filter(m => m[0] <= lv).slice(-4).map(m => m[1]).concat().sort((a, b) => MOVES[a].cost - MOVES[b].cost); }
+/** les quatre dernières capacités apprises à ce niveau, dont au moins deux qui frappent */
+export function movesAt(sp: string, lv: number) { const L = BY[sp].learn.filter(m => m[0] <= lv).map(m => m[1]), k = L.slice(-4), fr = (m: string) => MOVES[m].pow > 0; for (const m of L.slice(0, -4).filter(fr).reverse()) { if (k.filter(fr).length >= 2) break; k[k.findIndex(q => !fr(q))] = m; } return k.sort((a, b) => MOVES[a].cost - MOVES[b].cost); }
 /** garantit une attaque gratuite pour ne jamais être bloqué */
 export function ensureFree(c: Creature) { if (!c.moves.some(m => MOVES[m].cost === 0 && MOVES[m].pow > 0)) { const f = BY[c.sp].learn.find(m => MOVES[m[1]].cost === 0 && MOVES[m[1]].pow > 0)!; if (c.moves.length >= 4) c.moves[0] = f[1]; else c.moves.unshift(f[1]); } return c; }
 export interface LvUp { lv: number; learn: string[]; gains: number[] }
