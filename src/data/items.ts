@@ -1,7 +1,7 @@
 import type { StatusId } from './moves';
 import type { Phase } from '../render/env';
 import type { TypeId } from './types';
-export type Cat = 'lanternes' | 'soins' | 'camp' | 'elevage' | 'tenus' | 'tresors' | 'cles';
+export type Cat = 'lanternes' | 'soins' | 'elevage' | 'tenus' | 'tresors' | 'cles';
 /** ce qu'un objet tenu change ; indices de statistiques : 0 PV, 1 Attaque, 2 Défense, 3 Magie, 4 Résistance, 5 Vitesse */
 export interface Tenu { /** multiplie des statistiques */ mult?: [number, number][]; /** ne vaut que pour un Nimbe qui peut encore évoluer */ jeune?: boolean; /** bloqué sur la première capacité choisie */ obstine?: boolean; /** pas de capacité de soutien */ frappe?: boolean; /** dégâts multipliés, au prix de PV */ orbe?: number; /** PV rendus chaque tour (part du maximum) */ gourde?: number; /** survit une fois à un coup fatal, à pleine santé */ survie?: boolean; /** renvoie des dégâts au contact (part des PV de l'attaquant) */ epines?: number; /** dégâts des coups efficaces */ loupe?: number; /** chances de coup critique */ crit?: number; /** soin unique sous la moitié des PV */ fiole?: number; /** guérit une altération, une fois */ pur?: boolean; /** chance d'agir en premier */ hate?: number; anneau?: number; energie?: number; /** Énergie en plus pendant son heure */ montre?: number; /** abîme davantage les anneaux */ marteau?: number; /** force de l'heure exaltée */ pendule?: number; /** renvoie les altérations */ miroir?: boolean; /** précision, et protège de l'éblouissement */ vue?: number; /** soins reçus de ses capacités */ racine?: number; /** la mauvaise heure n'affaiblit plus */ ancre?: boolean; type?: TypeId; /** Ardeur gagnée en plus : [statistique, points] */ ardeur?: [number, number]; ardeurs?: number; xp?: number; or?: number }
 export interface Item { id: string; nom: string; cat: Cat; prix: number; desc: string; col: string; icon: 'lanterne' | 'fiole' | 'baie' | 'gemme' | 'cle' | 'plume' | 'livre' | 'aiguille'; soin?: number; full?: boolean; revive?: number; cure?: StatusId | 'tout'; lien?: number; xp?: number; evo?: boolean; /** soigne toute l'équipe */ equipe?: boolean; /** donne de l'Ardeur : [statistique, points] */ ard?: [number, number]; oubli?: boolean; /** aromate : statistique renforcée (0 : nature neutre) */ arome?: number; /** éloigne les Nimbes sauvages (pas) */ pas?: number; tenu?: Tenu; bonus?: (x: LanternCtx) => number }
@@ -31,13 +31,9 @@ I('serpette', 'Serpette', 'soins', 50, 'gemme', '#c08a50', 'Libère un Nimbe pri
 I('infusion', 'Infusion claire', 'soins', 130, 'fiole', '#f0d86a', 'Soigne toutes les altérations.', { cure: 'tout' });
 I('braisette', 'Braise de vie', 'soins', 260, 'gemme', '#ff9a4a', 'Ranime un Nimbe évanoui avec la moitié de ses PV.', { revive: .5 });
 I('brasier', 'Brasier de vie', 'soins', 900, 'gemme', '#ffc83a', 'Ranime un Nimbe évanoui avec tous ses PV.', { revive: 1 });
-I('tartine', 'Tartine aux baies', 'camp', 90, 'baie', '#d8706a', 'Un repas : rend 40 PV à un Nimbe et renforce le lien.', { soin: 40, lien: 8 });
-I('soupe', 'Soupe du jardin', 'camp', 260, 'baie', '#f09a3a', 'Un repas partagé : rend 40 PV à toute l’équipe.', { soin: 40, equipe: true });
-I('ragout', 'Ragoût du Veilleur', 'camp', 620, 'baie', '#a8603a', 'Un repas partagé : rend 120 PV à toute l’équipe et renforce le lien.', { soin: 120, lien: 5, equipe: true });
-I('gateau', 'Gâteau des Heures', 'camp', 1400, 'baie', '#ffd070', 'Un festin : rend tous les PV, soigne les altérations et renforce beaucoup le lien de toute l’équipe.', { full: true, cure: 'tout', lien: 20, equipe: true });
-I('encens', 'Encens léger', 'camp', 120, 'gemme', '#8ad07a', 'Éloigne les Nimbes sauvages pendant 100 pas, sauf s’ils sont plus forts que ton premier Nimbe.', { pas: 100 });
-I('encens2', 'Encens bleu', 'camp', 220, 'gemme', '#6a9af0', 'Éloigne les Nimbes sauvages pendant 200 pas, sauf s’ils sont plus forts que ton premier Nimbe.', { pas: 200 });
-I('encens3', 'Encens profond', 'camp', 340, 'gemme', '#a86af0', 'Éloigne les Nimbes sauvages pendant 350 pas, sauf s’ils sont plus forts que ton premier Nimbe.', { pas: 350 });
+I('encens', 'Encens léger', 'elevage', 120, 'gemme', '#8ad07a', 'Éloigne les Nimbes sauvages pendant 100 pas, sauf s’ils sont plus forts que ton premier Nimbe.', { pas: 100 });
+I('encens2', 'Encens bleu', 'elevage', 220, 'gemme', '#6a9af0', 'Éloigne les Nimbes sauvages pendant 200 pas, sauf s’ils sont plus forts que ton premier Nimbe.', { pas: 200 });
+I('encens3', 'Encens profond', 'elevage', 340, 'gemme', '#a86af0', 'Éloigne les Nimbes sauvages pendant 350 pas, sauf s’ils sont plus forts que ton premier Nimbe.', { pas: 350 });
 I('miel', 'Miel de Ruchelle', 'elevage', 150, 'baie', '#f4b83a', 'Un délice qui renforce le lien.', { lien: 25 });
 I('eclat_sagesse', 'Éclat de sagesse', 'elevage', 900, 'gemme', '#8af0ff', 'Fait gagner un niveau.', { xp: 1 });
 I('fruit_pv', 'Grenade de cœur', 'elevage', 400, 'baie', '#e0405a', 'Donne 10 points d’Ardeur en PV.', { ard: [0, 10] });

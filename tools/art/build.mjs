@@ -11,7 +11,7 @@ const sculptOf = (d, a) => { const b = new Sculpt(); d.draw(b, a); return b; };
 // décors en volume : tout sauf la végétation basse, qui reste en touffes
 const PLAT = new Set(['herbe', 'herbe2', 'herbe_seche', 'herbe_marais', 'herbe_neige', 'herbe_cendre', 'herbe_reve', 'ble']);
 /** objets que le monde peut faire pivoter librement : modelés aussi de dos */
-const DOS = new Set(['lanterne', 'banc', 'panneau', 'poteau', 'coffre', 'coffre_ouvert', 'tonneau', 'caisse', 'barque', 'casier', 'filet', 'souche', 'roseaux', 'fleurs', 'fleurs_b', 'fleurs_r', 'fougere', 'algues', 'coquillage', 'petits_champi', 'nenuphar']);
+const DOS = new Set(['limon', 'raie', 'raie_aile', 'lanterne', 'banc', 'panneau', 'poteau', 'coffre', 'coffre_ouvert', 'tonneau', 'caisse', 'barque', 'casier', 'filet', 'souche', 'roseaux', 'fleurs', 'fleurs_b', 'fleurs_r', 'fougere', 'algues', 'coquillage', 'petits_champi', 'nenuphar']);
 /** petite végétation, posée par centaines : grain de 32, comme l'herbe */
 const FIN = new Set(['roseaux', 'algues', 'fougere', 'fleurs', 'fleurs_b', 'fleurs_r', 'petits_champi', 'nenuphar', 'coquillage']);
 const VOX = {}; for (const n in PROPS) if (!PLAT.has(n) && !RUE[n]) VOX[n] = { draw: PROPS[n].draw }; for (const n in MOBILIER) VOX[n] = { draw: MOBILIER[n] }; for (const n in RUE) VOX[n] = { draw: RUE[n], rue: 1 }; for (const n in ARBRES) VOX[n] = { draw: ARBRES[n].tronc, arbre: 1 };

@@ -6,18 +6,18 @@ const lin = (v: number) => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4
 const lab = (r: number, g: number, b: number): V => { r = lin(r); g = lin(g); b = lin(b); const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b); return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
 const rvb = (L: number, a: number, b: number): V => { const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3; return [B(srgb(4.0767416621 * l - 3.3077115913 * m + .2309699292 * s)), B(srgb(-1.2684380046 * l + 2.6097574011 * m - .3413193965 * s)), B(srgb(-.0041960863 * l - .7034186147 * m + 1.707614701 * s))]; };
 const hex = (h: string) => lab(...[0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255) as V);
-/** couleur prismatique d'une couleur du dessin (0 à 1). Chaque couleur maîtresse entraîne ses voisines ; l'ombre et le reflet suivent la nouvelle teinte, les contours restent sombres */
+/** couleur prismatique d'une couleur du dessin (0 à 1). Chaque couleur maîtresse entraîne ses voisines ; l'ombre et le reflet suivent la nouvelle teinte, les contours restent sombres mais prennent la teinte de la zone qu'ils bordent (les couleurs sont comparées à saturation égale, pour qu'une ombre suive sa propre matière) */
 export function robe(sp: string): (r: number, g: number, b: number) => V {
   const A = (PRISMES[sp] ?? []).map(([a, b]) => ({ f: hex(a), t: hex(b) }));
   return (r, g, b) => {
-    const [L, a, c] = lab(r, g, b), k = B((L - .17) / .17); if (!k || !A.length) return [r, g, b]; const C = Math.hypot(a, c); let W = 0, l = 0, x = 0, y = 0;
+    const [L, a, c] = lab(r, g, b), k = B((L - .21) / .15), kc = B((L - .11) / .09), sat = (L: number) => (.6 / Math.max(.2, L)) ** .75, u = sat(L); if (!kc || !A.length) return [r, g, b]; const C = Math.hypot(a, c); let W = 0, l = 0, x = 0, y = 0;
     for (const { f, t } of A) {
-      const w = 1 / (((L - f[0]) * .42) ** 2 + ((a - f[1]) * 2) ** 2 + ((c - f[2]) * 2) ** 2 + .0004) ** 2.4; W += w; const Cf = Math.hypot(f[1], f[2]), n = L < f[0] ? L * t[0] / f[0] : 1 - (1 - L) * (1 - t[0]) / Math.max(.02, 1 - f[0]);
+      const w = 1 / (((L - f[0]) * .42) ** 2 + ((a * u - f[1] * sat(f[0])) * 2) ** 2 + ((c * u - f[2] * sat(f[0])) * 2) ** 2 + .0004) ** 2.4; W += w; const Cf = Math.hypot(f[1], f[2]), n = L < f[0] ? L * t[0] / f[0] : 1 - (1 - L) * (1 - t[0]) / Math.max(.02, 1 - f[0]);
       // teinte : celle de la cible, avec le petit écart de teinte du dessin ; vivacité : dans la même proportion, plus douce dans les extrêmes de clarté
       const d = C > .02 && Cf > .02 ? Math.atan2(c, a) - Math.atan2(f[2], f[1]) : 0, e = Math.max(-.5, Math.min(.5, Math.atan2(Math.sin(d), Math.cos(d)))) * .7, Ct = Math.hypot(t[1], t[2]), q = Ct * Math.min(1.5, (C + .03) / (Cf + .03)) * Math.min(1, Math.max(.35, 4 * n * (1 - n) / Math.max(.2, 4 * t[0] * (1 - t[0])))), h = Math.atan2(t[2], t[1]) + e;
       l += w * n; x += w * q * Math.cos(h); y += w * q * Math.sin(h);
     }
-    l /= W; x /= W; y /= W; return rvb(L + (l - L) * k, a + (x - a) * k, c + (y - c) * k);
+    l /= W; x /= W; y /= W; return rvb(L + (l - L) * k, a + (x - a) * kc, c + (y - c) * kc);
   };
 }
 const N = 32, tables = new Map<string, THREE.Data3DTexture>();

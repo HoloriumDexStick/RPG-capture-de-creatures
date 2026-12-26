@@ -6,7 +6,7 @@ export interface NpcDef { id: string; look: string; x: number; z: number; dir?: 
 export interface Chest { id: string; x: number; z: number; item: string; n?: number; hidden?: boolean }
 export interface Obstacle { id: string; kind: 'ronces' | 'rocher_fele' | 'feu'; x: number; z: number }
 export interface Sign { x: number; z: number; text: string }
-export interface Light { x: number; z: number; y: number; c: number; i: number; r: number; night?: boolean }
+export interface Light { x: number; z: number; y: number; c: number; i: number; r: number; night?: boolean; jour?: boolean }
 export interface MapData {
   id: string; name: string; sub?: string; biome: string; w: number; h: number; indoor?: boolean; dark?: number; music: string; amb?: string;
   height: Uint8Array; ground: Uint8Array; side: Uint8Array; water: Uint8Array; ramp: Uint8Array; solid: Uint8Array; zone: Uint8Array; path: Uint8Array;

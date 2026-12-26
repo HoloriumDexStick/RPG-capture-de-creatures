@@ -1,5 +1,5 @@
 // État de la partie, sauvegarde (3 emplacements + auto) et réglages.
-import { Creature, make, heal } from '../creatures/creature';
+import { Creature, make, heal, ARD_MAX, ARD_TOTAL } from '../creatures/creature';
 import { BY } from '../data/species';
 import { ITEMS } from '../data/items';
 import type { Dir } from '../world/dir';
@@ -32,7 +32,7 @@ export const erase = (slot: Slot) => { store.del(KEY + slot); store.del(KEY + sl
 export const exportSave = () => { const d = JSON.stringify(S.g); return sum(d) + '|' + d; };
 export const importSave = (t: string) => { const g = parse(t.trim()); if (g) S.g = g; return !!g; };
 /** complète les anciennes sauvegardes avec les nouveaux champs */
-function migrate(g: any): Save { const b = fresh(); for (const k in b) if (g[k] === undefined) g[k] = (b as any)[k]; for (const L of ['team', 'box']) g[L] = g[L].filter((c: Creature) => BY[c.sp]); for (const L of ['team', 'box']) for (const c of g[L] as Creature[]) { if (c.tenu && !ITEMS[c.tenu]) c.tenu = undefined; if (c.ard && c.ard.length !== 6) c.ard = undefined; } for (const k in g.bag) if (!ITEMS[k]) delete g.bag[k]; g.v = 1; return g; }
+function migrate(g: any): Save { const b = fresh(); for (const k in b) if (g[k] === undefined) g[k] = (b as any)[k]; for (const L of ['team', 'box']) g[L] = g[L].filter((c: Creature) => BY[c.sp]); for (const L of ['team', 'box']) for (const c of g[L] as Creature[]) { if (c.tenu && !ITEMS[c.tenu]) c.tenu = undefined; if (c.ard && c.ard.length !== 6) c.ard = undefined; if (c.ard) { let r = ARD_TOTAL; c.ard = c.ard.map(v => { const n = Math.max(0, Math.min(ARD_MAX, r, v || 0)); r -= n; return n; }); } } /* les repas ont disparu : chacun devient le remède qui rend autant */ for (const [a, b] of [['tartine', 'nectar'], ['soupe', 'nectar'], ['ragout', 'ambroisie'], ['gateau', 'elixir_royal']]) if (g.bag[a]) g.bag[b] = (g.bag[b] ?? 0) + g.bag[a]; for (const k in g.bag) if (!ITEMS[k]) delete g.bag[k]; g.v = 1; return g; }
 export interface Settings { musique: number; effets: number; bloom: boolean; flou: boolean; ombres: number; resolution: number; texte: number; grand: boolean; secousses: boolean; keys: Record<string, string[]>; course: boolean }
 export const KEYS0: Record<string, string[]> = { haut: ['ArrowUp', 'KeyW'], bas: ['ArrowDown', 'KeyS'], gauche: ['ArrowLeft', 'KeyA'], droite: ['ArrowRight', 'KeyD'], ok: ['Enter', 'KeyE'], annuler: ['Escape', 'Backspace'], courir: ['ShiftLeft', 'ShiftRight'], furtif: ['ControlLeft', 'KeyC'], menu: ['Tab', 'KeyI'], carte: ['KeyM'] };
 export const CFG: Settings = Object.assign({ musique: .6, effets: .8, bloom: true, flou: true, ombres: 2048, resolution: 1, texte: 2, grand: true, secousses: true, course: false, keys: JSON.parse(JSON.stringify(KEYS0)) }, JSON.parse(store.get('nimbes.cfg') ?? '{}'));

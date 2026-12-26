@@ -169,7 +169,11 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 
 ## Carte du monde
 
-`tools/art/monde.mjs` (lancé par `npm run art`) dessine `assets/monde.png` en 320×180. Les régions bâties y sont tracées d'après leurs vraies cartes : après toute modification d'une carte, relancer la commande. Peu de détails, aucune roche dans l'eau, pas de peinture détaillée.
+`tools/art/monde.mjs` (lancé par `npm run art`) dessine `assets/monde.png` en 640×360, un pixel par case. Les régions bâties y sont tracées d'après leurs vraies cartes (sols, chemins, falaises, arbres, maisons, passages) : après toute modification d'une carte, relancer la commande. La moitié basse de l'image donne le pays de chaque pixel ; le jeu s'en sert pour réduire les terres inconnues à une silhouette. Style : aplats, petits dessins cernés, lumière d'en haut à gauche, aucune roche dans l'eau, rien qui dévoile l'histoire.
+
+## Robes prismatiques
+
+Une idée par lignée, dans `src/data/prismes.ts`. Le contour prend la teinte de la zone qu'il borde et ne s'éclaircit jamais (`node tools/test.mjs prismatiques`).
 
 ## Rochers et entrées de grotte
 

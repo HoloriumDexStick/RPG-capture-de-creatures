@@ -3,7 +3,7 @@ import { MOVES, UNIQUES, StatusId } from '../data/moves';
 import { Rng } from '../core/rng';
 import type { Phase } from '../render/env';
 import { ITEMS, Tenu } from '../data/items';
-export interface Creature { uid: string; sp: string; surnom?: string; lv: number; xp: number; pv: number; iv: number[]; tp: number; moves: string[]; st?: StatusId | null; stN?: number; lien: number; prisme?: boolean; bris: number; lieu: string; lanterne: string; ot?: string; /** rang de capture */ no?: number; /** objet tenu */ tenu?: string; /** Ardeur gagnée par statistique : 252 au plus dans chacune, 510 en tout */ ard?: number[] }
+export interface Creature { uid: string; sp: string; surnom?: string; lv: number; xp: number; pv: number; iv: number[]; tp: number; moves: string[]; st?: StatusId | null; stN?: number; lien: number; prisme?: boolean; bris: number; lieu: string; lanterne: string; ot?: string; /** rang de capture */ no?: number; /** objet tenu */ tenu?: string; /** Ardeur gagnée par statistique : 250 au plus dans chacune, 500 en tout */ ard?: number[] }
 /** Natures, tirées au hasard pour chaque Nimbe : +10 % sur une statistique, −10 % sur une autre (indices 1..5 : Atk Déf Magie Rés Vit). L'ordre est gardé par les sauvegardes : on n'ajoute qu'à la fin */
 export const NATURES: [string, number, number][] = [['Équilibré', 0, 0], ['Bagarreur', 1, 3], ['Casse-cou', 1, 2], ['Prudent', 2, 1], ['Têtu', 2, 5], ['Rêveur', 3, 1], ['Studieux', 3, 5], ['Patient', 4, 1], ['Placide', 4, 5], ['Espiègle', 5, 2], ['Étourdi', 5, 4], ['Fougueux', 1, 4], ['Costaud', 1, 5], ['Bourru', 2, 3], ['Fier', 2, 4], ['Curieux', 3, 2], ['Distrait', 3, 4], ['Tendre', 4, 2], ['Loyal', 4, 3], ['Joueur', 5, 1], ['Pressé', 5, 3], ['Tranquille', 0, 0]];
 export const STATN = ['PV', 'Attaque', 'Défense', 'Magie', 'Résistance', 'Vitesse'];
@@ -13,7 +13,7 @@ export const spOf = (c: Creature): Species => BY[c.sp];
 export const nomDe = (c: Creature) => c.surnom || c.sp;
 export function stats(c: Creature) { const b = BY[c.sp].base, [, up, dn] = NATURES[c.tp]; return b.map((v, i) => { let x = Math.floor((2 * v + c.iv[i] + Math.floor((c.ard?.[i] ?? 0) / 4)) * c.lv / 100) + (i ? 5 : c.lv + 10); if (i && i === up && up !== dn) x = Math.floor(x * 1.1); if (i && i === dn && up !== dn) x = Math.floor(x * .9); return x; }); }
 /** limites de l'Ardeur, comme l'entraînement d'un sportif : on ne peut pas être fort partout */
-export const ARD_MAX = 252, ARD_TOTAL = 510;
+export const ARD_MAX = 250, ARD_TOTAL = 500;
 export const ardTotal = (c: Creature) => (c.ard ?? []).reduce((a, b) => a + b, 0);
 /** ajoute de l'Ardeur dans une statistique ; renvoie ce qui a vraiment été gagné */
 export function gagneArd(c: Creature, i: number, n: number) { const A = c.ard ??= [0, 0, 0, 0, 0, 0], g = Math.max(0, Math.min(n, ARD_MAX - A[i], ARD_TOTAL - ardTotal(c))); if (!g) return 0; const m = pvMax(c); A[i] += g; if (c.pv > 0) c.pv += pvMax(c) - m; return g; }

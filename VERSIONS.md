@@ -14,6 +14,21 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.1 | `575947a` |
 | v0.5.2 | `8627921` |
 | v0.5.3 | `74f580f` |
+| v0.5.4 | `COMMIT` |
+
+## v0.5.4 — Carte détaillée, apparitions prismatiques, grottes lisibles
+
+- **Carte du monde** deux fois plus fine : un pixel par case de jeu, avec les vrais chemins, falaises, arbres, maisons et passages. Les repères sont posés sur la Veilleuse de chaque lieu, et le tien là où tu te trouves. Les terres inconnues sont une silhouette unie, sans repère ni texte ; un nuage remplace ce qui dévoilait l'histoire.
+- **Prismatiques** : les 103 robes ont été revues et une partie redessinée (Renardore dorée, Spiroc, etc.) ; les contours prennent la teinte de la zone qu'ils bordent. Dans la nature, l'apparition est annoncée par un carillon, un cercle de couleurs et une gerbe d'étoiles.
+- **Luminaire** : icônes en couleurs normales, sans étincelles. Un clic garde le Nimbe sur la page ; deux boutons montrent sa robe normale ou prismatique, et le choix se remet à zéro en changeant de Nimbe.
+- **Page Profil** refaite. Niveau et « Prismatique » bien séparés.
+- **Ardeur** : 250 points au plus par statistique, 500 en tout. Les anciennes sauvegardes sont ramenées à ces limites.
+- **Sac** : plus de repas ; les encens sont dans « Objets ».
+- **Anneau** : son rôle est expliqué en combat, la première fois qu'il s'ébrèche.
+- **Grottes** : chaque sortie laisse entrer la lumière du jour, dont la couleur suit l'heure.
+- **Escaliers** bordés de pierre des deux côtés. **Passages** : on arrive toujours du côté d'où l'on vient ; la route de la Plaine vers les Vergers part maintenant du nord.
+- **Monture** : son dos, ses ailes et sa queue sortent de l'eau ; les deux héros s'y tiennent accroupis.
+- Plus de « ! », « ? » ni de cœur au-dessus des Nimbes sauvages.
 
 ## v0.5.3 — Objets tenus, Nimbes prismatiques, carte en pixel art
 

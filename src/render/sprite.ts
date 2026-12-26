@@ -37,6 +37,9 @@ export const HW = 64, HH = 84, HN = 23;
 /** planche fine (64 px par unité), 8 directions : lignes face, 3/4 face, profil, 3/4 dos, dos (droite ; la gauche est en miroir), sol à y = HDS */
 export const DW = 96, DH = 120, DS = 112;
 export async function humanSprite(look: string) { await varier(look); if (!PACK.hd[look]) look = modeleDe(look); if (PACK.hd[look]) { const t = await texture(PACK.hd[look]), im: any = t.image, s = new Sprite(t, im.width / 23, im.height / 5, { pad: DH - DS, shadow: .36, ppu: 64 }); (s as any).hd = 1; return s; } return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), HW, HH, { pad: 8, shadow: .34 }); }
+/** le héros accroupi sur sa monture : une seule colonne, cinq vues (tools/art/fin/accroupi.py) */
+export async function cavalier(look: string) { const f = PACK.hd[look + '_v']; if (!f) return null; const s = new Sprite(await texture(f), DW, DH, { pad: DH - DS, shadow: 0, ppu: 64 }); s.shadow.visible = false; s.group.visible = false; return s; }
+export function cavalierFrame(s: Sprite, v: [number, number]) { s.flip = v[0] < -.01; s.frame(0, Math.round(Math.atan2(Math.abs(v[0]), v[1]) / (Math.PI / 4)) * s.h); }
 export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number, o: { run?: boolean; main?: number; /** direction exacte du regard */ v?: [number, number] } = {}) {
   const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2, q = s as any; s.flip = dir === 'o'; let c: number;
   if (walk) { if (!q.pas) { q.pas = 1; q.t0 = t - .16; } q.fin = t + .1; c = o.run ? 12 + (Math.floor((t - q.t0) * 13) & 7) : 4 + (Math.floor((t - q.t0) * 9.5) & 7); }
