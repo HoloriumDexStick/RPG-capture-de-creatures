@@ -32,7 +32,19 @@ def poser(o,W,H,x,y):
     R=np.zeros((H,W,4),np.uint8);h,w=o.shape[:2];a,b=max(0,x),max(0,y);c,d=min(W,x+w),min(H,y+h)
     if (o[...,3]>0).sum()!=(o[b-y:d-y,a-x:c-x,3]>0).sum():raise SystemExit(f'image coupee : {o.shape} en {x},{y}')
     R[b:d,a:c]=o[b-y:d-y,a-x:c-x];return R
-def lueur(o,L,noyau=0,clair=1):
+def rondes(v):
+    """ne garde que les taches compactes, a peu pres aussi larges que hautes"""
+    v=v.copy();vu=np.zeros(v.shape,bool);H,W=v.shape
+    for y,x in zip(*np.nonzero(v)):
+        if vu[y,x]:continue
+        P=[(y,x)];vu[y,x]=True
+        for a,b in P:
+            for c,d in((a-1,b),(a+1,b),(a,b-1),(a,b+1)):
+                if 0<=c<H and 0<=d<W and v[c,d] and not vu[c,d]:vu[c,d]=True;P.append((c,d))
+        q=np.array(P);h,w=q.max(0)-q.min(0)+1
+        if len(P)<3 or w>1.7*h or h>2.6*w or len(P)<.55*h*w:v[q[:,0],q[:,1]]=False
+    return v
+def lueur(o,L,noyau=0,clair=1,rond=False):
     """les zones de lumiere propre recoivent alpha 245 : le moteur les fait briller la nuit.
     L : plages [teinte min, max, saturation min, max, valeur min] ; noyau : seules les taches assez larges comptent (n voisins sur 9), pas les traits ni les reflets"""
     if not L:return o
@@ -44,6 +56,7 @@ def lueur(o,L,noyau=0,clair=1):
     # le coeur blanc d'une lumiere brille avec elle
     B=(o[...,3]>0)&(s<.35)&(M>.93)
     for _ in range(4):v|=B&(v|np.roll(v,1,0)|np.roll(v,-1,0)|np.roll(v,1,1)|np.roll(v,-1,1))
+    if rond:v=rondes(v)
     # clair : retenue des tons tres clairs, pour que le plein soleil ne les brule pas
     o=o.copy();o[v,3]=245;e=~v&(o[...,3]>0);o[e,:3]=np.round(o[e,:3]*(1-(1-clair)*M[e][:,None]**2));return o
 def ranger(F):
@@ -87,7 +100,7 @@ def nimbe(nom):
         for c in CLIPS:
             s=C[v][c]
             for q in s.split():
-                import re;l,i,d=re.match(r'([ramgs])(\d+)([+-]\d+)?$',q).groups();o=G[l][int(i)];o=np.roll(o,int(d or 0),1);B.append(o[:,::-1] if v=='face' else o);F.append(lueur(o,C.get('lueur'),C.get('noyau',0),C.get('clair',1)))
+                import re;l,i,d=re.match(r'([ramgs])(\d+)([+-]\d+)?$',q).groups();o=G[l][int(i)];o=np.roll(o,int(d or 0),1);B.append(o[:,::-1] if v=='face' else o);F.append(lueur(o,C.get('lueur'),C.get('noyau',0),C.get('clair',1),C.get('lueur_ronde')))
         if v=='face':F=[o[:,::-1] for o in F]
         for o in F:
             x,y,X,Y=boite(o[...,3])
@@ -109,7 +122,7 @@ def nimbe(nom):
             k=V[v];b=Image.new('RGBA',(k.width+6,k.height+6));b.paste(k,(3,3));o=rogner(rapprocher(seul(reduire(b,pas/t),4),P0,1));h=o.shape[0];q=int(h*(1-C.get('souffle',.42)))
             if v=='e':o=o[:,::-1]
             bb=np.concatenate([np.zeros_like(o[:1]),o[:q],o[q+1:]]);pos=[poser(z,MW,MH,MW//2-o.shape[1]//2,MH-20-h) for z in(o,o,o,o,bb,bb,bb,bb)]
-        for i,o in enumerate(L+L+pos):im[l*MH:(l+1)*MH,i*MW:(i+1)*MW]=lueur(o,C.get('lueur'),C.get('noyau',0),C.get('clair_monde',1))
+        for i,o in enumerate(L+L+pos):im[l*MH:(l+1)*MH,i*MW:(i+1)*MW]=lueur(o,C.get('lueur'),C.get('noyau',0),C.get('clair_monde',1),C.get('lueur_ronde'))
     Image.fromarray(im).save(f'{RAC}/assets/marche/{N}.png',optimize=True)
     # planche commune 128x128 (Nimbarium, menus, metamorphose) : 0-5 souffle 6 clin 7-9 attaque 10 touche 11 fatigue 12-13 a terre 14-15 joie
     S=np.zeros((320,2048,4),np.uint8);T=C['commun'];deb={}

@@ -15,7 +15,10 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 - Le nouveau héros est validé comme référence. **Trente-quatre modèles** suivent désormais ce standard : héros et héroïne, Sacha, Maëlle, Noctar, les Éteigneurs, les sept Gardiens et vingt et un habitants, chacun avec marche, clignement et douze expressions.
 - Vingt-huit variantes de figurants (tenue, cheveux, barbe) : la mère du héros ne prête plus son visage à six autres femmes.
 - Cinq Gardiens sont dessinés mais pas encore rencontrés : leurs régions restent à construire.
-- **Louvio, Abeillon et Chenillume refaits** au grain du héros, à l’essai : cinq vues, neuf gestes de combat de face et de dos, déplacement dans les quatre directions, repos animé, vignette et portrait des menus. Les 97 autres espèces n’ont pas changé.
+- **Vingt-cinq Nimbes refaits** au grain du héros : cinq vues, neuf gestes de combat de face et de dos, déplacement dans les quatre directions, repos animé, vignette et portrait des menus. Les 75 autres espèces gardent leur ancien dessin.
+  - Départ et évolutions : Mousselin, Sylvandre, Cervorêt ; Tisonnet, Forgolin, Pangoforge ; Lotlune, Nagelune, Sélénageoire.
+  - Plaine, bois et collines : Grignotin, Loirgueil, Plumiau, Girouaile, Chenillume, Cocolampe, Solombelle, Abeillon, Ruchelle, Champidou, Louvio, Vesperoup, Hiboulette, Têtarseau, Marcaillou, Suiechat.
+- Hiboulette, Plumiau et Girouaile marchent désormais au sol, comme leur nouveau dessin ; un Nimbe volant qui s’évanouit se pose avant de s’endormir.
 - Corrigé : le K.O. d’un Nimbe redessiné bloquait le combat (défaut apparu après la v0.3.0, jamais publié) ; un test le surveille.
 - Combat : le Cadran central est de nouveau affiché en permanence en haut de l’écran ; il tourne au changement de phase.
 
