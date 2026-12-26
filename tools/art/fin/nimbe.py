@@ -92,8 +92,14 @@ def ranger(F):
     return S,[[*pos[i],ims[i].shape[1],ims[i].shape[0],a,b] for i,a,b in P]
 def nimbe(nom):
     D=os.path.join(ICI,'creatures',nom)+'/';C=json.load(open(D+'reglage.json'));N=C['nom'];n=C['couleurs']
-    T=np.array(Image.open(D+'tour.png').convert('RGBA'));T[T[...,3]<128]=0;T=Image.fromarray(T);K=isoler(T) if len(figures(T))!=5 else [T.crop((s,0,t,T.height)) for s,t in figures(T)]
-    assert len(K)==5,(nom,len(K));ref0=K[0].crop(K[0].getbbox());pas=ref0.height/C['taille'];Z={};V={}
+    T=np.array(Image.open(D+'tour.png').convert('RGBA'));T[T[...,3]<128]=0;T=Image.fromarray(T);K=[T.crop((s,0,t,T.height)) for s,t in figures(T)]
+    for q in(4,2,1): # figures qui se frolent : maille de plus en plus fine, jusqu'a cinq figures de hauteur comparable
+        H=[b[3]-b[1] for b in(k.getbbox() for k in K)]
+        if len(K)==5 and min(H)>.55*max(H):break
+        K=isoler(T,q)
+    assert len(K)==5,(nom,len(K));ref0=K[0].crop(K[0].getbbox())
+    if ref0.height/C['taille']<2.4:K=[k.resize((k.width*2,k.height*2),0) for k in K];ref0=K[0].crop(K[0].getbbox()) # tres larges creatures, petites sur la planche
+    pas=ref0.height/C['taille'];Z={};V={}
     for v,k in zip(VUES,K):k=k.crop(k.getbbox());V[v]=k;b=Image.new('RGBA',(k.width+6,k.height+6));b.paste(k,(3,3));Z[v]=(rogner(seul(reduire(b,pas),6)),aire(k)/pas**2)
     pal=palette([z[0] for z in Z.values()],n);P0=np.unique(np.concatenate([o[o[...,3]>0][:,:3] for o in pal]),axis=0).astype(float)
     ref={v:o for v,o in zip(Z,pal)}
