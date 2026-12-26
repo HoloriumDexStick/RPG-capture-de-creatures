@@ -13,7 +13,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.0 | [`a6a005eaf1`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/a6a005eaf1c753a4005cb112004b68c575cc7f8d) |
 | v0.5.1 | `575947a` |
 | v0.5.2 | `8627921` |
-| v0.5.3 | le commit « v0.5.3 » de cette branche |
+| v0.5.3 | `74f580f` |
 
 ## v0.5.3 — Objets tenus, Nimbes prismatiques, carte en pixel art
 
