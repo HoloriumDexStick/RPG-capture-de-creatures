@@ -4,15 +4,37 @@ Fichier produit par `npm run docs` depuis les données réelles du jeu (`src/dat
 
 Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vitesse. L’Âme régit les capacités spéciales.
 
-![Nimbes 1 à 25](docs/luminaire-1.png)
+Chaque cadre est une famille : les évolutions se lisent de gauche à droite (« ou » : deux évolutions possibles).
 
-![Nimbes 26 à 50](docs/luminaire-2.png)
+![Familles, planche 1](docs/familles-1.png)
 
-![Nimbes 51 à 75](docs/luminaire-3.png)
+Mousselin → Sylvandre → Cervorêt · Tisonnet → Forgolin → Pangoforge<br>
+Lotlune → Nagelune → Sélénageoire · Grignotin → Loirgueil → Sylvaïeul<br>
+Plumiau → Girouaile → Zéphalcon<br>
+Chenillume → Cocolampe → Solombelle ou Lunombelle · Têtarseau → Crapuisard<br>
+Champidou → Mycélion · Louvio → Vesperoup · Hiboulette → Cadranuit
 
-![Nimbes 76 à 100](docs/luminaire-4.png)
+![Familles, planche 2](docs/familles-2.png)
 
-![Nimbes 101 à 103](docs/luminaire-5.png)
+Coquiluit → Limaphare · Marcaillou → Sangliroc ou Sanglacial<br>
+Abeillon → Ruchelle · Suiechat → Fumatou · Cabrioche → Spiroc<br>
+Chuchauve → Murmurion · Taupignon → Foretaupe · Quartzille → Prismosaure<br>
+Scaraboule → Scarasol · Gerboisable · Chacirage · Cactipic → Saguerrier<br>
+Sabrelin → Cobrazier · Pincoffre → Crabastion · Médusine → Médorage
+
+![Familles, planche 3](docs/familles-3.png)
+
+Hippocorail → Poulalgue → Chevalgue · Lanterlotte → Lanterreur → Abyssaire<br>
+Tortîlot → Archipelte · Roselane · Vasouille → Alligorge · Libellame<br>
+Follette → Feufollaire · Nénufée → Lotusine · Veaulcan → Taurogne<br>
+Fourmilave · Flambrose · Manchotte → Empergel · Lapivre → Lièvrost<br>
+Mammouflon → Mastoneige · Renardore · Furéclair → Tonnermine · Cervolant
+
+![Familles, planche 4](docs/familles-4.png)
+
+Gravelin → Mégalourd · Tictaquin → Horlogarde · Encrelet → Calligrieuvre<br>
+Somnours → Nébulours · Masquerin · Vouivreau → Vouivrage → Tempestriel<br>
+Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 
 | N° | Nom | Types | Rareté | Caractère | Stats | Nimbe | Évolution | Habitat |
 |---|---|---|---|---|---|---|---|---|
