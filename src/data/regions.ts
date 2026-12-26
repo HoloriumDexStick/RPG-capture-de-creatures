@@ -4,7 +4,7 @@ export interface Region { id: string; nom: string; x: number; y: number; r: numb
 export const REGIONS: Region[] = [
   { id: 'clairval', nom: 'Clairval', x: 208, y: 118, r: 46, niv: '', liens: [['plaine'], ['verger']] },
   { id: 'plaine', nom: 'Plaine des Rosées', x: 210, y: 184, r: 58, niv: '3-6', liens: [['lagune'], ['desert'], ['verger', [229, 147], [252, 145], [288, 154], [306, 153]]] },
-  { id: 'verger', nom: 'Vergers de Rosépine', x: 318, y: 118, r: 54, niv: '6-9', liens: [['foret', [372, 122], [383, 144], [385, 178]]] },
+  { id: 'verger', nom: 'Vergers de Rosépine', x: 318, y: 118, r: 54, niv: '6-9', liens: [['foret', [370, 126], [380, 142], [383, 158], [386, 178]]] },
   { id: 'foret', nom: 'Sylvombre', x: 440, y: 184, r: 56, niv: '8-16', liens: [['grotte'], ['marais']] },
   { id: 'grotte', nom: 'Grotte des Échos', x: 456, y: 128, r: 32, niv: '12-17', liens: [['cretes']] },
   { id: 'cretes', nom: 'Crêtes d’Ardoise', x: 478, y: 82, r: 58, niv: '15-22', liens: [['neige']] },
@@ -13,6 +13,6 @@ export const REGIONS: Region[] = [
   { id: 'marais', nom: 'Marais de Fangeline', x: 448, y: 264, r: 60, niv: '25-31', liens: [] },
   { id: 'volcan', nom: 'Mont Fournaise', x: 90, y: 268, r: 58, niv: '32-38', liens: [] },
   { id: 'neige', nom: 'Névé d’Aubegivre', x: 566, y: 92, r: 54, niv: '36-42', liens: [] },
-  { id: 'ruines', nom: 'Le Grand Cadran', x: 208, y: 64, r: 34, niv: '42-48', liens: [] },
+  { id: 'ruines', nom: 'Le Grand Cadran', x: 112, y: 62, r: 34, niv: '42-48', liens: [] },
 ];
 export const REG_OF: Record<string, string> = {};

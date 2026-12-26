@@ -6,7 +6,7 @@ export const verger = () => {
   b.stairs(41, 18, 'n', 2).stairs(51, 47, 'e', 2).stairs(46, 11, 'n', 2);
   b.house({ x: 24, z: 19, w: 6, d: 5, h: 2.4, wall: 'colombage', roof: 't_chaume', style: 'pignon', door: 2.5, chimney: true }, 'ferme_ruchelle', 5.5, 7.6);
   b.border([['chene', 3], ['chene2', 3], ['cerisier', 2]], 3);
-  b.antre(21, 7, 'cascade', 24.5, 4.6); b.saut(60, 16, 2);
+  b.antre(21, 7, 'cascade', 27.5, 31.2); b.saut(60, 16, 2);
   // labyrinthe de haies, planté par le grand-père de Ruchelle : un trésor au milieu, deux tours possibles
   ['####.##########', '#....#........#', '#.####.######.#', '#.#....#....#.#', '#.#.####.##.#.#', '#.#......#..#.#', '#.######.#.##.#', '#......#.#....#', '######.#.######', '#........######', '###############'].forEach((l, j) => [...l].forEach((c, i) => { const x = 59 + i, z = 33 + j, k = b.i(x, z); if (b.m.path[k] === 1) return; b.m.path[k] = 2; b.m.height[k] = 1; if (c === '.') b.m.path[k] = 1; else { b.m.solid[k] = 1; b.prop('haie', x + .5, z + .5, { r: .3 }); } }));
   // rangs de cerisiers

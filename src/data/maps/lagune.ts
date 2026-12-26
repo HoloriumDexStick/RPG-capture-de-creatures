@@ -24,7 +24,7 @@ export const lagune = () => {
   b.bridge(71, 50, 3, 12).bridge(60, 60, 25, 3).bridge(60, 63, 3, 8).bridge(82, 63, 3, 8).bridge(60, 71, 25, 3).bridge(68, 66, 9, 5).bridge(71, 63, 3, 3); b.props('flotteurs', [[71, 56], [60, 60], [84, 60], [60, 73], [84, 73], [68, 66], [76, 66]]);
   // plage
   b.prop('barque', 66, 52.4).prop('barque', 77.6, 53.2).prop('barque', 24.4, 46.2, { s: 1.3 }).props('caisse', [[27, 45], [28, 43]]).prop('tonneau', 21.4, 44.6).prop('colonne_brisee', 17, 43.4).props('parasol', [[45, 51], [53, 52], [57, 54], [41, 55]]).prop('tente', 41, 40).prop('brasero', 43.6, 41.4).prop('phare', 97.5, 48.4);
-  b.antre(30, 41, 'maree', 16.5, 34.4);
+  b.antre(30, 41, 'maree', 16.5, 37.2);
   b.border([['pin', 3], ['palmier', 3], ['rocher', 1]], 3); b.recifs(); b.mass(or(E(41, 21, 5, 3.4, .2), E(58, 5, 4, 2.4, .2), E(11, 12, 4, 4, .2)), [['pin', 3], ['palmier', 2]]);
   const ports = or(E(73, 29, 15, 9, 0), R(58, 48, 30, 28)), eau: Shape = (x, z) => !!b.m.water[b.i(x, z)] && !b.m.solid[b.i(x, z)];
   b.zone(1, 'plage', and(or(E(33, 19, 8, 4, .3), E(82, 11, 9, 4.4, .3), E(14, 21, 5, 3.4, .3), E(47, 23, 6, 3.6, .3), E(88, 57, 5, 2.4, .2), E(50, 41, 7, 3, .3), E(14, 42, 5, 3, .3), E(100, 34, 4, 7, .3)), not(ports)), ['herbe_seche', 'herbe']).zone(2, 'recif', and(eau, not(R(58, 48, 30, 28)))).zone(1, 'plage', and(eau, R(8, 44, 28, 14))).zone(2, 'recif', and(or(ile1, ile3), not(eau)), ['herbe_seche']);

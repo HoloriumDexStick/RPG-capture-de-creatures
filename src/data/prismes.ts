@@ -39,7 +39,7 @@ Fumatou 8d7f98>dcd8e6 e86c27>30d0a0
 Cabrioche f2d3b2>ece6fa 885546>6a4a9a 613d3a>4a3478 cc9669>f0c04a b97f57>8a68b4 b2694c>8260ac
 Spiroc 6b6c80>5a3f8c 5b6776>5a3f8c fbeedd>fbf6ff deb791>ffd45a b69883>c8922c b08160>c08020 95715e>9a641c b8bdb9>c8c0dc 3f9a98>ff8ad0
 Chuchauve 7b5c9c>e08a3c fb96bb>ffe08a ead2ca>fff4e0
-Murmurion 493b69>9a3a24 b3acc8>f0c8a0
+Murmurion 524170>e08a3c 413561>b8642c 32274f>8a4424 392e58>a05428 493b69>cc7834 2a2045>5a2a20 aca6c2>fff0d0 c7c7da>fffaf0 494a76>c8742c 597194>ffd45a 877297>f4b878
 Taupignon 70575d>d4ccda c17521>4a86c0 c3b4b2>f8f2f6 57acb0>ff5a7a
 Foretaupe 614b48>c8c2d0 b76a34>3f7ab8 57acb0>ff5a7a
 Quartzille 7da6ea>8adcb0 f2d9e9>f4ffe8 fb7bb8>ffb63c
@@ -49,7 +49,7 @@ Scarasol cd7f26>a0b0d0 832522>2a3f8a 426e73>8a3a6a f9d16a>e8f0ff
 Gerboisable f8cc91>c9d8ee 7c4f42>56608a 76c5c2>ffb070 af2a33>2f9a6a 22465b>a04a2a
 Chacirage cf465a>2f9ac0 f88436>7ae8d8 602753>2a3a80
 Cactipic 58ad61>f08ab8 fc8fb1>ffd23c f6e4ba 413b29
-Saguerrier 155d56>b03a78 e3c89c>ffe8c8
+Saguerrier 2d7159>f09ac0 216858>e080ac 155d56>c86494 0c4f4f>a84878 083f44>86345e 082830>54203e ddb57e>ffd23c edd9bb>ffe894 fbf5ea 604739>a86a20 876c55>c89030
 Sabrelin dea35f>8cc898 efe3d4>f4f8ec a51332>7a2a9a
 Cobrazier c53113>1fa860 fab64c>a8f080 fcd216>e8ffb0
 Pincoffre efad3d>d0d8e8 8b492e>3f5a8a e76045>4aa8e8 5c791f>c0508a
@@ -79,10 +79,10 @@ Flambrose d52b3e>2a9ad0 fca531>9af0e0 9b9f9e
 Manchotte f9e9da 56577a>b0703c c4343c>2f8a5a f37712>ffc040
 Empergel e5dee3 4c5181>8a5a30 1459b5>c03a7a 5abfe4>ffa0b0 fcbf54>ffe080 794ce4>f07a30
 Lapivre f7f1f7>ffe9b8 98b8fb>f5a03c
-Lièvrost 807f9f>d8603a 4f5582>a83c26 334056>6a2420 f0f0fa>fff2dc a4c9fa>ffd890
+Lièvrost e4f1fa>fff6e0 cdd4e8>ffe8c0 a4c9fa>ffb84a 919fcc>e8b888 807f9f>c88a60 656a94>a06844 545b87>865038 444b79>6c3c30 25284b>40201e 334056>5a3028 496fd4>f08020
 Mammouflon dda27e>a8c4e8 88503a>5a6a9a
 Mastoneige 63524a>4a6aa0 e8e9f5>ffeef4
-Renardore f6f3f3>ffc93c 2f3560>a8480f 374883>b8560f ac67cb>ff5a6a 61e1ac>fff0a0
+Renardore f6f3f3>ffe795 d5d8ea>f4c24e a2a8d3>d4902c 6172b4>b86a24 373b6a>7a3416 101538>3c1408 54ccb4>fff6cc b17ebb>ffcf56 795ab1>f0a030 5896b7>ffe08a 2a668f>d08420 3a4597>b0621a d89a3c>c8501e
 Furéclair 347684>c05a3a f8e3bb f0cb3a>5ae0f0
 Tonnermine 4b415f>8a2f2a fbca57>5adcf4 ddd1cc 7e5d42>2a7a90
 Cervolant ecd0ab>e0e4ee 76502d>5a5a70 d49229>c0a0d8 4f6d80>4a9a5a 9f312e>7a3ab0
@@ -95,12 +95,12 @@ Calligrieuvre 8e3c42>2f8a90 3e3246>24405a d7933c>e8e8f0 edd1b3>d0f0e8
 Somnours fef2f3>fff6dc fdafb6>a0d8c0 dec7f5>ffd890
 Nébulours 3a327a>14606a b09ec4>a8d8c8 8e49ca>1fa890 df62ca>9af080 f6c785>ffe8a0
 Masquerin 9c2539>2a8a5a ead7c0 4a5284>8a3aa0 bf7f1f>c0c8d8 602d48>2a4a50
-Vouivreau 7ca8e4>f0a0b0 f6ebd4
-Vouivrage 3451a3>b03050 fbb53f>7ae0e8 f7e2c0 f97f2c>2fa8c8 6f3e31 7fb7de>f0a8b0
-Tempestriel 6f6991>c86a90 e7dcdc>fff0ea 274299>8a1f4a dfa936>f0e4d0 905b1d>a88a90
+Vouivreau 82ade6>54c49a 7ca8e4>54c49a 5d87ca>34a07e 4b6eab>248068 303d65>14504a b1dfd4>ffe08a b3ceee>a0ecc8 f6ebe0>fff6dc e8a030
+Vouivrage 3451a3>188068 3e64b2>28a07e 304791>14705c 182251>0a3a38 293b7e>105a4e 97abb7>a8d8c0 fba939>ffd45a f9752b>e8a020 fad882>fff0a8 dcdac9>fff4d8 6f3e31
+Tempestriel 24285b>0e4a44 253278>147060 2f4080>1c8a70 676fa4>8ad0b8 4c4a6f>4a9484 1b1a36>0a2c30 a69eba>c8f0dc a0b3e2>a8f4d4 efe3db>fffaf0 d0b28c>ffd45a d7cac4>f4f0dc a0919a>a8c8b4 6a5557>8a6430
 Aubelyre fadecf>d8e8fa b87e82>6a8ad8 e09e4e>c8d0e4 789567>a070c8
 Zénithar e28d27>3a8ae0 fae1bd>eef4fc c4370b>1f3fb0
 Vesprelle e1a368>8ae0c8 6a2c6c>1f5a80 ca4639>2fb0a0 512b24>24405a
-Minuitaure 6f6a81>c02c3c 8a9cc8>f0d8d8
+Minuitaure 151528>1e1a24 1c1c33>2a2430 423c5c>8a1f38 2d2a4b>3a2c3e 666578>c08a30 838395>e8b84a 9f99a6>ffe08a c6bfc6>fff4cc 8aa0c1>ffd870 464f72>a86f20 535060>9a6a24
 Chronimbe ddc7b0>f4dce8 434051>8a2f60 a18037>c0c8dc`;
 export const PRISMES: Record<string, [string, string][]> = Object.fromEntries(T.split('\n').map(l => { const [n, ...p] = l.split(' '); return [n, p.map(q => { const [a, b = a] = q.split('>'); return [a, b]; })]; }));

@@ -45,8 +45,11 @@ for k in ordre:
     if k.startswith('sangle_'):F[k]=teinte(F['SANGLE'],COL[k])
     if k.startswith('breloque_'):F[k]=grave(teinte(F['BRELOQUE'],COL[k]),k[9:])
 F.pop('SANGLE');F.pop('BRELOQUE')
+for k in 'tartine soupe ragout gateau'.split():F.pop(k)  # repas retirés du jeu : leur place reste dans la planche
 assert set(ordre)==set(F),set(ordre)^set(F)
 C=16;o=Image.new('RGBA',(T*C,T*-(-len(ordre)//C)))
 for k,n in enumerate(ordre):
     c=F[n];s=(T-6)/max(c.size);p=Image.new('RGBA',c.size);p.alpha_composite(c);p=p.convert('RGBa').resize((round(c.width*s),round(c.height*s)),Image.LANCZOS).convert('RGBA');o.alpha_composite(p,(k%C*T+(T-p.width)//2,k//C*T+(T-p.height)//2))
-o.save(A+'/assets/icons.png',optimize=True);print(len(ordre),'objets',os.path.getsize(A+'/assets/icons.png')//1024,'Ko')
+o.save(A+'/assets/icons.png',optimize=True);
+# l'ordre dessiné est noté à côté de l'image : node tools/test.mjs objets vérifie qu'il est bien celui du jeu
+open(A+'/assets/icons.ordre.json','w').write(json.dumps(ordre));print(len(ordre),'objets',os.path.getsize(A+'/assets/icons.png')//1024,'Ko')
