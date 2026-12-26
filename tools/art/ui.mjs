@@ -2,13 +2,14 @@
 import { Img } from './png.mjs'; import { hex2rgb } from './color.mjs'; import { Sculpt, render } from './sculpt.mjs';
 const px = (im, x, y, c, a = 255) => im.set(x, y, ...hex2rgb(c), a);
 /**
- * Système d'interface « Cadran » — six cadres 32x32 (9 tranches) : 0 panneau, 1 parchemin, 2 bouton, 3 bouton choisi, 4 plaque, 5 creux.
+ * Système d'interface « Cadran » — six cadres 32x32 : 0 panneau, 1 parchemin, 2 bouton, 3 bouton choisi, 4 plaque, 5 creux.
  * Une seule grammaire : coins coupés, filet unique d'un pixel, lumière venue du haut. Les ornements restent aux angles des panneaux.
+ * Ici, seulement les quatre angles : filets et fond sont des aplats qui passent dessous (style.css, « cadres »), d'où aucun joint visible.
  */
 export function frames() {
-  // fond, contour, filet haut, filet bas, coupe des angles, opacité
-  const S = [['#1c1739', '#0d0a1c', '#d9ab5c', '#8a6038', 5, 240], ['#f0e0bc', '#4a2e2c', '#fff6dc', '#c09a68', 5, 255], ['#2a2350', '#141030', '#453b78', '#221b44', 2, 235], ['#54397c', '#141030', '#ffe28a', '#d8944a', 2, 255], ['#1c1739', '#0d0a1c', '#d9ab5c', '#8a6038', 3, 245], ['#120e28', '#0d0a1c', '#1a1436', '#2e2658', 2, 225]], im = new Img(32 * S.length, 32);
-  S.forEach(([bg, dk, hi, lo, cut, al], k) => { const X = k * 32; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const e = Math.min(x, y, 31 - x, 31 - y), c = Math.min(x, 31 - x) + Math.min(y, 31 - y); if (c < cut) continue; const d = Math.min(e, c - cut); if (d === 0) px(im, X + x, y, dk); else if (d === 1) px(im, X + x, y, y < 16 ? hi : lo); else px(im, X + x, y, k < 2 && d === 2 ? (k ? '#e2cc9c' : '#120e28') : bg, al); }
+  // fond, contour, filet haut, filet bas, coupe des angles, taille d'un angle ; à garder égal aux couleurs de style.css
+  const S = [['#1c1739', '#0d0a1c', '#d9ab5c', '#8a6038', 5, 10], ['#f0e0bc', '#4a2e2c', '#fff6dc', '#c09a68', 5, 10], ['#2a2350', '#141030', '#453b78', '#221b44', 2, 4], ['#54397c', '#141030', '#ffe28a', '#d8944a', 2, 4], ['#1c1739', '#0d0a1c', '#d9ab5c', '#8a6038', 3, 6], ['#120e28', '#0d0a1c', '#1a1436', '#2e2658', 2, 4]], im = new Img(32 * S.length, 32);
+  S.forEach(([bg, dk, hi, lo, cut, n], k) => { const X = k * 32; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const ex = Math.min(x, 31 - x), ey = Math.min(y, 31 - y), c = ex + ey; if (ex >= n || ey >= n || c < cut) continue; const d = Math.min(ex, ey, c - cut); px(im, X + x, y, d === 0 ? dk : d === 1 ? (y < 16 ? hi : lo) : k < 2 && d === 2 ? (k ? '#e2cc9c' : '#120e28') : bg); }
     if (k < 2) for (const [ox, oy, sx, sy] of [[0, 0, 1, 1], [31, 0, -1, 1], [0, 31, 1, -1], [31, 31, -1, -1]]) for (const [x, y, c] of [[5, 5, hi], [6, 5, lo], [5, 6, lo], [6, 6, dk]]) px(im, X + ox + sx * x, oy + sy * y, k ? '#c09a68' : c); });
   return im;
 }

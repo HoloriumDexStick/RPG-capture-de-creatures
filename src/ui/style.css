@@ -5,12 +5,16 @@
 #ui *{box-sizing:border-box}#ui img,#ui .px{image-rendering:pixelated}
 canvas.jeu{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
 .lay{position:absolute;inset:0;pointer-events:none}.ui-hit{pointer-events:auto}
-/* cadres */
-.fr{border:10px solid transparent;border-image:var(--f0) 10 fill/10px;image-rendering:pixelated}.fr1{border:10px solid transparent;border-image:var(--f1) 10 fill/10px;color:#4a2e2c;image-rendering:pixelated}
-.pl{border:5px solid transparent;border-image:var(--f4) 6 fill/6px;image-rendering:pixelated}.cr{border:4px solid transparent;border-image:var(--f5) 4 fill/4px;image-rendering:pixelated}
+/* cadres : aplats emboîtés (contour, filet, fond) sous quatre angles dessinés. Rien n'est étiré ni raboté : aucun joint, à toute échelle.
+   --b fond, --d contour, --h filet du haut, --l filet du bas, --e liseré intérieur, --fc coupe des angles */
+.fr,.fr1,.pl,.cr,.bt{image-rendering:pixelated;background-origin:border-box;background-repeat:no-repeat;--e:var(--b);--g:linear-gradient(var(--h) 25%,var(--l) 75%);--fk:calc(100% - 2*var(--fc));
+background-image:linear-gradient(var(--b),var(--b)),linear-gradient(var(--b),var(--b)),linear-gradient(var(--e),var(--e)),linear-gradient(var(--e),var(--e)),var(--g),linear-gradient(var(--h) 50%,var(--l) 50%),linear-gradient(var(--d),var(--d)),linear-gradient(var(--d),var(--d));
+background-position:center;background-size:var(--fk) calc(100% - 6px),calc(100% - 6px) var(--fk),var(--fk) calc(100% - 4px),calc(100% - 4px) var(--fk),calc(100% - 2px) var(--fk),var(--fk) calc(100% - 2px),var(--fk) 100%,100% var(--fk)}
+.fr,.pl{--b:#1c1739;--d:#0d0a1c;--h:#d9ab5c;--l:#8a6038}.fr{--fc:5px;--e:#120e28;border:10px solid transparent;border-image:var(--f0) 10/10px}.pl{--fc:3px;border:5px solid transparent;border-image:var(--f4) 6/6px}
+.fr1{--b:#f0e0bc;--d:#4a2e2c;--h:#fff6dc;--l:#c09a68;--e:#e2cc9c;--fc:5px;border:10px solid transparent;border-image:var(--f1) 10/10px;color:#4a2e2c}.cr{--b:#120e28;--d:#0d0a1c;--h:#1a1436;--l:#2e2658;--fc:2px;border:4px solid transparent;border-image:var(--f5) 4/4px}
 /* boutons : le choix se lit au fond prune, au filet doré et au curseur */
-.bt{border:4px solid transparent;border-image:var(--f2) 4 fill/4px;padding:1px 5px;cursor:pointer;image-rendering:pixelated;position:relative;color:#d8d0f0;white-space:nowrap}
-.bt.sel,.bt:focus{border-image-source:var(--f3);color:#fff6d8;outline:0}.bt.off{color:#8d86b4}.bt.off>*{opacity:.5}
+.bt{--b:#2a2350;--d:#141030;--h:#453b78;--l:#221b44;--fc:2px;border:4px solid transparent;border-image:var(--f2) 4/4px;padding:1px 5px;cursor:pointer;position:relative;color:#d8d0f0;white-space:nowrap}
+.bt.sel,.bt:focus{--b:#54397c;--h:#ffe28a;--l:#d8944a;border-image-source:var(--f3);color:#fff6d8;outline:0}.bt.off{color:#8d86b4}.bt.off>*{opacity:.5}
 .sel::before{content:'';position:absolute;left:-13px;top:50%;width:6px;height:7px;margin-top:-4px;background:linear-gradient(#ffe28a,#ffe28a) 0 0/2px 7px no-repeat,linear-gradient(#ffe28a,#ffe28a) 2px 1px/2px 5px no-repeat,linear-gradient(#ffe28a,#ffe28a) 4px 2px/2px 3px no-repeat;filter:drop-shadow(0 1px #0d0a1c);animation:nudge .5s steps(3) infinite alternate;z-index:3}
 .nocur.sel::before{display:none}@keyframes nudge{to{transform:translateX(2px)}}
 .serre .bt{padding-top:0;padding-bottom:0}
@@ -35,7 +39,7 @@ canvas.jeu{position:fixed;inset:0;width:100%;height:100%;display:block;image-ren
 /* pages */
 .full{position:absolute;inset:0;background:#17123a;pointer-events:auto;animation:fin .14s steps(5)}@keyframes fin{from{opacity:0}}
 .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-.bande{position:absolute;left:0;right:0;top:4px;height:32px;background:linear-gradient(90deg,#0d0a1cc0,#0d0a1c70 60%,#0d0a1c00);border-bottom:1px solid #e0ae5c50}
+.bande{position:absolute;left:-400px;right:-400px;top:4px;height:32px;background:linear-gradient(90deg,#0d0a1cc0,#0d0a1c70 60%,#0d0a1c00);border-bottom:1px solid #e0ae5c50}
 .bande.bas{top:auto;bottom:0;height:24px;border:0;background:linear-gradient(270deg,#0d0a1cc0,#0d0a1c60 60%,#0d0a1c00)}
 .ttl{position:absolute;left:14px;top:8px;gap:7px;font-size:20px;line-height:22px;color:#ffe9b0;text-shadow:0 2px #0d0a1c}
 .hint{position:absolute;right:14px;bottom:5px;display:flex;gap:12px;color:#d8d0f0;text-shadow:var(--ombre)}.hint kbd{display:inline-flex;align-items:center;font:inherit;height:13px;padding:0 4px;color:#1d1838;background:var(--or2);box-shadow:0 1px #8a6430;text-shadow:none}
@@ -56,6 +60,7 @@ canvas.jeu{position:fixed;inset:0;width:100%;height:100%;display:block;image-ren
 .libre{height:46px;display:flex;align-items:center;justify-content:center;color:#7a70a8}
 .mini{display:grid;grid-template-columns:repeat(5,1fr);margin:5px 0;line-height:12px}.mvs{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}.mvs.une{grid-template-columns:1fr;gap:1px}
 .obj2{align-items:center;text-align:center;gap:4px;padding-top:4px}
+/* une liste montre toujours des rangées entières : 7 x 36 + 6 x 3 = 270 */.cran{scroll-snap-type:y mandatory}.cran .cas{height:36px;scroll-snap-align:start}.fondu{-webkit-mask:linear-gradient(#000 calc(100% - 16px),transparent);mask:linear-gradient(#000 calc(100% - 16px),transparent);padding-bottom:16px}
 .cas{width:38px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .qte{height:270px;display:flex;flex-direction:column}.qte .haut{margin-bottom:5px;gap:6px}.rec{padding:4px 8px}
 .pau{height:270px;display:flex;flex-direction:column}.lum{height:26px;padding:0 8px;margin-bottom:4px;display:flex;align-items:center;gap:10px}.lum>*{flex:1}.sce{gap:5px;height:30px;padding:0 8px}
@@ -87,7 +92,7 @@ canvas.jeu{position:fixed;inset:0;width:100%;height:100%;display:block;image-ren
 
 .sig{display:inline-block;flex:none;background-image:var(--signes);background-repeat:no-repeat;filter:drop-shadow(0 1px #0d0a1c)}.bou{justify-content:flex-end;gap:3px}
 
-.carte{background:#0e2350}.monde{image-rendering:pixelated;position:absolute;inset:0;width:640px;height:360px;left:calc(50% - 320px);top:calc(50% - 180px)}
+.carte{background:#0e2350}.monde{image-rendering:pixelated;position:absolute;left:-240px;top:-160px;width:1120px;height:680px}.plan{position:absolute;width:640px;height:360px;left:calc(50% - 320px);top:calc(50% - 180px)}
 .rep{position:absolute;width:18px;height:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}.rep i{width:8px;height:8px;transform:rotate(45deg);background:#ffe28a;box-shadow:0 0 0 1px #fff6d0,0 0 0 2.5px #2a1630}.rep.veil i{background:#5fe6ff;box-shadow:0 0 0 1px #e6fdff,0 0 0 2.5px #12304a,0 0 8px 3px #5fe6ff90}.rep.inc i{width:6px;height:6px;background:#5a5f86;box-shadow:0 0 0 2px #1a1a38}.rep.ici i{width:10px;height:10px;background:#ff5a5a;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #4a2030}.rep.choisi::before{content:'';position:absolute;inset:0;border:1.5px solid #fff3c4;border-radius:50%;box-shadow:0 0 0 1px #2a1630,inset 0 0 0 1px #2a1630;animation:rond .9s steps(6) infinite alternate}@keyframes rond{to{transform:scale(1.25)}}
 .lieuc{position:absolute;width:max-content;max-width:190px;padding:4px 9px 5px;pointer-events:none}.legm{position:absolute;left:14px;bottom:4px;gap:14px;color:#d8d0f0;text-shadow:var(--ombre)}.legm .rep{position:static;width:12px;height:16px;cursor:default}.legm .row{gap:5px}
 .lieuc{color:#efe6ff;background:#0d0a1cd8;box-shadow:0 0 0 1px #0d0a1c,inset 0 0 0 1px #e0ae5c90;text-shadow:var(--ombre)}.lieuc .dim{color:#b9aede}
@@ -98,7 +103,7 @@ canvas.jeu{position:fixed;inset:0;width:100%;height:100%;display:block;image-ren
 .robes{gap:4px;margin:1px 0}.robes .bt{padding:0 5px}
 
 .lecon{position:absolute;left:50%;top:50%;width:440px;transform:translate(-50%,-50%);padding:12px 18px;display:flex;flex-direction:column;gap:7px;z-index:5}.lecon .haut{gap:12px;align-items:center}.lecon .lan{gap:2px;width:74px;flex:none}.lecon .fin{justify-content:flex-end}
-.carte .bande{display:none}.carte .ttl,.carte .legm,.carte .aide{background:#141030e0;box-shadow:0 0 0 1px #b8894a,0 0 0 2px #141030;padding:2px 8px;width:max-content}.carte .ttl{left:8px;top:6px;font-size:16px}.carte .legm{left:286px;bottom:6px;gap:10px}
+.carte .bande{display:none}.carte .ttl,.carte .legm,.carte .aide{background:#141030e0;box-shadow:0 0 0 1px #b8894a,0 0 0 2px #141030;padding:2px 8px;width:max-content}.carte .ttl{left:8px;top:6px;font-size:16px}.carte .legm{left:8px;bottom:6px;gap:10px}
 
 /* carte du joueur (menu Pause) et partie enregistrée */
 .idj{gap:11px;align-items:stretch}.idj>.col{gap:4px;padding-top:1px}.pjo{position:relative;width:92px;height:98px;flex:none;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(ellipse at 50% 35%,#5b4a9c,#2a2350 75%)}.pjo>*{flex:none;image-rendering:auto}.pjo::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #0d0a1c,inset 0 0 0 2px var(--or),inset 0 0 0 3px #0d0a1c}
@@ -107,3 +112,6 @@ canvas.jeu{position:fixed;inset:0;width:100%;height:100%;display:block;image-ren
 .voilee{background:#0d0a1ccc}
 /* fiche d'arrivée d'un Nimbe : dans un cadre, jamais posé à même la carte */
 .arr{position:absolute;left:50%;top:28px;width:210px;box-sizing:border-box;margin-left:-105px;align-items:center;gap:3px;padding:2px 6px 4px}.arr .row{justify-content:center}.arf{height:132px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse 60% 14% at 50% 94%,#ffe28a55,#ffe28a00)}
+
+/* sous-titre de l'écran d'accueil : un ruban plein, que l'anneau du cadran ne traverse pas */
+.ruban{font-size:20px;line-height:24px;padding:1px 0 3px 3px;letter-spacing:3px;color:#f0e6ff;text-shadow:0 2px #0d0a1c;background:linear-gradient(90deg,transparent,#b8894a 14%,#ffd98a 50%,#b8894a 86%,transparent) 0 0/100% 1px no-repeat,linear-gradient(90deg,transparent,#b8894a 14%,#ffd98a 50%,#b8894a 86%,transparent) 0 100%/100% 1px no-repeat,linear-gradient(90deg,#1c163800,#1c1638 14%,#1c1638 86%,#1c163800)}

@@ -189,3 +189,9 @@ Ils reprennent la texture des falaises voisines (`falaise()` dans `tools/art/rue
 - Deux faces ne sont jamais dans le même plan (mur, plinthe, poutre, terrain) : c'est ce qui fait clignoter un intérieur quand on marche.
 - Un arbre mort est un vrai arbre : racines, fût tordu, fourches de plus en plus fines, cime cassée, creux, champignons (`sec` et `ramure` dans `props.mjs`). Même écorce que les arbres vivants.
 - Le sol qui retombe en haut d'une falaise garde le grain, la teinte et la lumière du dessus : aucun bord droit.
+
+## Raccords (v0.5.10)
+- Sols : `terrain.ts` mélange deux sols voisins au pixel, jamais d'un étage à l'autre. `buildTerrain(carte, marge)` prolonge le terrain au-delà du bord ; `lisiere()` y replante arbres et rochers, sauf dans l'axe des routes.
+- Talus : pied évasé sur les côtés, rebord de touffes au nord. Grottes : `crete()` donne au sommet des murs un relief de blocs, `nuit` continue le noir autour de la carte.
+- Haies : `haies.ts` construit un seul massif à partir des cases voisines.
+- `tools/art/monde.mjs` produit aussi `assets/large.png` (1120×680), la mer autour de la carte du monde.

@@ -13,6 +13,13 @@ export interface MapData {
   props: PropInst[]; buildings: Building[]; warps: Warp[]; npcs: NpcDef[]; chests: Chest[]; obstacles: Obstacle[]; signs: Sign[]; lights: Light[]; beacons: { x: number; z: number; id: string }[];
   spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; sauts?: Saut[]; /** cases couvertes par une pente à dévaler : 1..4 = descend vers N,E,S,O */ toits?: number[]; glisse?: Uint8Array; pont?: Uint8Array; flow?: Float32Array;
 }
+/** lisière : au-delà du bord, les arbres et les rochers du pourtour se répètent en miroir, sauf dans l'axe des routes */
+export function lisiere(m: MapData, P: number): PropInst[] {
+  const S = (v: number, n: number) => [v, ...(v < P ? [-v] : []), ...(v > n - P ? [2 * n - v] : [])], L: PropInst[] = [], k = (x: number, z: number) => Math.max(0, Math.min(m.h - 1, Math.floor(z))) * m.w + Math.max(0, Math.min(m.w - 1, Math.floor(x)));
+  for (const p of m.props) if ((p.r ?? 0) > .2 && BORDURE.has(p.id)) for (const x of S(p.x, m.w)) for (const z of S(p.z, m.h)) { if (x === p.x && z === p.z) continue; const i = k(x, z); if (m.water[i] || [-1.2, 0, 1.2].some(d => m.path[k(x + d, z)] === 1 || m.path[k(x, z + d)] === 1)) continue; L.push({ ...p, x, z, y: m.height[i] * LV, r: 0 }); }
+  return L;
+}
+const BORDURE = new Set(['chene', 'chene2', 'automne', 'bouleau', 'cerisier', 'pin', 'pin_neige', 'saule', 'mort', 'charbon', 'palmier', 'onirique', 'buisson', 'buisson_baies', 'buisson_sec', 'rocher', 'rocher2', 'rocher_gres', 'rocher_neige', 'rocher_lave']);
 /** profil d'une pente à dévaler : t = 0 au bord du haut, 1 au pied */
 export const pente = (t: number) => 1 - t * t * (3 - 2 * t);
 /** pente glissante : on la dévale depuis la case haute (x, z) vers dir, sans pouvoir remonter */

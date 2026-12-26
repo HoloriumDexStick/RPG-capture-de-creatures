@@ -6,7 +6,7 @@ const VERT = 'varying vec2 vP; varying vec2 u; void main(){u=uv; vec4 w=modelMat
 const SOL = /* glsl */`uniform float uTime,uL,uP,uD; uniform vec3 uC,uB; varying vec2 u; varying vec2 vP;${NOISE}
 void main(){ vec2 s=(floor(u*vec2(uL,uP)*32.)+.5)/32.; float x=s.x-uL*.5, y=s.y-uD, a=atan(x,max(0.,y)+2.6), j=max(0.,y)/(uP-uD);
  float r=.62+.38*smoothstep(.25,.75,vno(vec2(a*9.+uTime*.05,uTime*.07))*.7+vno(vec2(a*23.-uTime*.04,3.))*.3);
- float l=1.-smoothstep(uL*.5-1.5,uL*.5-.3,abs(x)-max(0.,y)*.12), v=pow(1.-j,1.7)*l*mix(1.,r,min(1.,j*3.+.35)); if(y<0.)v*=1.;
+ float l=1.-smoothstep(uL*.5-1.5,uL*.5-.3,abs(x)-max(0.,y)*.12), v=pow(1.-j,1.7)*l*mix(1.,r,min(1.,j*3.+.35)); if(uD>1.||y<.1)v*=1.-smoothstep(uL*.5-1.05,uL*.5-.85,abs(x)+(vno(s*5.)-.5)*.25);
  v+=(vno(s*9.+uTime*.2)-.5)*.05; v=floor(clamp(v,0.,1.)*14.+h21(floor(s*32.))*.7)/14.; gl_FragColor=vec4(mix(uB,uC,v)*v*.6,v*.4); }`;
 /** ouverture : arche irrégulière taillée dans la roche, pleine de ciel */
 const ARCHE = /* glsl */`uniform float uTime,uL,uP; uniform vec3 uC,uB; varying vec2 u; varying vec2 vP;${NOISE}
@@ -24,6 +24,6 @@ export function sorties(m: MapData) {
     const haut = w.z < m.h / 2, cx = w.x + w.w / 2, z = haut ? w.z + w.d : w.z, y = groundY(m, cx, Math.min(m.h - 1.2, haut ? z + .6 : z - .6)), mat = (f: string, L: number, P: number, D: number, plein = false) => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: f, uniforms: { uTime: U.uTime, uC: JOUR, uB: FOND, uL: { value: L }, uP: { value: P }, uD: { value: D } }, transparent: !plein, depthWrite: plein, side: THREE.DoubleSide, ...(plein ? {} : { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, premultipliedAlpha: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }) });
     const L = w.w + 1.6, deh = haut ? .2 : 3, P = 6.2 + deh, sol = new THREE.Mesh(new THREE.PlaneGeometry(L, P), mat(SOL, L, P, deh)); sol.rotation.set(-Math.PI / 2, 0, haut ? Math.PI : 0); sol.position.set(cx, y + .03, haut ? z + 6.2 - P / 2 : z - 6.2 + P / 2); sol.renderOrder = 1; g.add(sol);
     if (haut) { const A = new THREE.Mesh(new THREE.PlaneGeometry(w.w, 2.7), mat(ARCHE, w.w, 2.7, 0, true)); A.position.set(cx, y + 1.35, z - .1); g.add(A); }
-    else { const V = new THREE.Mesh(new THREE.PlaneGeometry(L, 2.8), mat(VOILE, L, 2.8, 0)); V.position.set(cx, y + 1.4, z + .75); V.renderOrder = 6; g.add(V); }
+    else { const V = new THREE.Mesh(new THREE.PlaneGeometry(w.w, 2.8), mat(VOILE, w.w, 2.8, 0)); V.position.set(cx, y + 1.4, z + .75); V.renderOrder = 6; g.add(V); }
   } return g;
 }

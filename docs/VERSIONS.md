@@ -21,6 +21,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.8 | `f612ba0` |
 | v0.5.9 | `7713cef` |
 
+## v0.5.10 — Audit du graphisme : plus de textures coupées
+
+Aucune nouvelle carte : tout ce qui existe a été passé en revue, en exploration et dans les interfaces.
+
+- **Cadres d'interface** : plus de trait en travers des panneaux ni de bord doré qui change de couleur d'un coup, à toutes les tailles de fenêtre. Listes toujours coupées entre deux lignes.
+- **Écran titre** : l'anneau du cadran ne traverse plus « Le Cadran Brisé », posé sur un ruban.
+- **Carte du monde** : la mer va jusqu'aux bords de l'écran ; les repères restent sur les villages quelle que soit la fenêtre.
+- **Rives et eau** : plus de liseré de sable sur la roche, bord de l'eau irrégulier, cascades d'un seul tenant aux côtés effrangés.
+- **Falaises et talus** : rebord d'herbe irrégulier vu de dos, pied évasé vu de côté, pentes de terre fondues dans le sol, marches lisibles sur les escaliers de côté.
+- **Bord des cartes** : la forêt, le sol et l'eau continuent au-delà, au lieu de s'arrêter net.
+- **Grottes** : le haut des murs est une crête de rochers, plus une ligne droite ; les bords se perdent dans le noir.
+- **Labyrinthe du Verger** : une vraie haie continue remplace les blocs carrés. **Jetées et passerelles** : poutres de rive, et l'eau touche les planches.
+- Hautes herbes par taches et non par bandes. À Clairval, le banc n'est plus caché derrière le puits.
+
 ## v0.5.9 — Évolution par l'Éclat de sagesse, cadre de capture, étoile prismatique
 
 - **Éclat de sagesse** : un Nimbe qui remplit ses conditions évolue aussitôt, comme après un combat. Avant, il gagnait le niveau sans évoluer.

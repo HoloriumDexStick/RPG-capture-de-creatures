@@ -144,8 +144,6 @@ export const RUE = {
   conque: b => { b.cyl([0, .1, 0], .72, .1, PI2, { k: 0, r: .03, pat: assise(12, .2) }); for (let i = 0; i < 9; i++) { const a = (i - 4) * .3; b.cap([0, .32, .1], [sin(a) * .74, .62 + cos(a) * .56, -.24], .12, .11, i % 2 ? '#f6c4c8' : '#fbe4dc', { k: .03 }); } b.ell([0, .3, .16], [.62, .12, .42], '#f4b4bc', { k: .03, pat: l => ((l.X * 7) % 1 + 1) % 1 < .16 ? '#dc8f9c' : null }); b.ell([0, .4, .18], [.4, .07, .26], '#ffe9f2', K); },
   // parasol de plage et sa serviette
   parasol: b => { b.cap([0, 0, 0], [.1, 1.95, 0], .035, .03, N4, K); b.at([.1, 1.72, 0], [0, 0, -5], q => q.ell([0, 0, 0], [1.05, .34, 1.05], '#f4efe6', { k: 0, pat: l => l.y < -.05 ? { d: -2 } : floor((atan2(l.Z, l.X) / TAU + .5) * 10) % 2 ? '#e8604a' : null })); b.box([.2, .03, .55], [.75, .025, .32], '#5ab0d0', { k: 0, r: .01, pat: l => floor((l.x + 1) * 5) % 2 ? '#f4efe6' : null }); },
-  // haie taillée : un bloc de feuillage d'une case, qui se raccorde à ses voisines
-  haie: b => { b.box([0, .1, 0], [.44, .1, .44], '#5a4634', { k: 0, r: .04 }); b.box([0, .5, 0], [.53, .36, .53], '#3f8a42', { k: 0, r: .1, pat: l => { const n = hash(floor(l.X * 15), floor(l.Y * 15), floor(l.Z * 15)), m = hash(floor(l.X * 7 + 3), floor(l.Y * 7), floor(l.Z * 7 + 5)); return n > .985 ? '#ffc0d8' : l.y > .8 ? n > .5 ? '#4f9e48' : m < .3 ? '#3b8444' : '#458f44' : m > .72 ? '#377a40' : m < .2 ? '#235a3a' : n > .8 ? { d: 1 } : n < .16 ? { d: -1 } : null; } }); },
   // gros rocher moussu percé d'une entrée de grotte
   // ——— Lumières et petits décors propres à chaque pays (les réverbères restent aux villages) ———
   // borne de pierre des hauteurs : petite niche à veilleuse sous un chapeau de dalle
