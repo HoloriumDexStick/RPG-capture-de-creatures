@@ -1,4 +1,4 @@
-// État de la partie, sauvegarde (3 emplacements + auto) et réglages.
+// État de la partie, sauvegarde (une seule partie) et réglages.
 import { Creature, make, heal, ARD_MAX, ARD_TOTAL } from '../creatures/creature';
 import { BY } from '../data/species';
 import { ITEMS } from '../data/items';
@@ -21,18 +21,18 @@ export function receive(c: Creature) { numeroter(); c.no = Math.max(0, ...[...S.
 export const healAll = () => S.g.team.forEach(heal);
 export const nbSceaux = () => ['seve', 'roche', 'onde', 'sable', 'brume', 'braise', 'givre'].filter(k => has('sceau_' + k)).length;
 const KEY = 'nimbes.save.', store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del: (k: string) => { try { localStorage.removeItem(k); } catch { } } };
-export type Slot = 'auto' | '1' | '2' | '3';
-export const SLOTS: Slot[] = ['auto', '1', '2', '3'];
+/** une seule partie enregistrée, comme dans les jeux de poche ; `.bak` garde l'écriture précédente en cas de fichier abîmé */
+const PARTIE = KEY + 'partie', ANCIENS = ['auto', '1', '2', '3'];
 const sum = (s: string) => { let h = 5381; for (let i = 0; i < s.length; i++) h = h * 33 ^ s.charCodeAt(i); return (h >>> 0).toString(36); };
-export function save(slot: Slot) { if (slot === 'auto' && S.g.flags.demo) return true; S.g.date = Date.now(); const d = JSON.stringify(S.g), old = store.get(KEY + slot); if (old) store.set(KEY + slot + '.bak', old); return store.set(KEY + slot, sum(d) + '|' + d); }
+export function save() { if (S.g.flags.demo) return true; S.g.date = Date.now(); const d = JSON.stringify(S.g), old = store.get(PARTIE); if (old) store.set(PARTIE + '.bak', old); return store.set(PARTIE, sum(d) + '|' + d); }
 function parse(t: string | null): Save | null { if (!t) return null; const i = t.indexOf('|'), d = t.slice(i + 1); if (sum(d) !== t.slice(0, i)) return null; try { return migrate(JSON.parse(d)); } catch { return null; } }
-export const peek = (slot: Slot) => parse(store.get(KEY + slot)) ?? parse(store.get(KEY + slot + '.bak'));
-export function load(slot: Slot) { const g = peek(slot); if (!g) return false; S.g = g; return true; }
-export const erase = (slot: Slot) => { store.del(KEY + slot); store.del(KEY + slot + '.bak'); };
+/** la partie enregistrée ; à défaut, la plus récente des anciens emplacements (qui restent intacts) */
+export const peek = (): Save | null => parse(store.get(PARTIE)) ?? parse(store.get(PARTIE + '.bak')) ?? ANCIENS.map(k => parse(store.get(KEY + k)) ?? parse(store.get(KEY + k + '.bak'))).filter(g => g).sort((a, b) => (b!.date ?? 0) - (a!.date ?? 0))[0] ?? null;
+export function load() { const g = peek(); if (!g) return false; S.g = g; return true; }
 export const exportSave = () => { const d = JSON.stringify(S.g); return sum(d) + '|' + d; };
 export const importSave = (t: string) => { const g = parse(t.trim()); if (g) S.g = g; return !!g; };
 /** complète les anciennes sauvegardes avec les nouveaux champs */
-function migrate(g: any): Save { const b = fresh(); for (const k in b) if (g[k] === undefined) g[k] = (b as any)[k]; for (const L of ['team', 'box']) g[L] = g[L].filter((c: Creature) => BY[c.sp]); for (const L of ['team', 'box']) for (const c of g[L] as Creature[]) { if (c.tenu && !ITEMS[c.tenu]) c.tenu = undefined; if (c.ard && c.ard.length !== 6) c.ard = undefined; if (c.ard) { let r = ARD_TOTAL; c.ard = c.ard.map(v => { const n = Math.max(0, Math.min(ARD_MAX, r, v || 0)); r -= n; return n; }); } } /* les repas ont disparu : chacun devient le remède qui rend autant */ for (const [a, b] of [['tartine', 'nectar'], ['soupe', 'nectar'], ['ragout', 'ambroisie'], ['gateau', 'elixir_royal']]) if (g.bag[a]) g.bag[b] = (g.bag[b] ?? 0) + g.bag[a]; for (const k in g.bag) if (!ITEMS[k]) delete g.bag[k]; g.v = 1; return g; }
+function migrate(g: any): Save { const b = fresh(); for (const k in b) if (g[k] === undefined) g[k] = (b as any)[k]; for (const L of ['team', 'box']) g[L] = g[L].filter((c: Creature) => BY[c.sp]); for (const L of ['team', 'box']) for (const c of g[L] as Creature[]) { if (c.tenu && !ITEMS[c.tenu]) c.tenu = undefined; if (c.ard && c.ard.length !== 6) c.ard = undefined; if (c.ard) { let r = ARD_TOTAL; c.ard = c.ard.map(v => { const n = Math.max(0, Math.min(ARD_MAX, r, v || 0)); r -= n; return n; }); } } /* les repas ont disparu : chacun devient le remède qui rend autant */ for (const [a, b] of [['tartine', 'nectar'], ['soupe', 'nectar'], ['ragout', 'ambroisie'], ['gateau', 'elixir_royal']]) if (g.bag[a]) g.bag[b] = (g.bag[b] ?? 0) + g.bag[a]; for (const k in g.bag) if (!ITEMS[k]) delete g.bag[k]; /* les gîtes de la Plaine et des Vergers ont fermé : on se retrouve dehors, et l'on se réveille à Clairval */ const F: Record<string, [string, number, number]> = { gite_plaine: ['plaine', 47.5, 34], gite_verger: ['verger', 36.5, 31] }; if (F[g.map]) [g.map, g.x, g.z] = F[g.map]; if (F[g.beacon.map]) g.beacon = { map: 'gite_clairval', x: 5.5, z: 7 }; g.v = 1; return g; }
 export interface Settings { musique: number; effets: number; bloom: boolean; flou: boolean; ombres: number; resolution: number; texte: number; grand: boolean; secousses: boolean; keys: Record<string, string[]>; course: boolean }
 export const KEYS0: Record<string, string[]> = { haut: ['ArrowUp', 'KeyW'], bas: ['ArrowDown', 'KeyS'], gauche: ['ArrowLeft', 'KeyA'], droite: ['ArrowRight', 'KeyD'], ok: ['Enter', 'KeyE'], annuler: ['Escape', 'Backspace'], courir: ['ShiftLeft', 'ShiftRight'], furtif: ['ControlLeft', 'KeyC'], menu: ['Tab', 'KeyI'], carte: ['KeyM'] };
 export const CFG: Settings = Object.assign({ musique: .6, effets: .8, bloom: true, flou: true, ombres: 2048, resolution: 1, texte: 2, grand: true, secousses: true, course: false, keys: JSON.parse(JSON.stringify(KEYS0)) }, JSON.parse(store.get('nimbes.cfg') ?? '{}'));

@@ -41,7 +41,8 @@ export const plaine = () => {
   // pied des falaises : éboulis et buissons
   const pied = (x: number, z: number) => { const h = b.m.height, i = b.i(x, z); return z > 0 && h[b.i(x, z - 1)] > h[i]; }; b.scatter([['rocher2', 4], ['buisson', 3], ['rocher', 1], ['fougere', 3]], .3, pied, { edge: true });
   b.scatter([['chene', 3], ['bouleau', 2], ['chene2', 2]], .03, not(R(43, 2, 11, 10)), { gap: 1, sep: 2 }).scatter([['fleurs', 5], ['fleurs_b', 3], ['fleurs_r', 2]], .06, (x, z) => ((x * 7 + z * 13) >> 4) % 3 !== 0, { on: ['herbe'] }).scatter([['buisson', 3], ['buisson_baies', 2]], .012, undefined, { gap: 1, on: ['herbe'] });
-  b.gite(44, 28, 'gite_plaine').path([[47, 32], [47, 36]], 2);
+  // halte du Gué : un campement de voyageurs, sans soins ; les gîtes sont dans les villes
+  b.path([[47, 32], [47, 36]], 2).deco([['tente', 46, 30], ['brasero', 47.4, 31.4], ['banc', 49.6, 30], ['caisse', 43.4, 30.6]]);
   b.beacon('plaine', 40, 35).sign(42, 6, 'Nord : Clairval. Sud : Côte de Nacre. Ouest : Désert d’Ambrelune.').sign(36, 36, 'Ouest : pont du Gué, puis route du désert (éboulement).\nEst : étang des Lotus et cascade de la Rosée.').sign(43, 39, 'Deux chemins vers la Côte : à l’ouest par les hautes herbes, à l’est par la colline.').sign(72, 39, 'Au nord, le long de l’étang : la cascade de la Rosée.').sign(57, 11, 'Nord : Vergers de Rosépine, par la colline.').sign(43, 57, 'Sud : Côte de Nacre. Des rochers fêlés barrent la route.');
   b.block('pl_o', 'rocher_fele', [[4, 31], [4, 32], [4, 33], [4, 30]]).block('pl_s', 'rocher_fele', [[39, 61], [40, 61], [41, 61], [38, 61]]);
   b.warp(38, 0, 5, .8, 'clairval', 29.5, 47.6, 'n').warp(4, 0, 4.6, .8, 'clairval', 7.5, 47.2, 'n').warp(58, 0, 5, .8, 'verger', 29.5, 55.2, 'n').warp(38, 65.2, 5, .8, 'lagune', 48.5, 2.4, 's');

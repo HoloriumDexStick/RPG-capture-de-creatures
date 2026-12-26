@@ -46,7 +46,7 @@ S(17, 'Cocolampe', 'lueur', '56 30 78 50 66 20', 'peu commun', 'dormeur', 4, .7,
 S(18, 'Solombelle', 'lueur/braise', '70 56 62 98 74 92', 'rare', 'joueur', 3, 1.3, 11, 'Sylvombre, le jour', 'Née en plein jour. Ses ailes concentrent le soleil : ne jamais la poser sur du papier.', { st: 3, heures: J, anim: 'vol' });
 S(19, 'Lunombelle', 'songe/lueur', '74 48 64 100 86 80', 'rare', 'paisible', 3, 1.3, 11, 'Sylvombre, la nuit', 'Née dans le noir. La poussière de ses ailes donne des rêves dont on se souvient.', { st: 3, heures: SN, anim: 'vol' });
 S(20, 'Têtarseau', 'onde', '52 44 50 42 46 40', 'commun', 'curieux', 2, .4, 6, 'Mares de la plaine', 'Il a trouvé ce seau et refuse d’en sortir. Personne n’ose lui dire qu’il fuit.', { evo: [['Crapuisard', { lv: 20 }]], anim: 'bond' });
-S(21, 'Crapuisard', 'onde/roche', '98 78 92 62 74 38', 'peu commun', 'paisible', 5, 1.8, 210, 'Vieux puits', 'Le seau est devenu puits. On y jette des pièces ; il les rend, avec des vœux de son choix.', { st: 2, anim: 'bond' });
+S(21, 'Crapuisard', 'onde/roche', '98 78 92 62 74 38', 'peu commun', 'paisible', 5, 1.8, 210, 'Vieux puits', 'Le seau est devenu puits. On y jette des éclats ; il les rend, avec des vœux de son choix.', { st: 2, anim: 'bond' });
 // — Sylvombre
 S(22, 'Champidou', 'seve/venin', '56 40 48 48 48 36', 'commun', 'paisible', 2, .4, 5, 'Sylvombre', 'Il éternue des spores et s’excuse aussitôt. Les spores, elles, ne s’excusent pas.', { evo: [['Mycélion', { lv: 24 }]] });
 S(23, 'Mycélion', 'venin/seve', '92 94 76 74 72 70', 'rare', 'agressif', 4, 1.9, 130, 'Cœur de Sylvombre', 'Sa crinière est un champignon unique. Son rugissement sème la forêt de demain.', { st: 2 });

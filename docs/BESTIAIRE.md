@@ -226,7 +226,7 @@ Vesprelle · Minuitaure · Chronimbe
 
 > Giclée (1) · Charge (1) · Bouclier d’écume (7) · Chapelet de bulles (10) · Griffes vives (12) · Ressac (13) · Crocs (17) · Bain de brume (20) · Hurlement (22) · Geyser (24) · Grêle (26) · Grande marée (28) · Manteau de neige (33) · Maelström (38) · Stalactite (43)
 
-**021 · Crapuisard** — Le seau est devenu puits. On y jette des pièces ; il les rend, avec des vœux de son choix. *(1,8 m, 210 kg)*
+**021 · Crapuisard** — Le seau est devenu puits. On y jette des éclats ; il les rend, avec des vœux de son choix. *(1,8 m, 210 kg)*
 
 > Giclée (1) · Jet de caillou (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Carapace (12) · Ressac (13) · Pointes de pierre (17) · Bain de brume (20) · Sables mouvants (22) · Geyser (24) · Fissure (26) · Grande marée (28) · Éboulis (33) · Maelström (38) · Météore (43)
 

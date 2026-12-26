@@ -40,8 +40,8 @@ export function updateUI() { const l = topLayer(); if (!l || l.free) return; l.t
 export const btn = (t: Kid, click: () => void, o: { off?: boolean; focus?: () => void; cls?: string } = {}) => { const e = h('div', 'bt ' + (o.cls ?? '') + (o.off ? ' off' : ''), t); return nav(e, o.off ? () => { } : click, o.focus); };
 /** pictogramme 11x11 teinté par la couleur du texte */
 export const picto = (n: string, col = '') => st(h('i', 'pic'), { '--n': (PACK.meta as any).pictos.indexOf(n), ...(col && { color: col }) } as any, );
-/** pastille de type : picto sur sa couleur, avec le nom sauf en version courte */
-export const typeTag = (t: TypeId, court: unknown = false) => { const e = h('span', 'ty' + (court === true ? ' ct' : ''), picto(t), court === true ? null : TYPES[t].nom); e.style.setProperty('--c', TYPES[t].col); if (court === true) e.title = TYPES[t].nom; return e; };
+/** pastille de type : toujours le picto sur sa couleur et le nom écrit, partout dans le jeu */
+export const typeTag = (t: TypeId) => { const e = h('span', 'ty', picto(t), TYPES[t].nom); e.style.setProperty('--c', TYPES[t].col); return e; };
 export const stTag = (s?: StatusId | null) => s ? st(h('span', 'stt', STATUS[s].nom), { background: STATUS[s].col }) : null;
 /** coût en Éclat : une goutte de lumière par point */
 export const cout = (n: number) => n ? h('span', 'cou', Array.from({ length: n }, () => h('i'))) : h('span', 'dim', 'Gratuit');

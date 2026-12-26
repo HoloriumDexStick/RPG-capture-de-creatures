@@ -52,8 +52,41 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 
 ## Sauvegardes
 
-`localStorage`, quatre emplacements (dont un automatique), somme de contrôle, copie de secours du fichier précédent et migration des champs absents. Export et import en texte.
+`localStorage`, une seule partie (`nimbes.save.partie`), somme de contrôle, copie de secours du fichier précédent et migration des champs absents. Export et import en texte. Les quatre emplacements d'avant la v0.5.8 ne sont jamais effacés : la plus récente de ces parties est reprise tant qu'aucune nouvelle sauvegarde n'existe. La démo n'écrit pas.
 
 ## Essais rapides
 
 `dist/index.html?map=plaine&x=38&z=30&h=9&dev=Mousselin:12,Louvio:7&s=seve,roche` place directement le joueur : carte, position, heure, équipe, sceaux.
+
+
+## Les chiffres des objets
+
+Quand un objet a un équivalent dans Pokémon, il en reprend la valeur.
+
+| Objet | Effet | Équivalent |
+|---|---|---|
+| Foulard, Monocle, Grelot d’obstination | ×1,5, une seule capacité | Bandeau, Lunettes, Mouchoir Choix |
+| Orbe de braise | dégâts ×1,3, coûte 10 % des PV | Orbe Vie |
+| Gourde sans fond | 1/16 des PV par tour | Restes |
+| Ruban du dernier souffle | survit avec 1 PV | Ceinture Force |
+| Cape de feutre | Résistance ×1,5, pas de soutien | Veste de Combat |
+| Coquille d’enfance | défenses ×1,5 avant l’évolution | Évoluroc |
+| Écorce d’épines | 1/6 des PV au contact | Casque Brut |
+| Loupe d’artisan | ×1,2 si efficace | Ceinture Pro |
+| Griffe d’ivoire | un cran de critique (1/24, 1/8, 1/2) | Lentilscope |
+| Fiole de cou, Grelot de cristal | soin d’un quart, une altération | Baie Sitrus, Baie Prine |
+| Plume hâtive | 20 % d’agir en premier | Vive Griffe |
+| Plume d’élève | expérience ×1,5 | Œuf Chance |
+| Médaillon porte-bonheur | éclats ×2 | Pièce Rune |
+| Veilleuse de poche | précision ×1,1 | Loupe |
+| Grosse racine | soins ×1,3 | Grosse Racine |
+| Sangles | +8 d’Ardeur, Vitesse ÷2 | objets Pouvoir |
+| Médaille d’ardeur | Ardeur ×2, Vitesse ÷2 | Bracelet Macho |
+| Breloques | ×1,2 sur un type | Charbon, Eau Mystique… |
+| Lanterne d’argent, d’or | ×1,5, ×2 | Super Ball, Hyper Ball |
+| Lanterne d’éveil | ×5 au premier tour | Rapide Ball |
+| Lanterne des heures | ×3 à la bonne heure | Sombre Ball |
+| Lanterne-écho | ×3,5 si déjà accueilli | Bis Ball |
+| Lanterne des profondeurs | ×3,5 sur le type Eau, ×3 en grotte | Filet Ball, Sombre Ball |
+
+Double anneau, Réserve d’énergie, Montre fidèle, Marteau fêleur, Pendule d’exaltation, Ancre des heures et Lanterne fêlée jouent sur l’Anneau, l’Énergie ou le Cadran, qui n’existent pas dans Pokémon : leurs valeurs sont propres au jeu. Sources : Bulbapedia, Serebii, Pokémon Database.

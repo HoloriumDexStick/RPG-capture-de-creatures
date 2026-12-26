@@ -31,7 +31,7 @@ export class Game implements Hooks {
   npc(id: string) { return this.w.npc(id); }
   async walk(id: string, x: number, z: number, sp = 3) { const n = this.npc(id); if (n) await this.w.walkTo(n, x, z, sp); }
   face(id: string, d: Dir) { const n = this.npc(id); if (n) n.dir = d; else this.w.p.dir = d; }
-  async tp(map: string, x: number, z: number, d: Dir = 's') { await this.w.load(map, x, z, d); if (!this.w.m.indoor) save('auto'); }
+  async tp(map: string, x: number, z: number, d: Dir = 's') { await this.w.load(map, x, z, d); if (!this.w.m.indoor) save(); }
   // ---- combats
   async fight(q: Partial<BattleReq> & { foes: Creature[]; wild: boolean }) { this.w.hud.show(false); const m = this.w.m, r = await runBattle({ biome: m.indoor && !m.dark ? 'ruines' : m.biome, dark: m.dark, lieu: m.id, ...q }); if (r.r === 'lose' && !(q as any).perdable) { await this.lost(); return r; } if (r.caught) { const c = r.caught; c.lieu = m.name; const nw = !(S.g.dex[c.sp]?.pris); app.post.final.uniforms.wipe.value = 0; this.w.enter(); if (nw) await say(null, `${c.sp} : ${BY[c.sp].desc}`, '*' + c.sp); await this.join(c, `${c.sp} t’accompagne désormais.`); } this.w.enter(); await wipeIn(0, 450); return r; }
   async battle(w: Wild | Creature, first?: 0 | 1) { const c = 'sp' in w ? w : w.c; const r = await this.fight({ foes: [c], wild: true, first }); if (r.r !== 'lose') this.w.wilds.filter(x => Math.hypot(x.x - this.w.p.x, x.z - this.w.p.z) < 3).forEach(x => this.w.rmWild(x)); this.w.safe = 2; if (r.caught && !flag('premiere_capture')) { this.set('premiere_capture'); if (this.q('cadran') === 2) await this.quest('cadran', 3); } }
@@ -49,19 +49,19 @@ export class Game implements Hooks {
   async obstacle(id: string, kind: string) { const need = { ronces: 'sceau_seve', rocher_fele: 'sceau_roche', feu: 'sceau_braise' }[kind]!, txt = { ronces: 'Un mur de ronces. Les tiges se resserrent quand on approche.', rocher_fele: 'Un rocher fendu de part en part. Un bon coup de poing suffirait… si l’on avait un poing de pierre.', feu: 'Un feu qui ne s’éteint pas. Même la pluie l’évite.' }[kind]!; if (!has(need)) return say(null, txt); sound({ ronces: 'ronces', rocher_fele: 'explose', feu: 'eteint' }[kind]!); await this.w.clearObst(id); await wait(400); }
   /** Veilleuse : un point de voyage, rien d'autre ; on dort et on se soigne au gîte */
   async beacon(id: string, x: number, z: number) {
-    if (!flag('v_' + id)) { this.set('v_' + id); sound('objet_rare'); await say(null, 'La Veilleuse s’éveille à ton approche. D’une Veilleuse éveillée à une autre, sa lumière te fait voyager.'); save('auto'); if (!this.ailleurs(id)) return; }
+    if (!flag('v_' + id)) { this.set('v_' + id); sound('objet_rare'); await say(null, 'La Veilleuse s’éveille à ton approche. D’une Veilleuse éveillée à une autre, sa lumière te fait voyager.'); save(); if (!this.ailleurs(id)) return; }
     if (!this.ailleurs(id)) return say(null, 'Cette Veilleuse est éveillée. Trouves-en une autre, et tu pourras voyager de l’une à l’autre.');
     let to = ''; await mapScreen(i => to = i); if (to) await this.travel(to); void x; void z; }
   ailleurs(id: string) { return Object.keys(S.g.flags).some(k => k.startsWith('v_') && k !== 'v_' + id && S.g.flags[k]); }
   /** gîte : soins aussitôt, sommeil jusqu'à l'heure voulue ; c'est là que l'on revient après une défaite */
   async gite(n: Npc) {
     const m = this.w.m, nom = m.name; S.g.beacon = { map: m.id, x: this.w.p.x, z: this.w.p.z }; const r = await ask<number>(nom, 'Bienvenue ! Un lit, une soupe, et de quoi remettre tes Nimbes d’aplomb. Que puis-je faire pour toi ?', [['Soigner mes Nimbes', 0], ['Dormir jusqu’à l’aube', 5.5], ['Dormir jusqu’à midi', 11], ['Dormir jusqu’à la brune', 17.6], ['Dormir jusqu’à la nuit', 22], ['Rien, merci', -1]], n.d.look, -1);
-    if (r < 0) return say(nom, 'La porte est toujours ouverte. Cherche la lune dorée : il y a un gîte dans chaque pays habité.', n.d.look);
+    if (r < 0) return say(nom, 'La porte est toujours ouverte. Cherche le toit framboise : il y a un gîte dans chaque ville.', n.d.look);
     if (r > 0) await this.fade(async () => { if (r <= S.g.hour) S.g.day++; S.g.hour = r; this.w.setAmb(); await wait(500); });
-    await this.heal(); await say(nom, r ? 'Bien dormi ? Tes Nimbes sont frais comme la rosée.' : 'Voilà, ils sont comme neufs.', n.d.look); save('auto'); }
+    await this.heal(); await say(nom, r ? 'Bien dormi ? Tes Nimbes sont frais comme la rosée.' : 'Voilà, ils sont comme neufs.', n.d.look); save(); }
   async travel(reg: string) { const id = Object.keys(S.g.flags).includes('vm_' + reg) ? S.g.flags['vm_' + reg] : reg, m = getMap(id), b = m.beacons.find(b => b.id === reg)!; sound('aura'); await wipeOut(1, 600, '#e8fbff'); await this.tp(id, b.x, b.z + 2, 's'); await wipeIn(1, 600); app.post.final.uniforms.wcol.value.set('#0d0a1c'); this.w.hud.place(this.w.m); }
   // ---- menus
-  menu() { if (!flag('jeu')) return; this.w.exec(async () => { await mainMenu(() => this.quit(), async () => { await this.enterLoaded(); }); await this.w.setHero(); }); }
+  menu() { if (!flag('jeu')) return; this.w.exec(async () => { await mainMenu(() => this.quit()); await this.w.setHero(); }); }
   map() { if (flag('jeu')) this.w.exec(() => mapScreen()); }
   async enterLoaded() { app.post.final.uniforms.wipe.value = 1; const g = S.g; await this.w.load(g.map, g.x, g.z, g.dir); this.w.enter(); await wipeIn(0, 500); }
 }

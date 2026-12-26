@@ -58,7 +58,7 @@ Toutes les touches se changent dans **Réglages**.
 - **L’Énergie** paie les capacités et revient à chaque tour.
 - **L’Anneau** au-dessus de la tête protège chaque Nimbe. Les coups efficaces le fissurent ; brisé, son porteur est sonné et bien plus facile à accueillir.
 - **L’heure du monde** passe aussi pendant l’exploration et change les Nimbes que l’on croise.
-- **Dans chaque village** : un **gîte** (toit framboise, lune dorée) pour soigner et dormir, une **boutique** (toit turquoise, auvent rayé, bourse). Les **Veilleuses** servent à voyager de l’une à l’autre.
+- **Dans chaque ville** : un **gîte** (toit framboise) pour soigner et dormir, une **boutique** (toit turquoise, auvent rayé). Rien de tel sur les routes : il faut prévoir ses remèdes. Les **Veilleuses** servent à voyager de l’une à l’autre.
 
 ## Modifier le jeu
 

@@ -4,13 +4,13 @@ export const verger = () => {
   b.level(E(40, 9, 27, 9, .2), 2).level(E(47, 6, 12, 5, .25), 3).level(E(62, 50, 11, 6, .2), 2); const et = E(18, 45, 7, 4.4, .35); b.lake(et, 'galets', 'sable');
   b.path([[0, 31], [9, 31], [15, 28], [24, 28], [31, 33], [37, 32], [42, 30], [48, 33], [54, 33], [60, 30], [67, 28], [77, 29]], 3).path([[42, 13], [52, 13], [61, 14]], 2).path([[61, 20], [67, 23], [70, 27]], 2).path([[29, 57], [29, 50], [30, 43]], 3).path([[27, 28], [27, 25]], 2).path([[42, 30], [42, 20], [41, 13]], 2).path([[42, 31], [44, 37], [40, 42], [46, 44], [56, 48]], 2).path([[11, 32], [13, 37], [22, 38], [30, 43], [40, 43]], 2);
   b.stairs(41, 18, 'n', 2).stairs(51, 47, 'e', 2).stairs(46, 11, 'n', 2);
-  b.boutique(24, 20, 'ferme_ruchelle');
-  b.gite(33, 24, 'gite_verger').path([[36, 28], [36, 31]], 2);
+  b.house({ x: 24, z: 20, w: 6, d: 4, h: 2.4, wall: 'colombage', roof: 't_chaume', door: 2.5, chimney: true }, 'ferme_ruchelle', 5.5, 7.6);
   b.border([['chene', 3], ['chene2', 3], ['cerisier', 2]], 3);
   b.antre(21, 7, 'cascade', 27.5, 31.2); b.saut(60, 16, 2);
   // labyrinthe de haies, planté par le grand-père de Ruchelle : un trésor au milieu, deux tours possibles
   ['####.##########', '#....#........#', '#.####.######.#', '#.#....#....#.#', '#.#.####.##.#.#', '#.#......#..#.#', '#.######.#.##.#', '#......#.#....#', '######.#.######', '#........######', '###############'].forEach((l, j) => [...l].forEach((c, i) => { const x = 59 + i, z = 33 + j, k = b.i(x, z); if (b.m.path[k] === 1) return; b.m.path[k] = 2; b.m.height[k] = 1; if (c === '.') b.m.path[k] = 1; else { b.m.solid[k] = 1; b.prop('haie', x + .5, z + .5, { r: .3 }); } }));
   // rangs de cerisiers
+  for (const z of [24, 27]) for (const x of [34, 37]) if (b.free(x, z, 0)) b.prop('cerisier', x + .5, z + .5);
   for (let z = 35; z < 41; z += 3) for (let x = 31; x < 42; x += 3) if (b.free(x, z, 0)) b.prop('cerisier', x + .5, z + .5); for (let z = 20; z < 27; z += 3) for (let x = 48; x < 66; x += 3) if (b.free(x, z, 0)) b.prop('cerisier', x + .5, z + .5, { s: 1 + (x % 2) * .08 }); for (let z = 18; z < 27; z += 3) for (let x = 7; x < 20; x += 3) if (b.free(x, z, 0)) b.prop('cerisier', x + .5, z + .5);
   b.zone(1, 'verger', and(or(E(13, 22, 8, 5, .3), E(57, 23, 11, 5, .3), E(35, 38, 7, 4, .3), E(28, 50, 9, 4, .4), E(63, 50, 8, 4, .3), E(28, 9, 8, 5, .4), E(56, 9, 7, 5, .4)), not(et)), ['herbe', 'herbe2']).zone(2, 'mare', et);
   b.props('ruche', [[37, 7], [39, 6], [44, 9], [36, 10], [32, 17], [33, 19], [31, 20]]).prop('ruche', 47, 6.6, { s: 1.7, r: .8 }).prop('barque', 25, 46.4).prop('puits', 21, 28.2 - 2);

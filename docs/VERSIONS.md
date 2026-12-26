@@ -19,6 +19,19 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.6 | `4ae5d09` |
 | v0.5.7 | `003f4aa` |
 
+## v0.5.8 — Carte du joueur, une seule sauvegarde, types partout, objets équilibrés
+
+- **Menu Pause** : la carte du joueur remplace l'équipe (portrait, nom, lieu, jour, quête, éclats, temps de jeu, Nimbes accueillis et rencontrés, combats, pas, Anneaux brisés). Le Luminaire et les Sceaux restent dessous.
+- **Une seule sauvegarde** : plus de bouton Charger ni d'emplacements. L'ancienne partie la plus récente est reprise toute seule, les autres ne sont pas effacées. La démo ne remplace plus rien. « Continuer » ramène à l'endroit exact (l'écran titre faussait la position).
+- **Types** : toujours l'image et le nom, dans tous les écrans, en combat et dans le menu de l'Aiguille. L'heure du combat ne passe plus sous le panneau adverse.
+- **Niveau** écrit au-dessus de chaque vignette d'équipe, hors du carré. Majuscules manquantes ajoutées.
+- **Gîtes et boutiques** : comptoir en angle contre le mur, hôte dégagé, médaillons retirés. Un gîte dans les quatre villes seulement ; la Plaine et les Vergers sont de vraies routes.
+- **Intérieurs** : plus de clignotement en marchant (murs et poutres superposés, trous d'un pixel dans les tapis). La forge a son enclume, les pêcheurs leurs casiers.
+- **Talus** : plus de taches de couleur. Plus de trait noir au-dessus des grottes.
+- **Objets tenus et lanternes** : valeurs comparées une à une à Pokémon et corrigées (tableau dans TECHNIQUE.md).
+
+Reste à faire : les routes nouvelles et les quatre villes manquantes (FEUILLE_DE_ROUTE.md). Sons, vrai Windows et performances non essayés.
+
 ## v0.5.7 — Gîtes et boutiques, lanternes sobres, arbres morts, dépôt rangé
 
 - **Gîtes et boutiques** : chaque village a les siens, toujours avec la même façade. Gîte : toit framboise et lune dorée, allumée la nuit ; on y soigne ses Nimbes, on y dort jusqu'à l'heure choisie, et on y revient après une défaite. Boutique : toit turquoise, auvent rayé, bourse.

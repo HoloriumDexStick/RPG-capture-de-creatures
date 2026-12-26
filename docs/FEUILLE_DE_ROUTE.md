@@ -20,7 +20,27 @@ Sept lieux sont construits sur douze. Ils occupent le milieu du continent : l'ou
 
 ## Cartes proposées pour remplir le continent
 
-**Proposition, à valider par le propriétaire.** Chaque village a sa Veilleuse, son gîte et sa boutique. Chaque pays a une grande carte, une carte secondaire et des intérieurs. Les noms des cartes nouvelles sont provisoires.
+**Proposition, à valider par le propriétaire.** Les noms des cartes nouvelles sont provisoires.
+
+### Des villes, et de vraies routes entre elles
+
+Même construction que dans Pokémon : on part d'une ville, on traverse une ou deux routes, on arrive à la suivante.
+
+- **Ville** : Veilleuse, gîte, boutique, Gardien. Huit en tout : Clairval, Sylvombre, Hautécaille, Port-Nacre (faites), Ambrelune, Fangeline, Fournaise, Aubegivre (à construire).
+- **Route** : herbes hautes, duels, coffres, raccourcis. Ni gîte ni boutique.
+- **Lieu annexe** : grotte, île ou ruine facultative au bord d'une route.
+
+| Trajet | Aujourd'hui | À ajouter |
+|---|---|---|
+| Clairval → Sylvombre | Plaine des Rosées, Vergers de Rosépine en annexe | une route boisée avant la forêt |
+| Sylvombre → Hautécaille | Grotte des Échos | un sentier de montagne à la sortie de la grotte |
+| Clairval → Port-Nacre | Plaine des Rosées | une route des dunes et des falaises |
+| Port-Nacre → Fangeline | rien | Les Prés noyés |
+| Clairval → Ambrelune | rien | Les Gorges rousses |
+| Ambrelune → Fournaise | rien | Côte de cendre |
+| Hautécaille → Aubegivre | rien | Lac gelé |
+
+### Les lots
 
 | Lot | Cartes | Ce qu'on y fait | Accès |
 |---|---|---|---|
@@ -34,13 +54,11 @@ Ordre conseillé : 1, 2, 3, 4, 5. L'ouest d'abord : c’est le plus grand vide d
 
 ## Harmoniser ce qui existe
 
-Relevé fait en regardant côte à côte tous les décors, toutes les maisons et les menus (v0.5.7).
+Relevé fait en regardant côte à côte tous les décors, toutes les maisons et les menus (v0.5.7). L'enclume de la forge, les filets et les casiers des pêcheurs sont faits depuis.
 
 | Sujet | Constat | Proposition |
 |---|---|---|
 | Intérieurs | même tapis rouge, même lit bleu et même table dans presque toutes les maisons | trois ou quatre tapis, lits et tables, choisis selon le métier et la région |
-| Forge | aucune enclume, une table avec des fruits | enclume, bac à eau, outils au mur, établi |
-| Maison des pêcheurs, criée | rien ne parle de la mer | filets, caisses de poissons, maquettes de bateaux |
 | Champignons géants | chapeau lisse, pied simple | lamelles, collerette, mousse au pied |
 | Cristaux, stalagmites, ossements | formes simples à côté des rochers | facettes, socle de roche, éclats |
 | Ruche, panier, marmite | anciens modèles | reprise au niveau des caisses et des tonneaux |

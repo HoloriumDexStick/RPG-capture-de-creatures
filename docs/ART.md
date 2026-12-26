@@ -184,6 +184,8 @@ Ils reprennent la texture des falaises voisines (`falaise()` dans `tools/art/rue
 - Pose d'arrêt de profil : tirée de la planche debout, jamais d'une image de marche (`reglage.json` de chaque personnage).
 
 ## Gîtes, boutiques, arbres morts et bords de falaise (v0.5.7)
-- Un gîte et une boutique se reconnaissent de loin, partout pareils : toit framboise et lune dorée ; toit turquoise, auvent rayé et bourse. Ces deux toits ne servent à rien d'autre.
+- Un gîte et une boutique se reconnaissent de loin, partout pareils : toit framboise pour l'un ; toit turquoise et auvent rayé pour l'autre. Ces deux toits ne servent à rien d'autre, et la façade ne porte aucun médaillon.
+- À l'intérieur, le comptoir touche le mur et fait un angle (`accueil` dans `interieurs.ts`) : on ne passe pas derrière, et rien ne se mêle à la personne qui accueille.
+- Deux faces ne sont jamais dans le même plan (mur, plinthe, poutre, terrain) : c'est ce qui fait clignoter un intérieur quand on marche.
 - Un arbre mort est un vrai arbre : racines, fût tordu, fourches de plus en plus fines, cime cassée, creux, champignons (`sec` et `ramure` dans `props.mjs`). Même écorce que les arbres vivants.
 - Le sol qui retombe en haut d'une falaise garde le grain, la teinte et la lumière du dessus : aucun bord droit.
