@@ -18,6 +18,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 - **Vingt-cinq Nimbes refaits** au grain du héros : cinq vues, neuf gestes de combat de face et de dos, déplacement dans les quatre directions, repos animé, vignette et portrait des menus. Les 75 autres espèces gardent leur ancien dessin.
   - Départ et évolutions : Mousselin, Sylvandre, Cervorêt ; Tisonnet, Forgolin, Pangoforge ; Lotlune, Nagelune, Sélénageoire.
   - Plaine, bois et collines : Grignotin, Loirgueil, Plumiau, Girouaile, Chenillume, Cocolampe, Solombelle, Abeillon, Ruchelle, Champidou, Louvio, Vesperoup, Hiboulette, Têtarseau, Marcaillou, Suiechat.
+  - Planches dessinées, gestes à venir : Lunombelle, Zéphalcon, Cadranuit (le jeu montre encore leur ancien dessin).
 - Hiboulette, Plumiau et Girouaile marchent désormais au sol, comme leur nouveau dessin ; un Nimbe volant qui s’évanouit se pose avant de s’endormir.
 - Corrigé : le K.O. d’un Nimbe redessiné bloquait le combat (défaut apparu après la v0.3.0, jamais publié) ; un test le surveille.
 - Combat : le Cadran central est de nouveau affiché en permanence en haut de l’écran ; il tourne au changement de phase.
