@@ -16,20 +16,23 @@ export async function buildTerrain(m: MapData) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aT; varying vec4 vT; varying vec3 vW; varying vec3 vN2;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=aT; vW=position; vN2=normal;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray; varying vec4 vT; varying vec3 vW; varying vec3 vN2; uniform sampler2DArray uG; uniform sampler2D uId; uniform vec2 uSz; uniform float uPr[40]; uniform float uNat[40]; uniform float uIn,uNet,uVo,uLava,uPl;\n' + HEAD + `
 float tid(vec2 q){ return floor(texelFetch(uId,ivec2(clamp(floor(q),vec2(0),uSz-1.)),0).r*255.+.5); }
-vec2 wob(vec2 p){ return uNet>.5?vec2(0):(vec2(vno(p*1.7),vno(p*1.7+31.))-.5)*.75+(vec2(vno(p*6.),vno(p*6.+13.))-.5)*.32; }`)
+vec2 wob(vec2 p){ return uNet>.5?vec2(0):(vec2(vno(p*1.7),vno(p*1.7+31.))-.5)*.75+(vec2(vno(p*6.),vno(p*6.+13.))-.5)*.32; }
+vec2 brise(vec2 p,vec2 u,float i){ if(uNat[int(i)]>.5){ vec2 ce=floor(p*.5+vec2(vno(p*1.9),vno(p*1.9+7.))*.7); u+=floor(vec2(h21(ce),h21(ce+3.7))*64.)/32.; } return u; } // brise la répétition des sols naturels
+vec3 nuance(vec2 p){ float mv=vno(p*.075+11.); return (.86+.28*vno(p*.19))*mix(vec3(.9,1.02,1.06),vec3(1.12,1.02,.82),floor(smoothstep(.25,.75,mv+(vno(p*2.6)-.5)*.16)*5.)/5.); }`)
       .replace('#include <map_fragment>', `
   
-  vec4 tc; float lit=0.;
+  vec4 tc; float lit=0.,rab=0.;
   if(vT.x>2.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; tc=texture(uG,vec3(p*.5,vT.y)); }
   else if(vT.x<.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; vec2 q=p+wob(p); float i0=tid(q); if(i0==uPl||i0==uVo||tid(p)==uPl){q=p;i0=tid(p);} vec2 uvp=p; if(i0==uLava){uvp+=vec2(sin(uTime*.25+p.y)*.12,uTime*.035);uvp=floor(uvp*32.)/32.;}
-    if(uNat[int(i0)]>.5){ vec2 ce=floor(p*.5+vec2(vno(p*1.9),vno(p*1.9+7.))*.7); uvp+=floor(vec2(h21(ce),h21(ce+3.7))*64.)/32.; } // brise la répétition des sols naturels
+    uvp=brise(p,uvp,i0);
     tc=texture(uG,vec3(uvp*.5,i0)); float pa=uPr[int(i0)];
     float n1=uPr[int(tid(q+vec2(0.,-.07)))], n2=uPr[int(tid(q+vec2(-.05,0.)))], n3=uPr[int(tid(q+vec2(0.,.05)))];
-    if(uIn<.5){ if(max(n1,n2)>pa) tc.rgb*=.66; else if(n3<pa) tc.rgb*=1.1; tc.rgb*=.86+.28*vno(p*.19); float mv=vno(p*.075+11.); tc.rgb*=mix(vec3(.9,1.02,1.06),vec3(1.12,1.02,.82),floor(smoothstep(.25,.75,mv+(vno(p*2.6)-.5)*.16)*5.)/5.); }
+    if(uIn<.5){ if(max(n1,n2)>pa) tc.rgb*=.66; else if(n3<pa) tc.rgb*=1.1; tc.rgb*=nuance(p); }
     if(i0==uLava) lit=1.; }
   else { bool xs=vT.x>1.1||(vT.x<1.05&&abs(vN2.x)>.5); float along=xs?vW.z:vW.x; vec2 p=(floor(vec2(along,vW.y)*32.)+.5)/32.; float d=vT.z-p.y; tc=texture(uG,vec3(p.x*.5,-p.y*.5,vT.y));
-    if(uIn<.5){ float lip=.09+.2*vno(vec2(along*5.,vT.z*3.))+.12*vno(vec2(along*17.,1.)); lip=floor(lip*32.)/32.; vec2 b=vW.xz-vN2.xz*.2; if(d<lip) tc=texture(uG,vec3(p*.5,tid(b))); else if(d<lip+.07) tc.rgb*=.5; else { tc.rgb*=.86+.2*vno(vec2(along*.4,p.y*.5)); float mo=vno(vec2(along*1.3,p.y*1.6+5.)); if(mo>.66) tc.rgb=mix(tc.rgb,vec3(.2,.34,.12),.55); } } }
-  diffuseColor.rgb*=tc.rgb*vT.w*cloudShade(vW); float emi=step(.9,tc.a)*step(tc.a,.992);`)
+    if(uIn<.5){ float lip=.09+.2*vno(vec2(along*5.,vT.z*3.))+.12*vno(vec2(along*17.,1.)); lip=floor(lip*32.)/32.; vec2 b=vW.xz-vN2.xz*.2; if(d<lip){ /* le sol qui retombe sur la paroi garde le grain, la teinte et la lumière du dessus */ vec2 s=(floor((vW.xz+vN2.xz*max(d,0.))*32.)+.5)/32.; float ib=tid(b); tc=texture(uG,vec3(brise(s,s,ib)*.5,ib)); tc.rgb*=nuance(s); rab=1.; } else if(d<lip+.07) tc.rgb*=.5; else { tc.rgb*=.86+.2*vno(vec2(along*.4,p.y*.5)); float mo=vno(vec2(along*1.3,p.y*1.6+5.)); if(mo>.66) tc.rgb=mix(tc.rgb,vec3(.2,.34,.12),.55); } } }
+  diffuseColor.rgb*=tc.rgb*mix(vT.w,1.,rab)*cloudShade(vW); float emi=step(.9,tc.a)*step(tc.a,.992);`)
+      .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif(rab>.5) normal=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);')
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=tc.rgb*emi*1.5;');
   };
   const group = new THREE.Group(), CH = 16, PLK = G('plancher');
