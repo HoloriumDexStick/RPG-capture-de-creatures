@@ -31,8 +31,8 @@ export const plaine = () => {
   b.prop('ancien', 69, 6.6).prop('barque', 27.6, 46.4).prop('ossements', 77, 58);
   // bivouac du voyageur, à l'abri près du pont du Gué
   b.prop('tente', 31, 36.4).prop('brasero', 33.4, 37).prop('buches', 29, 36.2).prop('caisse', 32.9, 35.6, { s: .8 });
-  b.props('lanterne', [[37, 6], [42, 30]]).props('borne', [[28, 12], [50, 12], [30, 44]]).props('souche_lampe', [[35, 22], [42, 54], [10, 30]]).props('torche', [[20, 31], [54, 47]]).props('lampion', [[74, 35]]).props('cerisier', [[45, 33], [27, 15], [54, 33], [29, 50], [64, 37]]).props('saule', [[30, 30], [28, 39], [51, 30], [16, 38], [26, 53], [66, 25]]).props('souche', [[25, 14], [57, 42]]).props('banc', [[47, 34], [69, 35]]);
-  b.deco([['epouvantail', 49, 9], ['charrette', 43, 6], ['cairn', 14, 20], ['cairn', 66, 19], ['cairn', 12, 12], ['nichoir', 36, 32], ['nichoir', 56, 38], ['nichoir', 33, 60], ['carillon', 34, 34], ['cairn', 74, 40]]);
+  b.props('lanterne', [[37, 6], [42, 30]]).props('borne', [[26, 10], [50, 12], [30, 44]]).props('souche_lampe', [[35, 22], [42, 54], [10, 30]]).props('torche', [[20, 31], [54, 47]]).props('lampion', [[74, 35]]).props('cerisier', [[45, 33], [27, 15], [54, 33], [29, 50], [64, 37]]).props('saule', [[30, 30], [28, 39], [51, 30], [16, 38], [26, 53], [66, 25]]).props('souche', [[25, 14], [57, 42]]).props('banc', [[47, 34], [69, 35]]);
+  b.deco([['epouvantail', 49, 9], ['charrette', 45, 6], ['cairn', 14, 20], ['cairn', 66, 19], ['cairn', 12, 12], ['nichoir', 36, 32], ['nichoir', 56, 38], ['nichoir', 33, 60], ['carillon', 34, 34], ['cairn', 74, 40]]);
   // berges : rochers dans le courant, roseaux, nénuphars seulement en eau calme
   const pres = (s: any) => (x: number, z: number) => { for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) if (s(x + i, z + j)) return true; return false; };
   b.scatter([['roseaux', 1]], .42, and(pres(eau), not(eau)), { on: ['herbe', 'sable'] }).scatter([['rocher2', 4], ['rocher', 1]], .13, and(pres(eau), not(eau)), { edge: true, gap: 1 }).scatter([['nenuphar', 1]], .2, or(E(74, 30, 5.4, 3.4, 0), E(19, 43, 5.4, 3.6, 0)), { water: true });

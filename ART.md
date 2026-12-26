@@ -181,3 +181,8 @@ Une idée par lignée, dans `src/data/prismes.ts`. Le contour prend la teinte de
 ## Rochers et entrées de grotte
 
 Ils reprennent la texture des falaises voisines (`falaise()` dans `tools/art/rue.mjs`). Une entrée de grotte est une butte du terrain (`antre()` dans `src/world/builder.ts`), pas un objet posé. Varier les lumières : lampions, torches, bornes, flotteurs, souches ; un réverbère n'a sa place que dans un village.
+
+## Palmiers, capture et poses d'arrêt (v0.5.6)
+- `tools/art/palmier.mjs` : tronc annelé en volume et palmes peintes sur cartes (96 × 120 pixels), même grain et même lumière que les feuillages d'`arbres.mjs`.
+- `src/render/capture.ts` : toute la mise en scène de la capture ; `grains()` (`sprite.ts`) donne les couleurs réelles du Nimbe à sa poussière de lumière.
+- Pose d'arrêt de profil : tirée de la planche debout, jamais d'une image de marche (`reglage.json` de chaque personnage).

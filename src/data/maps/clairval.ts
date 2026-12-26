@@ -14,7 +14,7 @@ export const clairval = () => {
   b.house({ x: 42, z: 28, w: 5, d: 5, h: 2.4, wall: 'chaux', roof: 't_chaume', style: 'pignon', door: 2 }, 'chaumiere', 4.5, 7.6);
   b.house({ x: 10, z: 24, w: 4, d: 4, h: 2.2, wall: 'planches', roof: 't_vert', style: 'pignon', door: 1.5, doorK: 1 }, 'moulin', 4.5, 7.6);
   b.paint(R(41, 37, 9, 6), 'labour'); for (let z = 37; z < 43; z++) for (let x = 41; x < 50; x++) if ((z - 37) % 3 !== 2) b.prop('ble', x + .5, z + .5, { s: 1.05 }); b.fence(40, 36, 50, 36).fence(40, 43, 50, 43).fence(50, 37, 50, 42).fence(40, 37, 40, 38).fence(40, 41, 40, 42).each(R(39, 36, 13, 8), i => { b.m.path[i] ||= 2; });
-  b.prop('puits', 24.3, 26.9).prop('etal', 34.6, 23.2).prop('banc', 26.4, 29.3).prop('banc', 32.6, 29.3).prop('meule', 38, 38.6).prop('meule', 38.2, 41);
+  b.prop('puits', 24.3, 26.9).prop('etal', 32.9, 22.9).prop('banc', 24.9, 23.5).prop('banc', 42.8, 33.45).prop('meule', 38, 38.6).prop('meule', 38.2, 41);
   b.props('lanterne', [[26, 21], [32, 21], [27, 34]]).props('lampion', [[25, 30], [33, 30]]).props('souche_lampe', [[42, 23], [50, 23]]).props('borne', [[31, 38], [21, 22]]);
   b.deco([['jardiniere', 23, 24], ['jardiniere', 35, 24], ['charrette', 46, 28], ['carillon', 36, 36], ['nichoir', 18, 28], ['epouvantail', 14, 34], ['jardiniere', 30, 38]]);
   b.props('tonneau', [[41, 20], [41, 21], [15, 27]]).props('caisse', [[36, 22], [47, 31]]).props('sac', [[33, 21], [40, 39]]).props('jarre', [[23, 19], [22, 20]]).prop('barque', 16.6, 36.4).prop('statue', 24.6, 13.5);

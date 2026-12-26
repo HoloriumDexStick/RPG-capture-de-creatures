@@ -94,53 +94,52 @@ S(61, 'Lanterreur', 'ombre/onde', '74 80 62 72 58 54', 'rare', 'rôdeur', 4, 1.4
 S(62, 'Abyssaire', 'ombre/onde', '98 104 80 90 72 58', 'épique', 'agressif', 4, 3.6, 260, 'Grotte abyssale', 'La dernière lumière que voient les imprudents. Elle est magnifique.', { st: 3, anim: 'flotte' });
 S(63, 'Tortîlot', 'onde/seve', '54 40 66 44 56 24', 'peu commun', 'paisible', 4, .6, 22, 'Lagune de Nacre', 'Un palmier a pris racine sur son dos. Ils négocient les siestes à l’ombre.', { evo: [['Archipelte', { lv: 30 }]] });
 S(64, 'Archipelte', 'onde/seve', '118 72 114 76 92 28', 'épique', 'paisible', 6, 4.8, 900, 'Large de Port-Nacre', 'Figure sur certaines cartes. Les cartographes préfèrent ne plus en parler.', { st: 2 });
+S(65, 'Nageombre', 'onde/ombre', '94 64 76 82 86 74', 'rare', 'gardien', 4, 2.8, 95, 'Offerte par Oriane', 'Elle ramène à la rive ceux que la mer a égarés. Ceux qu’elle a portés jurent qu’elle ronronne.', { anim: 'vol' });
 // — Marais
-S(65, 'Roselane', 'seve/rafale', '72 68 60 84 76 88', 'peu commun', 'timide', 3, 1.7, 16, 'Marais de Fangeline', 'Immobile entre les roseaux, elle en compte un de plus chaque matin.', { heures: J });
-S(66, 'Vasouille', 'venin/roche', '58 58 56 40 44 30', 'commun', 'dormeur', 3, .7, 30, 'Marais de Fangeline', 'Prend des bains de boue de six jours. Le septième, il se lave.', { evo: [['Alligorge', { lv: 28 }]] });
-S(67, 'Alligorge', 'venin/roche', '102 110 94 60 68 48', 'rare', 'agressif', 5, 3.8, 420, 'Marais de Fangeline', 'Ce que vous preniez pour une île vous regarde.', { st: 2 });
-S(68, 'Libellame', 'rafale/rouage', '62 98 62 62 58 110', 'rare', 'agressif', 3, 1.1, 8, 'Marais, à l’aube', 'Quatre ailes, quatre lames. Tond la brume chaque matin avec un soin maniaque.', { heures: J, anim: 'vol' });
-S(69, 'Follette', 'ombre/braise', '40 30 40 62 54 64', 'commun', 'curieux', 2, .3, .1, 'Marais, la nuit', 'Une petite flamme perdue qui propose toujours de montrer le chemin.', { evo: [['Feufollaire', { lv: 26 }]], heures: N, anim: 'flotte' });
-S(70, 'Feufollaire', 'ombre/braise', '70 50 72 112 88 78', 'rare', 'rôdeur', 4, 1.7, 9, 'Marais, la nuit', 'Porte la lanterne de quelqu’un qui n’est jamais rentré. Le cherche encore.', { st: 2, heures: N, anim: 'flotte' });
-S(71, 'Nénufée', 'seve/songe', '50 32 48 60 60 46', 'peu commun', 'joueur', 3, .3, 1, 'Mares du marais', 'Dort dans une fleur fermée. Réveillée trop tôt, elle boude jusqu’au soir.', { evo: [['Lotusine', { lien: 120 }]], heures: J, anim: 'flotte' });
-S(72, 'Lotusine', 'seve/songe', '82 54 76 108 104 72', 'épique', 'paisible', 4, 1.4, 12, 'Jardins secrets', 'Elle n’éclot que pour quelqu’un qui a su attendre avec elle.', { st: 2, anim: 'flotte' });
+S(66, 'Roselane', 'seve/rafale', '72 68 60 84 76 88', 'peu commun', 'timide', 3, 1.7, 16, 'Marais de Fangeline', 'Immobile entre les roseaux, elle en compte un de plus chaque matin.', { heures: J });
+S(67, 'Vasouille', 'venin/roche', '58 58 56 40 44 30', 'commun', 'dormeur', 3, .7, 30, 'Marais de Fangeline', 'Prend des bains de boue de six jours. Le septième, il se lave.', { evo: [['Alligorge', { lv: 28 }]] });
+S(68, 'Alligorge', 'venin/roche', '102 110 94 60 68 48', 'rare', 'agressif', 5, 3.8, 420, 'Marais de Fangeline', 'Ce que vous preniez pour une île vous regarde.', { st: 2 });
+S(69, 'Libellame', 'rafale/rouage', '62 98 62 62 58 110', 'rare', 'agressif', 3, 1.1, 8, 'Marais, à l’aube', 'Quatre ailes, quatre lames. Tond la brume chaque matin avec un soin maniaque.', { heures: J, anim: 'vol' });
+S(70, 'Follette', 'ombre/braise', '40 30 40 62 54 64', 'commun', 'curieux', 2, .3, .1, 'Marais, la nuit', 'Une petite flamme perdue qui propose toujours de montrer le chemin.', { evo: [['Feufollaire', { lv: 26 }]], heures: N, anim: 'flotte' });
+S(71, 'Feufollaire', 'ombre/braise', '70 50 72 112 88 78', 'rare', 'rôdeur', 4, 1.7, 9, 'Marais, la nuit', 'Porte la lanterne de quelqu’un qui n’est jamais rentré. Le cherche encore.', { st: 2, heures: N, anim: 'flotte' });
+S(72, 'Nénufée', 'seve/songe', '50 32 48 60 60 46', 'peu commun', 'joueur', 3, .3, 1, 'Mares du marais', 'Dort dans une fleur fermée. Réveillée trop tôt, elle boude jusqu’au soir.', { evo: [['Lotusine', { lien: 120 }]], heures: J, anim: 'flotte' });
+S(73, 'Lotusine', 'seve/songe', '82 54 76 108 104 72', 'épique', 'paisible', 4, 1.4, 12, 'Jardins secrets', 'Elle n’éclot que pour quelqu’un qui a su attendre avec elle.', { st: 2, anim: 'flotte' });
 // — Volcan
-S(73, 'Veaulcan', 'braise/roche', '58 58 58 40 44 34', 'commun', 'paisible', 3, .8, 60, 'Mont Fournaise', 'Broute de la braise et rumine du basalte. Le lait est servi très chaud.', { evo: [['Taurogne', { lv: 30 }]] });
-S(74, 'Taurogne', 'braise/roche', '106 112 98 66 68 52', 'rare', 'agressif', 6, 2.6, 640, 'Mont Fournaise', 'La bosse de son dos est un volcan en activité. Son humeur aussi.', { st: 2 });
-S(75, 'Fourmilave', 'braise/rouage', '84 88 82 72 66 62', 'peu commun', 'paisible', 4, 1.6, 95, 'Mont Fournaise', 'Aspire la lave par une trompe de cuivre et recrache des lingots.');
-S(76, 'Flambrose', 'braise/rafale', '70 56 58 98 76 94', 'rare', 'paisible', 3, 1.8, 14, 'Lacs de lave', 'Dort debout sur une patte dans la lave. L’autre a froid.', { anim: 'marche' });
+S(74, 'Veaulcan', 'braise/roche', '58 58 58 40 44 34', 'commun', 'paisible', 3, .8, 60, 'Mont Fournaise', 'Broute de la braise et rumine du basalte. Le lait est servi très chaud.', { evo: [['Taurogne', { lv: 30 }]] });
+S(75, 'Taurogne', 'braise/roche', '106 112 98 66 68 52', 'rare', 'agressif', 6, 2.6, 640, 'Mont Fournaise', 'La bosse de son dos est un volcan en activité. Son humeur aussi.', { st: 2 });
+S(76, 'Fourmilave', 'braise/rouage', '84 88 82 72 66 62', 'peu commun', 'paisible', 4, 1.6, 95, 'Mont Fournaise', 'Aspire la lave par une trompe de cuivre et recrache des lingots.');
+S(77, 'Flambrose', 'braise/rafale', '70 56 58 98 76 94', 'rare', 'paisible', 3, 1.8, 14, 'Lacs de lave', 'Dort debout sur une patte dans la lave. L’autre a froid.', { anim: 'marche' });
 // — Neiges
-S(77, 'Manchotte', 'givre', '54 46 52 48 50 42', 'commun', 'joueur', 3, .5, 9, 'Névé d’Aubegivre', 'Glisse sur le ventre pour aller plus vite, et sur le reste par accident.', { evo: [['Empergel', { lv: 29 }]] });
-S(78, 'Empergel', 'givre', '92 78 96 88 92 52', 'rare', 'gardien', 5, 1.8, 120, 'Névé d’Aubegivre', 'Son plumage a gardé la couleur des aurores. Il n’y abrite que les petits.', { st: 2 });
-S(79, 'Lapivre', 'givre', '44 46 42 50 46 68', 'commun', 'fuyard', 2, .4, 3, 'Névé d’Aubegivre', 'Ses bonds ne laissent pas d’empreintes : elles s’excusent et rebouchent la neige.', { evo: [['Lièvrost', { lv: 28, phase: 'aube' }]], anim: 'bond' });
-S(80, 'Lièvrost', 'givre/songe', '74 72 64 100 80 106', 'rare', 'gardien', 3, 1.4, 25, 'Névé, à l’aube', 'Ses bois sont du givre de fenêtre. On y devine des paysages.', { st: 2, anim: 'bond', heures: A });
-S(81, 'Mammouflon', 'givre/fauve', '66 60 56 36 48 34', 'commun', 'paisible', 3, .9, 70, 'Névé d’Aubegivre', 'Une boule de laine avec une trompe. La trompe est en option par grand froid.', { evo: [['Mastoneige', { lv: 31 }]] });
-S(82, 'Mastoneige', 'givre/fauve', '122 108 96 56 74 46', 'épique', 'gardien', 6, 3.9, 1100, 'Hauts névés', 'Marche en tête des tempêtes, pour les prévenir de ralentir.', { st: 2 });
-S(83, 'Renardore', 'givre/lueur', '76 64 68 106 90 108', 'épique', 'fuyard', 4, 1.5, 18, 'Névé, la nuit', 'Sa queue peint l’aurore. Si vous voyez le ciel onduler, il vient de passer.', { heures: N });
+S(78, 'Manchotte', 'givre', '54 46 52 48 50 42', 'commun', 'joueur', 3, .5, 9, 'Névé d’Aubegivre', 'Glisse sur le ventre pour aller plus vite, et sur le reste par accident.', { evo: [['Empergel', { lv: 29 }]] });
+S(79, 'Empergel', 'givre', '92 78 96 88 92 52', 'rare', 'gardien', 5, 1.8, 120, 'Névé d’Aubegivre', 'Son plumage a gardé la couleur des aurores. Il n’y abrite que les petits.', { st: 2 });
+S(80, 'Lapivre', 'givre', '44 46 42 50 46 68', 'commun', 'fuyard', 2, .4, 3, 'Névé d’Aubegivre', 'Ses bonds ne laissent pas d’empreintes : elles s’excusent et rebouchent la neige.', { evo: [['Lièvrost', { lv: 28, phase: 'aube' }]], anim: 'bond' });
+S(81, 'Lièvrost', 'givre/songe', '74 72 64 100 80 106', 'rare', 'gardien', 3, 1.4, 25, 'Névé, à l’aube', 'Ses bois sont du givre de fenêtre. On y devine des paysages.', { st: 2, anim: 'bond', heures: A });
+S(82, 'Mammouflon', 'givre/fauve', '66 60 56 36 48 34', 'commun', 'paisible', 3, .9, 70, 'Névé d’Aubegivre', 'Une boule de laine avec une trompe. La trompe est en option par grand froid.', { evo: [['Mastoneige', { lv: 31 }]] });
+S(83, 'Mastoneige', 'givre/fauve', '122 108 96 56 74 46', 'épique', 'gardien', 6, 3.9, 1100, 'Hauts névés', 'Marche en tête des tempêtes, pour les prévenir de ralentir.', { st: 2 });
+S(84, 'Renardore', 'givre/lueur', '76 64 68 106 90 108', 'épique', 'fuyard', 4, 1.5, 18, 'Névé, la nuit', 'Sa queue peint l’aurore. Si vous voyez le ciel onduler, il vient de passer.', { heures: N });
 // — Orages
-S(84, 'Furéclair', 'foudre', '42 54 38 54 42 72', 'peu commun', 'joueur', 2, .4, 2, 'Crêtes, au crépuscule', 'Tellement rapide que son ombre a demandé à être payée en heures.', { evo: [['Tonnermine', { lv: 27 }]], heures: C });
-S(85, 'Tonnermine', 'foudre', '72 88 62 96 70 118', 'rare', 'agressif', 3, 1.6, 17, 'Crêtes, au crépuscule', 'Porte l’orage en écharpe. Prévient d’un seul claquement.', { st: 2, heures: C });
-S(86, 'Cervolant', 'foudre/rafale', '66 58 54 96 72 102', 'rare', 'joueur', 3, 1.5, 1, 'Crêtes d’Ardoise', 'Un cerf-volant dont l’enfant a grandi. Il n’a pas coupé la ficelle.', { anim: 'vol' });
+S(85, 'Furéclair', 'foudre', '42 54 38 54 42 72', 'peu commun', 'joueur', 2, .4, 2, 'Crêtes, au crépuscule', 'Tellement rapide que son ombre a demandé à être payée en heures.', { evo: [['Tonnermine', { lv: 27 }]], heures: C });
+S(86, 'Tonnermine', 'foudre', '72 88 62 96 70 118', 'rare', 'agressif', 3, 1.6, 17, 'Crêtes, au crépuscule', 'Porte l’orage en écharpe. Prévient d’un seul claquement.', { st: 2, heures: C });
+S(87, 'Cervolant', 'foudre/rafale', '66 58 54 96 72 102', 'rare', 'joueur', 3, 1.5, 1, 'Crêtes d’Ardoise', 'Un cerf-volant dont l’enfant a grandi. Il n’a pas coupé la ficelle.', { anim: 'vol' });
 // — Ruines
-S(87, 'Gravelin', 'roche/rouage', '50 52 70 34 46 26', 'commun', 'gardien', 4, .6, 48, 'Ruines du Cadran', 'Une statue si petite qu’on oublie qu’elle est censée monter la garde. Pas elle.', { evo: [['Mégalourd', { lv: 32 }]] });
-S(88, 'Mégalourd', 'roche/rouage', '100 114 128 62 76 28', 'épique', 'gardien', 6, 3.4, 1400, 'Ruines du Cadran', 'Obéit à un ordre donné il y a mille ans. Il aimerait bien une mise à jour.', { st: 2 });
-S(89, 'Tictaquin', 'rouage', '44 46 54 48 48 56', 'peu commun', 'joueur', 3, .4, 7, 'Ruines du Cadran', 'Avance de sept secondes chaque jour. Il vit déjà la semaine prochaine.', { evo: [['Horlogarde', { bris: 12 }]] });
-S(90, 'Horlogarde', 'rouage/lueur', '82 94 100 90 84 68', 'épique', 'gardien', 6, 2.2, 230, 'Ruines du Cadran', 'Chevalier du temps juste. Il s’éveille en brisant les faux Nimbes.', { st: 2 });
-S(91, 'Encrelet', 'ombre/onde', '46 42 44 60 50 58', 'peu commun', 'timide', 2, .4, 3, 'Bibliothèques noyées', 'Il dessine sans arrêt, du bout de ses huit bras trempés d’encre. Le début est très bon.', { evo: [['Calligrieuvre', { lv: 30 }]], anim: 'flotte' });
-S(92, 'Calligrieuvre', 'ombre/songe', '80 58 72 114 92 74', 'épique', 'gardien', 4, 2.1, 60, 'Bibliothèques noyées', 'Il retient tout ce qui sera oublié et le trace en or sur sa peau. Votre nom y est, avec une jolie majuscule.', { st: 2, anim: 'flotte' });
+S(88, 'Gravelin', 'roche/rouage', '50 52 70 34 46 26', 'commun', 'gardien', 4, .6, 48, 'Ruines du Cadran', 'Une statue si petite qu’on oublie qu’elle est censée monter la garde. Pas elle.', { evo: [['Mégalourd', { lv: 32 }]] });
+S(89, 'Mégalourd', 'roche/rouage', '100 114 128 62 76 28', 'épique', 'gardien', 6, 3.4, 1400, 'Ruines du Cadran', 'Obéit à un ordre donné il y a mille ans. Il aimerait bien une mise à jour.', { st: 2 });
+S(90, 'Tictaquin', 'rouage', '44 46 54 48 48 56', 'peu commun', 'joueur', 3, .4, 7, 'Ruines du Cadran', 'Avance de sept secondes chaque jour. Il vit déjà la semaine prochaine.', { evo: [['Horlogarde', { bris: 12 }]] });
+S(91, 'Horlogarde', 'rouage/lueur', '82 94 100 90 84 68', 'épique', 'gardien', 6, 2.2, 230, 'Ruines du Cadran', 'Chevalier du temps juste. Il s’éveille en brisant les faux Nimbes.', { st: 2 });
+S(92, 'Encrelet', 'ombre/onde', '46 42 44 60 50 58', 'peu commun', 'timide', 2, .4, 3, 'Bibliothèques noyées', 'Il dessine sans arrêt, du bout de ses huit bras trempés d’encre. Le début est très bon.', { evo: [['Calligrieuvre', { lv: 30 }]], anim: 'flotte' });
+S(93, 'Calligrieuvre', 'ombre/songe', '80 58 72 114 92 74', 'épique', 'gardien', 4, 2.1, 60, 'Bibliothèques noyées', 'Il retient tout ce qui sera oublié et le trace en or sur sa peau. Votre nom y est, avec une jolie majuscule.', { st: 2, anim: 'flotte' });
 // — Songes
-S(93, 'Somnours', 'songe', '66 44 52 54 56 26', 'peu commun', 'dormeur', 3, .7, 25, 'Jardin des Songes', 'Dort sur un nuage tiré de ses propres rêves. Le nuage ronfle.', { evo: [['Nébulours', { lv: 32, phase: 'nuit' }]], anim: 'flotte' });
-S(94, 'Nébulours', 'songe/ombre', '116 92 84 104 88 48', 'épique', 'paisible', 5, 3.2, 200, 'Jardin des Songes', 'Une galaxie roulée en boule. Ses câlins ont une gravité certaine.', { st: 2 });
-S(95, 'Masquerin', 'ombre/songe', '68 90 62 88 68 106', 'rare', 'rôdeur', 3, 1.2, 12, 'Jardin des Songes, ruines', 'Porte le masque de la dernière personne qui a eu peur de lui.', { heures: SN });
+S(94, 'Somnours', 'songe', '66 44 52 54 56 26', 'peu commun', 'dormeur', 3, .7, 25, 'Jardin des Songes', 'Dort sur un nuage tiré de ses propres rêves. Le nuage ronfle.', { evo: [['Nébulours', { lv: 32, phase: 'nuit' }]], anim: 'flotte' });
+S(95, 'Nébulours', 'songe/ombre', '116 92 84 104 88 48', 'épique', 'paisible', 5, 3.2, 200, 'Jardin des Songes', 'Une galaxie roulée en boule. Ses câlins ont une gravité certaine.', { st: 2 });
+S(96, 'Masquerin', 'ombre/songe', '68 90 62 88 68 106', 'rare', 'rôdeur', 3, 1.2, 12, 'Jardin des Songes, ruines', 'Porte le masque de la dernière personne qui a eu peur de lui.', { heures: SN });
 // — Dragons du ciel
-S(96, 'Vouivreau', 'rafale', '50 56 50 54 50 52', 'rare', 'curieux', 3, .7, 14, 'Nids des hautes crêtes', 'Garde sa coquille sur la tête : c’est la seule chose qui lui aille encore.', { evo: [['Vouivrage', { lv: 28 }]], anim: 'marche' });
-S(97, 'Vouivrage', 'rafale/foudre', '70 78 68 78 68 76', 'épique', 'agressif', 4, 2, 80, 'Hautes crêtes', 'Apprend à voler dans les orages, parce que « le calme, c’est tricher ».', { evo: [['Tempestriel', { lv: 44 }]], st: 2, anim: 'vol' });
-S(98, 'Tempestriel', 'rafale/foudre', '98 108 88 112 88 104', 'épique', 'gardien', 6, 4.2, 310, 'Au-dessus des nuages', 'Quand il déploie ses ailes, le jour hésite.', { st: 3, anim: 'vol', own: '44:orage' });
+S(97, 'Vouivreau', 'rafale', '50 56 50 54 50 52', 'rare', 'curieux', 3, .7, 14, 'Nids des hautes crêtes', 'Garde sa coquille sur la tête : c’est la seule chose qui lui aille encore.', { evo: [['Vouivrage', { lv: 28 }]], anim: 'marche' });
+S(98, 'Vouivrage', 'rafale/foudre', '70 78 68 78 68 76', 'épique', 'agressif', 4, 2, 80, 'Hautes crêtes', 'Apprend à voler dans les orages, parce que « le calme, c’est tricher ».', { evo: [['Tempestriel', { lv: 44 }]], st: 2, anim: 'vol' });
+S(99, 'Tempestriel', 'rafale/foudre', '98 108 88 112 88 104', 'épique', 'gardien', 6, 4.2, 310, 'Au-dessus des nuages', 'Quand il déploie ses ailes, le jour hésite.', { st: 3, anim: 'vol', own: '44:orage' });
 // — Les Heures
-S(99, 'Aubelyre', 'seve/givre', '100 82 90 118 108 112', 'légendaire', 'gardien', 6, 2.8, 95, 'Au premier rayon', 'Première Heure. Elle marche devant le matin et accorde les oiseaux.', { st: 3, own: '1:heureaube', heures: A });
-S(100, 'Zénithar', 'braise/lueur', '104 114 96 116 90 100', 'légendaire', 'gardien', 6, 3.1, 260, 'Au plus haut du jour', 'Deuxième Heure. Il ne projette aucune ombre et n’en tolère aucune.', { st: 3, own: '1:heurezenith', heures: Z });
-S(101, 'Vesprelle', 'foudre/venin', '98 96 88 120 100 114', 'légendaire', 'gardien', 6, 5.4, 150, 'Quand le ciel saigne', 'Troisième Heure. Ce long soupir pourpre est ce qui sépare hier de demain.', { st: 3, own: '1:heuresoir', heures: C, anim: 'flotte' });
-S(102, 'Minuitaure', 'ombre/onde', '116 122 104 86 92 92', 'légendaire', 'gardien', 6, 3.3, 480, 'À minuit juste', 'Quatrième Heure. Il garde le labyrinthe où dorment les jours passés.', { st: 3, own: '1:heurenuit', heures: N });
-S(103, 'Chronimbe', 'rouage/lueur', '112 100 112 124 112 104', 'légendaire', 'gardien', 6, 4, 0, 'Cœur du Grand Cadran', 'Le Nimbe du monde. Il ne mesure pas le temps : il l’écoute.', { st: 3, own: '1:horsdutemps', anim: 'flotte' });
-// — La passeuse, offerte par Oriane
-S(104, 'Nageombre', 'onde/ombre', '94 64 76 82 86 74', 'rare', 'gardien', 4, 2.8, 95, 'Offerte par Oriane', 'Elle ramène à la rive ceux que la mer a égarés. Ceux qu’elle a portés jurent qu’elle ronronne.', { anim: 'vol' });
+S(100, 'Aubelyre', 'seve/givre', '100 82 90 118 108 112', 'légendaire', 'gardien', 6, 2.8, 95, 'Au premier rayon', 'Première Heure. Elle marche devant le matin et accorde les oiseaux.', { st: 3, own: '1:heureaube', heures: A });
+S(101, 'Zénithar', 'braise/lueur', '104 114 96 116 90 100', 'légendaire', 'gardien', 6, 3.1, 260, 'Au plus haut du jour', 'Deuxième Heure. Il ne projette aucune ombre et n’en tolère aucune.', { st: 3, own: '1:heurezenith', heures: Z });
+S(102, 'Vesprelle', 'foudre/venin', '98 96 88 120 100 114', 'légendaire', 'gardien', 6, 5.4, 150, 'Quand le ciel saigne', 'Troisième Heure. Ce long soupir pourpre est ce qui sépare hier de demain.', { st: 3, own: '1:heuresoir', heures: C, anim: 'flotte' });
+S(103, 'Minuitaure', 'ombre/onde', '116 122 104 86 92 92', 'légendaire', 'gardien', 6, 3.3, 480, 'À minuit juste', 'Quatrième Heure. Il garde le labyrinthe où dorment les jours passés.', { st: 3, own: '1:heurenuit', heures: N });
+S(104, 'Chronimbe', 'rouage/lueur', '112 100 112 124 112 104', 'légendaire', 'gardien', 6, 4, 0, 'Cœur du Grand Cadran', 'Le Nimbe du monde. Il ne mesure pas le temps : il l’écoute.', { st: 3, own: '1:horsdutemps', anim: 'flotte' });
 export const byId = (id: number) => SPECIES[id - 1];

@@ -9,14 +9,14 @@ export const TABLES: Record<string, Enc[]> = {
   cascade: T([7, 10], 'Chuchauve:30 Têtarseau:22 Coquiluit:22 Marcaillou:18 Quartzille:3'),
   verger: T([6, 9], 'Abeillon:26 Grignotin:20 Chenillume:18 Plumiau:18 Champidou:8 Louvio:12 Hiboulette:14 Suiechat:8 Loirgueil:3'),
   foret: T([8, 13], 'Champidou:28 Chenillume:18 Cocolampe:8 Hiboulette:22 Louvio:14 Coquiluit:12 Plumiau:10 Têtarseau:8 Mousselin:1'),
-  coeur: T([12, 16], 'Champidou:20 Cocolampe:18 Louvio:18 Hiboulette:18 Coquiluit:14 Mycélion:2 Lunombelle:4 Solombelle:4 Nénufée:5 Masquerin:1'),
+  coeur: T([12, 16], 'Champidou:20 Cocolampe:18 Louvio:18 Hiboulette:18 Coquiluit:14 Chenillume:16 Mousselin:1 Mycélion:2 Lunombelle:4 Solombelle:4 Nénufée:5 Masquerin:1'),
   grotte: T([12, 17], 'Chuchauve:34 Marcaillou:26 Taupignon:18 Quartzille:9 Coquiluit:10 Tisonnet:1'),
   mines: T([17, 22], 'Taupignon:28 Chuchauve:22 Marcaillou:16 Quartzille:12 Sangliroc:6 Murmurion:6 Foretaupe:2 Gravelin:6'),
-  crete: T([15, 21], 'Cabrioche:30 Marcaillou:20 Girouaile:16 Furéclair:14 Cervolant:5 Sangliroc:5 Plumiau:8 Vouivreau:2'),
-  sommet: T([28, 34], 'Spiroc:22 Zéphalcon:12 Tonnermine:12 Cervolant:14 Sangliroc:14 Vouivreau:8 Vouivrage:2'),
+  crete: T([15, 21], 'Cabrioche:30 Marcaillou:20 Plumiau:12 Girouaile:16 Furéclair:14 Cervolant:5 Sangliroc:5 Vouivreau:2'),
+  sommet: T([28, 34], 'Cabrioche:24 Furéclair:20 Plumiau:14 Marcaillou:12 Spiroc:22 Zéphalcon:12 Tonnermine:12 Cervolant:14 Sangliroc:14 Vouivreau:8 Vouivrage:2'),
   desert: T([20, 26], 'Scaraboule:26 Cactipic:24 Sabrelin:22 Gerboisable:14 Chacirage:6 Cobrazier:3 Saguerrier:3'),
   temple: T([24, 29], 'Sabrelin:22 Scaraboule:22 Gravelin:16 Scarasol:5 Cobrazier:8 Chacirage:10 Tictaquin:6'),
-  plage: T([19, 25], 'Pincoffre:28 Coquiluit:18 Tortîlot:10 Têtarseau:8 Hippocorail:14 Médusine:18 Girouaile:8', { Hippocorail: { eau: true }, Médusine: { eau: true, h: N }, Tortîlot: {} }),
+  plage: T([19, 25], 'Pincoffre:28 Coquiluit:18 Tortîlot:10 Têtarseau:8 Hippocorail:14 Médusine:18 Plumiau:10', { Hippocorail: { eau: true }, Médusine: { eau: true, h: N }, Tortîlot: {} }),
   recif: T([24, 30], 'Hippocorail:26 Médusine:22 Pincoffre:18 Tortîlot:14 Poulalgue:6 Chevalgue:2 Limaphare:5 Crabastion:4 Médorage:3', Object.fromEntries('Hippocorail Médusine Tortîlot Poulalgue Chevalgue Médorage'.split(' ').map(k => [k, { eau: true }]))),
   abysse: T([27, 33], 'Lanterlotte:32 Chuchauve:12 Médusine:14 Encrelet:18 Lanterreur:7 Abyssaire:2 Murmurion:8 Calligrieuvre:1', { Médusine: { h: undefined } }),
   marais: T([25, 31], 'Vasouille:26 Follette:20 Roselane:14 Libellame:10 Nénufée:10 Champidou:10 Mycélion:5 Crapuisard:6 Alligorge:3 Feufollaire:3'),
@@ -25,5 +25,10 @@ export const TABLES: Record<string, Enc[]> = {
   ruines: T([42, 48], 'Gravelin:20 Tictaquin:20 Cadranuit:12 Encrelet:12 Mégalourd:5 Horlogarde:3 Masquerin:9 Calligrieuvre:4 Vesperoup:6'),
   songes: T([34, 42], 'Somnours:24 Nénufée:18 Masquerin:14 Lunombelle:12 Hiboulette:8 Nébulours:3 Lotusine:3 Lièvrost:6 Encrelet:8'),
 };
-/** seules les espèces réellement sculptées peuvent apparaître */
-export const tableFor = (id: string, ph: Phase, eau: boolean) => (TABLES[id] ?? []).filter(e => PACK.creature[e.sp] && (!e.h || e.h.includes(ph)) && !!e.eau === eau);
+/** part des formes évoluées parmi les sauvages : les croiser reste un événement, on les obtient d'abord en entraînant les siens */
+export const PART: Record<number, number> = { 2: .03, 3: .004 };
+/** seules les espèces réellement sculptées peuvent apparaître ; les poids écrits ci-dessus ne servent, entre évolués, qu'à les départager */
+export const tableFor = (id: string, ph: Phase, eau: boolean): Enc[] => {
+  const L = (TABLES[id] ?? []).filter(e => PACK.creature[e.sp] && (!e.h || e.h.includes(ph)) && !!e.eau === eau), som = (st: number) => L.reduce((a, e) => a + (BY[e.sp].stade === st ? e.w : 0), 0), base = som(1);
+  return base ? L.map(e => { const st = BY[e.sp].stade; return st < 2 ? e : { ...e, w: Math.min(e.w, e.w / som(st) * base * PART[st]) }; }) : [];
+};

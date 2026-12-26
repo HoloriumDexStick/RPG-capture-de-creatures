@@ -1,0 +1,39 @@
+// L'accueil d'un Nimbe : la lanterne monte au-dessus de lui, aspire sa lumière grain par grain, luit, puis se pose au sol.
+import * as THREE from 'three';
+import { anim, ease, out3 } from '../core/app'; import { sound } from '../core/audio'; import { Fx } from './fx'; import { Sprite } from './sprite';
+const V = THREE.Vector3, r = (a: number, b: number) => a + Math.random() * (b - a), pause = (ms: number) => anim(ms, () => { });
+const VS = 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+/** halo et faisceau : lumière en paliers, au grain des dessins */
+const lueur = (c: string, faisceau = false) => new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(c) }, a: { value: 0 }, t: { value: 0 } }, vertexShader: VS,
+  fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float a,t; void main(){ ' + (faisceau
+    ? 'vec2 q=floor(u*vec2(72.,96.))/vec2(72.,96.); float w=mix(.5,.13,q.y), d=abs(q.x-.5)/w; float k=floor((1.-d)*5.)/5.; k*=.55+.45*step(.5,fract(q.y*5.-t*1.6+d*.6)); k*=smoothstep(0.,.12,q.y);'
+    : 'vec2 q=floor(u*64.)/64.-.5; float k=max(0.,1.-length(q)*2.); k=floor(k*k*7.)/7.;') + ' if(k<=0.)discard; gl_FragColor=vec4(c*1.5,k*a); }' }));
+const fixe = (m: THREE.Mesh, k: string, v: number) => { (m.material as THREE.ShaderMaterial).uniforms[k].value = v; };
+export interface Accueil { /** plan peint de la lanterne */ lanterne: THREE.Mesh; couleur: string; de: THREE.Vector3; /** pieds du Nimbe */ sol: THREE.Vector3; /** sommet du Nimbe, au-dessus de ses pieds */ haut: number; q: Sprite; echelle: number; pulsations: number; ok: boolean; reussi: () => void; reforme: () => void }
+export async function accueil(sc: THREE.Scene, fx: Fx, o: Accueil) {
+  const L = o.lanterne, q = o.q, mat = L.material as THREE.MeshBasicMaterial, H = o.sol.clone().add(new V(0, Math.max(2.2, o.haut + .5), .45)), halo = lueur(o.couleur), feu = lueur(o.couleur, true), lt = fx.light, clair = new THREE.Color(1, 1, 1);
+  q.u.uDisH.value = Math.max(.4, o.haut / o.echelle); const G = q.grains(520), pris = G.map(g => ({ ...g, n: .45 * Math.random() + .55 * (1 - g.k) })).sort((a, b) => a.n - b.n), taille = (H.y - o.sol.y) + .1; feu.position.set(H.x, o.sol.y + taille / 2 - .1, H.z - .12); feu.scale.set(3.1, taille, 1); feu.renderOrder = 6; halo.renderOrder = 6; L.renderOrder = 7; sc.add(L, halo, feu);
+  let vivant = true, eclat = 0, bal = 0; const t0 = performance.now(), place = new V().copy(o.de);
+  /* la lanterne flotte et se balance doucement, elle ne tourne jamais sur elle-même */
+  const vie = () => { if (!vivant) return; const t = (performance.now() - t0) / 1000; L.position.copy(place); L.position.y += Math.sin(t * 2.6) * .05 * bal; L.rotation.z = Math.sin(t * 2.1) * .07 * bal; L.scale.setScalar(1 + eclat * .1); mat.color.copy(clair).multiplyScalar(1 + eclat * 1.1); halo.position.copy(L.position).add(new V(0, -.08, -.05)); halo.scale.setScalar(1.5 + eclat * 1.9); fixe(halo, 'a', .16 + eclat * .75); fixe(feu, 't', t); lt.position.copy(L.position).add(new V(0, -.2, 1)); lt.intensity = 2 + eclat * 13; requestAnimationFrame(vie); }; lt.color.set(o.couleur); vie();
+  // 1. elle s'élève depuis la main et vient se placer au-dessus du Nimbe
+  const m = o.de.clone().lerp(H, .5).setY(Math.max(H.y, o.de.y) + .9); await anim(900, k => { const e = ease(k), a = o.de.clone().lerp(m, e), b = m.clone().lerp(H, e); place.copy(a.lerp(b, e)); bal = k; eclat = .15 * k; if (Math.random() < .5) fx.ps.add({ x: place.x + r(-.1, .1), y: place.y - .3, z: place.z, vx: 0, vy: -.3, vz: 0, life: .6, size: .09, c: new THREE.Color(o.couleur), glow: 1.4 }); });
+  // 2. elle s'ouvre : un faisceau descend sur lui
+  sound('aspire'); await anim(380, k => { fixe(feu, 'a', .36 * k); eclat = .15 + .35 * k; });
+  // 3. sa lumière monte grain par grain, avec ses vraies couleurs
+  let i = 0; const lache = (n: number) => { for (; i < pris.length && pris[i].n <= n; i++) { const g = pris[i], T = r(.42, .72), x = q.group.position.x + g.x * o.echelle, y = q.group.position.y + g.y * o.echelle, dy = place.y - .12 - y; fx.ps.add({ x, y, z: H.z - .1, vx: (place.x - x) / T, vy: dy / T - 3.5 * T, vz: .1, g: -7, life: T, size: r(.07, .13), c: g.c, c2: new THREE.Color(o.couleur), glow: .9, grow: -.35 }); } };
+  await anim(1250, k => { const n = 1.02 * k; q.u.uDis.value = Math.max(.001, n); q.flash(o.couleur, .3 * Math.min(1, k * 3)); (q.shadow.material as THREE.MeshBasicMaterial).opacity = .32 * (1 - k); lache(n); eclat = .5 + .35 * k + Math.sin(k * 60) * .06; }); q.group.visible = false; await anim(420, k => { fixe(feu, 'a', .36 * (1 - k)); eclat = .85 * (1 - k) + .1; });
+  // 4. elle luit, de plus en plus fort, le temps que le Nimbe se décide
+  for (let j = 0; j < o.pulsations; j++) { await pause(260); sound('bat', 1 + j * .14); void fx.ring(place.clone().add(new V(0, -.05, .05)), o.couleur, .35, 1.1 + j * .25, 520, false); const f = .75 + j * .22; await anim(560, k => { eclat = .1 + f * Math.sin(Math.min(1, k * 1.15) * Math.PI) ** 2; }); }
+  await pause(300);
+  if (o.ok) {
+    // 5. il a choisi : dernier éclat, puis elle retombe doucement par terre
+    await anim(260, k => { eclat = .1 + 1.3 * k; }); const h0 = place.clone(), bas = o.sol.clone().add(new V(0, .5, .75)); let c = 0; const saut = [[0, .5, 1], [.5, .78, .2], [.78, 1, .06]]; await anim(900, k => { bal = Math.max(0, bal - .06); const s = saut.findIndex(e => k <= e[1]), [a, b, f] = saut[Math.max(0, s)], u = (k - a) / (b - a), y = s === 0 ? 1 - u * u : f * 4 * u * (1 - u); place.x = h0.x + (bas.x - h0.x) * Math.min(1, k * 2); place.z = h0.z + (bas.z - h0.z) * Math.min(1, k * 2); place.y = bas.y + (h0.y - bas.y) * y; eclat = 1.4 - .9 * k; if (s > c) { c = s; sound('bat', s === 1 ? .8 : .95); for (let n = 0; n < 10; n++) fx.ps.add({ x: bas.x + r(-.3, .3), y: o.sol.y + .08, z: bas.z + .1, vx: r(-1.4, 1.4), vy: r(.3, 1), vz: 0, g: 2.6, life: .5, size: .12, grow: .7, c: new THREE.Color('#d8c49a') }); } });
+    place.copy(bas); bal = 0; o.reussi(); void fx.ring(bas, '#ffe28a', .3, 2.4, 700, false); fx.burst(bas, ['#ffffff', '#ffe28a', o.couleur], 40, { v: 4.4, g: 4, up: 1.6, size: .14, life: 1.2 }); fx.rise(bas.clone().add(new V(0, .5, 0)), ['#ffe28a', '#ffffff', o.couleur], 26, { R: .9 }); await anim(900, k => { eclat = .5 + .5 * Math.sin(k * Math.PI); }); void anim(1100, k => { eclat = .5 * (1 - k * .4); });
+    return () => { vivant = false; lt.intensity = 0; for (const e of [L, halo, feu]) { e.removeFromParent(); e.geometry.dispose(); (e.material as THREE.Material).dispose(); } };
+  }
+  // 5 bis. il refuse : la lumière redescend, le Nimbe se reforme, la lanterne s'éteint
+  sound('echappe'); fx.burst(place, ['#ffffff', o.couleur, '#8ad8ff'], 26, { v: 4, g: 5, size: .13 }); q.group.visible = true; for (const g of pris) { const T = r(.3, .5), x = q.group.position.x + g.x * o.echelle, y = q.group.position.y + g.y * o.echelle; fx.ps.add({ x: place.x + r(-.1, .1), y: place.y - .1, z: H.z - .1, vx: (x - place.x) / T, vy: (y - place.y) / T, vz: 0, life: T, size: r(.07, .13), c: new THREE.Color(o.couleur), c2: g.c, glow: .9 }); }
+  await anim(520, k => { q.u.uDis.value = Math.max(0, 1 - k * 1.02); q.flash(o.couleur, .5 * (1 - k)); (q.shadow.material as THREE.MeshBasicMaterial).opacity = .32 * k; eclat = .5 * (1 - k); }); q.u.uDis.value = 0; q.flash('#fff', 0); o.reforme(); sound('eteint', 1.3); const h0 = place.clone(); await anim(420, k => { place.y = h0.y + .3 * out3(k); mat.color.setScalar(1 - .6 * k); L.scale.setScalar(1 - k); clair.setScalar(1 - k * .7); fixe(halo, 'a', 0); });
+  return () => { vivant = false; lt.intensity = 0; for (const e of [L, halo, feu]) { e.removeFromParent(); e.geometry.dispose(); (e.material as THREE.Material).dispose(); } };
+}

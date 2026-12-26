@@ -193,17 +193,16 @@ async function peinture() {
   }
   g.putImageData(im, 0, 0); return cv;
 }
-/** où poser le repère d'un pays : sur sa Veilleuse, à la case près, quand sa carte est bâtie ; sinon sur le lieu qui le résume */
+/** où poser le repère d'un pays : au milieu de son village (la moyenne de ses maisons), toujours au même endroit, que l'on y soit ou non ; à défaut de maisons, sur sa Veilleuse ; un lieu pas encore bâti a son point écrit ici */
 const REPERE: Record<string, [number, number]> = { grotte: [460, 139], desert: [78, 176], volcan: [90, 262], neige: [566, 92], marais: [448, 258] };
-const surCarte = (id: string, x: number, z: number): [number, number] => { const r = REGIONS.find(r => r.id === id)!, m = getMap(id); return [r.x + x - m.w / 2, r.y + z - m.h / 2]; };
-function repere(id: string, ici: boolean): [number, number] {
-  if (REPERE[id]) return REPERE[id]; if (ici && S.g.map === id) return surCarte(id, S.g.x, S.g.z);
-  if (ici) { const w = getMap(id).warps.find(w => w.to === S.g.map); if (w) return surCarte(id, w.x + w.w / 2, w.z + w.d / 2); } const b = getMap(id).beacons[0]; return surCarte(id, b.x, b.z);
+export function repere(id: string): [number, number] {
+  if (REPERE[id]) return REPERE[id]; const r = REGIONS.find(r => r.id === id)!, m = getMap(id), B = m.buildings, b = m.beacons[0], n = B.length || 1;
+  const [x, z] = B.length ? [B.reduce((s, q) => s + q.x + q.w / 2, 0) / n, B.reduce((s, q) => s + q.z + q.d * .5, 0) / n] : [b.x, b.z]; return [Math.round(r.x + x - m.w / 2), Math.round(r.y + z - m.h / 2)];
 }
 export async function mapScreen(travel?: (id: string) => void): Promise<void> {
   const cv = await peinture(); cv.className = 'monde';
   return new Promise(res => { const cur = REG_OF[S.g.map] ?? S.g.map, inf = h('div', 'lieuc'), R = REGIONS.filter(r => S.g.vus[r.id] || cur === r.id);
-    const marks = R.map(r => { const bcn = !!flag('v_' + r.id), ici = cur === r.id, [X, Y] = repere(r.id, ici).map(Math.round), e = st(h('div', 'nocur rep ' + (ici ? 'ici' : bcn ? 'veil' : 'vu'), h('i')), { left: X - 9 + 'px', top: Y - 9 + 'px' });
+    const marks = R.map(r => { const bcn = !!flag('v_' + r.id), ici = cur === r.id, [X, Y] = repere(r.id), e = st(h('div', 'nocur rep ' + (ici ? 'ici' : bcn ? 'veil' : 'vu'), h('i')), { left: X - 9 + 'px', top: Y - 9 + 'px' });
       return nav(e, async () => { if (travel && bcn && !ici && await confirm(`Destination : ${r.nom}. Voyager par la lumière des Veilleuses ?`)) { close(l); res(); travel(r.id); } }, () => { marks.forEach(m => m.classList.remove('choisi')); e.classList.add('choisi'); put(inf, h('div', 'gold', r.nom), h('div', '', r.niv ? 'Nimbes sauvages : niveaux ' + r.niv.replace('-', ' à ') : 'Village paisible'), ici ? h('div', 'dim', 'Tu es ici.') : bcn ? h('div', 'dim', travel ? 'Veilleuse éveillée : voyage possible.' : 'Veilleuse éveillée.') : null);
         // la plaque se pose à côté du repère, du côté où il y a de la place
         st(inf, { left: '0', top: '0' }); const w = inf.offsetWidth, H = inf.offsetHeight; st(inf, { left: Math.round(X + 15 + w > 632 ? X - 15 - w : X + 15) + 'px', top: Math.round(Math.max(44, Math.min(328 - H, Y - H / 2))) + 'px' }); }); });

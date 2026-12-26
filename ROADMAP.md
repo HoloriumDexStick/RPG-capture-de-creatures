@@ -13,6 +13,7 @@
 - [x] **v0.5.3** — Objets tenus, Ardeur, Nimbes prismatiques, encens, trouvailles, carte du monde en pixel art, décor plus varié.
 - [x] **v0.5.4** — Carte du monde détaillée, robes prismatiques revues et annoncées, page Profil, sorties de grotte lumineuses, monture visible.
 - [x] **v0.5.5** — Continents au tracé du propriétaire, Nageombre en vraie créature, grottes, coffres et images d'objets corrigés.
+- [x] **v0.5.6** — Capture à la lanterne, palmiers redessinés, évolués rares, décor bien placé, Nageombre qui bat des nageoires.
 - [ ] **v0.5.x** — Désert d’Ambrelune.
 - [ ] **v0.6.0** — Marais de Fangeline et Mont Fournaise.
 - [ ] **v0.7.0** — Névé d’Aubegivre et Jardin des Songes.

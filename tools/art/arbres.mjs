@@ -1,5 +1,5 @@
 // Arbres en volume : tronc et branches sculptés, houppier fait de bouquets de feuilles éclairés comme une seule masse.
-import { hash } from './sculpt.mjs'; import { mix, ramp } from './color.mjs'; import { Img } from './png.mjs'; import { PI, TAU, sin, cos, abs } from './kit.mjs';
+import { hash } from './sculpt.mjs'; import { mix, ramp } from './color.mjs'; import { Img } from './png.mjs'; import { PI, TAU, sin, cos, abs } from './kit.mjs'; import { PALMIER, images, GC, GH } from './palmier.mjs';
 const R = (i, j = 0) => hash(i * 7 + 13, j * 11 + 5, 9), { hypot, max, min, floor, round, sqrt } = Math;
 export const CEL = 48;
 // forme : 'feuille' (caduc), 'aiguille' (conifère), 'fleur', 'pendant' (saule)
@@ -10,7 +10,7 @@ export const FEUILLES = {
 };
 /** quatre bouquets de CEL px par essence ; la lumière vient d'en haut à gauche, comme sur tous les sprites */
 export function feuillage() {
-  const L = Object.entries(FEUILLES), im = new Img(CEL * 4, CEL * L.length);
+  const L = Object.entries(FEUILLES), G = images(), im = new Img(CEL * 4, CEL * L.length + GH * Math.ceil(G.length / 2)); G.forEach((g, i) => { for (let y = 0; y < GH; y++) for (let x = 0; x < GC; x++) { const o = (y * GC + x) * 4; if (g.d[o + 3] > 127) im.set((i % 2) * GC + x, CEL * L.length + (i >> 1) * GH + y, g.d[o], g.d[o + 1], g.d[o + 2], 255); } });
   L.forEach(([, d], row) => { for (let v = 0; v < 4; v++) { const T = new Int8Array(CEL * CEL).fill(-1), px = (x, y, t) => { if (x >= 0 && y >= 0 && x < CEL && y < CEL) T[y * CEL + x] = max(0, min(3, t)); }, c = CEL / 2, seed = row * 31 + v * 7;
       const lob = g => 1 + .15 * sin(g * 3 + seed) + .1 * sin(g * 5 + seed * 2); if (d.f === 'feuille' || d.f === 'fleur') for (let y = 0; y < CEL; y++) for (let x = 0; x < CEL; x++) { const X = x - c, Y = (y - c - 1) / .88, h = hypot(X, Y), g = Math.atan2(Y, X); if (h < (c - 6) * lob(g) * (.8 + .12 * R(x >> 1, (y >> 1) + seed))) px(x, y, round(1.2 + (-X * .42 - Y * .9) / c * 1.9)); }
       const N = d.f === 'aiguille' ? 58 : d.f === 'pendant' ? 26 : 56; for (let i = 0; i < N; i++) {
@@ -51,6 +51,7 @@ export const ARBRES = {
   ...E('saule', 3, b => tronc(b, '#5c5248', 2.0, .24, { w: -.2, br: [[.8, 2.6, .1, .7], [-.8, 2.6, .1, .7], [0, 2.8, .3, .8]] }), () => { const out = []; for (let i = 0; i < 46; i++) { const g = i * 2.39996, r = 1.25 * sqrt((i + 1) / 46), x = cos(g) * r, z = sin(g) * r * .85; if (z < -.6) continue; out.push([x, 2.62 - r * r * .55, z, 1.15, [x * .7, .6, z * .7 + .2], .74 + .26 * (1 - r / 1.3), i % 4]); if (r > .7) out.push([x * 1.04, 1.78 - r * .25, z * 1.04, 1.05, [x * .8, .3, z * .8 + .2], .66, (i + 1) % 4]); } return out; }),
   ...E('pin', 2, b => { const c = '#6a4838'; b.tube([[0, -.05, 0], [.02, 1.4, 0], [0, 3.1, 0]], [.15, .03], c, rug(c)); for (let i = 0; i < 5; i++) { const g = i * 1.3; b.tube([[cos(g) * .08, .14, sin(g) * .08], [cos(g) * .3, -.04, sin(g) * .3]], [.07, .025], c, rug(c)); } }, () => etages(7, .75, 3.35, .95)),
   ...E('pin_neige', 2, b => { const c = '#6a4a44'; b.tube([[0, -.05, 0], [.02, 1.4, 0], [0, 3.1, 0]], [.15, .03], c, rug(c)); }, () => etages(7, .75, 3.35, .95)),
+  palmier: { essence: 'palmier', tronc: PALMIER.tronc, cartes: PALMIER.cartes },
   buisson: { essence: 'buisson', tronc: b => { for (let i = 0; i < 4; i++) { const g = i * 1.6; b.tube([[0, 0, 0], [cos(g) * .14, .28, sin(g) * .12]], [.035, .015], '#6a4a3a', { k: .02 }); } }, cartes: () => houppier([[0, .34, 0, .3], [.26, .26, .08, .22], [-.27, .27, .06, .22]], { s: .62, n: 30 }) },
   buisson_baies: { essence: 'chene2', tronc: b => { for (let i = 0; i < 9; i++) b.ell([(R(i) - .5) * .75, .16 + R(i, 3) * .42, .34 + R(i, 5) * .12], .045, i % 3 ? '#e8465a' : '#ff7a70', { k: 0 }); }, cartes: () => houppier([[0, .36, 0, .32], [.26, .26, .06, .22], [-.27, .27, .06, .22]], { s: .62, n: 30 }) }
 };

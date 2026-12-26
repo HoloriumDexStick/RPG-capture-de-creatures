@@ -16,6 +16,19 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.3 | `74f580f` |
 | v0.5.4 | `68283c8` |
 | v0.5.5 | `9caac61` |
+| v0.5.6 | `COMMIT` |
+
+## v0.5.6 — Capture à la lanterne, palmiers, Nimbes évolués rares, décor bien placé
+
+- **Capture** : la lanterne s'élève au-dessus du Nimbe et y reste, sans tourner. Il se défait de haut en bas en grains de lumière à ses couleurs, qu'elle aspire. Elle luit plusieurs fois, puis tombe au sol si la capture a réussi ; sinon la lumière s'échappe et le Nimbe se reforme.
+- **Palmiers** entièrement redessinés : tronc courbe et annelé, palmes peintes comme le feuillage des autres arbres, en exploration comme en combat.
+- **Nageombre** : ses nageoires battent de haut en bas, dans tous les sens et en vol. Il porte le numéro 65 du Luminaire ; les légendaires ferment la liste (Chronimbe est le 104e).
+- **Nimbes sauvages** : les formes évoluées ne sont plus qu'environ 3 rencontres sur 100 (les dernières évolutions, moins de 1 sur 200). Quatre zones ont reçu davantage de formes de base. Tous sortent de l'herbe ou de l'eau : plus rien ne tombe du ciel.
+- **Renardore prismatique** : robe crème, oreilles et pattes violettes, queue aux couleurs du crépuscule.
+- **Personnages à l'arrêt** : le garde, la fauconnière, la forgeronne et le montagnard ne restent plus figés un pied en l'air.
+- **Décor** : puits, étals et réverbères ne cachent plus les maisons ni leurs portes ; les bancs se présentent de face, loin des talus. Les bords de talus vus de dos, jusqu'ici invisibles, portent une crête de pierres et de fougères.
+- **Carte du monde** : chaque repère est au milieu de son village.
+- Quatre nouveaux contrôles automatiques : part des évolués, repères de la carte, placement du mobilier, bords de talus.
 
 ## v0.5.5 — Nouveaux continents, Nageombre, grottes et objets corrigés
 
