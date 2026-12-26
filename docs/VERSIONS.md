@@ -22,6 +22,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.9 | `7713cef` |
 | v0.5.10 | `b479f69` |
 | v0.5.11 | `9855273` |
+| v0.5.12 | `a22dd68` |
 
 ## v0.5.12 — Haies du labyrinthe
 
