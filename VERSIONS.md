@@ -13,6 +13,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 ## En cours, non publié — Toute la distribution au nouveau standard
 
 - Le nouveau héros est validé comme référence. **Trente-quatre modèles** suivent désormais ce standard : héros et héroïne, Sacha, Maëlle, Noctar, les Éteigneurs, les sept Gardiens et vingt et un habitants, chacun avec marche, clignement et douze expressions.
+- **Réglages réparés** : boutons moins et plus, jauge de volume, flèches gauche et droite ; le son ne reste plus bloqué au maximum.
 - **Un effet propre à chaque capacité** : les 112 capacités ont chacune leur mise en scène, faite uniquement de lumière (flammes, éclairs, vagues, tornades, ondes, faisceaux). 26 capacités nouvelles ; chaque Nimbe en apprend 15 ou 16 en montant de niveau.
 - Vingt-huit variantes de figurants (tenue, cheveux, barbe) : la mère du héros ne prête plus son visage à six autres femmes.
 - Cinq Gardiens sont dessinés mais pas encore rencontrés : leurs régions restent à construire.

@@ -1,7 +1,7 @@
 import { CFG } from './state'; import { initAudio } from './audio';
 const down = new Set<string>(), hit = new Map<string, number>(); export const mouse = { x: 0, y: 0, down: false, moved: 0, onUI: false, clicked: false, right: false };
 let capture: ((c: string) => void) | null = null, wait: (() => void)[] = [], pad: Record<string, boolean> = {}, padAxis = { x: 0, y: 0 };
-export const listenKey = (f: (c: string) => void) => { capture = f; };
+export const listenKey = (f: ((c: string) => void) | null) => { capture = f; };
 const actOf = (c: string) => Object.keys(CFG.keys).filter(a => CFG.keys[a].includes(c));
 export function initInput() {
   addEventListener('keydown', e => { initAudio(); if (capture) { e.preventDefault(); const f = capture; capture = null; f(e.code); return; } if ((e.target as any)?.tagName === 'INPUT') { if (e.code !== 'Enter' && e.code !== 'Escape') return; } if (['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace'].includes(e.code)) e.preventDefault(); if (e.code === 'F11') return; if (!e.repeat) { down.add(e.code); actOf(e.code).forEach(a => hit.set(a, performance.now())); if (e.code === 'Space') hit.set('ok', performance.now()); } });
