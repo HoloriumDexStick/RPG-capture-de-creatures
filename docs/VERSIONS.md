@@ -17,7 +17,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.4 | `68283c8` |
 | v0.5.5 | `9caac61` |
 | v0.5.6 | `4ae5d09` |
-| v0.5.7 | `COMMIT057` |
+| v0.5.7 | `003f4aa` |
 
 ## v0.5.7 — Gîtes et boutiques, lanternes sobres, arbres morts, dépôt rangé
 
