@@ -15,7 +15,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.2 | `8627921` |
 | v0.5.3 | `74f580f` |
 | v0.5.4 | `68283c8` |
-| v0.5.5 | `à remplir` |
+| v0.5.5 | `9caac61` |
 
 ## v0.5.5 — Nouveaux continents, Nageombre, grottes et objets corrigés
 
