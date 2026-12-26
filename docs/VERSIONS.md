@@ -23,6 +23,13 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.10 | `b479f69` |
 | v0.5.11 | `9855273` |
 
+## v0.5.12 — Haies du labyrinthe
+
+- **Labyrinthe des Vergers** : les haies sont garnies des mêmes bouquets de feuilles que les arbres et les buissons, avec la même lumière et le même vent. L'ancien aspect d'écailles a disparu ; le tracé du labyrinthe n'a pas changé.
+- `FEUILLE_DE_ROUTE.md` : plan du monde proposé (20 villes, 21 routes, 20 lieux annexes). Rien de ce plan n'est encore jouable.
+
+Vérifié : tests automatiques, labyrinthe regardé de jour et de nuit. Non vérifié : un vrai PC Windows.
+
 ## v0.5.11 — Bords, escaliers, entrée des grottes, carte du monde à l'échelle
 
 - **Talus** : le personnage garde ses distances avec la roche, en haut comme au pied. Il glisse le long de la paroi sans se coincer.

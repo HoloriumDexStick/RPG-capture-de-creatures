@@ -51,10 +51,14 @@ export async function voxelMaterials() {
   return mats = { v, vs, f, fd };
 }
 const cards = new Map<string, THREE.BufferGeometry>();
-function cardGeo(id: string) {
-  let g = cards.get(id); if (g) return g; const v = PACK.vox[id], L = v.c!, n = L.length, rows = 33.5, P = new Float32Array(n * 12), N = new Float32Array(n * 12), T = new Float32Array(n * 8), K = new Float32Array(n * 16), I: number[] = [];
-  [...L].sort((a, b) => b[2] * .78 + b[1] * .63 - a[2] * .78 - a[1] * .63).forEach(([x, y, z, s, a, b, c, l, k], i) => { const h = s / 2, H = k >= 100 ? h * 1.25 : h; [[-h, -H], [h, -H], [h, H], [-h, H]].forEach(([p, q], j) => { const o = i * 4 + j; P.set([x + p, y + q * UP[1], z + q * UP[2]], o * 3); const nx = a + p * .55, ny = b + q * .5, m = Math.hypot(nx, ny, c) || 1; N.set([nx / m, ny / m, c / m], o * 3); const e = .02, d = j === 1 || j === 2 ? 1 - e : e, w = j < 2 ? 1 - e : e, G = k - 100; /* 11 rangées de bouquets, puis les palmes (96 x 120 px), deux par rangée */ T.set(G >= 0 ? [(G % 2 + d) / 2, 1 - (11 + ((G >> 1) + w) * 2.5) / rows] : [(k + d) / 4, 1 - (v.e! + w) / rows], o * 2); K.set([x, y, z, l], o * 4); }); I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); });
-  g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(T, 2)); g.setAttribute('aK', new THREE.BufferAttribute(K, 4)); g.setIndex(I); g.computeBoundingSphere(); cards.set(id, g); return g;
+/** bouquet : place, taille, normale, clarté, dessin */
+export type Carte = number[];
+function cardGeo(id: string) { let g = cards.get(id); if (!g) { const v = PACK.vox[id]; cards.set(id, g = cartes(v.c!, v.e!)); } return g; }
+/** des bouquets d'une même essence (rangée `e` de l'image des feuillages) en un seul maillage */
+export function cartes(L: Carte[], e: number) {
+  const n = L.length, rows = 33.5, P = new Float32Array(n * 12), N = new Float32Array(n * 12), T = new Float32Array(n * 8), K = new Float32Array(n * 16), I: number[] = [];
+  [...L].sort((a, b) => b[2] * .78 + b[1] * .63 - a[2] * .78 - a[1] * .63).forEach(([x, y, z, s, a, b, c, l, k], i) => { const h = s / 2, H = k >= 100 ? h * 1.25 : h; [[-h, -H], [h, -H], [h, H], [-h, H]].forEach(([p, q], j) => { const o = i * 4 + j; P.set([x + p, y + q * UP[1], z + q * UP[2]], o * 3); const nx = a + p * .55, ny = b + q * .5, m = Math.hypot(nx, ny, c) || 1; N.set([nx / m, ny / m, c / m], o * 3); const E = .02, d = j === 1 || j === 2 ? 1 - E : E, w = j < 2 ? 1 - E : E, G = k - 100; /* 11 rangées de bouquets, puis les palmes (96 x 120 px), deux par rangée */ T.set(G >= 0 ? [(G % 2 + d) / 2, 1 - (11 + ((G >> 1) + w) * 2.5) / rows] : [(k + d) / 4, 1 - (e + w) / rows], o * 2); K.set([x, y, z, l], o * 4); }); I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(T, 2)); g.setAttribute('aK', new THREE.BufferAttribute(K, 4)); g.setIndex(I); g.computeBoundingSphere(); return g;
 }
 /** regroupe les décors identiques d'un même secteur en un seul lot */
 export async function buildVoxels(map: MapData, list: PropInst[], CH = 8) {

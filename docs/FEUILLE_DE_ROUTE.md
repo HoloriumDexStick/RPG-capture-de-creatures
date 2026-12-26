@@ -18,39 +18,46 @@ Sept lieux sont construits sur douze. Ils occupent le milieu du continent : l'ou
 | Névé d’Aubegivre | 36-42 | à construire |
 | Le Grand Cadran | 42-48 | à construire |
 
-## Cartes proposées pour remplir le continent
+## Le plan du monde
 
-**Proposition, à valider par le propriétaire.** Les noms des cartes nouvelles sont provisoires.
+**Proposition, à valider par le propriétaire.** Rien de ce plan n'est encore dans le jeu ; les noms nouveaux sont provisoires.
 
-### Des villes, et de vraies routes entre elles
+![Plan du monde](images/plan-monde.png)
 
-Même construction que dans Pokémon : on part d'une ville, on traverse une ou deux routes, on arrive à la suivante.
+- **20 villes** : 8 principales (l'histoire et les Gardiens), 7 que l'on traverse forcément en chemin, 5 qui s'ouvrent après la fin.
+- **21 routes** : traits droits, sans croisement inutile. La Plaine des Rosées et les Vergers de Rosépine, déjà faits, en sont deux morceaux.
+- **6 autres passages** (pointillés) : la Grotte des Échos, les Galeries de braise sous la mer, et quatre traversées en bateau ou sur le dos d'un Nimbe.
+- **20 lieux annexes**, au bord des routes : grottes, bois, manoir, hôtel, grands magasins, thermes, îles, mont. Quatre sont déjà jouables.
+- Le Grand Cadran, fin de l'histoire, n'est pas sur ce plan : la carte ne le dévoile pas.
 
-- **Ville** : Veilleuse, gîte, boutique, Gardien. Huit en tout : Clairval, Sylvombre, Hautécaille, Port-Nacre (faites), Ambrelune, Fangeline, Fournaise, Aubegivre (à construire).
-- **Route** : herbes hautes, duels, coffres, raccourcis. Ni gîte ni boutique.
-- **Lieu annexe** : grotte, île ou ruine facultative au bord d'une route.
+### Ce que l'histoire gagne dans les villes traversées
 
-| Trajet | Aujourd'hui | À ajouter |
+| Ville | Entre | Son histoire |
 |---|---|---|
-| Clairval → Sylvombre | Plaine des Rosées, Vergers de Rosépine en annexe | une route boisée avant la forêt |
-| Sylvombre → Hautécaille | Grotte des Échos | un sentier de montagne à la sortie de la grotte |
-| Clairval → Port-Nacre | Plaine des Rosées | une route des dunes et des falaises |
-| Port-Nacre → Fangeline | rien | Les Prés noyés |
-| Clairval → Ambrelune | rien | Les Gorges rousses |
-| Ambrelune → Fournaise | rien | Côte de cendre |
-| Hautécaille → Aubegivre | rien | Lac gelé |
+| Rosépine | Clairval et Sylvombre | les abeilles ne reconnaissent plus le matin ; premier vrai duel du rival |
+| Grand-Midi | Clairval et Sylvombre | la grande ville marchande, où toutes les horloges donnent une heure différente |
+| Saulnoy | Clairval et Port-Nacre | des villageois endormis en plein jour, dans le Bois des Songes |
+| Belle-Anse | Port-Nacre et Fangeline | le bateau ne part plus : le Phare vieux s'est éteint |
+| Baie-des-Grues | Port-Nacre et Fangeline | l'arrivée au sud-est ; un village qui vit au rythme des oiseaux |
+| Rochelande | Fangeline et le nord | les carriers ont ouvert la Caverne de Cristal, et quelque chose y chante |
+| Nid-du-Vent | Hautécaille et Aubegivre | le dernier refuge avant la neige ; le rival y change de camp |
 
-### Les lots
+### Comment est faite une route
 
-| Lot | Cartes | Ce qu'on y fait | Accès |
-|---|---|---|---|
-| **1. L'ouest** | **Désert d’Ambrelune** (village d'oasis) · **Les Gorges rousses**, canyon à étages qui relie la Plaine au désert · **Tombeau des Sabliers**, souterrain à énigmes | Gardienne du Sable (Dunya) ; dunes, mirages, vent qui efface les traces | par l'ouest de la Plaine |
-| **2. Le sud-est** | **Marais de Fangeline** (village sur pilotis) · **Les Prés noyés**, zone où l'on navigue entre les roseaux · **Île du Phare vieux**, facultative | Gardien du Poison (Célestin) ; brume, passerelles, chemins qui changent avec l'heure | par le sud de Sylvombre, ou en voguant depuis la Côte |
-| **3. Le sud-ouest** | **Mont Fournaise** (village de forgerons) · **Galeries de braise**, dans le volcan · **Côte de cendre**, plage noire | Gardienne du Feu (Pétronille) ; coulées à franchir, ponts de pierre | par le désert |
-| **4. Le nord-est** | **Névé d’Aubegivre** (village de chalets) · **Lac gelé**, glace qui glisse · **Grotte bleue** | Gardien de la Glace (Ansgar) ; blizzard, pistes, raccourcis en glissade | par les Crêtes |
-| **5. Le nord-ouest** | **Lande des Horloges** · **Le Grand Cadran** | fin de l'histoire, légendaires | quand les Sceaux sont réunis |
+![Plan d'une route](images/plan-route.png)
 
-Ordre conseillé : 1, 2, 3, 4, 5. L'ouest d'abord : c’est le plus grand vide de la carte, et la suite logique des niveaux (20 à 29).
+Une route est étroite et semble aller tout droit, mais elle offre plusieurs passages vers le même point : le chemin rapide avec ses duels, un détour en hauteur, un détour par l'eau, un sentier caché pour les curieux. Les sauts ramènent vite, et un obstacle se débloque plus tard. Chaque route a sa forme à elle : ce plan n'est qu'un exemple.
+
+### Ordre de construction
+
+| Lot | Contenu |
+|---|---|
+| **1** | nouvelle carte du monde ; Rosépine, Grand-Midi et leurs routes, jusqu'à Sylvombre |
+| **2** | Saulnoy, Belle-Anse et le sud du premier continent |
+| **3** | Ambrelune, Fournaise et l'ouest |
+| **4** | Baie-des-Grues, Fangeline, Rochelande |
+| **5** | Nid-du-Vent, Aubegivre, puis le Grand Cadran |
+| **6** | les cinq villes d'après l'histoire |
 
 ## Harmoniser ce qui existe
 

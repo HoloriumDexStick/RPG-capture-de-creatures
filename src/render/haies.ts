@@ -1,33 +1,24 @@
-// Haies taillées : un seul massif continu, bords feuillus et arrondis, sans joint entre les cases.
+// Haies taillées : un cœur sombre garni des mêmes bouquets de feuilles que les arbres et les buissons, sans joint entre les cases.
 import * as THREE from 'three';
 import { MapData, PropInst, LV } from '../world/types';
-import { noise2 } from '../core/rng'; import { HEAD, bind } from './shared';
-const HAUT = .92, N = 8;
-export function buildHaies(map: MapData, list: PropInst[]) {
-  const W = map.w, C = new Set(list.map(p => Math.floor(p.z) * W + Math.floor(p.x))), est = (x: number, z: number) => C.has(z * W + x), P: number[] = [], Q: number[] = [], I: number[] = [];
+import { PACK } from '../core/assets'; import { hash2, noise2 } from '../core/rng'; import { cartes, voxelMaterials, Carte } from './voxels';
+const HAUT = .84, CH = 6;
+export async function buildHaies(map: MapData, list: PropInst[]) {
+  const M = await voxelMaterials(), W = map.w, C = new Set(list.map(p => Math.floor(p.z) * W + Math.floor(p.x))), est = (x: number, z: number) => C.has(z * W + x), out = new THREE.Group(), lots = new Map<string, Carte[]>(), P: number[] = [], I: number[] = [];
+  const quad = (...q: number[][]) => { const o = P.length / 3; q.forEach(v => P.push(...v)); I.push(o, o + 1, o + 2, o, o + 2, o + 3); };
   for (const k of C) {
-    const x = k % W, z = Math.floor(k / W), y0 = map.height[k] * LV;
-    // distance au bord du massif : le dessus s'arrondit en approchant, puis se bosselle comme une haie taillée à la main
-    const bord = (a: number, b: number) => { let d = 1; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (!est(x + i, z + j)) d = Math.min(d, Math.hypot(Math.max(0, x + i - a, a - x - i - 1), Math.max(0, z + j - b, b - z - j - 1))); return d; };
-    const dessus = (a: number, b: number) => { const e = 1 - Math.min(1, bord(a, b) / .3); return y0 + HAUT + (noise2(a * 1.9, b * 1.9, 81) - .5) * .2 + (noise2(a * 5.5, b * 5.5, 82) - .5) * .12 - e * e * .17; };
-    let o = P.length / 3; const n = N;
-    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const a = x + i / n, b = z + j / n; P.push(a, dessus(a, b), b); Q.push(0, 1, 0, 1); }
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const c = o + j * (n + 1) + i; I.push(c, c + n + 1, c + n + 2, c, c + n + 2, c + 1); }
-    for (const [dx, dz] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { if (est(x + dx, z + dz)) continue;
-      const [tx, tz] = dz ? [dz, 0] : [0, -dx], bx = x + (dx > 0 ? 1 : 0) + (dz < 0 ? 1 : 0), bz = z + (dz > 0 ? 1 : 0) + (dx > 0 ? 1 : 0), R = 5; o = P.length / 3;
-      for (let r = 0; r <= R; r++) for (let i = 0; i <= n; i++) { const u = i / n, v = r / R, a = bx + tx * u, b = bz + tz * u, h = dessus(a, b), al = dx ? b : a, coin = Math.min(1, (est(x - tx, z - tz) ? 1 : u * 4), (est(x + tx, z + tz) ? 1 : (1 - u) * 4)); const g = Math.sin(Math.PI * Math.min(1, v * 1.15)) * (.03 + .13 * noise2(al * 3.3, v * 3 + k % 7 * 0, 83)) * coin - (v > .85 ? .05 * coin : 0); P.push(a + dx * g, h + (y0 - h) * v, b + dz * g); Q.push(dx, 0, dz, 1 - v); }
-      for (let r = 0; r < R; r++) for (let i = 0; i < n; i++) { const c = o + r * (n + 1) + i; I.push(c, c + n + 1, c + n + 2, c, c + n + 2, c + 1); } }
+    const x = k % W, z = Math.floor(k / W), y = map.height[k] * LV, cx = Math.floor(x / CH), cz = Math.floor(z / CH), key = cx + ',' + cz, L = lots.get(key) ?? lots.set(key, []).get(key)!;
+    const o = est(x - 1, z), e = est(x + 1, z), n = est(x, z - 1), s = est(x, z + 1), h = (a: number, b: number) => HAUT + (noise2(a * .8, b * .8, 81) - .5) * .14;
+    // cœur : juste assez en retrait pour rester caché par les feuilles
+    const m = .3, x0 = x + (o ? 0 : m), x1 = x + 1 - (e ? 0 : m), z0 = z + (n ? 0 : m), z1 = z + 1 - (s ? 0 : m), t = y + HAUT - .46;
+    quad([x0, t, z0], [x0, t, z1], [x1, t, z1], [x1, t, z0]); if (!s) quad([x0, y, z1], [x1, y, z1], [x1, t, z1], [x0, t, z1]); if (!n) quad([x1, y, z0], [x0, y, z0], [x0, t, z0], [x1, t, z0]); if (!e) quad([x1, y, z1], [x1, y, z0], [x1, t, z0], [x1, t, z1]); if (!o) quad([x0, y, z0], [x0, y, z1], [x0, t, z1], [x0, t, z0]);
+    const pose = (a: number, v: number, b: number, nx: number, ny: number, nz: number, l: number) => { const r = hash2(a * 31.7, b * 47.3 + v * 13.1), q = hash2(b * 19.9 + v, a * 23.3); L.push([a + (r - .5) * .16 - cx * CH, y + v + (q - .5) * .12, b + (q - .5) * .1 - cz * CH, .66 + r * .2, nx + (r - .5) * .3, ny, nz, l * (.93 + q * .1), Math.floor(q * 4) % 4]); };
+    // dessus, retenu en deçà du bord : la haie reste taillée et le chemin dégagé
+    const N = 3, g = .29; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = (i + .5) / N, v = (j + .5) / N, a = Math.max(x + (o ? 0 : g), Math.min(x + 1 - (e ? 0 : g), x + u)), b = Math.max(z + (n ? 0 : g), Math.min(z + 1 - (s ? 0 : g), z + v)), bx = (!e && u > .7 ? 1 : 0) - (!o && u < .3 ? 1 : 0), bz = (!s && v > .7 ? 1 : 0) - (!n && v < .3 ? 1 : 0); pose(a, h(a, b) - .26 - (bx || bz ? .05 : 0), b, bx * .55, .85, .3 + bz * .5, .8 + noise2(a * 2.6, b * 2.6, 84) * .24); }
+    // flancs : du sombre au pied vers le clair en haut
+    for (const [dx, dz, ici] of [[0, 1, s], [1, 0, e], [-1, 0, o], [0, -1, n]] as [number, number, boolean][]) { if (ici) continue; for (let r = 0; r < 2; r++) for (let i = 0; i < 3; i++) { const u = (i + .5 + r * .3) / 3.3, lim = (w: number, a: boolean, b: boolean) => Math.max(a ? 0 : .29, Math.min(b ? 1 : .71, w)), a = dx ? x + .5 + dx * .24 : x + lim(u, o, e), b = dz ? z + .5 + dz * .24 : z + lim(u, n, s); pose(a, .22 + r * .22, b, dx * .85, .25 + r * .18, dz * .85 + .15, .56 + r * .16); } }
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aQ', new THREE.Float32BufferAttribute(Q, 4)); g.setIndex(I); g.computeVertexNormals();
-  const mat = new THREE.MeshLambertMaterial();
-  mat.onBeforeCompile = sh => { bind(sh);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aQ; varying vec4 vQ; varying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvQ=aQ; vW=position;');
-    // feuillage au pixel : petites touffes éclairées d'en haut à gauche, creux sombres entre elles, quelques fleurs roses
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vQ; varying vec3 vW;\n' + HEAD).replace('#include <map_fragment>', `
-  vec2 p=vQ.y>.5?vW.xz:vec2(abs(vQ.x)>.5?vW.z+17.:vW.x,-vW.y*1.15+vW.z*0.); p=(floor(p*32.)+.5)/32.; vec2 q=p*6.5,c=floor(q); float m=9.; vec2 dd=vec2(0),id=c;
-  for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec2 k=c+vec2(i,j),o=k+.2+.6*vec2(h21(k),h21(k+7.3))-q; float d=dot(o,o)*(.8+.5*h21(k+2.1)); if(d<m){m=d;dd=-o;id=k;} }
-  float l=.5-dot(dd,vec2(.45,.62))-smoothstep(.22,.55,m)*.55+(h21(id)-.5)*.3+(h21(floor(p*32.))-.5)*.16+(vno(p*.9)-.5)*.35; if(vQ.y<.5) l-=.16+.3*(1.-vQ.w);
-  vec3 f=l>.78?vec3(.47,.74,.33):l>.58?vec3(.34,.63,.29):l>.36?vec3(.24,.52,.27):l>.14?vec3(.17,.41,.25):vec3(.11,.29,.22);
-  if(h21(id+5.7)>.955&&m<.1) f=m<.022?vec3(1.,.93,.72):vec3(1.,.72,.84); diffuseColor.rgb=f*f*1.02*cloudShade(vW);`); };
-  const me = new THREE.Mesh(g, mat); me.castShadow = me.receiveShadow = true; return me;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); const c = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0x21523f })); c.castShadow = c.receiveShadow = true; out.add(c);
+  for (const [key, L] of lots) { const [a, b] = key.split(',').map(Number), F = new THREE.InstancedMesh(cartes(L, PACK.vox.chene.e!), M.f, 1); F.setMatrixAt(0, new THREE.Matrix4().makeTranslation(a * CH, 0, b * CH)); F.computeBoundingSphere(); F.castShadow = F.receiveShadow = true; F.customDepthMaterial = M.fd; out.add(F); }
+  return out;
 }

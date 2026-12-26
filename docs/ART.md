@@ -193,5 +193,5 @@ Ils reprennent la texture des falaises voisines (`falaise()` dans `tools/art/rue
 ## Raccords (v0.5.10)
 - Sols : `terrain.ts` mélange deux sols voisins au pixel, jamais d'un étage à l'autre. `buildTerrain(carte, marge)` prolonge le terrain au-delà du bord ; `lisiere()` y replante arbres et rochers, sauf dans l'axe des routes.
 - Talus : pied évasé sur les côtés, rebord de touffes au nord. Grottes : `crete()` donne au sommet des murs un relief de blocs, `nuit` continue le noir autour de la carte.
-- Haies : `haies.ts` construit un seul massif à partir des cases voisines.
+- Haies : `haies.ts` construit un seul massif à partir des cases voisines, garni des bouquets de feuilles du chêne. Toute végétation haute utilise ces bouquets, jamais un volume lisse peint.
 - `tools/art/monde.mjs` produit aussi `assets/large.png` (1120×680), la mer autour de la carte du monde.
