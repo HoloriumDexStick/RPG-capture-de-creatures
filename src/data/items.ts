@@ -11,7 +11,7 @@ I('or', 'Lanterne d’or', 'lanternes', 420, 'lanterne', '#f4c84a', 'Une flamme 
 I('heures', 'Lanterne des heures', 'lanternes', 240, 'lanterne', '#f09a6a', '×3,2 si le Cadran est sur l’heure du Nimbe, ×1 sinon.', { bonus: x => x.typePhase ? 3.2 : 1 });
 I('eveil', 'Lanterne d’éveil', 'lanternes', 220, 'lanterne', '#f8a8c8', '×3,5 au premier tour, ×0,9 ensuite.', { bonus: x => x.tour <= 1 ? 3.5 : .9 });
 I('echo', 'Lanterne-écho', 'lanternes', 220, 'lanterne', '#a88af0', '×2,8 si l’espèce figure déjà au Luminaire.', { bonus: x => x.connu ? 2.8 : 1 });
-I('abysse', 'Lanterne des profondeurs', 'lanternes', 220, 'lanterne', '#3a8ad0', '×2,8 sur les Nimbes d’Onde, ou dans les grottes.', { bonus: x => x.types.includes('onde') || x.dark ? 2.8 : 1 });
+I('abysse', 'Lanterne des profondeurs', 'lanternes', 220, 'lanterne', '#3a8ad0', '×2,8 sur les Nimbes de type Eau, ou dans les grottes.', { bonus: x => x.types.includes('onde') || x.dark ? 2.8 : 1 });
 I('felure', 'Lanterne fêlée', 'lanternes', 260, 'lanterne', '#e05a6a', '×2 de plus sur un Nimbe brisé, ×0,7 sinon.', { bonus: x => x.brise ? 2 : .7 });
 I('astrale', 'Lanterne astrale', 'lanternes', 0, 'lanterne', '#ffffff', 'Contient un éclat du Cadran. Aucun Nimbe n’y résiste.', { bonus: () => 999 });
 I('baie', 'Baie douce', 'soins', 40, 'baie', '#e85a6a', 'Rend 30 PV.', { soin: 30 });
@@ -28,7 +28,7 @@ I('perle', 'Perle de lune', 'tresors', 700, 'gemme', '#e8ecff', 'Tombée avec l�
 I('plume_or', 'Plume d’or', 'tresors', 1500, 'plume', '#ffd85a', 'Trop belle pour écrire avec.');
 I('luminaire', 'Le Luminaire', 'cles', 0, 'livre', '#c89aff', 'Le registre de tous les Nimbes de Cadrane.');
 I('aiguille', 'L’Aiguille', 'cles', 0, 'aiguille', '#ffd85a', 'Un fragment du Grand Cadran. Une fois par combat, tourne l’heure d’un cran.');
-I('sceau_seve', 'Lame de sève', 'cles', 0, 'cle', '#7ad05a', 'Tranche les ronces qui barrent les chemins.');
+I('sceau_seve', 'Lame de feuille', 'cles', 0, 'cle', '#7ad05a', 'Tranche les ronces qui barrent les chemins.');
 I('sceau_roche', 'Poing de roche', 'cles', 0, 'cle', '#d0a070', 'Brise les rochers fêlés.');
 I('sceau_onde', 'Marche-onde', 'cles', 0, 'cle', '#5ab0f0', 'Permet de marcher sur l’eau.');
 I('sceau_sable', 'Voile des sables', 'cles', 0, 'cle', '#f0c060', 'Protège des tempêtes et double la course.');

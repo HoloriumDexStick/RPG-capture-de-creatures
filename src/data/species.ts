@@ -22,7 +22,7 @@ const S = (id: number, nom: string, types: string, base: string, rar: Rar, comp:
   const s: Species = { id, nom, types: ty, base: b, rar, comp, nimbe, capt: Math.max(6, Math.round(cr * Math.min(1.15, 330 / sum) * (sum > 330 ? 330 / sum : 1))), taille, poids, hab, desc, evo: (o.evo ?? []).map(([to, c]) => ({ to, c })), learn: plan(ty, o.own ?? ''), heures: o.heures, stade: o.st ?? 1, xp: Math.round(sum * .34 * (sum > 400 ? 1.35 : sum > 330 ? 1.15 : 1)), anim: o.anim ?? 'marche', arc: o.arc };
   SPECIES.push(s); BY[nom] = s;
 };
-// base : PV Attaque Défense Âme Résistance Vitesse
+// base : PV Attaque Défense Magie Résistance Vitesse
 const A: Phase[] = ['aube'], Z: Phase[] = ['zenith'], C: Phase[] = ['crepuscule'], N: Phase[] = ['nuit'], J: Phase[] = ['aube', 'zenith'], SN: Phase[] = ['crepuscule', 'nuit'];
 // — Lignées des Veilleurs
 S(1, 'Mousselin', 'seve', '50 48 48 56 52 56', 'rare', 'timide', 3, .6, 7, 'Offert par l’Archiviste', 'La mousse de son dos boit la rosée. Quand il a peur, il s’allonge et devient un talus.', { evo: [['Sylvandre', { lv: 16 }]] });

@@ -11,7 +11,7 @@ Chaque modèle comporte : cinq vues au repos, marche de huit images de face, de 
 |---|---|---|---|
 | Le Veilleur (`heros_a`) | héros, référence du style | mèche dressée, écharpe rouge, manteau ouvert | curieux, volontaire |
 | La Veilleuse (`heros_b`) | héroïne au choix | à elle | — |
-| Sacha (`rival`) | rival | crête noire à mèche blanche, manteau à deux pointes | impatient, fier, loyal au fond |
+| Naël (`rival`) | rival | crête noire à mèche blanche, manteau à deux pointes | impatient, fier, loyal au fond |
 | Maëlle Orso (`archiviste`) | guide | chignon planté de plumes à écrire, lunettes rondes | vive, distraite, tendre sous l’ironie |
 | Noctar (`noctar`) | grand adversaire | très grand, très mince, longs cheveux blancs | un deuil devenu majestueux ; courtois, terrifiant |
 | Les Éteigneurs (`eteigneur`) | troupe de Noctar | manteau noir, étouffoir | zélés, souvent dépassés |
@@ -22,15 +22,15 @@ Ysaure et Bastan sont jouables. Les cinq autres sont **dessinés et animés mais
 
 | Gardien | Lieu | Silhouette | Tempérament | Équipe |
 |---|---|---|---|---|
-| **Ysaure**, Sève | Sylvombre | chevelure en canopée, un nid dedans | patiente, amusée | Champidou, Cocolampe, Mousselin |
+| **Ysaure**, Plante | Sylvombre | chevelure en canopée, un nid dedans | patiente, amusée | Champidou, Cocolampe, Mousselin |
 | **Bastan**, Roche | mines des Crêtes | bloc, barbe en trois tresses de pierre | presque muet | Gravelin, Quartzille, Taupignon, Sangliroc |
-| *Oriane*, Onde | Côte de Nacre | vague de boucles turquoise | rire énorme, colères de tempête | Hippocorail, Crabastion, Médorage, Archipelte |
+| *Oriane*, Eau | Côte de Nacre | vague de boucles turquoise | rire énorme, colères de tempête | Hippocorail, Crabastion, Médorage, Archipelte |
 | *Dunya*, Sable | Désert d’Ambrelune | une seule tresse à anneaux d’or | duelliste, pas un mot de trop | Scarasol, Gerboisable, Saguerrier, Chacirage |
-| *Célestin*, Venin | Marais de Fangeline | chapeau champignon géant, long corps voûté | chuchote, goûte tout, très poli | Mycélion, Ruchelle, Alligorge, Cobrazier |
-| *Pétronille*, Braise | Mont Fournaise | cheveux en flamme, petite et trapue | parle trop fort, artificière à moitié sourde | Fourmilave, Flambrose, Pangoforge, Taurogne |
-| *Ansgar*, Givre | Névé d’Aubegivre | capuche de fourrure en halo, barbe de glaçons | écoute la glace depuis quatre-vingts ans | Empergel, Lièvrost, Renardore, Mastoneige |
+| *Célestin*, Poison | Marais de Fangeline | chapeau champignon géant, long corps voûté | chuchote, goûte tout, très poli | Mycélion, Ruchelle, Alligorge, Cobrazier |
+| *Pétronille*, Feu | Mont Fournaise | cheveux en flamme, petite et trapue | parle trop fort, artificière à moitié sourde | Fourmilave, Flambrose, Pangoforge, Taurogne |
+| *Ansgar*, Glace | Névé d’Aubegivre | capuche de fourrure en halo, barbe de glaçons | écoute la glace depuis quatre-vingts ans | Empergel, Lièvrost, Renardore, Mastoneige |
 
-Équipe finale proposée pour Noctar : Vesperoup, Cadranuit, Calligrieuvre, Nébulours, Horlogarde. Sacha garde Girouaile et Loirgueil, qu’on voit évoluer d’une rencontre à l’autre.
+Équipe finale proposée pour Noctar : Vesperoup, Cadranuit, Calligrieuvre, Nébulours, Horlogarde. Naël garde Girouaile et Loirgueil, qu’on voit évoluer d’une rencontre à l’autre.
 
 ## Habitants
 

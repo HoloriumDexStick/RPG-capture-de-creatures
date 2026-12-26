@@ -38,7 +38,11 @@ export const btn = (t: Kid, click: () => void, o: { off?: boolean; focus?: () =>
 export const picto = (n: string, col = '') => st(h('i', 'pic'), { '--n': (PACK.meta as any).pictos.indexOf(n), ...(col && { color: col }) } as any, );
 /** pastille de type : picto sur sa couleur, avec le nom sauf en version courte */
 export const typeTag = (t: TypeId, court: unknown = false) => { const e = h('span', 'ty' + (court === true ? ' ct' : ''), picto(t), court === true ? null : TYPES[t].nom); e.style.setProperty('--c', TYPES[t].col); if (court === true) e.title = TYPES[t].nom; return e; };
-export const stTag = (s?: StatusId | null) => s ? st(h('span', 'stt', STATUS[s].ab), { background: STATUS[s].col }) : null;
+export const stTag = (s?: StatusId | null) => s ? st(h('span', 'stt', STATUS[s].nom), { background: STATUS[s].col }) : null;
+/** coût en Éclat : une goutte de lumière par point */
+export const cout = (n: number) => n ? h('span', 'cou', Array.from({ length: n }, () => h('i'))) : h('span', 'dim', 'Gratuit');
+/** case d'information : pictogramme, intitulé, valeur */
+export const tuile = (p: string, t: string, ...v: Kid[]) => h('div', 'tu', picto(p, '#e0ae5c'), h('div', 'g1', h('div', 'dim', t), h('div', 'row wh', ...v)));
 /** jauge : vie (couleur selon l'état), ou x = expérience, 's' = mesure neutre */
 export const bar = (k: number, x: boolean | 's' = false) => { const p = Math.max(0, Math.min(1, k)); return h('div', 'bar' + (x === 's' ? ' s' : x ? ' x' : ''), st(h('i', x ? '' : p < .22 ? 'b' : p < .5 ? 'g' : ''), { width: (p > 0 ? Math.max(1.5, p * 100) : 0) + '%' })); };
 const urls = new Map<string, string>();

@@ -16,7 +16,7 @@ Tout est original : univers, créatures, graphismes, musiques et sons sont produ
 
 1. Récupère le dépôt (bouton **Code → Download ZIP** sur GitHub, ou `git clone`) et décompresse-le.
 2. Double-clique sur **`JOUER.bat`**. Le jeu s’ouvre dans sa propre fenêtre avec Edge ou Chrome, déjà présents sur Windows. Rien à installer, aucune connexion nécessaire.
-   Pour voir tout de suite le niveau visuel visé, choisis **Visite de démonstration** (jamais enregistrée automatiquement).
+   Pour voir et essayer tout de suite les 103 Nimbes, choisis **Démo : tous les Nimbes** (jamais enregistrée automatiquement).
 3. Autre possibilité : ouvre `dist/index.html` dans un navigateur récent.
 
 Pour rejouer une ancienne version, suis les liens de [VERSIONS.md](VERSIONS.md) : chaque version est complète et prête à lancer.

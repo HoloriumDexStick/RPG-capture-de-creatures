@@ -3,9 +3,9 @@ import { MOVES, StatusId } from '../data/moves';
 import { Rng } from '../core/rng';
 import type { Phase } from '../render/env';
 export interface Creature { uid: string; sp: string; surnom?: string; lv: number; xp: number; pv: number; iv: number[]; tp: number; moves: string[]; st?: StatusId | null; stN?: number; lien: number; prisme?: boolean; bris: number; lieu: string; lanterne: string; ot?: string }
-/** Signes de naissance : +10 % / −10 % (indices 1..5 : Atk Déf Âme Rés Vit) */
+/** Signes de naissance : +10 % / −10 % (indices 1..5 : Atk Déf Magie Rés Vit) */
 export const SIGNES: [string, number, number][] = [['du Cadran', 0, 0], ['du Marteau', 1, 3], ['de la Flèche', 1, 2], ['du Rempart', 2, 1], ['de la Tour', 2, 5], ['de la Plume', 3, 1], ['du Puits', 3, 5], ['du Voile', 4, 1], ['de la Cloche', 4, 5], ['du Lièvre', 5, 2], ['de la Comète', 5, 4]];
-export const STATN = ['PV', 'Attaque', 'Défense', 'Âme', 'Résistance', 'Vitesse'];
+export const STATN = ['PV', 'Attaque', 'Défense', 'Magie', 'Résistance', 'Vitesse'];
 export const xpFor = (lv: number) => lv <= 1 ? 0 : Math.floor(.8 * lv ** 3 + 4 * lv);
 export const LVMAX = 60;
 export const spOf = (c: Creature): Species => BY[c.sp];

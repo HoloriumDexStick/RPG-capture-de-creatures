@@ -29,7 +29,7 @@ M('flammeche', 'Flammèche', 'braise', 'spe', 40, 100, 0, 'Projette une petite f
 M('tison', 'Croc-tison', 'braise', 'phy', 65, 95, 2, 'Une morsure portée au rouge. Brûle parfois.', [st('brulure', .25)]);
 M('fournaise', 'Fournaise', 'braise', 'spe', 80, 100, 4, 'Un souffle de haut-fourneau.', [st('brulure', .2)]);
 M('trempe', 'Trempe', 'braise', 'sta', 0, 100, 2, 'Chauffe puis durcit son corps : Attaque et Défense +1.', [soi('atk', 1), soi('def', 1)]);
-M('eruption', 'Éruption', 'braise', 'spe', 115, 85, 7, 'Libère un torrent de lave. Baisse sa propre Âme.', [soi('esp', -1)]);
+M('eruption', 'Éruption', 'braise', 'spe', 115, 85, 7, 'Libère un torrent de lave. Baisse sa propre Magie.', [soi('esp', -1)]);
 M('cendres', 'Voile de cendres', 'braise', 'sta', 0, 95, 1, 'Aveugle la cible : Précision −2.', [foe('pre', -2)]);
 M('braises', 'Pluie de braises', 'braise', 'spe', 22, 95, 2, 'De 2 à 5 braises tombent du ciel.', [{ k: 'multi', a: 2, b: 5 }]);
 M('feufollet', 'Feu follet', 'braise', 'sta', 0, 85, 2, 'Trois flammes violettes tournent autour de la cible et la brûlent.', [st('brulure', 1)]);
@@ -90,9 +90,9 @@ M('dard', 'Dard', 'venin', 'phy', 45, 100, 1, 'Un aiguillon tiré avant tout le 
 // Songe
 M('berceuse', 'Berceuse', 'songe', 'sta', 0, 75, 2, 'Un chant qui plonge dans la torpeur.', [st('torpeur', 1)]);
 M('reverie', 'Rêverie', 'songe', 'spe', 45, 100, 0, 'Une pensée étrange heurte la cible.');
-M('miroir', 'Miroir d’âme', 'songe', 'spe', 75, 100, 3, 'Trouble l’esprit : Âme adverse −1 parfois.', [foe('esp', -1, .4)]);
+M('miroir', 'Miroir d’âme', 'songe', 'spe', 75, 100, 3, 'Trouble l’esprit : Magie adverse −1 parfois.', [foe('esp', -1, .4)]);
 M('devoreve', 'Dévore-rêve', 'songe', 'spe', 80, 100, 4, 'Absorbe l’énergie : rend la moitié des dégâts.', [{ k: 'drain', v: .5 }]);
-M('presage', 'Présage', 'songe', 'sta', 0, 100, 2, 'Âme +1, Résistance +1.', [soi('esp', 1), soi('res', 1)]);
+M('presage', 'Présage', 'songe', 'sta', 0, 100, 2, 'Magie +1, Résistance +1.', [soi('esp', 1), soi('res', 1)]);
 M('cauchemar', 'Grand cauchemar', 'songe', 'spe', 110, 85, 6, 'L’effroi pur. Brise les Nimbes.', [{ k: 'nimbe', n: 1 }]);
 M('papillons', 'Nuée de papillons', 'songe', 'spe', 60, 100, 2, 'Des papillons de rêve. Éblouissent parfois.', [st('ebloui', .2)]);
 M('moutons', 'Compte-moutons', 'songe', 'sta', 0, 100, 1, 'Des moutons de brume sautent par-dessus la cible, qui n’a plus le cœur à se battre : Attaque −2.', [foe('atk', -2)]);
@@ -104,7 +104,7 @@ M('noirceur', 'Rayon noir', 'ombre', 'spe', 85, 100, 4, 'Un trait de ténèbres.
 M('vorace', 'Voracité', 'ombre', 'phy', 75, 100, 3, 'Dévore 2 points d’Éclat adverse.', [{ k: 'eclat', qui: 'foe', n: -2 }]);
 M('neant', 'Morsure du néant', 'ombre', 'phy', 110, 85, 6, 'Efface un pan de lumière.', [{ k: 'nimbe', n: 1 }]);
 M('mainsombre', 'Mains d’ombre', 'ombre', 'spe', 65, 100, 2, 'Des mains sortent du sol et serrent. Défense adverse −1 parfois.', [foe('def', -1, .3)]);
-M('suaire', 'Suaire', 'ombre', 'sta', 0, 100, 1, 'Un voile glacé tombe sur la cible : Âme −2.', [foe('esp', -2)]);
+M('suaire', 'Suaire', 'ombre', 'sta', 0, 100, 1, 'Un voile glacé tombe sur la cible : Magie −2.', [foe('esp', -2)]);
 // Lueur
 M('lueurette', 'Rai de lumière', 'lueur', 'spe', 40, 100, 0, 'Un fin rayon doré.');
 M('eblouir', 'Éblouir', 'lueur', 'sta', 0, 95, 1, 'La cible, éblouie, rate souvent ses attaques.', [st('ebloui', 1)]);
@@ -113,7 +113,7 @@ M('aurore', 'Aurore', 'lueur', 'sta', 0, 100, 2, 'Règle le Cadran sur Zénith e
 M('couronne', 'Couronne solaire', 'lueur', 'spe', 110, 90, 6, 'Un halo de soleil pur.', [{ k: 'nimbe', n: 1 }]);
 M('halo', 'Halo protecteur', 'lueur', 'sta', 0, 100, 2, 'Regagne 2 points de Nimbe et Résistance +1.', [{ k: 'nimbesoi', n: 2 }, soi('res', 1)]);
 M('etoiles', 'Pluie d’étoiles', 'lueur', 'spe', 60, 100, 2, 'De petites étoiles filantes. Coup critique fréquent.', [], { crit: 2 });
-M('lanterne', 'Lanterne intérieure', 'lueur', 'sta', 0, 100, 2, 'Allume sa propre lumière : Âme +2.', [soi('esp', 2)]);
+M('lanterne', 'Lanterne intérieure', 'lueur', 'sta', 0, 100, 2, 'Allume sa propre lumière : Magie +2.', [soi('esp', 2)]);
 // Rouage
 M('engrenage', 'Engrenage', 'rouage', 'phy', 25, 100, 0, 'Deux roues dentées frappent tour à tour.', [{ k: 'multi', a: 2, b: 2 }]);
 M('foret', 'Foret', 'rouage', 'phy', 75, 95, 3, 'Perce les défenses. Nimbe −1.', [{ k: 'nimbe', n: 1 }]);
@@ -133,6 +133,6 @@ M('heuresoir', 'Heure Pourpre', 'foudre', 'spe', 100, 100, 5, 'Règle le Cadran 
 M('heurenuit', 'Dernière Heure', 'ombre', 'phy', 110, 95, 5, 'Règle le Cadran sur Nuit après avoir frappé.', [{ k: 'cadran', n: 9 }]);
 M('horsdutemps', 'Hors du temps', 'rouage', 'spe', 120, 90, 6, 'Une seconde qui n’existe pas. Vide l’Éclat adverse.', [{ k: 'eclat', qui: 'foe', n: -4 }]);
 export const STATUS: Record<StatusId, { nom: string; col: string; ab: string; desc: string }> = {
-  brulure: { nom: 'Brûlure', col: '#f0703a', ab: 'BRÛ', desc: 'Perd 1/14 des PV par tour, Attaque réduite d’un tiers.' }, venin: { nom: 'Venin', col: '#a05ac0', ab: 'VEN', desc: 'Dégâts croissants à chaque tour.' }, torpeur: { nom: 'Torpeur', col: '#8a90c8', ab: 'TOR', desc: 'Ne peut pas agir pendant 1 à 3 tours.' },
+  brulure: { nom: 'Brûlure', col: '#f0703a', ab: 'BRÛ', desc: 'Perd 1/14 des PV par tour, Attaque réduite d’un tiers.' }, venin: { nom: 'Poison', col: '#a05ac0', ab: 'POI', desc: 'Dégâts croissants à chaque tour.' }, torpeur: { nom: 'Torpeur', col: '#8a90c8', ab: 'TOR', desc: 'Ne peut pas agir pendant 1 à 3 tours.' },
   engourdi: { nom: 'Engourdi', col: '#e8c83a', ab: 'ENG', desc: 'Vitesse divisée par deux, 25 % de risque de ne pas agir.' }, ebloui: { nom: 'Ébloui', col: '#f8e8a0', ab: 'ÉBL', desc: 'Rate souvent ses attaques pendant 3 tours.' }, racines: { nom: 'Enraciné', col: '#5fb04e', ab: 'RAC', desc: 'Ne peut être rappelé et perd 1/12 des PV par tour.' },
 };

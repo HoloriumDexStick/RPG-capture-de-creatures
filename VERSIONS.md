@@ -8,11 +8,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 |---|---|
 | v0.1.0 | [`8f2b5d9b7b`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/8f2b5d9b7b621b57fb16df36a1d19bde55608f3d) |
 | v0.2.0 | [`d17caf472f`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/d17caf472f968e3b12e2d8741b504caa4db201ff) |
-| v0.3.0 | le commit « v0.3.0 » de cette branche |
+| v0.3.0 | [`ad7b734119`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/ad7b7341190c524539dccd334ee0adbdbd973b69) |
+| v0.4.0 | le commit « v0.4.0 » de cette branche |
 
-## En cours, non publié — Toute la distribution au nouveau standard
+## v0.4.0 — Toute la distribution au nouveau standard
 
-- Le nouveau héros est validé comme référence. **Trente-quatre modèles** suivent désormais ce standard : héros et héroïne, Sacha, Maëlle, Noctar, les Éteigneurs, les sept Gardiens et vingt et un habitants, chacun avec marche, clignement et douze expressions.
+- **Interface entièrement revue** : même cadre, mêmes titres et mêmes touches partout ; fond animé (ciel de l’heure en cours, brumes, étoiles, Grand Cadran qui tourne) ; mots entiers à la place des abréviations ; pictogrammes pour chaque statistique et chaque commande de combat.
+  - Fiche : faiblesses et résistances, heure forte, lien, détail des capacités, famille d’évolution en images.
+  - Équipe, menu, sac, Phare, Luminaire, carte (avec légende), journal (avec récompense), boutique et sauvegardes remplis et recentrés.
+  - Vignettes : chaque Nimbe est montré en entier, plus jamais coupé.
+- **Démo : tous les Nimbes**, au menu principal : les 103 Nimbes au niveau 40, tous les objets, voyage libre entre les lieux construits et combat d’essai contre le Nimbe de son choix. Jamais enregistrée automatiquement. Elle remplace la Visite de démonstration.
+- **Noms** : le rival s’appelle désormais **Naël** (ancien nom : Sacha). Les types ont des noms simples : Normal, Plante, Vol, Glace, Feu, Lumière, Roche, Foudre, Poison, Rouage, Obscur, Rêve, Eau. L’Âme devient la Magie.
+- **Monde** : barrières reliées et dans le bon sens, fenêtres centrées et moins nombreuses, Veilleuses au centre des places et aux carrefours, courant de la rivière redessiné, ponts à garde-corps infranchissables, plus de mur invisible en pleine carte, les gros Nimbes ne s’enfoncent plus dans le décor.
+
+- Le nouveau héros est validé comme référence. **Trente-quatre modèles** suivent désormais ce standard : héros et héroïne, Naël, Maëlle, Noctar, les Éteigneurs, les sept Gardiens et vingt et un habitants, chacun avec marche, clignement et douze expressions.
 - **Réglages réparés** : boutons moins et plus, jauge de volume, flèches gauche et droite ; le son ne reste plus bloqué au maximum.
 - **Un effet propre à chaque capacité** : les 112 capacités ont chacune leur mise en scène, faite uniquement de lumière (flammes, éclairs, vagues, tornades, ondes, faisceaux). 26 capacités nouvelles ; chaque Nimbe en apprend 15 ou 16 en montant de niveau.
 - Vingt-huit variantes de figurants (tenue, cheveux, barbe) : la mère du héros ne prête plus son visage à six autres femmes.
@@ -38,6 +47,8 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 - Hiboulette, Cadranuit, Plumiau et Girouaile marchent désormais au sol, comme leur nouveau dessin ; un Nimbe volant qui s’évanouit se pose avant de s’endormir.
 - Corrigé : le K.O. d’un Nimbe redessiné bloquait le combat (défaut apparu après la v0.3.0, jamais publié) ; un test le surveille.
 - Combat : le Cadran central est de nouveau affiché en permanence en haut de l’écran ; il tourne au changement de phase.
+
+Vérifié : tous les tests automatiques, et chaque écran affiché dans Chromium sous Linux. Pas essayé sur un vrai poste Windows. Les régions de l’ouest, du sud et de l’est restent à construire.
 
 ## v0.3.0 — L’exigence : décors en volume et créatures vivantes
 
