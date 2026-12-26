@@ -114,11 +114,17 @@ def nimbe(nom):
     # planche commune 128x128 (Nimbarium, menus, metamorphose) : 0-5 souffle 6 clin 7-9 attaque 10 touche 11 fatigue 12-13 a terre 14-15 joie
     S=np.zeros((320,2048,4),np.uint8);T=C['commun'];deb={}
     for c in CLIPS:deb[c]=sum(len(C['face'][q].split()) for q in CLIPS[:CLIPS.index(c)])
+    # les grandes creatures y sont reduites d'un meme facteur, pour garder leurs proportions d'une pose a l'autre
+    g=1.
+    for v in A:x,y,X,Y=boite(A[v][0][...,3]);g=max(g,(X-x)/124,(Y-y)/120)
+    def petit(o,g):
+        x,y,X,Y=boite(o[...,3]);q=o[y:Y,x:X].copy();q[q[...,3]>0,3]=255;q=np.array(Image.fromarray(q).convert('RGBa').resize((max(1,round((X-x)/g)),max(1,round((Y-y)/g))),Image.LANCZOS).convert('RGBA'));q[...,3]=np.where(q[...,3]>127,255,0);q[q[...,3]==0]=0;q=rapprocher(rogner(q),P0,1);h,w=q.shape[:2];cx=AW//2+round(((x+X)/2-AW//2)/g);b=AH-SOL-round((AH-SOL-Y)/g);return poser(q,AW,AH,cx-w//2,b-h)
+    if g>1:A={v:[petit(o,g) for o in A[v]] for v in A}
     for l,v in enumerate(('face','dos')):
         x,y,X,Y=boite(A[v][0][...,3]);ax=(x+X)//2
         for i,q in enumerate(T):
             c,k=q.split(':');o=A[v][deb[c]+int(k)];x,y,X,Y=boite(o[...,3]);w,h=X-x,Y-y
-            if w>126 or h>124:x,y,X,Y=boite(A[v][0][...,3]);o=A[v][0];w,h=X-x,Y-y
+            if w>126 or h>124:o=petit(o,max(w/125,h/123));x,y,X,Y=boite(o[...,3]);w,h=X-x,Y-y
             px=min(max(1,64+x-ax),127-w);py=min(max(1,122-(AH-SOL-y)),127-h);S[l*128+py:l*128+py+h,i*128+px:i*128+px+w]=o[y:Y,x:X]
     S[S[...,3]>0,3]=255
     for l in range(3):
