@@ -30,7 +30,7 @@ export const GROUND = {
   reve: (() => { const t = new T().all((x, y) => { const v = fbm(x, y, 111); return [v > .6 ? '#9a84e4' : v < .4 ? '#6a58b8' : '#806cd0', 4]; }); t.n(40, 112, (x, y, r) => { t.p(x, y, r > .7 ? '#ffe8ff' : '#b8a4ff', 5); if (r > .85) t.p(x + 1, y, '#ffe8ff', 5).p(x - 1, y, '#b8a4ff', 5).p(x, y + 1, '#b8a4ff', 5).p(x, y - 1, '#b8a4ff', 5); }); return t; })(),
   grotte: soil('#6e6884', '#7e7892', '#585272', 121, '#908aa4', 30),
   ruine: tiles('#b4aca8', '#6c6478', 16, 131, { crack: 1, moss: 1, l: '#c4bcb0', d: '#a098a4' }),
-  labour: new T().all((x, y) => { const v = (y + sin(x * .2) * .8) % 8; return ['#8a5c40', v < 1 ? 5 : v < 3 ? 4 : v < 5 ? 3 : 1]; }),
+  labour: new T().all((x, y) => { const v = (y + 8 + sin(x / 64 * Math.PI * 4) * 1.1) % 8, g = hash(x, y, 91), m = vn(x, y, 4, 92); return ['#8a5c40', (v < 1.4 ? 5 : v < 3.4 ? 4 : v < 5.2 ? 3 : v < 7 ? 2 : 3) + (g > .9 ? 1 : g < .1 || m < .22 ? -1 : 0)]; }),
   glace: new T().all((x, y) => { const v = fbm(x, y, 141), d = (x + y * 2) % 32; return ['#a4d8f0', abs(sin(x * .11 + sin(y * .13) * 2) + sin(y * .17 + 1)) < .05 ? 6 : d < 2 && v > .5 ? 6 : v > .62 ? 5 : v < .4 ? 3 : 4]; }),
   galets: cobble(['#7a9098', '#6a8490', '#8a9ca0'], '#4a6478', 40, 151, 1.2),
   savane: lawn('#d0b25e', '#e2c872', '#b8964e', 161, ['#e87a4a']),

@@ -18,7 +18,7 @@ export async function propMaterial() {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vB; varying vec4 vC;\n' + HEAD).replace('#include <map_fragment>', '#include <map_fragment>\n float e_=step(.9,diffuseColor.a)*step(diffuseColor.a,.992); diffuseColor.rgb*=cloudShade(vB);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*e_*uGlow;').replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'); };
   d.onBeforeCompile = vs; return mats = { m, d };
 }
-export async function buildProps(map: MapData, list: PropInst[]) { const g = new THREE.Group(), vol = list.filter(p => PACK.vox[p.id]), plat = list.filter(p => !PACK.vox[p.id]); if (vol.length) g.add(await buildVoxels(map, vol)); if (plat.length) g.add(await buildTufts(map, plat)); return g; }
+export async function buildProps(map: MapData, list: PropInst[]) { const g = new THREE.Group(), vol = list.filter(p => PACK.vox[p.id]), plat = list.filter(p => !PACK.vox[p.id] && p.id !== 'bloc'); if (vol.length) g.add(await buildVoxels(map, vol)); if (plat.length) g.add(await buildTufts(map, plat)); return g; }
 async function buildTufts(map: MapData, list: PropInst[], CH = 14) {
   const { m, d } = await propMaterial(), [AW, AH] = PACK.meta.props._ as any, g = new THREE.Group(), ch = new Map<string, PropInst[]>();
   for (const p of list) { const k = Math.floor(p.x / CH) + ',' + Math.floor(p.z / CH); (ch.get(k) ?? ch.set(k, []).get(k)!).push(p); }

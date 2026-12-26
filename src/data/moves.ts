@@ -38,15 +38,15 @@ M('giclee', 'Giclée', 'onde', 'spe', 40, 100, 0, 'Un jet d’eau bien visé.');
 M('ressac', 'Ressac', 'onde', 'phy', 65, 100, 2, 'Frappe comme une vague. Ralentit parfois.', [foe('vit', -1, .3)]);
 M('maree', 'Grande marée', 'onde', 'spe', 85, 100, 4, 'Une vague que la lune gonfle.');
 M('brume', 'Bain de brume', 'onde', 'sta', 0, 100, 2, 'Soigne les altérations et rend 25 % des PV.', [{ k: 'purge' }, { k: 'soin', v: .25 }]);
-M('maelstrom', 'Maelström', 'onde', 'spe', 110, 85, 6, 'Un tourbillon qui brise les Nimbes.', [{ k: 'nimbe', n: 1 }]);
-M('ecume', 'Bouclier d’écume', 'onde', 'sta', 0, 100, 1, 'Se protège ce tour-ci et regagne 1 point de Nimbe.', [{ k: 'garde' }, { k: 'nimbesoi', n: 1 }], { prio: 3 });
+M('maelstrom', 'Maelström', 'onde', 'spe', 110, 85, 6, 'Un tourbillon qui brise les anneaux.', [{ k: 'nimbe', n: 1 }]);
+M('ecume', 'Bouclier d’écume', 'onde', 'sta', 0, 100, 1, 'Se protège ce tour-ci et regagne 1 point d’Anneau.', [{ k: 'garde' }, { k: 'nimbesoi', n: 1 }], { prio: 3 });
 M('bulles', 'Chapelet de bulles', 'onde', 'spe', 55, 100, 1, 'Des bulles qui éclatent au contact. Ralentissent parfois.', [foe('vit', -1, .3)]);
-M('geyser', 'Geyser', 'onde', 'spe', 75, 90, 3, 'L’eau jaillit sous la cible. Nimbe −1.', [{ k: 'nimbe', n: 1 }]);
+M('geyser', 'Geyser', 'onde', 'spe', 75, 90, 3, 'L’eau jaillit sous la cible. Anneau −1.', [{ k: 'nimbe', n: 1 }]);
 // Roche
 M('caillou', 'Jet de caillou', 'roche', 'phy', 40, 100, 0, 'Lance une pierre.', [], { loin: true });
 M('eboulis', 'Éboulis', 'roche', 'phy', 75, 90, 3, 'Des rochers dévalent sur la cible.', [foe('vit', -1, .3)], { loin: true });
 M('carapace', 'Carapace', 'roche', 'sta', 0, 100, 1, 'Durcit sa peau : Défense +2.', [soi('def', 2)]);
-M('fissure', 'Fissure', 'roche', 'phy', 55, 100, 3, 'Ébrèche le Nimbe adverse (−2).', [{ k: 'nimbe', n: 2 }], { loin: true });
+M('fissure', 'Fissure', 'roche', 'phy', 55, 100, 3, 'Ébrèche l’anneau adverse (−2).', [{ k: 'nimbe', n: 2 }], { loin: true });
 M('meteore', 'Météore', 'roche', 'phy', 115, 80, 6, 'Arrache une étoile au ciel.', [st('engourdi', .2)], { loin: true });
 M('sables', 'Sables mouvants', 'roche', 'spe', 60, 100, 2, 'Englue la cible dans le sable.', [foe('vit', -1, .6)]);
 M('pointes', 'Pointes de pierre', 'roche', 'phy', 65, 95, 2, 'Des pointes sortent du sol. Coup critique fréquent.', [], { crit: 2, loin: true });
@@ -56,7 +56,7 @@ M('brise', 'Brise', 'rafale', 'spe', 40, 100, 0, 'Un souffle cinglant.');
 M('pique', 'Piqué', 'rafale', 'phy', 60, 100, 2, 'Fond sur la cible avant qu’elle ne réagisse.', [], { prio: 1 });
 M('cisaille', 'Vent cisaille', 'rafale', 'spe', 75, 95, 3, 'Des lames d’air. Coup critique fréquent.', [], { crit: 2 });
 M('danse', 'Danse du vent', 'rafale', 'sta', 0, 100, 2, 'Vitesse +2 et Attaque +1.', [soi('vit', 2), soi('atk', 1)]);
-M('cyclone', 'Cyclone', 'rafale', 'spe', 105, 85, 6, 'Une tempête qui chasse aussi l’Éclat adverse.', [{ k: 'eclat', qui: 'foe', n: -2 }]);
+M('cyclone', 'Cyclone', 'rafale', 'spe', 105, 85, 6, 'Une tempête qui chasse aussi l’Énergie adverse.', [{ k: 'eclat', qui: 'foe', n: -2 }]);
 M('girouette', 'Girouette', 'rafale', 'sta', 0, 100, 2, 'Le vent tourne : avance le Cadran d’une phase.', [{ k: 'cadran', n: 1 }]);
 M('plumes', 'Volée de plumes', 'rafale', 'phy', 22, 95, 2, 'Lance de 2 à 5 plumes comme des fléchettes.', [{ k: 'multi', a: 2, b: 5 }], { loin: true });
 M('bourrasque', 'Bourrasque', 'rafale', 'spe', 60, 100, 2, 'Un coup de vent plein de poussière. Gêne souvent la vue.', [foe('pre', -1, .5)]);
@@ -64,7 +64,7 @@ M('bourrasque', 'Bourrasque', 'rafale', 'spe', 60, 100, 2, 'Un coup de vent plei
 M('etincelle', 'Étincelle', 'foudre', 'spe', 40, 100, 0, 'Une décharge légère.', [st('engourdi', .1)]);
 M('morsurevolt', 'Croc galvanique', 'foudre', 'phy', 65, 95, 2, 'Mord avec des crocs chargés.', [st('engourdi', .25)]);
 M('arc', 'Arc voltaïque', 'foudre', 'spe', 85, 100, 4, 'Un éclair bondissant.', [st('engourdi', .1)]);
-M('survolt', 'Survoltage', 'foudre', 'sta', 0, 100, 0, 'Convertit la tension de l’air en 4 points d’Éclat.', [{ k: 'eclat', qui: 'soi', n: 4 }]);
+M('survolt', 'Survoltage', 'foudre', 'sta', 0, 100, 0, 'Convertit la tension de l’air en 4 points d’Énergie.', [{ k: 'eclat', qui: 'soi', n: 4 }]);
 M('orage', 'Colère d’orage', 'foudre', 'spe', 115, 80, 7, 'La foudre s’abat. Engourdit souvent.', [st('engourdi', .35)]);
 M('statique', 'Champ statique', 'foudre', 'sta', 0, 95, 2, 'Engourdit la cible à coup sûr.', [st('engourdi', 1)]);
 M('boulefoudre', 'Boule de foudre', 'foudre', 'spe', 75, 95, 3, 'Une boule crépitante qui explose au contact.', [st('engourdi', .15)]);
@@ -93,7 +93,7 @@ M('reverie', 'Rêverie', 'songe', 'spe', 45, 100, 0, 'Une pensée étrange heurt
 M('miroir', 'Miroir d’âme', 'songe', 'spe', 75, 100, 3, 'Trouble l’esprit : Magie adverse −1 parfois.', [foe('esp', -1, .4)]);
 M('devoreve', 'Dévore-rêve', 'songe', 'spe', 80, 100, 4, 'Absorbe l’énergie : rend la moitié des dégâts.', [{ k: 'drain', v: .5 }]);
 M('presage', 'Présage', 'songe', 'sta', 0, 100, 2, 'Magie +1, Résistance +1.', [soi('esp', 1), soi('res', 1)]);
-M('cauchemar', 'Grand cauchemar', 'songe', 'spe', 110, 85, 6, 'L’effroi pur. Brise les Nimbes.', [{ k: 'nimbe', n: 1 }]);
+M('cauchemar', 'Grand cauchemar', 'songe', 'spe', 110, 85, 6, 'L’effroi pur. Brise les anneaux.', [{ k: 'nimbe', n: 1 }]);
 M('papillons', 'Nuée de papillons', 'songe', 'spe', 60, 100, 2, 'Des papillons de rêve. Éblouissent parfois.', [st('ebloui', .2)]);
 M('moutons', 'Compte-moutons', 'songe', 'sta', 0, 100, 1, 'Des moutons de brume sautent par-dessus la cible, qui n’a plus le cœur à se battre : Attaque −2.', [foe('atk', -2)]);
 // Ombre
@@ -101,7 +101,7 @@ M('griffombre', 'Griffombre', 'ombre', 'phy', 45, 100, 0, 'Une griffe surgie du 
 M('embuscade', 'Embuscade', 'ombre', 'phy', 60, 100, 2, 'Frappe la première depuis l’ombre.', [], { prio: 1 });
 M('eclipse', 'Éclipse', 'ombre', 'sta', 0, 100, 2, 'Appelle la nuit : règle le Cadran sur Nuit.', [{ k: 'cadran', n: 9 }]);
 M('noirceur', 'Rayon noir', 'ombre', 'spe', 85, 100, 4, 'Un trait de ténèbres.', [foe('res', -1, .2)]);
-M('vorace', 'Voracité', 'ombre', 'phy', 75, 100, 3, 'Dévore 2 points d’Éclat adverse.', [{ k: 'eclat', qui: 'foe', n: -2 }]);
+M('vorace', 'Voracité', 'ombre', 'phy', 75, 100, 3, 'Dévore 2 points d’Énergie adverse.', [{ k: 'eclat', qui: 'foe', n: -2 }]);
 M('neant', 'Morsure du néant', 'ombre', 'phy', 110, 85, 6, 'Efface un pan de lumière.', [{ k: 'nimbe', n: 1 }]);
 M('mainsombre', 'Mains d’ombre', 'ombre', 'spe', 65, 100, 2, 'Des mains sortent du sol et serrent. Défense adverse −1 parfois.', [foe('def', -1, .3)]);
 M('suaire', 'Suaire', 'ombre', 'sta', 0, 100, 1, 'Un voile glacé tombe sur la cible : Magie −2.', [foe('esp', -2)]);
@@ -111,16 +111,16 @@ M('eblouir', 'Éblouir', 'lueur', 'sta', 0, 95, 1, 'La cible, éblouie, rate sou
 M('prisme', 'Prisme', 'lueur', 'spe', 75, 100, 3, 'Décompose la lumière. Éblouit parfois.', [st('ebloui', .25)]);
 M('aurore', 'Aurore', 'lueur', 'sta', 0, 100, 2, 'Règle le Cadran sur Zénith et rend 15 % des PV.', [{ k: 'cadran', n: 8 }, { k: 'soin', v: .15 }]);
 M('couronne', 'Couronne solaire', 'lueur', 'spe', 110, 90, 6, 'Un halo de soleil pur.', [{ k: 'nimbe', n: 1 }]);
-M('halo', 'Halo protecteur', 'lueur', 'sta', 0, 100, 2, 'Regagne 2 points de Nimbe et Résistance +1.', [{ k: 'nimbesoi', n: 2 }, soi('res', 1)]);
+M('halo', 'Halo protecteur', 'lueur', 'sta', 0, 100, 2, 'Regagne 2 points d’Anneau et Résistance +1.', [{ k: 'nimbesoi', n: 2 }, soi('res', 1)]);
 M('etoiles', 'Pluie d’étoiles', 'lueur', 'spe', 60, 100, 2, 'De petites étoiles filantes. Coup critique fréquent.', [], { crit: 2 });
 M('lanterne', 'Lanterne intérieure', 'lueur', 'sta', 0, 100, 2, 'Allume sa propre lumière : Magie +2.', [soi('esp', 2)]);
 // Rouage
 M('engrenage', 'Engrenage', 'rouage', 'phy', 25, 100, 0, 'Deux roues dentées frappent tour à tour.', [{ k: 'multi', a: 2, b: 2 }]);
-M('foret', 'Foret', 'rouage', 'phy', 75, 95, 3, 'Perce les défenses. Nimbe −1.', [{ k: 'nimbe', n: 1 }]);
+M('foret', 'Foret', 'rouage', 'phy', 75, 95, 3, 'Perce les défenses. Anneau −1.', [{ k: 'nimbe', n: 1 }]);
 M('remontage', 'Remontage', 'rouage', 'sta', 0, 100, 1, 'Remonte son ressort : Vitesse +2.', [soi('vit', 2)]);
 M('balancier', 'Balancier', 'rouage', 'phy', 85, 100, 4, 'Un pendule massif. Recule le Cadran d’une phase.', [{ k: 'cadran', n: -1 }]);
 M('marteau', 'Marteau-pilon', 'rouage', 'phy', 115, 80, 6, 'Un coup de forge démesuré.', [foe('def', -1, .3)]);
-M('contretemps', 'Contretemps', 'rouage', 'spe', 65, 100, 3, 'Désaccorde l’adversaire : Éclat −1.', [{ k: 'eclat', qui: 'foe', n: -1 }]);
+M('contretemps', 'Contretemps', 'rouage', 'spe', 65, 100, 3, 'Désaccorde l’adversaire : Énergie −1.', [{ k: 'eclat', qui: 'foe', n: -1 }]);
 M('ressort', 'Coup de ressort', 'rouage', 'phy', 50, 100, 2, 'Se détend d’un coup et frappe le premier.', [], { prio: 1 });
 M('vapeur', 'Jet de vapeur', 'rouage', 'spe', 70, 100, 3, 'Une vapeur brûlante. Brûle parfois.', [st('brulure', .2)]);
 // Signatures
@@ -131,7 +131,7 @@ M('heureaube', 'Première Heure', 'seve', 'spe', 100, 100, 5, 'Règle le Cadran 
 M('heurezenith', 'Heure Haute', 'braise', 'spe', 105, 95, 5, 'Règle le Cadran sur Zénith après avoir frappé.', [{ k: 'cadran', n: 8 }]);
 M('heuresoir', 'Heure Pourpre', 'foudre', 'spe', 100, 100, 5, 'Règle le Cadran sur Crépuscule après avoir frappé.', [{ k: 'cadran', n: 10 }]);
 M('heurenuit', 'Dernière Heure', 'ombre', 'phy', 110, 95, 5, 'Règle le Cadran sur Nuit après avoir frappé.', [{ k: 'cadran', n: 9 }]);
-M('horsdutemps', 'Hors du temps', 'rouage', 'spe', 120, 90, 6, 'Une seconde qui n’existe pas. Vide l’Éclat adverse.', [{ k: 'eclat', qui: 'foe', n: -4 }]);
+M('horsdutemps', 'Hors du temps', 'rouage', 'spe', 120, 90, 6, 'Une seconde qui n’existe pas. Vide l’Énergie adverse.', [{ k: 'eclat', qui: 'foe', n: -4 }]);
 export const STATUS: Record<StatusId, { nom: string; col: string; ab: string; desc: string }> = {
   brulure: { nom: 'Brûlure', col: '#f0703a', ab: 'BRÛ', desc: 'Perd 1/14 des PV par tour, Attaque réduite d’un tiers.' }, venin: { nom: 'Poison', col: '#a05ac0', ab: 'POI', desc: 'Dégâts croissants à chaque tour.' }, torpeur: { nom: 'Torpeur', col: '#8a90c8', ab: 'TOR', desc: 'Ne peut pas agir pendant 1 à 3 tours.' },
   engourdi: { nom: 'Engourdi', col: '#e8c83a', ab: 'ENG', desc: 'Vitesse divisée par deux, 25 % de risque de ne pas agir.' }, ebloui: { nom: 'Ébloui', col: '#f8e8a0', ab: 'ÉBL', desc: 'Rate souvent ses attaques pendant 3 tours.' }, racines: { nom: 'Enraciné', col: '#5fb04e', ab: 'RAC', desc: 'Ne peut être rappelé et perd 1/12 des PV par tour.' },

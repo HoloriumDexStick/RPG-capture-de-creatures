@@ -14,11 +14,11 @@ function heroes(): Promise<string> { return new Promise(ok => { const mk = (l: s
 /** partie d'essai : les 103 Nimbes, tous les objets, tous les lieux construits ; jamais enregistrée automatiquement */
 async function tout(G: Game) {
   const { make } = await import('./creatures/creature'), { SPECIES } = await import('./data/species'), { ITEMS } = await import('./data/items'), E = ['Prismosaure', 'Cervorêt', 'Pangoforge', 'Sélénageoire', 'Chronimbe'];
-  S.g = fresh('Alba', 'heros_b'); S.g.hour = 10; S.g.or = 9999; Object.assign(S.g.flags, { jeu: 1, demo: 1, tout: 1, starter: 'Mousselin', premiere_capture: 1 }); S.g.quests.cadran = 99;
+  S.g = fresh('Alba', 'heros_b'); S.g.hour = 10; S.g.or = 250000; Object.assign(S.g.flags, { jeu: 1, demo: 1, tout: 1, starter: 'Mousselin', premiere_capture: 1 }); S.g.quests.cadran = 99;
   const un = (n: string) => make(n, 40, { lieu: 'Partie d’essai', lien: 140, prisme: false }); S.g.team = E.map(un); S.g.box = SPECIES.filter(s => !E.includes(s.nom)).map(s => un(s.nom)); for (const s of SPECIES) S.g.dex[s.nom] = { vu: 1, pris: 1 };
   for (const id in ITEMS) S.g.bag[id] = ITEMS[id].cat === 'cles' ? 1 : 20; for (const id of ['clairval', 'plaine', 'verger', 'foret', 'grotte', 'cretes']) { S.g.flags['v_' + id] = 1; S.g.vus[id] = 1; }
   G.w.p.sp?.dispose(); G.w.p.sp = null; await G.w.load('clairval', 29.5, 28.6, 's'); G.w.p.sp!.group.visible = true; G.w.enter(); await wipeIn(0, 700);
-  G.w.exec(async () => { await say('Démo', `Les ${SPECIES.length} Nimbes sont avec toi : cinq dans ton équipe, les autres au Phare.`); await say('Démo', `Ouvre le menu (${keyName(CFG.keys.menu[0])}) pour changer d’équipe, feuilleter le Luminaire ou lancer un combat d’essai contre le Nimbe de ton choix.`); });
+  G.w.exec(async () => { await say('Démo', `Les ${SPECIES.length} Nimbes sont avec toi : six dans ton équipe, les autres dans les boîtes.`); await say('Démo', `Ouvre le menu (${keyName(CFG.keys.menu[0])}) pour changer d’équipe, feuilleter le Luminaire ou lancer un combat d’essai contre le Nimbe de ton choix.`); });
 }
 async function intro() { const e = h('div', 'full', fond()); root.append(e); for (const t of ['On raconte qu’avant les hommes, il n’y avait pas d’heures.\nSeulement une lumière, immobile.', 'Puis quatre grandes créatures se mirent à tourner autour d’elle.\nL’Aube, le Zénith, le Crépuscule, la Nuit.\nLeur ronde devint le Cadran, et le temps se mit à couler.', 'Il y a trois nuits, le Cadran s’est brisé.']) await say(null, t); e.remove(); }
 export type { GScene };

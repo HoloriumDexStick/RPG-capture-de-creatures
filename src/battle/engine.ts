@@ -32,7 +32,7 @@ export class Battle {
   /** estimation des dégâts, sans aléa */
   estimate(s: Side, m: Move, crit = false) { const A = this.b[s], D = this.b[1 - s]; if (!m.pow) return 0; const phy = m.cat === 'phy', a = (phy ? A.st[1] * MODF(crit ? Math.max(0, A.mod.atk) : A.mod.atk) * (A.c.st === 'brulure' ? .67 : 1) : A.st[3] * MODF(crit ? Math.max(0, A.mod.esp) : A.mod.esp)), d = phy ? D.st[2] * MODF(crit ? Math.min(0, D.mod.def) : D.mod.def) : D.st[4] * MODF(crit ? Math.min(0, D.mod.res) : D.mod.res); let x = ((2 * A.c.lv / 5 + 2) * m.pow * a / d / 50 + 2) * (spOf(A.c).types.includes(m.type) ? 1.25 : 1) * efficacite(m.type, spOf(D.c).types); const ex = this.exalt(m.type); x *= ex > 0 ? 1.3 : ex < 0 ? .85 : 1; if (crit) x *= 1.5; if (D.bris) x *= 1.5; if (D.guard) x *= .4; return x; }
   hurt(s: Side, n: number) { const b = this.b[s]; const d = Math.min(b.c.pv, Math.max(1, Math.floor(n))); b.c.pv -= d; return d; }
-  crack(s: Side, n: number) { const b = this.b[s]; if (b.bris || b.c.pv <= 0 || n <= 0) return; b.nim = Math.max(0, b.nim - n); this.e({ t: 'nimbe', side: s, n: -n }); if (b.nim === 0) { b.bris = 2; b.ecl = Math.max(0, b.ecl - 2); this.e({ t: 'break', side: s }); this.msg(`Le Nimbe de ${this.nm(s)} se brise !`); if (s === 1) this.b[0].c.bris++; } }
+  crack(s: Side, n: number) { const b = this.b[s]; if (b.bris || b.c.pv <= 0 || n <= 0) return; b.nim = Math.max(0, b.nim - n); this.e({ t: 'nimbe', side: s, n: -n }); if (b.nim === 0) { b.bris = 2; b.ecl = Math.max(0, b.ecl - 2); this.e({ t: 'break', side: s }); this.msg(`L’anneau de ${this.nm(s)} se brise ! Il est sonné.`); if (s === 1) this.b[0].c.bris++; } }
   mod(s: Side, k: StatK, n: number) { const b = this.b[s], o = b.mod[k]; b.mod[k] = Math.max(-4, Math.min(4, o + n)); if (b.mod[k] !== o) this.e({ t: 'mod', side: s, st: k, n }); else this.msg('Aucun effet supplémentaire.'); }
   give(s: Side, st: StatusId) { const b = this.b[s]; if (b.c.pv <= 0) return false; const t = spOf(b.c).types; if (b.c.st || (st === 'brulure' && t.includes('braise')) || (st === 'venin' && (t.includes('venin') || t.includes('rouage'))) || (st === 'engourdi' && t.includes('foudre')) || (st === 'racines' && t.includes('seve')) || (st === 'ebloui' && t.includes('lueur')) || (st === 'torpeur' && t.includes('songe'))) return false; b.c.st = st; b.c.stN = st === 'torpeur' ? this.rng.int(1, 3) : st === 'ebloui' ? 3 : 0; this.e({ t: 'status', side: s, st }); this.msg({ brulure: 'est brûlé !', venin: 'est empoisonné !', torpeur: 'sombre dans la torpeur…', engourdi: 'est engourdi !', ebloui: 'est ébloui !', racines: 'est pris dans les racines !' }[st].replace(/^/, this.nm(s) + ' ')); return true; }
   cure(s: Side) { const b = this.b[s]; if (b.c.st) { b.c.st = null; b.c.stN = 0; this.e({ t: 'status', side: s, st: null }); } }
@@ -57,7 +57,7 @@ export class Battle {
       case 'nimbe': this.crack(f, e.n); break;
       case 'nimbesoi': if (!A.bris) { A.nim = Math.min(A.nimMax, A.nim + e.n); this.e({ t: 'nimbe', side: s, n: e.n }); } break;
       case 'garde': A.guard = true; this.e({ t: 'guard', side: s }); break;
-      case 'eclat': { const b = e.qui === 'soi' ? A : D; b.ecl = Math.max(0, Math.min(ECL_MAX, b.ecl + e.n)); this.msg(e.n > 0 ? `${this.nm(s)} concentre son Éclat !` : `${this.nm(f)} perd de l’Éclat !`); break; }
+      case 'eclat': { const b = e.qui === 'soi' ? A : D; b.ecl = Math.max(0, Math.min(ECL_MAX, b.ecl + e.n)); this.msg(e.n > 0 ? `${this.nm(s)} concentre son Énergie !` : `${this.nm(f)} perd de l’Énergie !`); break; }
       case 'purge': this.cure(s); break;
     }
   }
@@ -80,7 +80,7 @@ export class Battle {
     this.upkeep(); return this.ev;
   }
   upkeep() {
-    for (const s of [0, 1] as Side[]) { const b = this.b[s]; if (b.c.pv <= 0) continue; const t = b.c.st; if (t === 'brulure' || t === 'racines' || t === 'venin') { b.c.stN = (b.c.stN ?? 0) + 1; const d = this.hurt(s, b.st[0] * (t === 'brulure' ? 1 / 14 : t === 'racines' ? 1 / 12 : Math.min(5, b.c.stN) / 20)); this.e({ t: 'dot', side: s, st: t, dmg: d }); } if (t === 'ebloui' && --b.c.stN! <= 0) this.cure(s); if (b.bris && --b.bris === 0) { b.nim = b.nimMax; this.e({ t: 'nimbe', side: s, n: b.nimMax }); this.msg(`Le Nimbe de ${this.nm(s)} se reforme.`); } b.ecl = Math.min(ECL_MAX, b.ecl + 2 + (spOf(b.c).types.some(x => TYPES[x].phase === this.ph) ? 1 : 0)); }
+    for (const s of [0, 1] as Side[]) { const b = this.b[s]; if (b.c.pv <= 0) continue; const t = b.c.st; if (t === 'brulure' || t === 'racines' || t === 'venin') { b.c.stN = (b.c.stN ?? 0) + 1; const d = this.hurt(s, b.st[0] * (t === 'brulure' ? 1 / 14 : t === 'racines' ? 1 / 12 : Math.min(5, b.c.stN) / 20)); this.e({ t: 'dot', side: s, st: t, dmg: d }); } if (t === 'ebloui' && --b.c.stN! <= 0) this.cure(s); if (b.bris && --b.bris === 0) { b.nim = b.nimMax; this.e({ t: 'nimbe', side: s, n: b.nimMax }); this.msg(`L’anneau de ${this.nm(s)} se reforme.`); } b.ecl = Math.min(ECL_MAX, b.ecl + 2 + (spOf(b.c).types.some(x => TYPES[x].phase === this.ph) ? 1 : 0)); }
     this.faints(); if (--this.left <= 0) this.setPhase(this.phase + 1); this.tour++;
     if (this.b[1].c.pv <= 0) { const n = this.o.foes.findIndex(c => c.pv > 0); if (n < 0) { this.end('win'); return; } this.swap(1, n); }
     if (this.b[0].c.pv <= 0 && !this.o.team.some(c => c.pv > 0)) this.end('lose');

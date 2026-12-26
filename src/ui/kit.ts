@@ -1,4 +1,5 @@
 // Kit d'interface : mise à l'échelle, couches modales, navigation clavier/souris/manette unifiée.
+import { CFG } from '../core/state';
 import CSS from './style.css';
 import { PACK, url } from '../core/assets';
 import { TYPES, TypeId } from '../data/types';
@@ -16,7 +17,9 @@ export async function initUI() {
   const im = new Image(); im.src = url((PACK as any).ui); await im.decode(); for (let i = 0; i < 6; i++) { const c = document.createElement('canvas'); c.width = c.height = 32; c.getContext('2d')!.drawImage(im, -i * 32, 0); root.style.setProperty('--f' + i, `url(${c.toDataURL()})`); } root.style.setProperty('--vig', `url(${url((PACK as any).vignettes)})`); root.style.setProperty('--pictos', `url(${url((PACK as any).pictos)})`); root.style.setProperty('--icons', `url(${url((PACK as any).icons)})`);
   const c = document.createElement('canvas'); c.width = 320; c.height = 180; const g = c.getContext('2d')!; for (let i = 0; i < 90; i++) { g.fillStyle = ['#8a7ad8', '#fff0b0', '#ffffff'][i % 3]; g.globalAlpha = .2 + Math.random() * .6; const x = Math.random() * 320 | 0, y = Math.random() * 180 | 0; g.fillRect(x, y, 1, 1); if (i % 11 === 0) { g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); } } root.style.setProperty('--stars', `url(${c.toDataURL()})`); addEventListener('resize', fit); fit();
 }
-export function fit() { const w = innerWidth, H = innerHeight; scale = Math.max(.75, Math.min(w / 640, H / 360)); scale = scale >= 1 ? Math.floor(scale * 2) / 2 : scale; VW = w / scale; VH = H / scale; st(root, { width: VW + 'px', height: VH + 'px', transform: `scale(${scale})` }); }
+/** taille des dialogues : toujours un nombre entier de points d'écran par pixel de la police */
+export const taille = () => root.style.setProperty('--dt', 10 * Math.max(1, Math.round((CFG.grand ? 1.45 : 1.05) * scale)) / scale + 'px');
+export function fit() { const w = innerWidth, H = innerHeight; scale = Math.max(.75, Math.min(w / 640, H / 360)); scale = scale >= 1 ? Math.floor(scale * 2) / 2 : scale; VW = w / scale; VH = H / scale; st(root, { width: VW + 'px', height: VH + 'px', transform: `scale(${scale})` }); taille(); }
 // ---- couches
 export interface Layer { el: HTMLElement; cancel?: () => void; sel?: HTMLElement; tick?: () => void; block: boolean; key?: (a: string) => boolean; free?: boolean }
 export const layers: Layer[] = [];
@@ -59,3 +62,6 @@ export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 export function toast(...k: Kid[]) { root.querySelectorAll('.toast').forEach((e, i) => ((e as HTMLElement).style.top = 26 + (i + 1) * 28 + 'px')); const e = h('div', 'toast pl', ...k); root.append(e); setTimeout(() => e.remove(), 2600); }
 /** remplace le contenu d'un élément (ignore null/false) */
 export function put(e: Element, ...k: Kid[]) { e.replaceChildren(); add(e, ...k); }
+
+/** somme d'argent, milliers séparés */
+export const argent = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' éclat' + (n > 1 ? 's' : '');

@@ -1,9 +1,9 @@
-// Sculpture -> volume : maillage voxel au pas du pixel (1/32 u), couleurs de rampe, normales lisses, occlusion cuite.
+// Sculpture -> volume : maillage voxel au pas du pixel des personnages (1/64 u), couleurs de rampe, normales lisses, occlusion cuite.
 // Seules les faces que la caméra peut voir (dessus, devant, côtés) sont conservées.
 import zlib from 'node:zlib'; import { sd, local } from './sculpt.mjs'; import { ramp } from './color.mjs';
 const { min, max, abs, ceil, floor, hypot, round, sqrt } = Math;
 export function voxelize(S, o = {}) {
-  const res = o.res ?? 32, P = S.p, u = 1 / res, lo = [1e9, 0, 1e9], hi = [-1e9, 0, -1e9];
+  const res = o.res ?? 64, P = S.p, u = 1 / res, lo = [1e9, 0, 1e9], hi = [-1e9, 0, -1e9];
   for (const q of P) { const r = q.br + .02; for (const i of [0, 2]) { lo[i] = min(lo[i], q.c[i] - r); hi[i] = max(hi[i], q.c[i] + r); } hi[1] = max(hi[1], q.c[1] + r); }
   const O = lo.map(v => floor(v * res) - 1), n = hi.map((v, i) => ceil(v * res) + 1 - O[i]); O[1] = 0; n[1] = ceil(hi[1] * res) + 1;
   const [nx, ny, nz] = n, V = new Uint8Array(nx * ny * nz), at = (x, y, z) => x < 0 || y < 0 || z < 0 || x >= nx || y >= ny || z >= nz ? 0 : V[(y * nz + z) * nx + x];
@@ -30,7 +30,7 @@ export function voxelize(S, o = {}) {
   const F = [[ny, nx, nz, (i, j, k) => [i, k, j], [0, 1, 0]], [nz, nx, ny, (i, j, k) => [i, j, k], [0, 0, 1]], [nx, nz, ny, (i, j, k) => [k, j, i], [1, 0, 0]], [nx, nz, ny, (i, j, k) => [k, j, i], [-1, 0, 0]]];
   F.forEach(([K, A, Bn, map, N], f) => { const g = new Array(A * Bn); for (let k = 0; k < K; k++) { let any = 0; for (let j = 0; j < Bn; j++) for (let i = 0; i < A; i++) { const [x, y, z] = map(i, j, k); const q = at(x, y, z) && !at(x + N[0], y + N[1], z + N[2]) ? shade(x, y, z) : null; g[j * A + i] = q; if (q) any = 1; } if (!any) continue;
     for (let j = 0; j < Bn; j++) for (let i = 0; i < A; i++) { const q = g[j * A + i]; if (!q) continue; let w = 1; while (i + w < A && w < 63 && g[j * A + i + w]?.key === q.key) w++; let h = 1; grow: while (j + h < Bn && h < 63) { for (let t = 0; t < w; t++) if (g[(j + h) * A + i + t]?.key !== q.key) break grow; h++; } for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) g[(j + b) * A + i + a] = null; const [x, y, z] = map(i, j, k); out.push([f, x, y, z, w, h, q.k, q.a, q.b, q.ao]); } } });
-  if (pal.length > 1023) throw new Error('trop de couleurs : ' + pal.length); if (max(...n) > 255 * 2) throw new Error('trop grand');
+  if (pal.length > 1023) throw new Error('trop de couleurs : ' + pal.length); if (max(...n) > 1020) throw new Error('trop grand');
   const N = out.length, b = Buffer.alloc(N * 12); out.forEach((q, i) => { b[i] = q[0]; b[N + i] = q[1] & 255; b[2 * N + i] = q[2] & 255; b[3 * N + i] = q[3] & 255; b[4 * N + i] = q[1] >> 8 | (q[2] >> 8) << 2 | (q[3] >> 8) << 4; b[5 * N + i] = q[4]; b[6 * N + i] = q[5]; b[7 * N + i] = q[6] & 255; b[8 * N + i] = q[6] >> 8; b[9 * N + i] = q[7]; b[10 * N + i] = q[8]; b[11 * N + i] = q[9]; });
   return { n: N, r: res, o: O, p: Buffer.from(pal.flat()).toString('base64'), d: zlib.deflateSync(b, { level: 9 }).toString('base64') };
 }

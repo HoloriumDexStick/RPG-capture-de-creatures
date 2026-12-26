@@ -1,0 +1,31 @@
+# Règles du projet NIMBES
+
+Répondre au propriétaire du projet **en français, avec des mots simples**.
+
+## Exigence de qualité (à ne jamais oublier)
+- Le niveau atteint est un **plancher**. Une amélioration améliore l'aspect demandé **sans rien abîmer autour** ; on ne revient jamais à un rendu plus simple.
+- Lire la demande au plus près. « Recentrer les visages » ne veut pas dire « montrer le corps entier ». Garder ce qui plaît, ne changer que le défaut signalé.
+- Tout ce qui se voit est **regardé** en jeu (capture d'écran) avant d'être livré : cadrage, débordements, alignements, échelles, textures.
+- Qualité avant quantité. Ne jamais annoncer comme fait ce qui ne l'est pas.
+
+## Échelles et matières
+- 1 unité = 1 case ≈ 1 m. Un Veilleur mesure **1,7 u** : tout objet est dessiné par rapport à lui (assise 0,44 ; comptoir 0,95 ; barrière 1,0 ; porte 2,1 ; réverbère 2,9 ; banc de deux places 1,9 de long).
+- Grain commun : 64 pixels par unité, comme les personnages. Mobilier d'extérieur : `tools/art/rue.mjs` ; d'intérieur : `mobilier.mjs`.
+- Un Nimbe garde la même stature de face, de dos et de profil (clé `tailles`, calculée dans `tools/art/build.mjs`).
+
+## Cartes
+- Jamais une simple route droite : au moins deux chemins entre deux points importants, des boucles, des raccourcis à sens unique (`saut`), des coins cachés récompensés, des détours facultatifs.
+- La géographie commande : relief, eau, bois, puis routes, puis habitants. Aucun mur invisible.
+- Vérifier le plan vu de dessus **et** la vue du joueur.
+
+## Interface
+- Le nom de celui qui parle a sa ligne à lui, séparée du texte. Aucun texte ne chevauche ni ne sort de son cadre.
+- Une jauge a toujours un nom écrit à côté. Vocabulaire : **Énergie** (coût des capacités), **Anneau** (protection au-dessus de la tête), **éclats** (argent), **Nimbe** (la créature).
+
+## Interdits
+- Ne pas modifier les planches du héros validé (`heros_a`) ni Prismosaure (variante A).
+- Aucun objet humain sur les nouveaux Nimbes. À chaque évolution : silhouette, posture, proportions et couleurs changent, avec un élément spectaculaire nouveau.
+- Ne pas déplacer ni regrouper les tags de version.
+
+## Commandes
+`npm run art` (dessins) → `npm run build` → `node tools/test.mjs <section>` (données, acteurs, combats, sauvegardes, scripts, évolutions, cartes, progression) → `npm run docs`. `npx tsc --noEmit` doit rester muet. `dist/` est versionné.

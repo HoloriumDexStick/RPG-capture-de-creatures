@@ -11,8 +11,10 @@ export interface MapData {
   id: string; name: string; sub?: string; biome: string; w: number; h: number; indoor?: boolean; dark?: number; music: string; amb?: string;
   height: Uint8Array; ground: Uint8Array; side: Uint8Array; water: Uint8Array; ramp: Uint8Array; solid: Uint8Array; zone: Uint8Array; path: Uint8Array;
   props: PropInst[]; buildings: Building[]; warps: Warp[]; npcs: NpcDef[]; chests: Chest[]; obstacles: Obstacle[]; signs: Sign[]; lights: Light[]; beacons: { x: number; z: number; id: string }[];
-  spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; pont?: Uint8Array; flow?: Float32Array;
+  spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; sauts?: Saut[]; pont?: Uint8Array; flow?: Float32Array;
 }
+/** talus raide : on le dévale depuis la case haute (x, z) vers dir, sans pouvoir remonter */
+export interface Saut { x: number; z: number; dir: Dir }
 export interface Pont { x: number; z: number; w: number; d: number; axe: 'ns' | 'eo' }
 /** touche-t-on le garde-corps d'un pont ? On n'y entre et n'en sort que par ses deux bouts. */
 export const rambarde = (m: MapData, x: number, z: number, r: number) => !!m.ponts?.some(p => { const [u, v, L] = p.axe === 'ns' ? [x - p.x, z - p.z, p.d] : [z - p.z, x - p.x, p.w]; return v > -.15 - r * .7 && v < L + .15 + r * .7 && (Math.abs(u - .1) < r + .07 || Math.abs(u - 2.9) < r + .07); });
