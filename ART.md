@@ -80,7 +80,7 @@ Méthode, squelettes, gestes et grille de refus : [`CREATURES.md`](CREATURES.md)
 - La lumière propre (goutte, croissant, bandes, anneaux, flamme) est marquée pixel par pixel ; elle seule brille la nuit, à chaque image du geste, sans clignoter. Les tons très clairs sont retenus pour ne pas brûler en plein soleil.
 - Un Nimbe à bout de forces s'endort en boule ; il n'est jamais montré blessé.
 - **Une évolution change au premier coup d'œil** : silhouette, posture, proportions et couleurs, plus un élément spectaculaire nouveau. On garde les idées de la famille, jamais le même animal « en plus grand » ou « debout ». On compare les stades côte à côte avant d'animer.
-- **Un Nimbe est un animal sauvage** : il ne tient, ne porte et n'enfile aucun objet fait ou posé par un humain (arme, livre, chapeau, écharpe, tissu, selle). Ce qui l'habille pousse sur lui : crête, plumage, collerette de peau, épines, mousse. Quelques espèces plus anciennes ne respectent pas encore cette règle.
+- **Un Nimbe est un animal sauvage** : il ne tient, ne porte et n'enfile aucun objet fait ou posé par un humain (arme, livre, chapeau, écharpe, tissu, selle). Ce qui l'habille pousse sur lui : crête, plumage, collerette de peau, épines, mousse. La règle vaut pour les nouvelles espèces. Les objets des autres espèces déjà dessinées (Horlogarde, Minuitaure, Feufollaire, Sabrelin…) sont validés tels quels : ne pas les retirer.
 - Volant ou marcheur : le dessin décide. Des pattes qui marchent touchent le sol (`anim: 'marche'` dans `species.ts`).
 
 ## 9. Interface « Cadran »
