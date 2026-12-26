@@ -50,7 +50,7 @@ vec2 wob(vec2 p){ return uIn>.5?vec2(0):(vec2(vno(p*1.7),vno(p*1.7+31.))-.5)*.75
           else if (r === 3) { v = [[x, yy, z + a], [x, yy, z + b], [x + 1, yy, z + b], [x + 1, yy, z + a]]; f = [[x + 1, yy, z + a], [x + 1, y0, z + a], [x, y0, z + a], [x, yy, z + a]]; nn = [0, 0, -1]; }
           else if (r === 2) { v = [[x + a, yy, z], [x + a, yy, z + 1], [x + b, yy, z + 1], [x + b, yy, z]]; f = [[x + a, yy, z], [x + a, y0, z], [x + a, y0, z + 1], [x + a, yy, z + 1]]; nn = [-1, 0, 0]; }
           else { v = [[x + 1 - b, yy, z], [x + 1 - b, yy, z + 1], [x + 1 - a, yy, z + 1], [x + 1 - a, yy, z]]; f = [[x + 1 - a, yy, z + 1], [x + 1 - a, y0, z + 1], [x + 1 - a, y0, z], [x + 1 - a, yy, z]]; nn = [1, 0, 0]; }
-          const e = s % 2 ? 1.04 : .94; quad(v, 0, 1, 0, 3, sg, yy, [e, e, e, e]); quad(f, nn[0], 0, nn[2], 1, sg, yy + 9, [.7, .55, .55, .7]);
+          const ar = 1.32, fd = .78; quad(v, 0, 1, 0, 3, sg, yy, r === 1 ? [fd, ar, ar, fd] : r === 4 ? [fd, fd, ar, ar] : r === 3 ? [ar, fd, fd, ar] : [ar, ar, fd, fd]); quad(f, nn[0], 0, nn[2], 1, sg, yy + 9, [.62, .46, .46, .62]);
           // flancs
           const base = h0 * LV; if (r === 1 || r === 3) { const z0 = r === 1 ? z + 1 - b : z + a, z1 = r === 1 ? z + 1 - a : z + b; quad([[x + 1, yy, z1], [x + 1, base, z1], [x + 1, base, z0], [x + 1, yy, z0]], 1, 0, 0, 1, side, yy + 9, [.8, .6, .6, .8]); quad([[x, yy, z0], [x, base, z0], [x, base, z1], [x, yy, z1]], -1, 0, 0, 1, side, yy + 9, [.8, .6, .6, .8]); } else { const x0 = r === 2 ? x + a : x + 1 - b, x1 = r === 2 ? x + b : x + 1 - a; quad([[x0, yy, z + 1], [x0, base, z + 1], [x1, base, z + 1], [x1, yy, z + 1]], 0, 0, 1, 1, side, yy + 9, [.9, .7, .7, .9]); } } }
       else if (m.indoor && m.void !== undefined && m.ground[z * W + x] === m.void) { /* sommet de mur : laissé dans le noir */ if (!m.dark) continue; }
@@ -78,7 +78,7 @@ export function buildWater(m: MapData) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aS; attribute vec2 aF; varying float vS; varying vec3 vW; varying vec2 vF;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvS=aS; vW=position; vF=aF;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vS; varying vec3 vW; varying vec2 vF; uniform vec3 uA,uB,uC;\n' + HEAD + `
 float ca(vec2 p,float t){ vec2 q=p+vec2(sin(p.y*1.3+t),cos(p.x*1.1-t*.8))*.35; return abs(vno(q*1.6+t*.25)-.5)+abs(vno(q*2.7-t*.2+9.)-.5); }
-float st(vec2 p,vec2 f){ vec2 n=normalize(f+vec2(1e-4,0.)); vec2 q=vec2(dot(p,n),dot(p,vec2(-n.y,n.x))); return vno(vec2(q.x*1.1,q.y*5.5)); }`)
+float st(vec2 p,vec2 f){ vec2 n=normalize(f+vec2(1e-4,0.)); float s=0.; for(int k=-3;k<4;k++) s+=vno((p+n*float(k)*.13)*7.)*(k==0?1.:.9); return clamp(.5+(s/6.4-.5)*2.4,0.,1.); }`)
       .replace('#include <map_fragment>', `vec2 p=(floor(vW.xz*24.)+.5)/24.; float t=floor(uTime*8.)/8.; float sp=length(vF); float s=vS+(vno(p*1.7)-.5)*.62+(vno(p*4.+t*.3)-.5)*.2; float dp=smoothstep(0.,2.6,s);
   float f1=fract(t*.45),f2=fract(t*.45+.5),mx=abs(f1*2.-1.); vec2 a1=p-vF*f1*3.2,a2=p-vF*f2*3.2+5.3;
   vec3 wc=mix(uB,uA,floor(dp*5.+vno(p*9.)*.6)/5.); float l=mix(ca(a1*vec2(.8,1.5),t*.8),ca(a2*vec2(.8,1.5),t*.8),step(vno(p*3.),mx)); if(l<.085) wc=mix(wc,uB*1.15,.75); if(l<.03) wc=mix(wc,uC,.6);

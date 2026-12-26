@@ -10,7 +10,7 @@ export const grotte = () => {
   for (const [x, z, s] of [[22, 38, 1], [10, 43, 1.2], [54, 45, 1.3], [53, 39, .9], [38, 17, 1], [48, 25, 1.1], [27, 21, .8], [10, 18, 1.3], [26, 31, 1], [24, 7, 1.2], [6, 9, 1.1], [52, 9, 1]] as [number, number, number][]) b.prop('cristaux', x + .5, z + .5, { s }); b.props('cristaux_r', [[30, 6], [8, 7], [51, 45]]);
   b.zone(1, 'grotte', and(sol, or(E(15, 40, 8, 5), E(48, 43, 9, 5), E(42, 22, 8, 7), E(29, 9, 7, 4), E(47, 11, 7, 5), E(18, 25, 14, 10), E(32, 44, 9, 5)))).zone(2, 'mare', and(lac, sol));
   b.scatter([['stalagmite', 5], ['rocher', 1], ['rocher2', 3]], .1, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 4], ['champi_bleu', 1]], .06, sol, { gap: 1 });
-  b.prop('barque', 24.4, 31.4).beacon('grotte', 28, 45).sign(34, 50, 'Grotte des Échos. Sud : Sylvombre. Nord : Crêtes d’Ardoise.\nUne lanterne porte loin, ici.');
+  b.prop('barque', 24.4, 31.4).beacon('grotte', 32, 45).sign(34, 50, 'Grotte des Échos. Sud : Sylvombre. Nord : Crêtes d’Ardoise.\nUne lanterne porte loin, ici.');
   b.warp(29, 57.2, 7, .8, 'foret', 64.5, 2.2, 's').warp(44, 0, 6, .8, 'cretes', 23.5, 65.4, 'n');
   b.npc({ id: 'gr1', look: 'mineur_h', x: 43, z: 37, dir: 's', trainer: 'gr1', sight: 4 }).npc({ id: 'gr2', look: 'enfant_a:2', x: 18, z: 41, dir: 'e', trainer: 'gr2', sight: 5 }).npc({ id: 'et4', look: 'eteigneur', x: 46, z: 8, dir: 's', trainer: 'et4', sight: 4 }).npc({ id: 'echo', look: 'ancien:2', x: 30, z: 22, dir: 'e', talk: 'echo' });
   b.chest('gr1', 14, 21, 'eclat_sagesse', 1).chest('gr2', 55, 42, 'abysse', 3).chest('gr3', 24, 9, 'or', 2).chest('gr4', 9, 40, 'infusion', 2).chest('grh1', 9, 9, 'poussiere', 2, true);

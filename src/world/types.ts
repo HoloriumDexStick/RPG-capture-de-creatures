@@ -14,6 +14,8 @@ export interface MapData {
   spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; pont?: Uint8Array; flow?: Float32Array;
 }
 export interface Pont { x: number; z: number; w: number; d: number; axe: 'ns' | 'eo' }
+/** touche-t-on le garde-corps d'un pont ? On n'y entre et n'en sort que par ses deux bouts. */
+export const rambarde = (m: MapData, x: number, z: number, r: number) => !!m.ponts?.some(p => { const [u, v, L] = p.axe === 'ns' ? [x - p.x, z - p.z, p.d] : [z - p.z, x - p.x, p.w]; return v > -.15 - r * .7 && v < L + .15 + r * .7 && (Math.abs(u - .1) < r + .07 || Math.abs(u - 2.9) < r + .07); });
 /** cambrure du tablier d'un pont */
 export const cambre = (t: number) => .42 * Math.sin(Math.PI * Math.max(0, Math.min(1, t))) ** .8;
 export const LV = 1; // hauteur d'un niveau
