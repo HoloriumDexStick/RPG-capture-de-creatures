@@ -2,7 +2,7 @@
 
 Fichier produit par `npm run docs` depuis les données réelles du jeu (`src/data/species.ts`, `encounters.ts`). 103 Nimbes, tous sculptés, animés et dotés de caractéristiques.
 
-Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vitesse. L’Âme régit les capacités spéciales.
+Statistiques dans l’ordre : PV / Attaque / Défense / Magie / Résistance / Vitesse. La Magie régit les capacités magiques.
 
 Chaque cadre est une famille : les évolutions se lisent de gauche à droite (« ou » : deux évolutions possibles).
 

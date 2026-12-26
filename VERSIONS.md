@@ -12,7 +12,21 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.4.0 | `2975f5d73654f9e6e2811e9a5cc38268a76741e3` |
 | v0.5.0 | [`a6a005eaf1`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/a6a005eaf1c753a4005cb112004b68c575cc7f8d) |
 | v0.5.1 | `575947a` |
-| v0.5.2 | le commit « v0.5.2 » de cette branche |
+| v0.5.2 | `8627921` |
+| v0.5.3 | le commit « v0.5.3 » de cette branche |
+
+## v0.5.3 — Objets tenus, Nimbes prismatiques, carte en pixel art
+
+- **Nimbes prismatiques** : un Nimbe sur 160 naît avec une robe rare. Chacune des 103 espèces a la sienne, choisie à la main et cohérente dans sa lignée. Elle est la même en combat, dans le monde, sur les vignettes, les portraits et pendant l'évolution. Des étincelles la signalent ; le Luminaire garde la trace des robes accueillies.
+- **Objets tenus** : 45 objets à confier à un Nimbe (obstination, survie, Anneau renforcé, énergie, breloques de type…). Un Nimbe sauvage sur seize en porte un, les adversaires les plus forts aussi.
+- **Ardeur** : l'entraînement. Chaque combat gagné en donne ; 252 points au plus par statistique, 510 en tout. Fruits, sangles et médaille pour la diriger, tisane pour recommencer.
+- **Soins** : 20, 60, 120 PV, tous les PV, tous les PV et les altérations ; un remède par altération ; deux objets pour ranimer (la moitié ou la totalité des PV) ; quatre repas ; aromates pour changer la nature ; éclat de sagesse pour gagner un niveau ; lanterne astrale qui n'échoue jamais.
+- **Encens** : tient les Nimbes sauvages à distance pendant 100, 200 ou 350 pas, compteur à l'écran.
+- **Trouvailles** : jusqu'à cinq objets au sol par région, renouvelés chaque jour. Cinq boutiques, chacune avec ses spécialités.
+- **Légendaires** : la capacité propre à chacun des cinq est signalée « Capacité unique ».
+- **Carte du monde** refaite en pixel art simple. Chemins, rivières, étangs, maisons et phare des régions déjà bâties sont dessinés d'après leurs vraies cartes.
+- **Monde** : la monture n'est plus qu'une ombre sous l'eau ; entrées de grotte creusées dans une vraie butte ; gros rochers dans la même matière que les falaises ; les Nimbes d'eau montent sur la rive, deux cases au plus ; treize nouveaux objets de décor (lampions, bornes, flotteurs, charrettes, carillons…) à la place de la plupart des réverbères.
+- **Interface** : expérience sous le nom, nature et objet tenu dans leurs cases, lignées qui tiennent dans leur cadre pour les 103 espèces, une seule fenêtre en bas avec le dessin de l'objet reçu, panneaux de combat réorganisés sans chevauchement.
 
 ## v0.5.2 — Voguer, et une interface plus claire
 

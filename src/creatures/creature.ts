@@ -1,8 +1,9 @@
 import { BY, Species, EvoCond } from '../data/species';
-import { MOVES, StatusId } from '../data/moves';
+import { MOVES, UNIQUES, StatusId } from '../data/moves';
 import { Rng } from '../core/rng';
 import type { Phase } from '../render/env';
-export interface Creature { uid: string; sp: string; surnom?: string; lv: number; xp: number; pv: number; iv: number[]; tp: number; moves: string[]; st?: StatusId | null; stN?: number; lien: number; prisme?: boolean; bris: number; lieu: string; lanterne: string; ot?: string; /** rang de capture */ no?: number }
+import { ITEMS, Tenu } from '../data/items';
+export interface Creature { uid: string; sp: string; surnom?: string; lv: number; xp: number; pv: number; iv: number[]; tp: number; moves: string[]; st?: StatusId | null; stN?: number; lien: number; prisme?: boolean; bris: number; lieu: string; lanterne: string; ot?: string; /** rang de capture */ no?: number; /** objet tenu */ tenu?: string; /** Ardeur gagnée par statistique : 252 au plus dans chacune, 510 en tout */ ard?: number[] }
 /** Natures, tirées au hasard pour chaque Nimbe : +10 % sur une statistique, −10 % sur une autre (indices 1..5 : Atk Déf Magie Rés Vit). L'ordre est gardé par les sauvegardes : on n'ajoute qu'à la fin */
 export const NATURES: [string, number, number][] = [['Équilibré', 0, 0], ['Bagarreur', 1, 3], ['Casse-cou', 1, 2], ['Prudent', 2, 1], ['Têtu', 2, 5], ['Rêveur', 3, 1], ['Studieux', 3, 5], ['Patient', 4, 1], ['Placide', 4, 5], ['Espiègle', 5, 2], ['Étourdi', 5, 4], ['Fougueux', 1, 4], ['Costaud', 1, 5], ['Bourru', 2, 3], ['Fier', 2, 4], ['Curieux', 3, 2], ['Distrait', 3, 4], ['Tendre', 4, 2], ['Loyal', 4, 3], ['Joueur', 5, 1], ['Pressé', 5, 3], ['Tranquille', 0, 0]];
 export const STATN = ['PV', 'Attaque', 'Défense', 'Magie', 'Résistance', 'Vitesse'];
@@ -10,7 +11,20 @@ export const xpFor = (lv: number) => lv <= 1 ? 0 : Math.floor(.8 * lv ** 3 + 4 *
 export const LVMAX = 60;
 export const spOf = (c: Creature): Species => BY[c.sp];
 export const nomDe = (c: Creature) => c.surnom || c.sp;
-export function stats(c: Creature) { const b = BY[c.sp].base, [, up, dn] = NATURES[c.tp]; return b.map((v, i) => { let x = Math.floor((2 * v + c.iv[i]) * c.lv / 100) + (i ? 5 : c.lv + 10); if (i && i === up && up !== dn) x = Math.floor(x * 1.1); if (i && i === dn && up !== dn) x = Math.floor(x * .9); return x; }); }
+export function stats(c: Creature) { const b = BY[c.sp].base, [, up, dn] = NATURES[c.tp]; return b.map((v, i) => { let x = Math.floor((2 * v + c.iv[i] + Math.floor((c.ard?.[i] ?? 0) / 4)) * c.lv / 100) + (i ? 5 : c.lv + 10); if (i && i === up && up !== dn) x = Math.floor(x * 1.1); if (i && i === dn && up !== dn) x = Math.floor(x * .9); return x; }); }
+/** limites de l'Ardeur, comme l'entraînement d'un sportif : on ne peut pas être fort partout */
+export const ARD_MAX = 252, ARD_TOTAL = 510;
+export const ardTotal = (c: Creature) => (c.ard ?? []).reduce((a, b) => a + b, 0);
+/** ajoute de l'Ardeur dans une statistique ; renvoie ce qui a vraiment été gagné */
+export function gagneArd(c: Creature, i: number, n: number) { const A = c.ard ??= [0, 0, 0, 0, 0, 0], g = Math.max(0, Math.min(n, ARD_MAX - A[i], ARD_TOTAL - ardTotal(c))); if (!g) return 0; const m = pvMax(c); A[i] += g; if (c.pv > 0) c.pv += pvMax(c) - m; return g; }
+/** Ardeur que laisse une espèce vaincue : 1 à 3 points selon son stade, dans ses meilleures statistiques */
+export function rendement(sp: string): [number, number][] { const s = BY[sp], n = Math.min(3, s.stade), o = s.base.map((v, i) => [i, v] as [number, number]).sort((a, b) => b[1] - a[1]); return n >= 2 && o[1][1] >= o[0][1] * .94 ? [[o[0][0], n - 1], [o[1][0], 1]] : [[o[0][0], n]]; }
+/** Ardeur d'un combat gagné, objet tenu compris */
+export function entraine(c: Creature, sp: string) { const t = tenuDe(c), L = [...rendement(sp), ...(t.ardeur ? [t.ardeur] : [])]; let g = 0; for (const [i, n] of L) g += gagneArd(c, i, n * (t.ardeurs ?? 1)); return g; }
+const RIEN: Tenu = {};
+export const tenuDe = (c: Creature): Tenu => (c.tenu && ITEMS[c.tenu]?.tenu) || RIEN;
+/** statistiques en combat, objet tenu compris */
+export function statsTenu(c: Creature) { const v = stats(c), t = tenuDe(c); if (t.mult && (!t.jeune || BY[c.sp].evo.length)) for (const [i, k] of t.mult) v[i] = Math.floor(v[i] * k); return v; }
 export const pvMax = (c: Creature) => stats(c)[0];
 let n = 0;
 export function make(sp: string, lv: number, o: Partial<Creature> & { rng?: Rng } = {}): Creature {
@@ -18,7 +32,7 @@ export function make(sp: string, lv: number, o: Partial<Creature> & { rng?: Rng 
   const { rng, ...q } = o; Object.assign(c, q); ensureFree(c); c.pv = pvMax(c); return c;
 }
 /** les quatre dernières capacités apprises à ce niveau, dont au moins deux qui frappent */
-export function movesAt(sp: string, lv: number) { const L = BY[sp].learn.filter(m => m[0] <= lv).map(m => m[1]), k = L.slice(-4), fr = (m: string) => MOVES[m].pow > 0; for (const m of L.slice(0, -4).filter(fr).reverse()) { if (k.filter(fr).length >= 2) break; k[k.findIndex(q => !fr(q))] = m; } return k.sort((a, b) => MOVES[a].cost - MOVES[b].cost); }
+export function movesAt(sp: string, lv: number) { const L = BY[sp].learn.filter(m => m[0] <= lv).map(m => m[1]), k = L.slice(-4), fr = (m: string) => MOVES[m].pow > 0; for (const m of L.slice(0, -4).filter(fr).reverse()) { if (k.filter(fr).length >= 2) break; k[k.findIndex(q => !fr(q))] = m; } const u = UNIQUES.find(m => L.includes(m)); if (u && !k.includes(u)) k[k.findIndex(q => k.filter(fr).length > 2 ? fr(q) : !fr(q))] = u; return k.sort((a, b) => MOVES[a].cost - MOVES[b].cost); }
 /** garantit une attaque gratuite pour ne jamais être bloqué */
 export function ensureFree(c: Creature) { if (!c.moves.some(m => MOVES[m].cost === 0 && MOVES[m].pow > 0)) { const f = BY[c.sp].learn.find(m => MOVES[m[1]].cost === 0 && MOVES[m[1]].pow > 0)!; if (c.moves.length >= 4) c.moves[0] = f[1]; else c.moves.unshift(f[1]); } return c; }
 export interface LvUp { lv: number; learn: string[]; gains: number[] }

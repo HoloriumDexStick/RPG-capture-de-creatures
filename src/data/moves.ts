@@ -136,3 +136,6 @@ export const STATUS: Record<StatusId, { nom: string; col: string; ab: string; de
   brulure: { nom: 'Brûlure', col: '#f0703a', ab: 'BRÛ', desc: 'Perd 1/14 des PV par tour, Attaque réduite d’un tiers.' }, venin: { nom: 'Poison', col: '#a05ac0', ab: 'POI', desc: 'Dégâts croissants à chaque tour.' }, torpeur: { nom: 'Torpeur', col: '#8a90c8', ab: 'TOR', desc: 'Ne peut pas agir pendant 1 à 3 tours.' },
   engourdi: { nom: 'Engourdi', col: '#e8c83a', ab: 'ENG', desc: 'Vitesse divisée par deux, 25 % de risque de ne pas agir.' }, ebloui: { nom: 'Ébloui', col: '#f8e8a0', ab: 'ÉBL', desc: 'Rate souvent ses attaques pendant 3 tours.' }, racines: { nom: 'Enraciné', col: '#5fb04e', ab: 'RAC', desc: 'Ne peut être rappelé et perd 1/12 des PV par tour.' },
 };
+
+/** capacités uniques : une seule espèce, un Nimbe légendaire, sait chacune d'elles */
+export const UNIQUES = ['heureaube', 'heurezenith', 'heuresoir', 'heurenuit', 'horsdutemps'];

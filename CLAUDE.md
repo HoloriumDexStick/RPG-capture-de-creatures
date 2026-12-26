@@ -15,12 +15,12 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 
 ## Cartes
 - Jamais une simple route droite : au moins deux chemins entre deux points importants, des boucles, des raccourcis à sens unique (`saut`), des coins cachés récompensés, des détours facultatifs.
-- La géographie commande : relief, eau, bois, puis routes, puis habitants. Aucun mur invisible.
+- La géographie commande : relief, eau, bois, puis routes, puis habitants. Aucun mur invisible. Après un changement de carte, `npm run art` remet la carte du monde à jour.
 - Vérifier le plan vu de dessus **et** la vue du joueur.
 
 ## Interface
 - Le nom de celui qui parle a sa ligne à lui, séparée du texte. Aucun texte ne chevauche ni ne sort de son cadre.
-- Une jauge se comprend au dessin : une rangée d'icônes peintes (anneaux d'or, cristaux bleus) plutôt qu'un mot. En combat, ni « Anneau », ni « Énergie », ni le type de l'adversaire ne sont écrits. Un portrait n'est jamais coupé par son cadre. Vocabulaire : **Énergie** (coût des capacités), **Anneau** (protection au-dessus de la tête), **éclats** (argent), **Nimbe** (la créature).
+- Une jauge se comprend au dessin : une rangée d'icônes peintes (anneaux d'or, cristaux bleus) plutôt qu'un mot. En combat, ni « Anneau », ni « Énergie », ni le type de l'adversaire ne sont écrits. Un portrait n'est jamais coupé par son cadre. Vocabulaire : **Énergie** (coût des capacités), **Anneau** (protection au-dessus de la tête), **éclats** (argent), **Nimbe** (la créature), **Ardeur** (points d'entraînement, 252 par statistique et 510 en tout), **objet tenu**, **Prismatique** (robe rare).
 
 ## Interdits
 - Ne pas modifier les planches du héros validé (`heros_a`) ni Prismosaure (variante A).
@@ -28,4 +28,4 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Ne pas déplacer ni regrouper les tags de version.
 
 ## Commandes
-`npm run art` (dessins) → `npm run build` → `node tools/test.mjs <section>` (données, acteurs, combats, sauvegardes, scripts, évolutions, cartes, progression) → `npm run docs`. `npx tsc --noEmit` doit rester muet. `dist/` est versionné.
+`npm run art` (dessins) → `npm run build` → `node tools/test.mjs <section>` (données, acteurs, combats, objets, prismatiques, sauvegardes, scripts, évolutions, cartes, progression) → `npm run docs`. `npx tsc --noEmit` doit rester muet. `dist/` est versionné.

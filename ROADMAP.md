@@ -10,6 +10,7 @@
 - [x] **v0.5.0** — Côte de Nacre, cartes à plusieurs routes, objets et badges repeints, équipe de six.
 - [x] **v0.5.1** — Décor orienté et en volume, pentes, grottes pleines, marche sur l'eau, carte du continent.
 - [x] **v0.5.2** — Voguer sur Nageombre, natures au hasard, combat, boîtes et fiches réagencés, Alligorge et Cervorêt redessinés.
+- [x] **v0.5.3** — Objets tenus, Ardeur, Nimbes prismatiques, encens, trouvailles, carte du monde en pixel art, décor plus varié.
 - [ ] **v0.5.x** — Désert d’Ambrelune.
 - [ ] **v0.6.0** — Marais de Fangeline et Mont Fournaise.
 - [ ] **v0.7.0** — Névé d’Aubegivre et Jardin des Songes.

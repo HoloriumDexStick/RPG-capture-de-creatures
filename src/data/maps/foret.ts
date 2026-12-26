@@ -10,12 +10,13 @@ export const foret = () => {
   b.paint(E(24, 17, 6, 4.4, .2), 'herbe').paint(E(12, 41, 5, 4, .3), 'herbe').paint(E(70, 43, 6, 4, .3), 'herbe');
   // clairière de l'Ancien
   b.prop('ancien', 24.5, 12.6, { s: 1.35 }); for (let k = 0; k < 11; k++) { const a = Math.PI * (.02 + k / 10 * .96), x = 24.5 + Math.cos(a) * 7.4, z = 15 + Math.sin(a) * 5.4; if (Math.abs(x - 23) > 1.6 || z < 18) b.prop('champi_bleu', x, z, { s: .85 + (k % 3) * .14 }); }
-  b.props('lanterne', [[20, 17], [28, 17]]).props('menhir', [[17, 12], [31, 12]], { s: 1.1 });
+  b.props('borne', [[20, 17], [28, 17]]).props('menhir', [[17, 12], [31, 12]], { s: 1.1 });
   // sentier des champignons bleus : il mène à Ysaure
   for (const [x, z] of [[27.8, 43.4], [23.6, 40.4], [27.6, 37], [23.4, 33.6], [20.4, 30.6], [24.8, 25.4], [21.2, 22]]) b.prop('champi_bleu', x, z, { s: .7 });
   // hameau de Sylvombre
   b.house({ x: 7, z: 34, w: 5, d: 4, h: 2.3, wall: 'planches', roof: 't_vert', door: 2, chimney: true }, 'cabane_mousse', 5.5, 7.6); b.house({ x: 15, z: 34, w: 4, d: 4, h: 2.2, wall: 'colombage', roof: 't_vert', style: 'pignon', door: 1.5, doorK: 1 }, 'tisserande', 4.5, 7.6);
-  b.path([[9, 39], [9, 42]], 2).path([[16, 39], [16, 42]], 2); b.prop('etal', 5.5, 45.6).prop('puits', 12.5, 46.4).props('tonneau', [[13, 36], [20, 37]]).props('caisse', [[6, 40]]).prop('banc', 19.4, 41).props('lanterne', [[4, 40], [13, 40], [21, 47], [36, 45], [57, 37], [63, 22], [66, 9], [66, 47]]);
+  b.path([[9, 39], [9, 42]], 2).path([[16, 39], [16, 42]], 2); b.prop('etal', 5.5, 45.6).prop('puits', 12.5, 46.4).props('tonneau', [[13, 36], [20, 37]]).props('caisse', [[6, 40]]).prop('banc', 19.4, 41).props('lanterne', [[4, 40], [13, 40]]).props('souche_lampe', [[21, 47], [36, 45], [63, 22], [66, 47]]).props('torche', [[57, 37], [66, 9]]);
+  b.deco([['nichoir', 10, 44], ['nichoir', 30, 44], ['carillon', 18, 39], ['charrette', 8, 43], ['cairn', 24, 21], ['cairn', 58, 24], ['cairn', 64, 12], ['jardiniere', 15, 38]]);
   b.border(BOIS, 4);
   b.mass(or(R(4, 5, 80, 4), R(74, 27, 6, 3), R(78, 29, 8, 4), R(73, 33, 4, 13), R(73, 45, 13, 2)), BOIS);
   b.saut(39, 13, 2, 'e');
@@ -28,7 +29,7 @@ export const foret = () => {
   b.npc({ id: 'ysaure', look: 'g_seve', x: 24, z: 15, talk: 'ysaure' }).npc({ id: 'mousse', look: 'marchand', x: 5, z: 44, talk: 'marchand_foret' }).npc({ id: 'bucheron', look: 'bucheronne', x: 17, z: 45, talk: 'bucheron', move: 'flane' }).npc({ id: 'petite_foret', look: 'enfant_b:2', x: 13, z: 44, talk: 'petite_foret', move: 'flane' });
   b.npc({ id: 'fo1', look: 'enfant_a:4', x: 31, z: 45, dir: 'o', trainer: 'fo1', sight: 4 }).npc({ id: 'fo2', look: 'sorciere', x: 25, z: 35, dir: 's', trainer: 'fo2', sight: 4 }).npc({ id: 'fo3', look: 'pecheur:3', x: 53, z: 44, dir: 'o', trainer: 'fo3', sight: 4 }).npc({ id: 'fo4', look: 'garde:2', x: 67, z: 32, dir: 'n', trainer: 'fo4', sight: 4 }).npc({ id: 'et3', look: 'eteigneur', x: 21, z: 25, dir: 's', trainer: 'et3', sight: 4, show: '!t_et3' });
   b.npc({ id: 'sacha2', look: 'rival', x: 64, z: 15, dir: 's', trainer: 'sa2', sight: 6, show: 'i:sceau_seve & !t_sa2' }).npc({ id: 'cerf', look: '', creature: 'Mousselin', x: 73, z: 57, talk: 'cerf', show: 'q:faon==1' });
-  b.chest('fo1', 77, 9, 'argent', 3).chest('fo2', 10, 60, 'nectar', 2).chest('fo3', 57, 64, 'heures', 2).chest('fo4', 80, 42, 'prisme_pur').chest('fo5', 74, 60, 'eveil', 2).chest('fo6', 38, 22, 'miel', 2).chest('fo7', 50, 13, 'argent', 4).chest('foh1', 31, 9, 'poussiere', 2, true).chest('foh2', 46, 70, 'perle', 1, true);
+  b.chest('fo1', 77, 9, 'argent', 3).chest('fo2', 10, 60, 'ecorce', 1).chest('fo3', 57, 64, 'racine', 1).chest('fo4', 80, 42, 'prisme_pur').chest('fo5', 74, 60, 'eveil', 2).chest('fo6', 38, 22, 'miel', 2).chest('fo7', 50, 13, 'argent', 4).chest('foh1', 31, 9, 'poussiere', 2, true).chest('foh2', 46, 70, 'perle', 1, true);
   b.trigger(4, 39, 2, 6, 'arrivee_foret', { cond: 'q:cadran==4' });
   return b.spawn(3, 42).done();
 };

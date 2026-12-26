@@ -162,3 +162,15 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 - Une pente à dévaler est du terrain, pas un objet. Elle est rare : retour rapide ou énigme.
 - Dans une grotte, le sommet des murs est en roche et se fond dans l'ombre.
 - Planches peintes de l'interface : `tools/art/fin/interface/`, découpées par `interface.py`. Les régions de la carte sont placées dans `src/data/regions.ts`.
+
+## Robes prismatiques
+
+`src/data/prismes.ts` donne pour chaque espèce ses couleurs maîtresses et ce qu'elles deviennent ; `src/render/prisme.ts` en tire une table de couleurs unique, appliquée par la carte graphique (combat, monde) et sur les images de l'interface. Une même idée par lignée ; les contours, les ombres et la lumière propre restent ceux du dessin. Ne jamais employer une simple rotation de teinte.
+
+## Carte du monde
+
+`tools/art/monde.mjs` (lancé par `npm run art`) dessine `assets/monde.png` en 320×180. Les régions bâties y sont tracées d'après leurs vraies cartes : après toute modification d'une carte, relancer la commande. Peu de détails, aucune roche dans l'eau, pas de peinture détaillée.
+
+## Rochers et entrées de grotte
+
+Ils reprennent la texture des falaises voisines (`falaise()` dans `tools/art/rue.mjs`). Une entrée de grotte est une butte du terrain (`antre()` dans `src/world/builder.ts`), pas un objet posé. Varier les lumières : lampions, torches, bornes, flotteurs, souches ; un réverbère n'a sa place que dans un village.

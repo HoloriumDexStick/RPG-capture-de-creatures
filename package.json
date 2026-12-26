@@ -1,12 +1,12 @@
 {
   "name": "nimbes",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "NIMBES - Le Cadran Brise : RPG 2,5D d'exploration et de capture de creatures",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
-    "art": "node tools/art/build.mjs",
+    "art": "node tools/art/build.mjs && node tools/art/monde.mjs",
     "build": "node tools/build.mjs",
     "check": "tsc --noEmit",
     "test": "node tools/test.mjs",
