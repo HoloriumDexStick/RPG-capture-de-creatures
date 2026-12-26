@@ -147,7 +147,8 @@ export function boites(): Promise<void> {
       if (r === 'd') sel = [w, i]; if (r === 'f') await sheet(L(w), i);
       if (r === 'x' && w === 't') { if (!valide(c)) garde(); else { g.team.splice(i, 1); heal(c); g.box.push(c); page_ = Math.floor((g.box.length - 1) / PLACES); } }
       if (r === 'x' && w === 'b') { if (g.team.length >= TEAM) toast('Ton équipe est complète : choisis « Déplacer » pour échanger.'); else { g.box.splice(i, 1); g.team.push(c); } }
-      if (r === 'r' && await confirm(`Rendre sa liberté à ${nomDe(c)} ? Ce choix est définitif.`)) { g.box.splice(i, 1); toast(`${nomDe(c)} s’éloigne en se retournant une dernière fois.`); } draw(); refresh(l);
+      if (r === 'r' && c.sp === 'Nageombre' && ![...g.team, ...g.box].some(q => q !== c && q.sp === c.sp)) toast('Nageombre secoue doucement ses ailes : elle ne t’abandonnera pas au bord de l’eau.');
+      else if (r === 'r' && await confirm(`Rendre sa liberté à ${nomDe(c)} ? Ce choix est définitif.`)) { g.box.splice(i, 1); toast(`${nomDe(c)} s’éloigne en se retournant une dernière fois.`); } draw(); refresh(l);
     };
     const tourne = (d: number) => { page_ = (page_ + d + nb()) % nb(); sound('curseur'); draw(); refresh(l); };
     const ranger = async () => { const t = await choose<string>([['Ordre de capture', 'n'], ['Numéro du Luminaire', 's'], ['Niveau', 'l'], ['Retour', '']], '', l.sel); if (!t) return; const no = (c: Creature) => SPECIES.findIndex(q => q.nom === c.sp); g.box.sort((a, b) => t === 'l' ? b.lv - a.lv : t === 's' ? no(a) - no(b) || a.no! - b.no! : a.no! - b.no!); sound('ok'); draw(); refresh(l); };

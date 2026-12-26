@@ -11,7 +11,7 @@ function heroes(): Promise<string> { return new Promise(ok => { const mk = (l: s
   if (q.has('map')) { S.g = fresh(); S.g.hour = +(q.get('h') ?? 10); S.g.flags.jeu = 1; if (q.get('dev')) { const { make } = await import('./creatures/creature'); S.g.team = q.get('dev')!.split(',').map(t => { const [s, l] = t.split(':'); const c = make(s, parseInt(l ?? '10')); if (l?.endsWith('*')) c.prisme = true; return c; }); S.g.flags.starter = S.g.team[0].sp; Object.assign(S.g.bag, { verre: 9, or: 3, nectar: 3, baie: 5, aiguille: 1, luminaire: 1 }); for (const s of (q.get('s') ?? '').split(',').filter(Boolean)) S.g.bag['sceau_' + s] = 1; for (const c of S.g.team) S.g.dex[c.sp] = { vu: 1, pris: 1 }; } await G.w.load(q.get('map')!, +(q.get('x') ?? 20), +(q.get('z') ?? 20), (q.get('d') as any) ?? 's'); G.w.enter(); if (q.has('hud')) G.w.hud.place(G.w.m); (window as any).ready = 1; } else run();
   void flag; void save; void root; void wait; void MAPS; void REG_OF;
 })();
-/** partie d'essai : les 103 Nimbes, tous les objets, tous les lieux construits ; jamais enregistrée automatiquement */
+/** partie d'essai : les 104 Nimbes, tous les objets, tous les lieux construits ; jamais enregistrée automatiquement */
 async function tout(G: Game) {
   const { make } = await import('./creatures/creature'), { SPECIES } = await import('./data/species'), { ITEMS } = await import('./data/items'), E = ['Prismosaure', 'Cervorêt', 'Pangoforge', 'Sélénageoire', 'Chronimbe', 'Zéphalcon'];
   S.g = fresh('Alba', 'heros_b'); S.g.hour = 10; S.g.or = 250000; Object.assign(S.g.flags, { jeu: 1, demo: 1, tout: 1, starter: 'Mousselin', premiere_capture: 1 }); S.g.quests.cadran = 99;

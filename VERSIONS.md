@@ -15,6 +15,18 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.2 | `8627921` |
 | v0.5.3 | `74f580f` |
 | v0.5.4 | `68283c8` |
+| v0.5.5 | `à remplir` |
+
+## v0.5.5 — Nouveaux continents, Nageombre, grottes et objets corrigés
+
+- **Carte du monde** : les continents suivent le tracé dessiné par le propriétaire (cornes, golfes, îlots), garnis de bois, de lacs et de rivières. Deux nuages : l'un en haut à gauche, l'autre en bas à droite, qui garde la place d'un lieu à inventer. Les bandeaux ne coupent plus la carte.
+- **Nageombre**, 104e Nimbe (Eau / Obscur) : la monture des mers est une vraie créature, avec ses gestes, ses quinze capacités et sa robe prismatique corail et or. Oriane l'offre après son combat ; pour une partie où Oriane est déjà battue, il suffit de retourner lui parler. Sur l'eau, elle répond à l'appel même depuis une boîte, et la dernière ne peut pas être relâchée.
+- **Images des objets** : elles étaient décalées de quatre cases depuis la v0.5.4 (les Sceaux montraient d'autres objets). Corrigé, avec un test qui compare l'ordre des images et celui des objets.
+- **Grottes** : trois grottes déposaient le joueur loin de l'entrée (jusqu'à 23 cases). On arrive maintenant toujours devant la sortie par laquelle on est entré ; un test le vérifie pour tous les passages. La Grotte de la Cascade a gagné une vraie sortie vers les Vergers et un coffre.
+- **Coffres** : un coffre vidé s'enfonce dans une poussière d'or et disparaît.
+- **Luminaire** : le contour doré est entier sur les cases du bord ; la case de gauche suit la robe choisie, et ce choix est gardé d'une visite à l'autre.
+- **Fiche** : statistiques en haut du Profil ; rencontre et lien dans la page Mémoire.
+- **Robes prismatiques** refaites : Renardore, Minuitaure, Vouivreau, Vouivrage, Tempestriel, Murmurion, Saguerrier, Lièvrost.
 
 ## v0.5.4 — Carte détaillée, apparitions prismatiques, grottes lisibles
 

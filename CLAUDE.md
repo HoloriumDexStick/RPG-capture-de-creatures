@@ -16,6 +16,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 ## Cartes
 - Jamais une simple route droite : au moins deux chemins entre deux points importants, des boucles, des raccourcis à sens unique (`saut`), des coins cachés récompensés, des détours facultatifs.
 - La géographie commande : relief, eau, bois, puis routes, puis habitants. Aucun mur invisible. On arrive toujours du côté d'où l'on vient (sortir par le bas = arriver par le haut). Un escalier a deux bords, une sortie de grotte laisse entrer le jour. La carte du monde ne dévoile rien de l'histoire. Après un changement de carte, `npm run art` remet la carte du monde à jour.
+- Une grotte dépose toujours le joueur devant la sortie par laquelle il est entré. Un coffre vidé disparaît. Le contour des continents (`tools/art/fin/monde_forme.png`) est le tracé du propriétaire : ne pas le remplacer.
 - Vérifier le plan vu de dessus **et** la vue du joueur.
 
 ## Interface
@@ -23,6 +24,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Une jauge se comprend au dessin : une rangée d'icônes peintes (anneaux d'or, cristaux bleus) plutôt qu'un mot. En combat, ni « Anneau », ni « Énergie », ni le type de l'adversaire ne sont écrits. Un portrait n'est jamais coupé par son cadre. Vocabulaire : **Énergie** (coût des capacités), **Anneau** (protection au-dessus de la tête), **éclats** (argent), **Nimbe** (la créature), **Ardeur** (points d'entraînement, 250 par statistique et 500 en tout), **objet tenu**, **Prismatique** (robe rare).
 
 ## Interdits
+- Ajouter, retirer ou déplacer un objet dans `items.ts` sans relancer `python3 tools/art/fin/objets.py` : les images se décaleraient.
 - Ne pas modifier les planches du héros validé (`heros_a`) ni Prismosaure (variante A).
 - Aucun objet humain sur les nouveaux Nimbes. À chaque évolution : silhouette, posture, proportions et couleurs changent, avec un élément spectaculaire nouveau.
 - Ne pas déplacer ni regrouper les tags de version.

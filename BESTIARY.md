@@ -1,6 +1,6 @@
 # BESTIAIRE — Le Luminaire de Cadrane
 
-Fichier produit par `npm run docs` depuis les données réelles du jeu (`src/data/species.ts`, `encounters.ts`). 103 Nimbes, tous sculptés, animés et dotés de caractéristiques.
+Fichier produit par `npm run docs` depuis les données réelles du jeu (`src/data/species.ts`, `encounters.ts`). 104 Nimbes, tous sculptés, animés et dotés de caractéristiques.
 
 Statistiques dans l’ordre : PV / Attaque / Défense / Magie / Résistance / Vitesse. La Magie régit les capacités magiques.
 
@@ -34,7 +34,7 @@ Mammouflon → Mastoneige · Renardore · Furéclair → Tonnermine · Cervolant
 
 Gravelin → Mégalourd · Tictaquin → Horlogarde · Encrelet → Calligrieuvre<br>
 Somnours → Nébulours · Masquerin · Vouivreau → Vouivrage → Tempestriel<br>
-Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
+Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe · Nageombre
 
 | N° | Nom | Types | Rareté | En liberté | Stats | Nimbe | Évolution | Habitat |
 |---|---|---|---|---|---|---|---|---|
@@ -141,6 +141,7 @@ Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 | 101 | **Vesprelle** | Foudre / Poison | légendaire | gardien | 98 / 96 / 88 / 120 / 100 / 114 | 6 | — | Par évolution — crépuscule |
 | 102 | **Minuitaure** | Obscur / Eau | légendaire | gardien | 116 / 122 / 104 / 86 / 92 / 92 | 6 | — | Par évolution — nuit |
 | 103 | **Chronimbe** | Rouage / Lumière | légendaire | gardien | 112 / 100 / 112 / 124 / 112 / 104 | 6 | — | Par évolution |
+| 104 | **Nageombre** | Eau / Obscur | rare | gardien | 94 / 64 / 76 / 82 / 86 / 74 | 4 | — | Offerte par Oriane |
 
 ## Descriptions et capacités
 
@@ -555,4 +556,8 @@ Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 **103 · Chronimbe** — Le Nimbe du monde. Il ne mesure pas le temps : il l’écoute. *(4 m, 0 kg)*
 
 > Engrenage (1) · Hors du temps (1) · Rai de lumière (4) · Remontage (7) · Coup de ressort (10) · Éblouir (12) · Contretemps (13) · Pluie d’étoiles (17) · Foret (20) · Halo protecteur (22) · Jet de vapeur (24) · Prisme (26) · Balancier (28) · Aurore (33) · Marteau-pilon (38) · Couronne solaire (43)
+
+**104 · Nageombre** — Elle ramène à la rive ceux que la mer a égarés. Ceux qu’elle a portés jurent qu’elle ronronne. *(2,8 m, 95 kg)*
+
+> Giclée (1) · Griffombre (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Embuscade (12) · Ressac (13) · Suaire (17) · Bain de brume (20) · Éclipse (22) · Geyser (24) · Voracité (26) · Grande marée (28) · Rayon noir (33) · Maelström (38) · Morsure du néant (43)
 

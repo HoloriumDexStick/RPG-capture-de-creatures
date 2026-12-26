@@ -102,5 +102,6 @@ Aubelyre fadecf>d8e8fa b87e82>6a8ad8 e09e4e>c8d0e4 789567>a070c8
 Zénithar e28d27>3a8ae0 fae1bd>eef4fc c4370b>1f3fb0
 Vesprelle e1a368>8ae0c8 6a2c6c>1f5a80 ca4639>2fb0a0 512b24>24405a
 Minuitaure 151528>1e1a24 1c1c33>2a2430 423c5c>8a1f38 2d2a4b>3a2c3e 666578>c08a30 838395>e8b84a 9f99a6>ffe08a c6bfc6>fff4cc 8aa0c1>ffd870 464f72>a86f20 535060>9a6a24
-Chronimbe ddc7b0>f4dce8 434051>8a2f60 a18037>c0c8dc`;
+Chronimbe ddc7b0>f4dce8 434051>8a2f60 a18037>c0c8dc
+Nageombre 302e73>8a2a52 28235b>6a2048 353d8a>b03e62 4450a4>d85a74 5368bd>ea7480 6286d7>f79a88 73a8ec>ffb898 8acdf7>ffd8a8 aaf6fc>fff0a8 53dee9>ffd050 9eb8da>e6c4bc bcd0e7>f4dcd0 e3f2f8>fff6ec e6b449>6fd8e8`;
 export const PRISMES: Record<string, [string, string][]> = Object.fromEntries(T.split('\n').map(l => { const [n, ...p] = l.split(' '); return [n, p.map(q => { const [a, b = a] = q.split('>'); return [a, b]; })]; }));

@@ -1,4 +1,4 @@
-// Le Luminaire : 103 Nimbes. Ajouter une espèce = une ligne ici + une sculpture dans tools/art/creatures.
+// Le Luminaire : 104 Nimbes. Ajouter une espèce = une ligne ici + une sculpture dans tools/art/creatures.
 import type { TypeId } from './types';
 import type { Phase } from '../render/env';
 export type Rar = 'commun' | 'peu commun' | 'rare' | 'épique' | 'légendaire';
@@ -141,4 +141,6 @@ S(100, 'Zénithar', 'braise/lueur', '104 114 96 116 90 100', 'légendaire', 'gar
 S(101, 'Vesprelle', 'foudre/venin', '98 96 88 120 100 114', 'légendaire', 'gardien', 6, 5.4, 150, 'Quand le ciel saigne', 'Troisième Heure. Ce long soupir pourpre est ce qui sépare hier de demain.', { st: 3, own: '1:heuresoir', heures: C, anim: 'flotte' });
 S(102, 'Minuitaure', 'ombre/onde', '116 122 104 86 92 92', 'légendaire', 'gardien', 6, 3.3, 480, 'À minuit juste', 'Quatrième Heure. Il garde le labyrinthe où dorment les jours passés.', { st: 3, own: '1:heurenuit', heures: N });
 S(103, 'Chronimbe', 'rouage/lueur', '112 100 112 124 112 104', 'légendaire', 'gardien', 6, 4, 0, 'Cœur du Grand Cadran', 'Le Nimbe du monde. Il ne mesure pas le temps : il l’écoute.', { st: 3, own: '1:horsdutemps', anim: 'flotte' });
+// — La passeuse, offerte par Oriane
+S(104, 'Nageombre', 'onde/ombre', '94 64 76 82 86 74', 'rare', 'gardien', 4, 2.8, 95, 'Offerte par Oriane', 'Elle ramène à la rive ceux que la mer a égarés. Ceux qu’elle a portés jurent qu’elle ronronne.', { anim: 'vol' });
 export const byId = (id: number) => SPECIES[id - 1];

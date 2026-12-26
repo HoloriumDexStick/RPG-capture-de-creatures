@@ -73,7 +73,7 @@ Méthode, squelettes, gestes et grille de refus : [`CREATURES.md`](CREATURES.md)
 - en combat, l'angle de rendu est déduit de la position des deux adversaires et de la caméra : **ils se regardent** ;
 - un sauvage sort de l'herbe, de l'eau ou du ciel ; il n'apparaît jamais d'un coup.
 
-### Nimbes en grain fin (les 103 espèces)
+### Nimbes en grain fin (les 104 espèces)
 
 - Même grain que le héros : 64 px par unité en exploration, 44 en combat ; une seule palette par espèce, tirée de ses cinq vues de référence.
 - L'auréole n'est jamais dessinée sur la planche : le jeu la pose, elle peut donc se briser.
@@ -158,7 +158,7 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 - Un objet a une orientation (`rot`, en degrés). Un arbre est seulement retourné, vers la gauche ou vers la droite, jamais de biais (il paraîtrait moins fourni) ; les rochers sont tournés au hasard, toujours pareil au même endroit ; un réverbère penche vers le chemin, un banc regarde le chemin ou l'eau, un panneau varie de ±35°. Un objet que l'on tourne a un dos (`DOS` dans `build.mjs`).
 - La pierre a toujours des éclats, des fentes et de la mousse (`pierre` dans `rue.mjs`) : jamais une surface lisse.
 - Le sol est mis à niveau sous chaque maison (`house`). Un panneau se place à côté du passage qu'il annonce, jamais devant ni contre un mur.
-- Sur l'eau, le Veilleur est assis sur le dos de Nageombre ; il ne marche jamais sur l'eau.
+- Sur l'eau, le Veilleur est assis sur le dos de Nageombre ; il ne marche jamais sur l'eau. La monture (`raie`, `raie_aile`) et le Nimbe Nageombre partagent leurs repères : bleu nuit, ligne claire sur le dos, points cyan, bouts d'ailes clairs.
 - Une pente à dévaler est du terrain, pas un objet. Elle est rare : retour rapide ou énigme.
 - Dans une grotte, le sommet des murs est en roche et se fond dans l'ombre.
 - Planches peintes de l'interface : `tools/art/fin/interface/`, découpées par `interface.py`. Les régions de la carte sont placées dans `src/data/regions.ts`.
@@ -168,6 +168,9 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 `src/data/prismes.ts` donne pour chaque espèce ses couleurs maîtresses et ce qu'elles deviennent ; `src/render/prisme.ts` en tire une table de couleurs unique, appliquée par la carte graphique (combat, monde) et sur les images de l'interface. Une même idée par lignée ; les contours, les ombres et la lumière propre restent ceux du dessin. Ne jamais employer une simple rotation de teinte.
 
 ## Carte du monde
+
+- Le contour des continents est `tools/art/fin/monde_forme.png` (blanc = terre), tiré du tracé du propriétaire. Pour changer une côte, on retouche cette image, puis `npm run art`.
+- Deux nuages cachent des lieux futurs ; rien n'est écrit dessus.
 
 `tools/art/monde.mjs` (lancé par `npm run art`) dessine `assets/monde.png` en 640×360, un pixel par case. Les régions bâties y sont tracées d'après leurs vraies cartes (sols, chemins, falaises, arbres, maisons, passages) : après toute modification d'une carte, relancer la commande. La moitié basse de l'image donne le pays de chaque pixel ; le jeu s'en sert pour réduire les terres inconnues à une silhouette. Style : aplats, petits dessins cernés, lumière d'en haut à gauche, aucune roche dans l'eau, rien qui dévoile l'histoire.
 
