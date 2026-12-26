@@ -28,9 +28,10 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
   - Ruines, horloges et songes : Gravelin, Mégalourd, Tictaquin, Horlogarde, Encrelet, Calligrieuvre, Somnours, Nébulours, Masquerin.
   - Légendaires : Aubelyre, Zénithar, Vesprelle, Minuitaure, Chronimbe.
   - Les évolutions changent désormais franchement de silhouette, de posture et de couleurs. Cinq d’entre elles ont reçu un dessin entièrement nouveau pour se distinguer du stade précédent : Cervorêt, Forgolin, Pangoforge, Sélénageoire, Zéphalcon.
-- **Sylvaïeul**, 101ᵉ espèce : troisième stade de Grignotin et Loirgueil, au niveau 32.
-- **Deux évolutions du milieu**, 102ᵉ et 103ᵉ espèces : Hippocorail devient Poulalgue (niv. 24) puis Chevalgue (niv. 36) ; Lanterlotte devient Lanterreur (niv. 29) puis Abyssaire (niv. 40).
+- **Sylvaïeul**, nouvelle espèce : troisième stade de Grignotin et Loirgueil, au niveau 32.
+- **Deux évolutions du milieu**, nouvelles espèces : Hippocorail devient Poulalgue (niv. 24) puis Chevalgue (niv. 36) ; Lanterlotte devient Lanterreur (niv. 29) puis Abyssaire (niv. 40).
 - **Plus d’objets humains** sur huit Nimbes, redessinés et réanimés sans changer l’animal : Chevalgue a le dos nu, Saguerrier se bat à poings nus, Hiboulette n’a plus de bonnet mais tombe de fatigue, Manchotte porte une crête de plumes, le manteau d’Empergel est son plumage, Mastoneige n’a plus de tissu, Encrelet et Calligrieuvre ont les tentacules libres.
+- Luminaire et bestiaire : chaque famille est rangée à la suite, dans l’ordre de ses évolutions ; les numéros ont donc changé (les sauvegardes retiennent les noms, elles restent valables).
 - Hiboulette, Cadranuit, Plumiau et Girouaile marchent désormais au sol, comme leur nouveau dessin ; un Nimbe volant qui s’évanouit se pose avant de s’endormir.
 - Corrigé : le K.O. d’un Nimbe redessiné bloquait le combat (défaut apparu après la v0.3.0, jamais publié) ; un test le surveille.
 - Combat : le Cadran central est de nouveau affiché en permanence en haut de l’écran ; il tourne au changement de phase.
