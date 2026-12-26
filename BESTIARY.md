@@ -146,413 +146,413 @@ Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 
 **001 · Mousselin** — La mousse de son dos boit la rosée. Quand il a peur, il s’allonge et devient un talus. *(0,6 m, 7 kg)*
 
-> Feuillard (1) · Charge (1) · Volée de graines (7) · Griffes vives (10) · Racinage (13) · Hurlement (17) · Lame de rosée (20) · Feinte (24) · Photosynthèse (28) · Chute de canopée (38)
+> Feuillard (1) · Charge (1) · Volée de graines (7) · Fouet de liane (10) · Griffes vives (12) · Racinage (13) · Crocs (17) · Lame de rosée (20) · Hurlement (22) · Floraison (24) · Chapelet de bulles (26) · Photosynthèse (28) · Bain de brume (33) · Chute de canopée (38) · Grande marée (43)
 
 **002 · Sylvandre** — Ses bois bourgeonnent au printemps et perdent leurs feuilles à l’automne. On y lit la saison. *(1,3 m, 38 kg)*
 
-> Feuillard (1) · Charge (1) · Volée de graines (7) · Griffes vives (10) · Racinage (13) · Hurlement (17) · Lame de rosée (18) · Feinte (24) · Photosynthèse (28) · Chute de canopée (38)
+> Feuillard (1) · Charge (1) · Volée de graines (7) · Fouet de liane (10) · Griffes vives (12) · Racinage (13) · Crocs (17) · Lame de rosée (18) · Hurlement (22) · Floraison (24) · Chapelet de bulles (26) · Photosynthèse (28) · Bain de brume (33) · Chute de canopée (38) · Grande marée (43)
 
 **003 · Cervorêt** — Là où il se couche, une forêt se lève. Les plus vieux bois de Cadrane sont ses anciens lits. *(2,4 m, 160 kg)*
 
-> Feuillard (1) · Rai de lumière (4) · Volée de graines (7) · Éblouir (10) · Racinage (13) · Halo protecteur (17) · Lame de rosée (20) · Prisme (24) · Photosynthèse (28) · Aurore (33) · Verdoiement (34) · Chute de canopée (38) · Couronne solaire (43)
+> Feuillard (1) · Rai de lumière (4) · Volée de graines (7) · Fouet de liane (10) · Éblouir (12) · Racinage (13) · Pluie d’étoiles (17) · Lame de rosée (20) · Halo protecteur (22) · Floraison (24) · Prisme (26) · Photosynthèse (28) · Aurore (33) · Verdoiement (34) · Chute de canopée (38) · Couronne solaire (43)
 
 **004 · Tisonnet** — Ses écailles gardent la chaleur du jour. Roulé en boule, il remplace une bouillotte. *(0,5 m, 9 kg)*
 
-> Flammèche (1) · Charge (1) · Voile de cendres (7) · Griffes vives (10) · Croc-tison (13) · Hurlement (17) · Trempe (20) · Feinte (24) · Fournaise (28) · Éruption (38)
+> Flammèche (1) · Charge (1) · Voile de cendres (7) · Pluie de braises (10) · Griffes vives (12) · Croc-tison (13) · Crocs (17) · Trempe (20) · Hurlement (22) · Feu follet (24) · Pointes de pierre (26) · Fournaise (28) · Fissure (33) · Éruption (38) · Éboulis (43)
 
 **005 · Forgolin** — Il martèle le minerai de ses griffes et goûte chaque alliage. Il est très difficile. *(1,2 m, 52 kg)*
 
-> Flammèche (1) · Charge (1) · Voile de cendres (7) · Griffes vives (10) · Croc-tison (13) · Hurlement (17) · Trempe (18) · Feinte (24) · Fournaise (28) · Éruption (38)
+> Flammèche (1) · Charge (1) · Voile de cendres (7) · Pluie de braises (10) · Griffes vives (12) · Croc-tison (13) · Crocs (17) · Trempe (18) · Hurlement (22) · Feu follet (24) · Pointes de pierre (26) · Fournaise (28) · Fissure (33) · Éruption (38) · Éboulis (43)
 
 **006 · Pangoforge** — Un haut-fourneau vivant. Les Aiguilles du Grand Cadran furent forgées sur son dos. *(2,2 m, 240 kg)*
 
-> Flammèche (1) · Engrenage (4) · Voile de cendres (7) · Remontage (10) · Croc-tison (13) · Contretemps (17) · Trempe (20) · Foret (24) · Fournaise (28) · Balancier (33) · Forgeage éternel (34) · Éruption (38) · Marteau-pilon (43)
+> Flammèche (1) · Engrenage (4) · Voile de cendres (7) · Pluie de braises (10) · Remontage (12) · Croc-tison (13) · Coup de ressort (17) · Trempe (20) · Contretemps (22) · Feu follet (24) · Foret (26) · Fournaise (28) · Balancier (33) · Forgeage éternel (34) · Éruption (38) · Marteau-pilon (43)
 
 **007 · Lotlune** — Le croissant de son front suit la vraie lune, celle d’avant. Il est toujours en avance d’un jour. *(0,6 m, 6 kg)*
 
-> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Griffes vives (10) · Ressac (13) · Hurlement (17) · Bain de brume (20) · Feinte (24) · Grande marée (28) · Maelström (38)
+> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Chapelet de bulles (10) · Griffes vives (12) · Ressac (13) · Crocs (17) · Bain de brume (20) · Hurlement (22) · Geyser (24) · Grêle (26) · Grande marée (28) · Manteau de neige (33) · Maelström (38) · Stalactite (43)
 
 **008 · Nagelune** — Ses branchies tracent des arcs argentés dans l’eau noire. Les pêcheurs s’y repèrent. *(1,4 m, 35 kg)*
 
-> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Griffes vives (10) · Ressac (13) · Hurlement (17) · Bain de brume (18) · Feinte (24) · Grande marée (28) · Maelström (38)
+> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Chapelet de bulles (10) · Griffes vives (12) · Ressac (13) · Crocs (17) · Bain de brume (18) · Hurlement (22) · Geyser (24) · Grêle (26) · Grande marée (28) · Manteau de neige (33) · Maelström (38) · Stalactite (43)
 
 **009 · Sélénageoire** — Il porte un éclat de la lune perdue. Les marées lui obéissent par politesse. *(3,1 m, 180 kg)*
 
-> Giclée (1) · Rêverie (4) · Bouclier d’écume (7) · Berceuse (10) · Ressac (13) · Présage (17) · Bain de brume (20) · Miroir d’âme (24) · Grande marée (28) · Dévore-rêve (33) · Lunaison (34) · Maelström (38) · Grand cauchemar (43)
+> Giclée (1) · Rêverie (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Berceuse (12) · Ressac (13) · Nuée de papillons (17) · Bain de brume (20) · Présage (22) · Geyser (24) · Miroir d’âme (26) · Grande marée (28) · Dévore-rêve (33) · Lunaison (34) · Maelström (38) · Grand cauchemar (43)
 
 **010 · Grignotin** — Il porte la même noisette sur la tête toute sa vie. La perdre est une affaire d’honneur. *(0,3 m, 2 kg)*
 
-> Charge (1) · Griffes vives (7) · Hurlement (13) · Feinte (20) · Pansement (28) · Ruée sauvage (38)
+> Charge (1) · Jet de caillou (1) · Griffes vives (7) · Flair (10) · Carapace (12) · Hurlement (13) · Pointes de pierre (17) · Feinte (20) · Sables mouvants (22) · Crocs (24) · Fissure (26) · Pansement (28) · Secousse (33) · Ruée sauvage (38) · Éboulis (43)
 
 **011 · Loirgueil** — Sa queue annelée fait office d’étendard. Il accueille les orphelins de toutes les espèces. *(1,3 m, 40 kg)*
 
-> Charge (1) · Griffes vives (7) · Hurlement (13) · Feinte (20) · Pansement (28) · Ruée sauvage (38)
+> Charge (1) · Jet de caillou (1) · Griffes vives (7) · Flair (10) · Carapace (12) · Hurlement (13) · Pointes de pierre (17) · Feinte (20) · Sables mouvants (22) · Crocs (24) · Fissure (26) · Pansement (28) · Secousse (33) · Ruée sauvage (38) · Éboulis (43)
 
 **012 · Sylvaïeul** — Doyen des loirs. Chaque automne, une feuille de plus rejoint sa cape ; il connaît l’histoire de chacune. *(2,1 m, 190 kg)*
 
-> Charge (1) · Feuillard (4) · Griffes vives (7) · Volée de graines (10) · Hurlement (13) · Racinage (17) · Feinte (20) · Lame de rosée (24) · Pansement (28) · Chute de canopée (32) · Photosynthèse (33) · Ruée sauvage (38)
+> Charge (1) · Feuillard (4) · Griffes vives (7) · Flair (10) · Volée de graines (12) · Hurlement (13) · Fouet de liane (17) · Feinte (20) · Racinage (22) · Crocs (24) · Lame de rosée (26) · Pansement (28) · Chute de canopée (32) · Photosynthèse (33) · Ruée sauvage (38)
 
 **013 · Plumiau** — Sa houppe indique le vent avec une précision vexante pour les vraies girouettes. *(0,3 m, 1 kg)*
 
-> Brise (1) · Charge (1) · Piqué (7) · Griffes vives (10) · Girouette (13) · Hurlement (17) · Danse du vent (20) · Feinte (24) · Vent cisaille (28) · Cyclone (38)
+> Brise (1) · Charge (1) · Piqué (7) · Volée de plumes (10) · Griffes vives (12) · Girouette (13) · Crocs (17) · Danse du vent (20) · Hurlement (22) · Bourrasque (24) · Aimantation (26) · Vent cisaille (28) · Champ statique (33) · Cyclone (38) · Arc voltaïque (43)
 
 **014 · Girouaile** — Quand il se perche sur un toit, le temps change dans l’heure. *(0,9 m, 12 kg)*
 
-> Brise (1) · Charge (1) · Piqué (7) · Griffes vives (10) · Girouette (13) · Hurlement (17) · Danse du vent (20) · Feinte (24) · Vent cisaille (28) · Cyclone (38)
+> Brise (1) · Charge (1) · Piqué (7) · Volée de plumes (10) · Griffes vives (12) · Girouette (13) · Crocs (17) · Danse du vent (20) · Hurlement (22) · Bourrasque (24) · Aimantation (26) · Vent cisaille (28) · Champ statique (33) · Cyclone (38) · Arc voltaïque (43)
 
 **015 · Zéphalcon** — Ses rubans de plumes sifflent un accord différent pour chaque vent. *(1,7 m, 30 kg)*
 
-> Brise (1) · Charge (1) · Piqué (7) · Griffes vives (10) · Girouette (13) · Hurlement (17) · Danse du vent (20) · Feinte (24) · Vent cisaille (28) · Cyclone (38)
+> Brise (1) · Charge (1) · Piqué (7) · Volée de plumes (10) · Griffes vives (12) · Girouette (13) · Crocs (17) · Danse du vent (20) · Hurlement (22) · Bourrasque (24) · Aimantation (26) · Vent cisaille (28) · Champ statique (33) · Cyclone (38) · Arc voltaïque (43)
 
 **016 · Chenillume** — Chaque anneau s’allume au rythme de sa digestion. Très lumineuse après le dîner. *(0,3 m, 2 kg)*
 
-> Rai de lumière (1) · Charge (1) · Éblouir (7) · Griffes vives (10) · Halo protecteur (13) · Hurlement (17) · Prisme (20) · Feinte (24) · Aurore (28) · Couronne solaire (38)
+> Rai de lumière (1) · Charge (1) · Éblouir (7) · Pluie d’étoiles (10) · Griffes vives (12) · Halo protecteur (13) · Crocs (17) · Prisme (20) · Hurlement (22) · Lanterne intérieure (24) · Aimantation (26) · Aurore (28) · Champ statique (33) · Couronne solaire (38) · Arc voltaïque (43)
 
 **017 · Cocolampe** — Une lanterne qui rêve. L’heure à laquelle elle s’ouvre décide de ce qu’elle devient. *(0,7 m, 9 kg)*
 
-> Rai de lumière (1) · Charge (1) · Éblouir (7) · Griffes vives (10) · Halo protecteur (13) · Hurlement (17) · Prisme (20) · Feinte (24) · Aurore (28) · Couronne solaire (38)
+> Rai de lumière (1) · Charge (1) · Éblouir (7) · Pluie d’étoiles (10) · Griffes vives (12) · Halo protecteur (13) · Crocs (17) · Prisme (20) · Hurlement (22) · Lanterne intérieure (24) · Aimantation (26) · Aurore (28) · Champ statique (33) · Couronne solaire (38) · Arc voltaïque (43)
 
 **018 · Solombelle** — Née en plein jour. Ses ailes concentrent le soleil : ne jamais la poser sur du papier. *(1,3 m, 11 kg)*
 
-> Rai de lumière (1) · Flammèche (4) · Éblouir (7) · Voile de cendres (10) · Halo protecteur (13) · Croc-tison (17) · Prisme (20) · Trempe (24) · Aurore (28) · Fournaise (33) · Couronne solaire (38) · Éruption (43)
+> Rai de lumière (1) · Flammèche (4) · Éblouir (7) · Pluie d’étoiles (10) · Voile de cendres (12) · Halo protecteur (13) · Pluie de braises (17) · Prisme (20) · Croc-tison (22) · Lanterne intérieure (24) · Trempe (26) · Aurore (28) · Fournaise (33) · Couronne solaire (38) · Éruption (43)
 
 **019 · Lunombelle** — Née dans le noir. La poussière de ses ailes donne des rêves dont on se souvient. *(1,3 m, 11 kg)*
 
-> Rêverie (1) · Rai de lumière (4) · Berceuse (7) · Éblouir (10) · Présage (13) · Halo protecteur (17) · Miroir d’âme (20) · Prisme (24) · Dévore-rêve (28) · Aurore (33) · Grand cauchemar (38) · Couronne solaire (43)
+> Rêverie (1) · Rai de lumière (4) · Berceuse (7) · Nuée de papillons (10) · Éblouir (12) · Présage (13) · Pluie d’étoiles (17) · Miroir d’âme (20) · Halo protecteur (22) · Compte-moutons (24) · Prisme (26) · Dévore-rêve (28) · Aurore (33) · Grand cauchemar (38) · Couronne solaire (43)
 
 **020 · Têtarseau** — Il a trouvé ce seau et refuse d’en sortir. Personne n’ose lui dire qu’il fuit. *(0,4 m, 6 kg)*
 
-> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Griffes vives (10) · Ressac (13) · Hurlement (17) · Bain de brume (20) · Feinte (24) · Grande marée (28) · Maelström (38)
+> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Chapelet de bulles (10) · Griffes vives (12) · Ressac (13) · Crocs (17) · Bain de brume (20) · Hurlement (22) · Geyser (24) · Grêle (26) · Grande marée (28) · Manteau de neige (33) · Maelström (38) · Stalactite (43)
 
 **021 · Crapuisard** — Le seau est devenu puits. On y jette des pièces ; il les rend, avec des vœux de son choix. *(1,8 m, 210 kg)*
 
-> Giclée (1) · Jet de caillou (4) · Bouclier d’écume (7) · Carapace (10) · Ressac (13) · Sables mouvants (17) · Bain de brume (20) · Fissure (24) · Grande marée (28) · Éboulis (33) · Maelström (38) · Météore (43)
+> Giclée (1) · Jet de caillou (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Carapace (12) · Ressac (13) · Pointes de pierre (17) · Bain de brume (20) · Sables mouvants (22) · Geyser (24) · Fissure (26) · Grande marée (28) · Éboulis (33) · Maelström (38) · Météore (43)
 
 **022 · Champidou** — Il éternue des spores et s’excuse aussitôt. Les spores, elles, ne s’excusent pas. *(0,4 m, 5 kg)*
 
-> Feuillard (1) · Crachat (4) · Volée de graines (7) · Miasmes (10) · Racinage (13) · Crochets (17) · Lame de rosée (20) · Nuée de spores (24) · Photosynthèse (28) · Bain d’acide (33) · Chute de canopée (38) · Fléau pourpre (43)
+> Feuillard (1) · Crachat (4) · Volée de graines (7) · Fouet de liane (10) · Miasmes (12) · Racinage (13) · Dard (17) · Lame de rosée (20) · Crochets (22) · Floraison (24) · Nuée de spores (26) · Photosynthèse (28) · Bain d’acide (33) · Chute de canopée (38) · Fléau pourpre (43)
 
 **023 · Mycélion** — Sa crinière est un champignon unique. Son rugissement sème la forêt de demain. *(1,9 m, 130 kg)*
 
-> Crachat (1) · Feuillard (4) · Miasmes (7) · Volée de graines (10) · Crochets (13) · Racinage (17) · Nuée de spores (20) · Lame de rosée (24) · Bain d’acide (28) · Photosynthèse (33) · Fléau pourpre (38) · Chute de canopée (43)
+> Crachat (1) · Feuillard (4) · Miasmes (7) · Dard (10) · Volée de graines (12) · Crochets (13) · Fouet de liane (17) · Nuée de spores (20) · Racinage (22) · Toile gluante (24) · Lame de rosée (26) · Bain d’acide (28) · Photosynthèse (33) · Fléau pourpre (38) · Chute de canopée (43)
 
 **024 · Louvio** — La pointe de sa queue brille pour que sa mère le retrouve. Elle le retrouve toujours. *(0,6 m, 10 kg)*
 
-> Griffombre (1) · Charge (1) · Embuscade (7) · Griffes vives (10) · Éclipse (13) · Hurlement (17) · Voracité (20) · Feinte (24) · Rayon noir (28) · Morsure du néant (38)
+> Griffombre (1) · Charge (1) · Embuscade (7) · Suaire (10) · Griffes vives (12) · Éclipse (13) · Crocs (17) · Voracité (20) · Hurlement (22) · Mains d’ombre (24) · Dard (26) · Rayon noir (28) · Nuée de spores (33) · Morsure du néant (38) · Bain d’acide (43)
 
 **025 · Vesperoup** — Un morceau de ciel nocturne en forme de loup. Les constellations de sa crinière n’existent plus ailleurs. *(1,9 m, 70 kg)*
 
-> Griffombre (1) · Charge (1) · Embuscade (7) · Griffes vives (10) · Éclipse (13) · Hurlement (17) · Voracité (20) · Feinte (24) · Rayon noir (28) · Morsure du néant (38)
+> Griffombre (1) · Charge (1) · Embuscade (7) · Suaire (10) · Griffes vives (12) · Éclipse (13) · Crocs (17) · Voracité (20) · Hurlement (22) · Mains d’ombre (24) · Dard (26) · Rayon noir (28) · Nuée de spores (33) · Morsure du néant (38) · Bain d’acide (43)
 
 **026 · Hiboulette** — Parfaitement ronde et toujours épuisée. Elle roule de sa branche en dormant et ne se réveille pas. *(0,4 m, 3 kg)*
 
-> Rêverie (1) · Charge (1) · Berceuse (7) · Griffes vives (10) · Présage (13) · Hurlement (17) · Miroir d’âme (20) · Feinte (24) · Dévore-rêve (28) · Grand cauchemar (38)
+> Rêverie (1) · Charge (1) · Berceuse (7) · Nuée de papillons (10) · Griffes vives (12) · Présage (13) · Crocs (17) · Miroir d’âme (20) · Hurlement (22) · Compte-moutons (24) · Pluie d’étoiles (26) · Dévore-rêve (28) · Prisme (33) · Grand cauchemar (38) · Aurore (43)
 
 **027 · Cadranuit** — Son ventre donne l’heure exacte d’un pays qu’on n’a pas encore trouvé. *(1,5 m, 45 kg)*
 
-> Rêverie (1) · Engrenage (4) · Berceuse (7) · Remontage (10) · Présage (13) · Contretemps (17) · Miroir d’âme (20) · Foret (24) · Dévore-rêve (28) · Balancier (33) · Grand cauchemar (38) · Marteau-pilon (43)
+> Rêverie (1) · Engrenage (4) · Berceuse (7) · Nuée de papillons (10) · Remontage (12) · Présage (13) · Coup de ressort (17) · Miroir d’âme (20) · Contretemps (22) · Compte-moutons (24) · Foret (26) · Dévore-rêve (28) · Balancier (33) · Grand cauchemar (38) · Marteau-pilon (43)
 
 **028 · Coquiluit** — Sa coquille luit quand il pleut. Les enfants en font des processions. *(0,3 m, 4 kg)*
 
-> Rai de lumière (1) · Giclée (4) · Éblouir (7) · Bouclier d’écume (10) · Halo protecteur (13) · Ressac (17) · Prisme (20) · Bain de brume (24) · Aurore (28) · Grande marée (33) · Couronne solaire (38) · Maelström (43)
+> Rai de lumière (1) · Giclée (4) · Éblouir (7) · Pluie d’étoiles (10) · Bouclier d’écume (12) · Halo protecteur (13) · Chapelet de bulles (17) · Prisme (20) · Ressac (22) · Lanterne intérieure (24) · Bain de brume (26) · Aurore (28) · Grande marée (33) · Couronne solaire (38) · Maelström (43)
 
 **029 · Limaphare** — Un phare qui avance d’un mètre par nuit. Aucun navire n’a jamais coulé sous sa garde. *(2,6 m, 320 kg)*
 
-> Rai de lumière (1) · Giclée (4) · Éblouir (7) · Bouclier d’écume (10) · Halo protecteur (13) · Ressac (17) · Prisme (20) · Bain de brume (24) · Aurore (28) · Grande marée (33) · Couronne solaire (38) · Maelström (43)
+> Rai de lumière (1) · Giclée (4) · Éblouir (7) · Pluie d’étoiles (10) · Bouclier d’écume (12) · Halo protecteur (13) · Chapelet de bulles (17) · Prisme (20) · Ressac (22) · Lanterne intérieure (24) · Bain de brume (26) · Aurore (28) · Grande marée (33) · Couronne solaire (38) · Maelström (43)
 
 **030 · Marcaillou** — Il se roule dans le gravier jusqu’à ce que le gravier reste. *(0,5 m, 18 kg)*
 
-> Jet de caillou (1) · Charge (1) · Carapace (7) · Griffes vives (10) · Sables mouvants (13) · Hurlement (17) · Fissure (20) · Feinte (24) · Éboulis (28) · Météore (38)
+> Jet de caillou (1) · Charge (1) · Carapace (7) · Pointes de pierre (10) · Griffes vives (12) · Sables mouvants (13) · Crocs (17) · Fissure (20) · Hurlement (22) · Secousse (24) · Coup de ressort (26) · Éboulis (28) · Foret (33) · Météore (38) · Balancier (43)
 
 **031 · Sangliroc** — Il ouvre les tunnels que les mineurs croient avoir creusés. *(1,8 m, 280 kg)*
 
-> Jet de caillou (1) · Charge (1) · Carapace (7) · Griffes vives (10) · Sables mouvants (13) · Hurlement (17) · Fissure (20) · Ruée sauvage (22) · Feinte (24) · Éboulis (28) · Météore (38)
+> Jet de caillou (1) · Charge (1) · Carapace (7) · Pointes de pierre (10) · Griffes vives (12) · Sables mouvants (13) · Crocs (17) · Fissure (20) · Hurlement (22) · Ruée sauvage (22) · Secousse (24) · Coup de ressort (26) · Éboulis (28) · Foret (33) · Météore (38) · Balancier (43)
 
 **032 · Sanglacial** — Ses défenses de glace ne fondent pas : elles se souviennent d’un hiver plus ancien. *(1,9 m, 260 kg)*
 
-> Frimas (1) · Jet de caillou (4) · Verglas (7) · Carapace (10) · Gelure (13) · Sables mouvants (17) · Manteau de neige (20) · Fissure (24) · Stalactite (28) · Éboulis (33) · Blizzard (38) · Météore (43)
+> Frimas (1) · Jet de caillou (4) · Verglas (7) · Grêle (10) · Carapace (12) · Gelure (13) · Pointes de pierre (17) · Manteau de neige (20) · Sables mouvants (22) · Miroir de glace (24) · Fissure (26) · Stalactite (28) · Éboulis (33) · Blizzard (38) · Météore (43)
 
 **033 · Abeillon** — Rayé d’or, il bourdonne en do. Un essaim fait un accord parfait. *(0,3 m, 1 kg)*
 
-> Brise (1) · Crachat (4) · Piqué (7) · Miasmes (10) · Girouette (13) · Crochets (17) · Danse du vent (20) · Nuée de spores (24) · Vent cisaille (28) · Bain d’acide (33) · Cyclone (38) · Fléau pourpre (43)
+> Brise (1) · Crachat (4) · Piqué (7) · Volée de plumes (10) · Miasmes (12) · Girouette (13) · Dard (17) · Danse du vent (20) · Crochets (22) · Bourrasque (24) · Nuée de spores (26) · Vent cisaille (28) · Bain d’acide (33) · Cyclone (38) · Fléau pourpre (43)
 
 **034 · Ruchelle** — Sa robe est une ruche. Elle offre son miel aux polis et le reste aux autres. *(1,2 m, 28 kg)*
 
-> Crachat (1) · Rai de lumière (4) · Miasmes (7) · Éblouir (10) · Crochets (13) · Halo protecteur (17) · Nuée de spores (20) · Prisme (24) · Bain d’acide (28) · Aurore (33) · Fléau pourpre (38) · Couronne solaire (43)
+> Crachat (1) · Rai de lumière (4) · Miasmes (7) · Dard (10) · Éblouir (12) · Crochets (13) · Pluie d’étoiles (17) · Nuée de spores (20) · Halo protecteur (22) · Toile gluante (24) · Prisme (26) · Bain d’acide (28) · Aurore (33) · Fléau pourpre (38) · Couronne solaire (43)
 
 **035 · Suiechat** — Né d’un conduit mal ramoné. Il laisse des empreintes, jamais de traces d’effraction. *(0,4 m, 4 kg)*
 
-> Flammèche (1) · Griffombre (4) · Voile de cendres (7) · Embuscade (10) · Croc-tison (13) · Éclipse (17) · Trempe (20) · Voracité (24) · Fournaise (28) · Rayon noir (33) · Éruption (38) · Morsure du néant (43)
+> Flammèche (1) · Griffombre (4) · Voile de cendres (7) · Pluie de braises (10) · Embuscade (12) · Croc-tison (13) · Suaire (17) · Trempe (20) · Éclipse (22) · Feu follet (24) · Voracité (26) · Fournaise (28) · Rayon noir (33) · Éruption (38) · Morsure du néant (43)
 
 **036 · Fumatou** — Fait de fumée dès qu’on l’ignore, de chat dès qu’on ouvre une boîte. *(1,3 m, 14 kg)*
 
-> Flammèche (1) · Griffombre (4) · Voile de cendres (7) · Embuscade (10) · Croc-tison (13) · Éclipse (17) · Trempe (20) · Voracité (24) · Fournaise (28) · Rayon noir (33) · Éruption (38) · Morsure du néant (43)
+> Flammèche (1) · Griffombre (4) · Voile de cendres (7) · Pluie de braises (10) · Embuscade (12) · Croc-tison (13) · Suaire (17) · Trempe (20) · Éclipse (22) · Feu follet (24) · Voracité (26) · Fournaise (28) · Rayon noir (33) · Éruption (38) · Morsure du néant (43)
 
 **037 · Cabrioche** — Elle saute d’abord et regarde ensuite. Statistiquement, ça marche. *(0,7 m, 20 kg)*
 
-> Jet de caillou (1) · Brise (4) · Carapace (7) · Piqué (10) · Sables mouvants (13) · Girouette (17) · Fissure (20) · Danse du vent (24) · Éboulis (28) · Vent cisaille (33) · Météore (38) · Cyclone (43)
+> Jet de caillou (1) · Brise (4) · Carapace (7) · Pointes de pierre (10) · Piqué (12) · Sables mouvants (13) · Volée de plumes (17) · Fissure (20) · Girouette (22) · Secousse (24) · Danse du vent (26) · Éboulis (28) · Vent cisaille (33) · Météore (38) · Cyclone (43)
 
 **038 · Spiroc** — Le vent souffle dans ses cornes en spirale : on dit que la montagne chante. *(1,9 m, 140 kg)*
 
-> Jet de caillou (1) · Brise (4) · Carapace (7) · Piqué (10) · Sables mouvants (13) · Girouette (17) · Fissure (20) · Danse du vent (24) · Éboulis (28) · Vent cisaille (33) · Météore (38) · Cyclone (43)
+> Jet de caillou (1) · Brise (4) · Carapace (7) · Pointes de pierre (10) · Piqué (12) · Sables mouvants (13) · Volée de plumes (17) · Fissure (20) · Girouette (22) · Secousse (24) · Danse du vent (26) · Éboulis (28) · Vent cisaille (33) · Météore (38) · Cyclone (43)
 
 **039 · Chuchauve** — Elle répète tout ce qu’elle entend, avec trois jours de retard. *(0,4 m, 2 kg)*
 
-> Griffombre (1) · Brise (4) · Embuscade (7) · Piqué (10) · Éclipse (13) · Girouette (17) · Voracité (20) · Danse du vent (24) · Rayon noir (28) · Vent cisaille (33) · Morsure du néant (38) · Cyclone (43)
+> Griffombre (1) · Brise (4) · Embuscade (7) · Suaire (10) · Piqué (12) · Éclipse (13) · Volée de plumes (17) · Voracité (20) · Girouette (22) · Mains d’ombre (24) · Danse du vent (26) · Rayon noir (28) · Vent cisaille (33) · Morsure du néant (38) · Cyclone (43)
 
 **040 · Murmurion** — Ses ailes gardent les secrets de la grotte. Il les échange contre des fruits. *(1,6 m, 22 kg)*
 
-> Griffombre (1) · Brise (4) · Embuscade (7) · Piqué (10) · Éclipse (13) · Girouette (17) · Voracité (20) · Danse du vent (24) · Rayon noir (28) · Vent cisaille (33) · Morsure du néant (38) · Cyclone (43)
+> Griffombre (1) · Brise (4) · Embuscade (7) · Suaire (10) · Piqué (12) · Éclipse (13) · Volée de plumes (17) · Voracité (20) · Girouette (22) · Mains d’ombre (24) · Danse du vent (26) · Rayon noir (28) · Vent cisaille (33) · Morsure du néant (38) · Cyclone (43)
 
 **041 · Taupignon** — Ses pattes sont des pignons. Personne ne sait qui les a posés, lui non plus. *(0,5 m, 24 kg)*
 
-> Engrenage (1) · Jet de caillou (4) · Remontage (7) · Carapace (10) · Contretemps (13) · Sables mouvants (17) · Foret (20) · Fissure (24) · Balancier (28) · Éboulis (33) · Marteau-pilon (38) · Météore (43)
+> Engrenage (1) · Jet de caillou (4) · Remontage (7) · Coup de ressort (10) · Carapace (12) · Contretemps (13) · Pointes de pierre (17) · Foret (20) · Sables mouvants (22) · Jet de vapeur (24) · Fissure (26) · Balancier (28) · Éboulis (33) · Marteau-pilon (38) · Météore (43)
 
 **042 · Foretaupe** — Il fore droit devant. Les cartes des mines sont, en fait, sa biographie. *(1,7 m, 190 kg)*
 
-> Engrenage (1) · Jet de caillou (4) · Remontage (7) · Carapace (10) · Contretemps (13) · Sables mouvants (17) · Foret (20) · Fissure (24) · Balancier (28) · Éboulis (33) · Marteau-pilon (38) · Météore (43)
+> Engrenage (1) · Jet de caillou (4) · Remontage (7) · Coup de ressort (10) · Carapace (12) · Contretemps (13) · Pointes de pierre (17) · Foret (20) · Sables mouvants (22) · Jet de vapeur (24) · Fissure (26) · Balancier (28) · Éboulis (33) · Marteau-pilon (38) · Météore (43)
 
 **043 · Quartzille** — Un lézard dont les cristaux poussent à la lumière. Il collectionne les couchers de soleil. *(0,5 m, 12 kg)*
 
-> Rai de lumière (1) · Jet de caillou (4) · Éblouir (7) · Carapace (10) · Halo protecteur (13) · Sables mouvants (17) · Prisme (20) · Fissure (24) · Aurore (28) · Éboulis (33) · Couronne solaire (38) · Météore (43)
+> Rai de lumière (1) · Jet de caillou (4) · Éblouir (7) · Pluie d’étoiles (10) · Carapace (12) · Halo protecteur (13) · Pointes de pierre (17) · Prisme (20) · Sables mouvants (22) · Lanterne intérieure (24) · Fissure (26) · Aurore (28) · Éboulis (33) · Couronne solaire (38) · Météore (43)
 
 **044 · Prismosaure** — Le jour, ses cristaux sont roses et sages. La nuit, ils rendent toutes les couleurs qu’ils ont bues. *(2,7 m, 300 kg)*
 
-> Rai de lumière (1) · Jet de caillou (4) · Éblouir (7) · Carapace (10) · Halo protecteur (13) · Sables mouvants (17) · Prisme (20) · Fissure (24) · Aurore (28) · Éboulis (33) · Couronne solaire (38) · Météore (43)
+> Rai de lumière (1) · Jet de caillou (4) · Éblouir (7) · Pluie d’étoiles (10) · Carapace (12) · Halo protecteur (13) · Pointes de pierre (17) · Prisme (20) · Sables mouvants (22) · Lanterne intérieure (24) · Fissure (26) · Aurore (28) · Éboulis (33) · Couronne solaire (38) · Météore (43)
 
 **045 · Scaraboule** — Il pousse une bille de sable depuis l’enfance. Il l’appelle Petit Soleil. *(0,4 m, 9 kg)*
 
-> Jet de caillou (1) · Charge (1) · Carapace (7) · Griffes vives (10) · Sables mouvants (13) · Hurlement (17) · Fissure (20) · Feinte (24) · Éboulis (28) · Météore (38)
+> Jet de caillou (1) · Charge (1) · Carapace (7) · Pointes de pierre (10) · Griffes vives (12) · Sables mouvants (13) · Crocs (17) · Fissure (20) · Hurlement (22) · Secousse (24) · Coup de ressort (26) · Éboulis (28) · Foret (33) · Météore (38) · Balancier (43)
 
 **046 · Scarasol** — Petit Soleil a grandi. Le désert lui doit la moitié de sa chaleur. *(1,7 m, 170 kg)*
 
-> Jet de caillou (1) · Flammèche (4) · Carapace (7) · Voile de cendres (10) · Sables mouvants (13) · Croc-tison (17) · Fissure (20) · Trempe (24) · Éboulis (28) · Fournaise (33) · Météore (38) · Éruption (43)
+> Jet de caillou (1) · Flammèche (4) · Carapace (7) · Pointes de pierre (10) · Voile de cendres (12) · Sables mouvants (13) · Pluie de braises (17) · Fissure (20) · Croc-tison (22) · Secousse (24) · Trempe (26) · Éboulis (28) · Fournaise (33) · Météore (38) · Éruption (43)
 
 **047 · Gerboisable** — Ses oreilles sont des voiles. Par bon vent, il ne touche plus le sol. *(0,5 m, 3 kg)*
 
-> Charge (1) · Brise (4) · Griffes vives (7) · Piqué (10) · Hurlement (13) · Girouette (17) · Feinte (20) · Danse du vent (24) · Pansement (28) · Vent cisaille (33) · Ruée sauvage (38) · Cyclone (43)
+> Charge (1) · Brise (4) · Griffes vives (7) · Flair (10) · Piqué (12) · Hurlement (13) · Volée de plumes (17) · Feinte (20) · Girouette (22) · Crocs (24) · Danse du vent (26) · Pansement (28) · Vent cisaille (33) · Ruée sauvage (38) · Cyclone (43)
 
 **048 · Chacirage** — On le voit là où il n’est pas. Là où il est, on ne voit rien. *(1,4 m, 20 kg)*
 
-> Rêverie (1) · Flammèche (4) · Berceuse (7) · Voile de cendres (10) · Présage (13) · Croc-tison (17) · Miroir d’âme (20) · Trempe (24) · Dévore-rêve (28) · Fournaise (33) · Grand cauchemar (38) · Éruption (43)
+> Rêverie (1) · Flammèche (4) · Berceuse (7) · Nuée de papillons (10) · Voile de cendres (12) · Présage (13) · Pluie de braises (17) · Miroir d’âme (20) · Croc-tison (22) · Compte-moutons (24) · Trempe (26) · Dévore-rêve (28) · Fournaise (33) · Grand cauchemar (38) · Éruption (43)
 
 **049 · Cactipic** — Il adore les câlins. C’est tout le drame de sa vie. *(0,5 m, 11 kg)*
 
-> Feuillard (1) · Charge (1) · Volée de graines (7) · Griffes vives (10) · Racinage (13) · Hurlement (17) · Lame de rosée (20) · Feinte (24) · Photosynthèse (28) · Chute de canopée (38)
+> Feuillard (1) · Charge (1) · Volée de graines (7) · Fouet de liane (10) · Griffes vives (12) · Racinage (13) · Crocs (17) · Lame de rosée (20) · Hurlement (22) · Floraison (24) · Chapelet de bulles (26) · Photosynthèse (28) · Bain de brume (33) · Chute de canopée (38) · Grande marée (43)
 
 **050 · Saguerrier** — Il garde les oasis à poings nus. Il fleurit une nuit par an, et pleure un peu. *(2,5 m, 180 kg)*
 
-> Feuillard (1) · Jet de caillou (4) · Volée de graines (7) · Carapace (10) · Racinage (13) · Sables mouvants (17) · Lame de rosée (20) · Fissure (24) · Photosynthèse (28) · Éboulis (33) · Chute de canopée (38) · Météore (43)
+> Feuillard (1) · Jet de caillou (4) · Volée de graines (7) · Fouet de liane (10) · Carapace (12) · Racinage (13) · Pointes de pierre (17) · Lame de rosée (20) · Sables mouvants (22) · Floraison (24) · Fissure (26) · Photosynthèse (28) · Éboulis (33) · Chute de canopée (38) · Météore (43)
 
 **051 · Sabrelin** — Il nage sous le sable. Seule la pointe de sa queue dépasse, et ce n’est pas un hasard. *(0,8 m, 5 kg)*
 
-> Crachat (1) · Charge (1) · Miasmes (7) · Griffes vives (10) · Crochets (13) · Hurlement (17) · Nuée de spores (20) · Feinte (24) · Bain d’acide (28) · Fléau pourpre (38)
+> Crachat (1) · Charge (1) · Miasmes (7) · Dard (10) · Griffes vives (12) · Crochets (13) · Crocs (17) · Nuée de spores (20) · Hurlement (22) · Toile gluante (24) · Suaire (26) · Bain d’acide (28) · Voracité (33) · Fléau pourpre (38) · Rayon noir (43)
 
 **052 · Cobrazier** — Sa coiffe est un brasier. Les caravanes s’y réchauffent, à distance raisonnable. *(3,2 m, 90 kg)*
 
-> Crachat (1) · Flammèche (4) · Miasmes (7) · Voile de cendres (10) · Crochets (13) · Croc-tison (17) · Nuée de spores (20) · Trempe (24) · Bain d’acide (28) · Fournaise (33) · Fléau pourpre (38) · Éruption (43)
+> Crachat (1) · Flammèche (4) · Miasmes (7) · Dard (10) · Voile de cendres (12) · Crochets (13) · Pluie de braises (17) · Nuée de spores (20) · Croc-tison (22) · Toile gluante (24) · Trempe (26) · Bain d’acide (28) · Fournaise (33) · Fléau pourpre (38) · Éruption (43)
 
 **053 · Pincoffre** — Il a choisi un coffre au trésor pour coquille. Le trésor était déjà parti. Il insiste. *(0,4 m, 12 kg)*
 
-> Giclée (1) · Engrenage (4) · Bouclier d’écume (7) · Remontage (10) · Ressac (13) · Contretemps (17) · Bain de brume (20) · Foret (24) · Grande marée (28) · Balancier (33) · Maelström (38) · Marteau-pilon (43)
+> Giclée (1) · Engrenage (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Remontage (12) · Ressac (13) · Coup de ressort (17) · Bain de brume (20) · Contretemps (22) · Geyser (24) · Foret (26) · Grande marée (28) · Balancier (33) · Maelström (38) · Marteau-pilon (43)
 
 **054 · Crabastion** — Il transporte un château fort. Le pont-levis fonctionne ; le propriétaire est absent. *(2,3 m, 350 kg)*
 
-> Giclée (1) · Engrenage (4) · Bouclier d’écume (7) · Remontage (10) · Ressac (13) · Contretemps (17) · Bain de brume (20) · Foret (24) · Grande marée (28) · Balancier (33) · Maelström (38) · Marteau-pilon (43)
+> Giclée (1) · Engrenage (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Remontage (12) · Ressac (13) · Coup de ressort (17) · Bain de brume (20) · Contretemps (22) · Geyser (24) · Foret (26) · Grande marée (28) · Balancier (33) · Maelström (38) · Marteau-pilon (43)
 
 **055 · Médusine** — Elle danse sur les vagues. Applaudir la fait rougir, puis grésiller. *(0,5 m, 2 kg)*
 
-> Giclée (1) · Étincelle (4) · Bouclier d’écume (7) · Survoltage (10) · Ressac (13) · Croc galvanique (17) · Bain de brume (20) · Champ statique (24) · Grande marée (28) · Arc voltaïque (33) · Maelström (38) · Colère d’orage (43)
+> Giclée (1) · Étincelle (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Survoltage (12) · Ressac (13) · Aimantation (17) · Bain de brume (20) · Croc galvanique (22) · Geyser (24) · Champ statique (26) · Grande marée (28) · Arc voltaïque (33) · Maelström (38) · Colère d’orage (43)
 
 **056 · Médorage** — Un nuage tombé à l’eau qui n’a jamais pardonné. *(2,4 m, 40 kg)*
 
-> Étincelle (1) · Giclée (4) · Survoltage (7) · Bouclier d’écume (10) · Croc galvanique (13) · Ressac (17) · Champ statique (20) · Bain de brume (24) · Arc voltaïque (28) · Grande marée (33) · Colère d’orage (38) · Maelström (43)
+> Étincelle (1) · Giclée (4) · Survoltage (7) · Aimantation (10) · Bouclier d’écume (12) · Croc galvanique (13) · Chapelet de bulles (17) · Champ statique (20) · Ressac (22) · Boule de foudre (24) · Bain de brume (26) · Arc voltaïque (28) · Grande marée (33) · Colère d’orage (38) · Maelström (43)
 
 **057 · Hippocorail** — Une petite branche de corail qui a voulu voyager. *(0,5 m, 4 kg)*
 
-> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Griffes vives (10) · Ressac (13) · Hurlement (17) · Bain de brume (20) · Feinte (24) · Grande marée (28) · Maelström (38)
+> Giclée (1) · Charge (1) · Bouclier d’écume (7) · Chapelet de bulles (10) · Griffes vives (12) · Ressac (13) · Crocs (17) · Bain de brume (20) · Hurlement (22) · Geyser (24) · Grêle (26) · Grande marée (28) · Manteau de neige (33) · Maelström (38) · Stalactite (43)
 
 **058 · Poulalgue** — Ses pattes ont poussé avant qu’il sache s’en servir. Il fait la course avec les vagues et perd avec panache. *(1,1 m, 46 kg)*
 
-> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Volée de graines (10) · Ressac (13) · Racinage (17) · Bain de brume (20) · Lame de rosée (24) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
+> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Volée de graines (12) · Ressac (13) · Fouet de liane (17) · Bain de brume (20) · Racinage (22) · Geyser (24) · Lame de rosée (26) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
 
 **059 · Chevalgue** — Aucune main ne l’a jamais monté. Quand il galope, le courant change de sens pour le suivre. *(2 m, 110 kg)*
 
-> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Volée de graines (10) · Ressac (13) · Racinage (17) · Bain de brume (20) · Lame de rosée (24) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
+> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Volée de graines (12) · Ressac (13) · Fouet de liane (17) · Bain de brume (20) · Racinage (22) · Geyser (24) · Lame de rosée (26) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
 
 **060 · Lanterlotte** — Son leurre est si joli qu’elle s’y laisse prendre elle-même. *(0,5 m, 8 kg)*
 
-> Griffombre (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
+> Griffombre (1) · Giclée (4) · Embuscade (7) · Suaire (10) · Bouclier d’écume (12) · Éclipse (13) · Chapelet de bulles (17) · Voracité (20) · Ressac (22) · Mains d’ombre (24) · Bain de brume (26) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
 
 **061 · Lanterreur** — Il essaie de faire peur et n’y arrive qu’une fois sur deux. L’autre fois, il a mordu sa propre lanterne. *(1,4 m, 62 kg)*
 
-> Griffombre (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
+> Griffombre (1) · Giclée (4) · Embuscade (7) · Suaire (10) · Bouclier d’écume (12) · Éclipse (13) · Chapelet de bulles (17) · Voracité (20) · Ressac (22) · Mains d’ombre (24) · Bain de brume (26) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
 
 **062 · Abyssaire** — La dernière lumière que voient les imprudents. Elle est magnifique. *(3,6 m, 260 kg)*
 
-> Griffombre (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
+> Griffombre (1) · Giclée (4) · Embuscade (7) · Suaire (10) · Bouclier d’écume (12) · Éclipse (13) · Chapelet de bulles (17) · Voracité (20) · Ressac (22) · Mains d’ombre (24) · Bain de brume (26) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
 
 **063 · Tortîlot** — Un palmier a pris racine sur son dos. Ils négocient les siestes à l’ombre. *(0,6 m, 22 kg)*
 
-> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Volée de graines (10) · Ressac (13) · Racinage (17) · Bain de brume (20) · Lame de rosée (24) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
+> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Volée de graines (12) · Ressac (13) · Fouet de liane (17) · Bain de brume (20) · Racinage (22) · Geyser (24) · Lame de rosée (26) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
 
 **064 · Archipelte** — Figure sur certaines cartes. Les cartographes préfèrent ne plus en parler. *(4,8 m, 900 kg)*
 
-> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Volée de graines (10) · Ressac (13) · Racinage (17) · Bain de brume (20) · Lame de rosée (24) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
+> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Chapelet de bulles (10) · Volée de graines (12) · Ressac (13) · Fouet de liane (17) · Bain de brume (20) · Racinage (22) · Geyser (24) · Lame de rosée (26) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
 
 **065 · Roselane** — Immobile entre les roseaux, elle en compte un de plus chaque matin. *(1,7 m, 16 kg)*
 
-> Feuillard (1) · Brise (4) · Volée de graines (7) · Piqué (10) · Racinage (13) · Girouette (17) · Lame de rosée (20) · Danse du vent (24) · Photosynthèse (28) · Vent cisaille (33) · Chute de canopée (38) · Cyclone (43)
+> Feuillard (1) · Brise (4) · Volée de graines (7) · Fouet de liane (10) · Piqué (12) · Racinage (13) · Volée de plumes (17) · Lame de rosée (20) · Girouette (22) · Floraison (24) · Danse du vent (26) · Photosynthèse (28) · Vent cisaille (33) · Chute de canopée (38) · Cyclone (43)
 
 **066 · Vasouille** — Prend des bains de boue de six jours. Le septième, il se lave. *(0,7 m, 30 kg)*
 
-> Crachat (1) · Jet de caillou (4) · Miasmes (7) · Carapace (10) · Crochets (13) · Sables mouvants (17) · Nuée de spores (20) · Fissure (24) · Bain d’acide (28) · Éboulis (33) · Fléau pourpre (38) · Météore (43)
+> Crachat (1) · Jet de caillou (4) · Miasmes (7) · Dard (10) · Carapace (12) · Crochets (13) · Pointes de pierre (17) · Nuée de spores (20) · Sables mouvants (22) · Toile gluante (24) · Fissure (26) · Bain d’acide (28) · Éboulis (33) · Fléau pourpre (38) · Météore (43)
 
 **067 · Alligorge** — Ce que vous preniez pour une île vous regarde. *(3,8 m, 420 kg)*
 
-> Crachat (1) · Jet de caillou (4) · Miasmes (7) · Carapace (10) · Crochets (13) · Sables mouvants (17) · Nuée de spores (20) · Fissure (24) · Bain d’acide (28) · Éboulis (33) · Fléau pourpre (38) · Météore (43)
+> Crachat (1) · Jet de caillou (4) · Miasmes (7) · Dard (10) · Carapace (12) · Crochets (13) · Pointes de pierre (17) · Nuée de spores (20) · Sables mouvants (22) · Toile gluante (24) · Fissure (26) · Bain d’acide (28) · Éboulis (33) · Fléau pourpre (38) · Météore (43)
 
 **068 · Libellame** — Quatre ailes, quatre lames. Tond la brume chaque matin avec un soin maniaque. *(1,1 m, 8 kg)*
 
-> Brise (1) · Engrenage (4) · Piqué (7) · Remontage (10) · Girouette (13) · Contretemps (17) · Danse du vent (20) · Foret (24) · Vent cisaille (28) · Balancier (33) · Cyclone (38) · Marteau-pilon (43)
+> Brise (1) · Engrenage (4) · Piqué (7) · Volée de plumes (10) · Remontage (12) · Girouette (13) · Coup de ressort (17) · Danse du vent (20) · Contretemps (22) · Bourrasque (24) · Foret (26) · Vent cisaille (28) · Balancier (33) · Cyclone (38) · Marteau-pilon (43)
 
 **069 · Follette** — Une petite flamme perdue qui propose toujours de montrer le chemin. *(0,3 m, 0,1 kg)*
 
-> Griffombre (1) · Flammèche (4) · Embuscade (7) · Voile de cendres (10) · Éclipse (13) · Croc-tison (17) · Voracité (20) · Trempe (24) · Rayon noir (28) · Fournaise (33) · Morsure du néant (38) · Éruption (43)
+> Griffombre (1) · Flammèche (4) · Embuscade (7) · Suaire (10) · Voile de cendres (12) · Éclipse (13) · Pluie de braises (17) · Voracité (20) · Croc-tison (22) · Mains d’ombre (24) · Trempe (26) · Rayon noir (28) · Fournaise (33) · Morsure du néant (38) · Éruption (43)
 
 **070 · Feufollaire** — Porte la lanterne de quelqu’un qui n’est jamais rentré. Le cherche encore. *(1,7 m, 9 kg)*
 
-> Griffombre (1) · Flammèche (4) · Embuscade (7) · Voile de cendres (10) · Éclipse (13) · Croc-tison (17) · Voracité (20) · Trempe (24) · Rayon noir (28) · Fournaise (33) · Morsure du néant (38) · Éruption (43)
+> Griffombre (1) · Flammèche (4) · Embuscade (7) · Suaire (10) · Voile de cendres (12) · Éclipse (13) · Pluie de braises (17) · Voracité (20) · Croc-tison (22) · Mains d’ombre (24) · Trempe (26) · Rayon noir (28) · Fournaise (33) · Morsure du néant (38) · Éruption (43)
 
 **071 · Nénufée** — Dort dans une fleur fermée. Réveillée trop tôt, elle boude jusqu’au soir. *(0,3 m, 1 kg)*
 
-> Feuillard (1) · Rêverie (4) · Volée de graines (7) · Berceuse (10) · Racinage (13) · Présage (17) · Lame de rosée (20) · Miroir d’âme (24) · Photosynthèse (28) · Dévore-rêve (33) · Chute de canopée (38) · Grand cauchemar (43)
+> Feuillard (1) · Rêverie (4) · Volée de graines (7) · Fouet de liane (10) · Berceuse (12) · Racinage (13) · Nuée de papillons (17) · Lame de rosée (20) · Présage (22) · Floraison (24) · Miroir d’âme (26) · Photosynthèse (28) · Dévore-rêve (33) · Chute de canopée (38) · Grand cauchemar (43)
 
 **072 · Lotusine** — Elle n’éclot que pour quelqu’un qui a su attendre avec elle. *(1,4 m, 12 kg)*
 
-> Feuillard (1) · Rêverie (4) · Volée de graines (7) · Berceuse (10) · Racinage (13) · Présage (17) · Lame de rosée (20) · Miroir d’âme (24) · Photosynthèse (28) · Dévore-rêve (33) · Chute de canopée (38) · Grand cauchemar (43)
+> Feuillard (1) · Rêverie (4) · Volée de graines (7) · Fouet de liane (10) · Berceuse (12) · Racinage (13) · Nuée de papillons (17) · Lame de rosée (20) · Présage (22) · Floraison (24) · Miroir d’âme (26) · Photosynthèse (28) · Dévore-rêve (33) · Chute de canopée (38) · Grand cauchemar (43)
 
 **073 · Veaulcan** — Broute de la braise et rumine du basalte. Le lait est servi très chaud. *(0,8 m, 60 kg)*
 
-> Flammèche (1) · Jet de caillou (4) · Voile de cendres (7) · Carapace (10) · Croc-tison (13) · Sables mouvants (17) · Trempe (20) · Fissure (24) · Fournaise (28) · Éboulis (33) · Éruption (38) · Météore (43)
+> Flammèche (1) · Jet de caillou (4) · Voile de cendres (7) · Pluie de braises (10) · Carapace (12) · Croc-tison (13) · Pointes de pierre (17) · Trempe (20) · Sables mouvants (22) · Feu follet (24) · Fissure (26) · Fournaise (28) · Éboulis (33) · Éruption (38) · Météore (43)
 
 **074 · Taurogne** — La bosse de son dos est un volcan en activité. Son humeur aussi. *(2,6 m, 640 kg)*
 
-> Flammèche (1) · Jet de caillou (4) · Voile de cendres (7) · Carapace (10) · Croc-tison (13) · Sables mouvants (17) · Trempe (20) · Fissure (24) · Fournaise (28) · Éboulis (33) · Éruption (38) · Météore (43)
+> Flammèche (1) · Jet de caillou (4) · Voile de cendres (7) · Pluie de braises (10) · Carapace (12) · Croc-tison (13) · Pointes de pierre (17) · Trempe (20) · Sables mouvants (22) · Feu follet (24) · Fissure (26) · Fournaise (28) · Éboulis (33) · Éruption (38) · Météore (43)
 
 **075 · Fourmilave** — Aspire la lave par une trompe de cuivre et recrache des lingots. *(1,6 m, 95 kg)*
 
-> Flammèche (1) · Engrenage (4) · Voile de cendres (7) · Remontage (10) · Croc-tison (13) · Contretemps (17) · Trempe (20) · Foret (24) · Fournaise (28) · Balancier (33) · Éruption (38) · Marteau-pilon (43)
+> Flammèche (1) · Engrenage (4) · Voile de cendres (7) · Pluie de braises (10) · Remontage (12) · Croc-tison (13) · Coup de ressort (17) · Trempe (20) · Contretemps (22) · Feu follet (24) · Foret (26) · Fournaise (28) · Balancier (33) · Éruption (38) · Marteau-pilon (43)
 
 **076 · Flambrose** — Dort debout sur une patte dans la lave. L’autre a froid. *(1,8 m, 14 kg)*
 
-> Flammèche (1) · Brise (4) · Voile de cendres (7) · Piqué (10) · Croc-tison (13) · Girouette (17) · Trempe (20) · Danse du vent (24) · Fournaise (28) · Vent cisaille (33) · Éruption (38) · Cyclone (43)
+> Flammèche (1) · Brise (4) · Voile de cendres (7) · Pluie de braises (10) · Piqué (12) · Croc-tison (13) · Volée de plumes (17) · Trempe (20) · Girouette (22) · Feu follet (24) · Danse du vent (26) · Fournaise (28) · Vent cisaille (33) · Éruption (38) · Cyclone (43)
 
 **077 · Manchotte** — Glisse sur le ventre pour aller plus vite, et sur le reste par accident. *(0,5 m, 9 kg)*
 
-> Frimas (1) · Charge (1) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Blizzard (38)
+> Frimas (1) · Charge (1) · Verglas (7) · Grêle (10) · Griffes vives (12) · Gelure (13) · Crocs (17) · Manteau de neige (20) · Hurlement (22) · Miroir de glace (24) · Chapelet de bulles (26) · Stalactite (28) · Bain de brume (33) · Blizzard (38) · Grande marée (43)
 
 **078 · Empergel** — Son plumage a gardé la couleur des aurores. Il n’y abrite que les petits. *(1,8 m, 120 kg)*
 
-> Frimas (1) · Charge (1) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Blizzard (38)
+> Frimas (1) · Charge (1) · Verglas (7) · Grêle (10) · Griffes vives (12) · Gelure (13) · Crocs (17) · Manteau de neige (20) · Hurlement (22) · Miroir de glace (24) · Chapelet de bulles (26) · Stalactite (28) · Bain de brume (33) · Blizzard (38) · Grande marée (43)
 
 **079 · Lapivre** — Ses bonds ne laissent pas d’empreintes : elles s’excusent et rebouchent la neige. *(0,4 m, 3 kg)*
 
-> Frimas (1) · Charge (1) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Blizzard (38)
+> Frimas (1) · Charge (1) · Verglas (7) · Grêle (10) · Griffes vives (12) · Gelure (13) · Crocs (17) · Manteau de neige (20) · Hurlement (22) · Miroir de glace (24) · Chapelet de bulles (26) · Stalactite (28) · Bain de brume (33) · Blizzard (38) · Grande marée (43)
 
 **080 · Lièvrost** — Ses bois sont du givre de fenêtre. On y devine des paysages. *(1,4 m, 25 kg)*
 
-> Frimas (1) · Rêverie (4) · Verglas (7) · Berceuse (10) · Gelure (13) · Présage (17) · Manteau de neige (20) · Miroir d’âme (24) · Stalactite (28) · Dévore-rêve (33) · Blizzard (38) · Grand cauchemar (43)
+> Frimas (1) · Rêverie (4) · Verglas (7) · Grêle (10) · Berceuse (12) · Gelure (13) · Nuée de papillons (17) · Manteau de neige (20) · Présage (22) · Miroir de glace (24) · Miroir d’âme (26) · Stalactite (28) · Dévore-rêve (33) · Blizzard (38) · Grand cauchemar (43)
 
 **081 · Mammouflon** — Une boule de laine avec une trompe. La trompe est en option par grand froid. *(0,9 m, 70 kg)*
 
-> Frimas (1) · Charge (4) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Pansement (33) · Blizzard (38) · Ruée sauvage (43)
+> Frimas (1) · Charge (4) · Verglas (7) · Grêle (10) · Griffes vives (12) · Gelure (13) · Flair (17) · Manteau de neige (20) · Hurlement (22) · Miroir de glace (24) · Feinte (26) · Stalactite (28) · Pansement (33) · Blizzard (38) · Ruée sauvage (43)
 
 **082 · Mastoneige** — Marche en tête des tempêtes, pour les prévenir de ralentir. *(3,9 m, 1100 kg)*
 
-> Frimas (1) · Charge (4) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Pansement (33) · Blizzard (38) · Ruée sauvage (43)
+> Frimas (1) · Charge (4) · Verglas (7) · Grêle (10) · Griffes vives (12) · Gelure (13) · Flair (17) · Manteau de neige (20) · Hurlement (22) · Miroir de glace (24) · Feinte (26) · Stalactite (28) · Pansement (33) · Blizzard (38) · Ruée sauvage (43)
 
 **083 · Renardore** — Sa queue peint l’aurore. Si vous voyez le ciel onduler, il vient de passer. *(1,5 m, 18 kg)*
 
-> Frimas (1) · Rai de lumière (4) · Verglas (7) · Éblouir (10) · Gelure (13) · Halo protecteur (17) · Manteau de neige (20) · Prisme (24) · Stalactite (28) · Aurore (33) · Blizzard (38) · Couronne solaire (43)
+> Frimas (1) · Rai de lumière (4) · Verglas (7) · Grêle (10) · Éblouir (12) · Gelure (13) · Pluie d’étoiles (17) · Manteau de neige (20) · Halo protecteur (22) · Miroir de glace (24) · Prisme (26) · Stalactite (28) · Aurore (33) · Blizzard (38) · Couronne solaire (43)
 
 **084 · Furéclair** — Tellement rapide que son ombre a demandé à être payée en heures. *(0,4 m, 2 kg)*
 
-> Étincelle (1) · Charge (1) · Survoltage (7) · Griffes vives (10) · Croc galvanique (13) · Hurlement (17) · Champ statique (20) · Feinte (24) · Arc voltaïque (28) · Colère d’orage (38)
+> Étincelle (1) · Charge (1) · Survoltage (7) · Aimantation (10) · Griffes vives (12) · Croc galvanique (13) · Crocs (17) · Champ statique (20) · Hurlement (22) · Boule de foudre (24) · Pluie d’étoiles (26) · Arc voltaïque (28) · Prisme (33) · Colère d’orage (38) · Aurore (43)
 
 **085 · Tonnermine** — Porte l’orage en écharpe. Prévient d’un seul claquement. *(1,6 m, 17 kg)*
 
-> Étincelle (1) · Charge (1) · Survoltage (7) · Griffes vives (10) · Croc galvanique (13) · Hurlement (17) · Champ statique (20) · Feinte (24) · Arc voltaïque (28) · Colère d’orage (38)
+> Étincelle (1) · Charge (1) · Survoltage (7) · Aimantation (10) · Griffes vives (12) · Croc galvanique (13) · Crocs (17) · Champ statique (20) · Hurlement (22) · Boule de foudre (24) · Pluie d’étoiles (26) · Arc voltaïque (28) · Prisme (33) · Colère d’orage (38) · Aurore (43)
 
 **086 · Cervolant** — Un cerf-volant dont l’enfant a grandi. Il n’a pas coupé la ficelle. *(1,5 m, 1 kg)*
 
-> Étincelle (1) · Brise (4) · Survoltage (7) · Piqué (10) · Croc galvanique (13) · Girouette (17) · Champ statique (20) · Danse du vent (24) · Arc voltaïque (28) · Vent cisaille (33) · Colère d’orage (38) · Cyclone (43)
+> Étincelle (1) · Brise (4) · Survoltage (7) · Aimantation (10) · Piqué (12) · Croc galvanique (13) · Volée de plumes (17) · Champ statique (20) · Girouette (22) · Boule de foudre (24) · Danse du vent (26) · Arc voltaïque (28) · Vent cisaille (33) · Colère d’orage (38) · Cyclone (43)
 
 **087 · Gravelin** — Une statue si petite qu’on oublie qu’elle est censée monter la garde. Pas elle. *(0,6 m, 48 kg)*
 
-> Jet de caillou (1) · Engrenage (4) · Carapace (7) · Remontage (10) · Sables mouvants (13) · Contretemps (17) · Fissure (20) · Foret (24) · Éboulis (28) · Balancier (33) · Météore (38) · Marteau-pilon (43)
+> Jet de caillou (1) · Engrenage (4) · Carapace (7) · Pointes de pierre (10) · Remontage (12) · Sables mouvants (13) · Coup de ressort (17) · Fissure (20) · Contretemps (22) · Secousse (24) · Foret (26) · Éboulis (28) · Balancier (33) · Météore (38) · Marteau-pilon (43)
 
 **088 · Mégalourd** — Obéit à un ordre donné il y a mille ans. Il aimerait bien une mise à jour. *(3,4 m, 1400 kg)*
 
-> Jet de caillou (1) · Engrenage (4) · Carapace (7) · Remontage (10) · Sables mouvants (13) · Contretemps (17) · Fissure (20) · Foret (24) · Éboulis (28) · Balancier (33) · Météore (38) · Marteau-pilon (43)
+> Jet de caillou (1) · Engrenage (4) · Carapace (7) · Pointes de pierre (10) · Remontage (12) · Sables mouvants (13) · Coup de ressort (17) · Fissure (20) · Contretemps (22) · Secousse (24) · Foret (26) · Éboulis (28) · Balancier (33) · Météore (38) · Marteau-pilon (43)
 
 **089 · Tictaquin** — Avance de sept secondes chaque jour. Il vit déjà la semaine prochaine. *(0,4 m, 7 kg)*
 
-> Engrenage (1) · Charge (1) · Remontage (7) · Griffes vives (10) · Contretemps (13) · Hurlement (17) · Foret (20) · Feinte (24) · Balancier (28) · Marteau-pilon (38)
+> Engrenage (1) · Charge (1) · Remontage (7) · Coup de ressort (10) · Griffes vives (12) · Contretemps (13) · Crocs (17) · Foret (20) · Hurlement (22) · Jet de vapeur (24) · Aimantation (26) · Balancier (28) · Champ statique (33) · Marteau-pilon (38) · Arc voltaïque (43)
 
 **090 · Horlogarde** — Chevalier du temps juste. Il s’éveille en brisant les faux Nimbes. *(2,2 m, 230 kg)*
 
-> Engrenage (1) · Rai de lumière (4) · Remontage (7) · Éblouir (10) · Contretemps (13) · Halo protecteur (17) · Foret (20) · Prisme (24) · Balancier (28) · Aurore (33) · Marteau-pilon (38) · Couronne solaire (43)
+> Engrenage (1) · Rai de lumière (4) · Remontage (7) · Coup de ressort (10) · Éblouir (12) · Contretemps (13) · Pluie d’étoiles (17) · Foret (20) · Halo protecteur (22) · Jet de vapeur (24) · Prisme (26) · Balancier (28) · Aurore (33) · Marteau-pilon (38) · Couronne solaire (43)
 
 **091 · Encrelet** — Il dessine sans arrêt, du bout de ses huit bras trempés d’encre. Le début est très bon. *(0,4 m, 3 kg)*
 
-> Griffombre (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
+> Griffombre (1) · Giclée (4) · Embuscade (7) · Suaire (10) · Bouclier d’écume (12) · Éclipse (13) · Chapelet de bulles (17) · Voracité (20) · Ressac (22) · Mains d’ombre (24) · Bain de brume (26) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
 
 **092 · Calligrieuvre** — Il retient tout ce qui sera oublié et le trace en or sur sa peau. Votre nom y est, avec une jolie majuscule. *(2,1 m, 60 kg)*
 
-> Griffombre (1) · Rêverie (4) · Embuscade (7) · Berceuse (10) · Éclipse (13) · Présage (17) · Voracité (20) · Miroir d’âme (24) · Rayon noir (28) · Dévore-rêve (33) · Morsure du néant (38) · Grand cauchemar (43)
+> Griffombre (1) · Rêverie (4) · Embuscade (7) · Suaire (10) · Berceuse (12) · Éclipse (13) · Nuée de papillons (17) · Voracité (20) · Présage (22) · Mains d’ombre (24) · Miroir d’âme (26) · Rayon noir (28) · Dévore-rêve (33) · Morsure du néant (38) · Grand cauchemar (43)
 
 **093 · Somnours** — Dort sur un nuage tiré de ses propres rêves. Le nuage ronfle. *(0,7 m, 25 kg)*
 
-> Rêverie (1) · Charge (1) · Berceuse (7) · Griffes vives (10) · Présage (13) · Hurlement (17) · Miroir d’âme (20) · Feinte (24) · Dévore-rêve (28) · Grand cauchemar (38)
+> Rêverie (1) · Charge (1) · Berceuse (7) · Nuée de papillons (10) · Griffes vives (12) · Présage (13) · Crocs (17) · Miroir d’âme (20) · Hurlement (22) · Compte-moutons (24) · Pluie d’étoiles (26) · Dévore-rêve (28) · Prisme (33) · Grand cauchemar (38) · Aurore (43)
 
 **094 · Nébulours** — Une galaxie roulée en boule. Ses câlins ont une gravité certaine. *(3,2 m, 200 kg)*
 
-> Rêverie (1) · Griffombre (4) · Berceuse (7) · Embuscade (10) · Présage (13) · Éclipse (17) · Miroir d’âme (20) · Voracité (24) · Dévore-rêve (28) · Rayon noir (33) · Grand cauchemar (38) · Morsure du néant (43)
+> Rêverie (1) · Griffombre (4) · Berceuse (7) · Nuée de papillons (10) · Embuscade (12) · Présage (13) · Suaire (17) · Miroir d’âme (20) · Éclipse (22) · Compte-moutons (24) · Voracité (26) · Dévore-rêve (28) · Rayon noir (33) · Grand cauchemar (38) · Morsure du néant (43)
 
 **095 · Masquerin** — Porte le masque de la dernière personne qui a eu peur de lui. *(1,2 m, 12 kg)*
 
-> Griffombre (1) · Rêverie (4) · Embuscade (7) · Berceuse (10) · Éclipse (13) · Présage (17) · Voracité (20) · Miroir d’âme (24) · Rayon noir (28) · Dévore-rêve (33) · Morsure du néant (38) · Grand cauchemar (43)
+> Griffombre (1) · Rêverie (4) · Embuscade (7) · Suaire (10) · Berceuse (12) · Éclipse (13) · Nuée de papillons (17) · Voracité (20) · Présage (22) · Mains d’ombre (24) · Miroir d’âme (26) · Rayon noir (28) · Dévore-rêve (33) · Morsure du néant (38) · Grand cauchemar (43)
 
 **096 · Vouivreau** — Garde sa coquille sur la tête : c’est la seule chose qui lui aille encore. *(0,7 m, 14 kg)*
 
-> Brise (1) · Charge (1) · Piqué (7) · Griffes vives (10) · Girouette (13) · Hurlement (17) · Danse du vent (20) · Feinte (24) · Vent cisaille (28) · Cyclone (38)
+> Brise (1) · Charge (1) · Piqué (7) · Volée de plumes (10) · Griffes vives (12) · Girouette (13) · Crocs (17) · Danse du vent (20) · Hurlement (22) · Bourrasque (24) · Aimantation (26) · Vent cisaille (28) · Champ statique (33) · Cyclone (38) · Arc voltaïque (43)
 
 **097 · Vouivrage** — Apprend à voler dans les orages, parce que « le calme, c’est tricher ». *(2 m, 80 kg)*
 
-> Brise (1) · Étincelle (4) · Piqué (7) · Survoltage (10) · Girouette (13) · Croc galvanique (17) · Danse du vent (20) · Champ statique (24) · Vent cisaille (28) · Arc voltaïque (33) · Cyclone (38) · Colère d’orage (43)
+> Brise (1) · Étincelle (4) · Piqué (7) · Volée de plumes (10) · Survoltage (12) · Girouette (13) · Aimantation (17) · Danse du vent (20) · Croc galvanique (22) · Bourrasque (24) · Champ statique (26) · Vent cisaille (28) · Arc voltaïque (33) · Cyclone (38) · Colère d’orage (43)
 
 **098 · Tempestriel** — Quand il déploie ses ailes, le jour hésite. *(4,2 m, 310 kg)*
 
-> Brise (1) · Étincelle (4) · Piqué (7) · Survoltage (10) · Girouette (13) · Croc galvanique (17) · Danse du vent (20) · Champ statique (24) · Vent cisaille (28) · Arc voltaïque (33) · Cyclone (38) · Colère d’orage (43)
+> Brise (1) · Étincelle (4) · Piqué (7) · Volée de plumes (10) · Survoltage (12) · Girouette (13) · Aimantation (17) · Danse du vent (20) · Croc galvanique (22) · Bourrasque (24) · Champ statique (26) · Vent cisaille (28) · Arc voltaïque (33) · Cyclone (38) · Colère d’orage (43)
 
 **099 · Aubelyre** — Première Heure. Elle marche devant le matin et accorde les oiseaux. *(2,8 m, 95 kg)*
 
-> Feuillard (1) · Première Heure (1) · Frimas (4) · Volée de graines (7) · Verglas (10) · Racinage (13) · Gelure (17) · Lame de rosée (20) · Manteau de neige (24) · Photosynthèse (28) · Stalactite (33) · Chute de canopée (38) · Blizzard (43)
+> Feuillard (1) · Première Heure (1) · Frimas (4) · Volée de graines (7) · Fouet de liane (10) · Verglas (12) · Racinage (13) · Grêle (17) · Lame de rosée (20) · Gelure (22) · Floraison (24) · Manteau de neige (26) · Photosynthèse (28) · Stalactite (33) · Chute de canopée (38) · Blizzard (43)
 
 **100 · Zénithar** — Deuxième Heure. Il ne projette aucune ombre et n’en tolère aucune. *(3,1 m, 260 kg)*
 
-> Flammèche (1) · Heure Haute (1) · Rai de lumière (4) · Voile de cendres (7) · Éblouir (10) · Croc-tison (13) · Halo protecteur (17) · Trempe (20) · Prisme (24) · Fournaise (28) · Aurore (33) · Éruption (38) · Couronne solaire (43)
+> Flammèche (1) · Heure Haute (1) · Rai de lumière (4) · Voile de cendres (7) · Pluie de braises (10) · Éblouir (12) · Croc-tison (13) · Pluie d’étoiles (17) · Trempe (20) · Halo protecteur (22) · Feu follet (24) · Prisme (26) · Fournaise (28) · Aurore (33) · Éruption (38) · Couronne solaire (43)
 
 **101 · Vesprelle** — Troisième Heure. Ce long soupir pourpre est ce qui sépare hier de demain. *(5,4 m, 150 kg)*
 
-> Étincelle (1) · Heure Pourpre (1) · Crachat (4) · Survoltage (7) · Miasmes (10) · Croc galvanique (13) · Crochets (17) · Champ statique (20) · Nuée de spores (24) · Arc voltaïque (28) · Bain d’acide (33) · Colère d’orage (38) · Fléau pourpre (43)
+> Étincelle (1) · Heure Pourpre (1) · Crachat (4) · Survoltage (7) · Aimantation (10) · Miasmes (12) · Croc galvanique (13) · Dard (17) · Champ statique (20) · Crochets (22) · Boule de foudre (24) · Nuée de spores (26) · Arc voltaïque (28) · Bain d’acide (33) · Colère d’orage (38) · Fléau pourpre (43)
 
 **102 · Minuitaure** — Quatrième Heure. Il garde le labyrinthe où dorment les jours passés. *(3,3 m, 480 kg)*
 
-> Griffombre (1) · Dernière Heure (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
+> Griffombre (1) · Dernière Heure (1) · Giclée (4) · Embuscade (7) · Suaire (10) · Bouclier d’écume (12) · Éclipse (13) · Chapelet de bulles (17) · Voracité (20) · Ressac (22) · Mains d’ombre (24) · Bain de brume (26) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
 
 **103 · Chronimbe** — Le Nimbe du monde. Il ne mesure pas le temps : il l’écoute. *(4 m, 0 kg)*
 
-> Engrenage (1) · Hors du temps (1) · Rai de lumière (4) · Remontage (7) · Éblouir (10) · Contretemps (13) · Halo protecteur (17) · Foret (20) · Prisme (24) · Balancier (28) · Aurore (33) · Marteau-pilon (38) · Couronne solaire (43)
+> Engrenage (1) · Hors du temps (1) · Rai de lumière (4) · Remontage (7) · Coup de ressort (10) · Éblouir (12) · Contretemps (13) · Pluie d’étoiles (17) · Foret (20) · Halo protecteur (22) · Jet de vapeur (24) · Prisme (26) · Balancier (28) · Aurore (33) · Marteau-pilon (38) · Couronne solaire (43)
 

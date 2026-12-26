@@ -140,3 +140,9 @@ Tout est produit par du code versionné (`npm run art`) : aucun fichier d'une bi
 **Contrôle** : tête de même largeur au repos et en marche (écart d’environ 8 % au plus) ; clignement relu agrandi sept fois ; accessoires suivis image par image ; vue de groupe dans le jeu.
 
 Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md).
+
+## Effets des capacités
+
+- Tout est lumière : énergie (`src/render/lumiere.ts`, 20 silhouettes calculées, en pixels), éclairs, tranches, ondes et étincelles (`src/render/fx.ts`). Jamais d’objet dessiné posé sur la scène.
+- Une entrée par capacité dans `src/render/effets.ts`, jamais partagée ; un test le vérifie.
+- Le cœur est clair, le bord garde la couleur de l’élément ; la créature touchée reste lisible hors de l’instant de l’impact.

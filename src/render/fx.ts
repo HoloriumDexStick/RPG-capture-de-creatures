@@ -1,6 +1,6 @@
-// Boîte à outils des effets de combat : particules, tranches, éclairs, faisceaux, formes en pixels. Les attaques elles-mêmes sont dans effets.ts.
+// Boîte à outils des effets de combat : particules, tranches, éclairs, ondes. Les attaques elles-mêmes sont dans effets.ts.
 import * as THREE from 'three';
-import { Particles } from './particles'; import { anim, app, out3 } from '../core/app'; import { forme } from './formes';
+import { Particles } from './particles'; import { anim, app, out3 } from '../core/app';
 const C = (h: string) => new THREE.Color(h), r = (a: number, b: number) => a + Math.random() * (b - a), V = THREE.Vector3;
 export class Fx {
   light: THREE.PointLight; constructor(public sc: THREE.Scene, public ps: Particles) { this.light = new THREE.PointLight(0xffffff, 0, 16, 1.2); sc.add(this.light); }
@@ -14,27 +14,11 @@ export class Fx {
   // ---- outils des mises en scène (src/render/effets.ts)
   /** secousse de l'écran, branchée par la scène de combat */ tremble: (v: number) => void = () => { };
   private temp = new Set<THREE.Object3D>(); private sombre = 1;
-  /** pose une forme en pixels ; elle disparaît d'elle-même à la fin de l'attaque */
-  pose(nom: string, gamme: string, taille: number, p: THREE.Vector3, o: { rot?: number; ech?: number; op?: number; eclat?: number; ordre?: number; miroir?: boolean } = {}) { const q = new Objet(nom, gamme, taille, p, o); this.sc.add(q.m); this.temp.add(q.m); return q; }
   range() { for (const m of this.temp) { m.removeFromParent(); (m as THREE.Mesh).geometry.dispose(); ((m as THREE.Mesh).material as THREE.Material).dispose(); } this.temp.clear(); if (this.sombre < 1) { const s = this.sombre; this.sombre = 1; void anim(320, k => { if (this.sombre === 1) app.post.final.uniforms.bri.value = s + (1 - s) * k; }); } }
   /** assombrit le décor jusqu'à la fin de l'attaque */
   nuit(v: number, ms = 260) { const s = this.sombre; this.sombre = v; return anim(ms, k => { app.post.final.uniforms.bri.value = s + (v - s) * k; }); }
   /** angle à l'écran du trajet p → q */
   angle(p: THREE.Vector3, q: THREE.Vector3) { const c = app.cur!.cam, u = p.clone().project(c), v = q.clone().project(c); return Math.atan2(v.y - u.y, (v.x - u.x) * c.aspect); }
-  /** faisceau en pixels de p à q : cœur clair, bords colorés ; `bandes` : une couleur par bande */
-  rayon(p: THREE.Vector3, q: THREE.Vector3, l: number, cols: string[], ms: number, o: { bandes?: boolean; onde?: number; passe?: boolean; coeur?: string } = {}) {
-    const t = this.angle(p, q), n = new V(-Math.sin(t), Math.cos(t), 0).multiplyScalar(l / 2), g = new THREE.BufferGeometry(), L = p.distanceTo(q); g.setAttribute('position', new THREE.Float32BufferAttribute([p.clone().sub(n), q.clone().sub(n), q.clone().add(n), p.clone().add(n)].flatMap(v => [v.x, v.y, v.z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
-    const K = [0, 1, 2, 3, 4].map(i => C(cols[Math.min(i, cols.length - 1)]).multiplyScalar(1.7)), u = { k: { value: 0 }, t: { value: 0 }, s: { value: new THREE.Vector2(L * 32, l * 32) }, c: { value: K }, w: { value: C(o.coeur ?? '#ffffff').multiplyScalar(2) }, n: { value: o.bandes ? Math.min(5, cols.length) : 0 }, onde: { value: o.onde ?? 0 }, passe: { value: o.passe ? 1 : 0 } };
-    const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, uniforms: u, vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u; uniform float k,t,n,onde,passe; uniform vec2 s; uniform vec3 c[5],w; void main(){ vec2 q=(floor(u*s)+.5)/s; float y=q.y*2.-1.; y+=onde*(sin(q.x*s.x*.16-t*26.)*.5+sin(q.x*s.x*.37-t*41.)*.3); float tete=passe>.5?k*1.5:min(1.,k*4.), queue=passe>.5?k*1.5-.5:0.; if(q.x>tete||q.x<queue)discard; float l=(passe>.5?sin(clamp((q.x-queue)/.5,0.,1.)*3.1416):1.)*min(1.,(1.-k)*4.)*(.86+.14*sin(t*60.+q.x*s.x*.5)); float a=abs(y); if(a>l)discard; vec3 o; if(n>.5){ int i=int(clamp(floor((y/max(l,.01)*.5+.5)*n),0.,n-1.)); o=c[i]; } else o=a<l*.4?w:a<l*.72?c[0]:c[1]; gl_FragColor=vec4(o,1.); }' })); m.renderOrder = 9; m.frustumCulled = false; this.sc.add(m); this.temp.add(m);
-    return anim(ms, k => { u.k.value = k; u.t.value = k * ms / 1000; }).then(() => { m.visible = false; });
-  }
-}
-/** une forme en pixels dans la scène de combat */
-export class Objet {
-  m: THREE.Mesh; mat: THREE.MeshBasicMaterial; ech: number; mir: number; private g: number;
-  constructor(nom: string, gamme: string, public taille: number, p: THREE.Vector3, o: { rot?: number; ech?: number; op?: number; eclat?: number; ordre?: number; miroir?: boolean }) { this.mat = new THREE.MeshBasicMaterial({ map: forme(nom, gamme, taille), transparent: true, opacity: o.op ?? 1, depthTest: false, depthWrite: false, side: THREE.DoubleSide }); this.g = o.eclat ?? 1; this.mat.color.setScalar(this.g); this.m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.mat); this.m.renderOrder = o.ordre ?? 9; this.m.position.copy(p); this.m.rotation.z = o.rot ?? 0; this.ech = o.ech ?? 1; this.mir = o.miroir ? -1 : 1; this.taille2(1, 1); }
-  get p() { return this.m.position; } get rot() { return this.m.rotation.z; } set rot(v: number) { this.m.rotation.z = v; } set op(v: number) { this.mat.opacity = Math.max(0, v); } set eclat(v: number) { this.g = v; this.mat.color.setScalar(v); } get eclat() { return this.g; }
-  /** étire la forme (1,1 = normale) */ taille2(x: number, y: number) { this.m.scale.set(this.taille * this.ech * this.mir * (x || .001), this.taille * this.ech * (y || .001), 1); return this; }
-  /** sort du sol y : seule la part k du haut est visible */
-  sors(y: number, k: number) { k = Math.max(.001, k); const h = this.taille * this.ech, u = this.m.geometry.attributes.uv as THREE.BufferAttribute; u.setY(2, 1 - k); u.setY(3, 1 - k); u.needsUpdate = true; this.m.scale.set(h * this.mir, h * k, 1); this.m.position.y = y + h * k / 2; return this; }
+  /** ajoute une lumière à la scène jusqu'à la fin de l'attaque */ pose(m: THREE.Mesh) { this.sc.add(m); this.temp.add(m); return m; }
+  ote(m: THREE.Mesh) { if (this.temp.delete(m)) { m.removeFromParent(); m.geometry.dispose(); (m.material as THREE.Material).dispose(); } }
 }
