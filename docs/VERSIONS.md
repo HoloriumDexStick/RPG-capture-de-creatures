@@ -20,6 +20,13 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.7 | `003f4aa` |
 | v0.5.8 | `f612ba0` |
 
+## v0.5.9 — Évolution par l'Éclat de sagesse, cadre de capture, étoile prismatique
+
+- **Éclat de sagesse** : un Nimbe qui remplit ses conditions évolue aussitôt, comme après un combat. Avant, il gagnait le niveau sans évoluer.
+- **Après une capture** : le Nimbe apparaît dans un cadre sur fond assombri, avec son nom, ses types et son niveau, et non plus posé sur la carte.
+- **Prismatique** : nom irisé et étoile à côté, en combat pour les deux camps, dans l'équipe, les boîtes et la fiche.
+- Choix d'une capacité à remplacer élargi : un nom long touchait sa puissance. Gains d'évolution sur deux lignes régulières.
+
 ## v0.5.8 — Carte du joueur, une seule sauvegarde, types partout, objets équilibrés
 
 - **Menu Pause** : la carte du joueur remplace l'équipe (portrait, nom, lieu, jour, quête, éclats, temps de jeu, Nimbes accueillis et rencontrés, combats, pas, Anneaux brisés). Le Luminaire et les Sceaux restent dessous.

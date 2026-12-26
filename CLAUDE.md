@@ -30,6 +30,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Un objet du sac reste sobre : pas d'ornements inutiles. Les neuf lanternes sont la même lanterne (`tools/art/lanternes.py`).
 
 - Un type s'affiche **toujours** avec son image et son nom (`typeTag`). Toute valeur seule dans sa case commence par une majuscule.
+- Le nom d'un Nimbe passe par `nomNimbe` : irisé et suivi d'une étoile s'il est prismatique. Un Nimbe reçu se montre dans un cadre, jamais posé sur la carte.
 - Une seule sauvegarde, pas de bouton Charger. Le menu Pause montre la carte du joueur, pas l'équipe.
 - Les chiffres des objets suivent leur équivalent Pokémon (tableau dans `docs/TECHNIQUE.md`).
 

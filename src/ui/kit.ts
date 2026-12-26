@@ -39,6 +39,8 @@ export function updateUI() { const l = topLayer(); if (!l || l.free) return; l.t
 // ---- éléments
 export const btn = (t: Kid, click: () => void, o: { off?: boolean; focus?: () => void; cls?: string } = {}) => { const e = h('div', 'bt ' + (o.cls ?? '') + (o.off ? ' off' : ''), t); return nav(e, o.off ? () => { } : click, o.focus); };
 /** pictogramme 11x11 teinté par la couleur du texte */
+/** nom d'un Nimbe ; une robe prismatique a son nom irisé suivi d'une étoile irisée */
+export const nomNimbe = (nom: string, prisme?: boolean, cls = 'wh'): Kid[] => prisme ? [h('span', cls.replace('wh', '') + ' pri', nom), Object.assign(st(picto('etoile'), {}), { className: 'pic prs', title: 'Prismatique' })] : [h('span', cls, nom)];
 export const picto = (n: string, col = '') => st(h('i', 'pic'), { '--n': (PACK.meta as any).pictos.indexOf(n), ...(col && { color: col }) } as any, );
 /** pastille de type : toujours le picto sur sa couleur et le nom écrit, partout dans le jeu */
 export const typeTag = (t: TypeId) => { const e = h('span', 'ty', picto(t), TYPES[t].nom); e.style.setProperty('--c', TYPES[t].col); return e; };
