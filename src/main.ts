@@ -13,7 +13,7 @@ function heroes(): Promise<string> { return new Promise(ok => { const mk = (l: s
 })();
 /** partie d'essai : les 103 Nimbes, tous les objets, tous les lieux construits ; jamais enregistrée automatiquement */
 async function tout(G: Game) {
-  const { make } = await import('./creatures/creature'), { SPECIES } = await import('./data/species'), { ITEMS } = await import('./data/items'), E = ['Prismosaure', 'Cervorêt', 'Pangoforge', 'Sélénageoire', 'Chronimbe'];
+  const { make } = await import('./creatures/creature'), { SPECIES } = await import('./data/species'), { ITEMS } = await import('./data/items'), E = ['Prismosaure', 'Cervorêt', 'Pangoforge', 'Sélénageoire', 'Chronimbe', 'Zéphalcon'];
   S.g = fresh('Alba', 'heros_b'); S.g.hour = 10; S.g.or = 250000; Object.assign(S.g.flags, { jeu: 1, demo: 1, tout: 1, starter: 'Mousselin', premiere_capture: 1 }); S.g.quests.cadran = 99;
   const un = (n: string) => make(n, 40, { lieu: 'Partie d’essai', lien: 140, prisme: false }); S.g.team = E.map(un); S.g.box = SPECIES.filter(s => !E.includes(s.nom)).map(s => un(s.nom)); for (const s of SPECIES) S.g.dex[s.nom] = { vu: 1, pris: 1 };
   for (const id in ITEMS) S.g.bag[id] = ITEMS[id].cat === 'cles' ? 1 : 20; for (const id of ['clairval', 'plaine', 'verger', 'foret', 'grotte', 'cretes']) { S.g.flags['v_' + id] = 1; S.g.vus[id] = 1; }

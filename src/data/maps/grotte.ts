@@ -1,4 +1,16 @@
 import { MB, R, E, or, not, and } from '../../world/builder';
+/** Grotte de la Cascade : une petite grotte cachée derrière la chute de la Plaine ; elle ressort sur le plateau des Vergers. */
+export const cascade = () => {
+  const b = new MB('cascade', 'Grotte de la Cascade', 'grotte', 34, 34, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'Derrière l’eau, une autre lumière', seed: 219, base: 4, dark: .5, indoor: true, amb: 'grotte' });
+  const lac = E(15, 17, 5, 3.6, .25), haut = or(E(25, 10, 6, 5, .25), R(22, 3, 5, 5)), sol = or(R(12, 25, 7, 9), E(15, 24, 7, 4.4, .25), E(15, 17, 10, 7.4, .25), R(20, 13, 10, 6), haut, E(6, 9, 4, 3.6, .2), R(5, 10, 3, 5));
+  b.each((x, z) => !sol(x, z), i => { b.m.solid[i] = 1; }).level(sol, 1); b.level(haut, 2); b.each(not(sol), i => { b.m.height[i] = 4; b.m.ground[i] = b.void(); });
+  b.lake(and(lac, sol), 'galets', 'pierre').path([[15, 32], [15, 25], [8, 21], [7, 15], [6, 10]], 2, 'pierre').path([[15, 25], [22, 21], [23, 17], [23, 9], [24, 5]], 2, 'pierre').stairs(22, 14, 'n', 2);
+  for (const [x, z, s] of [[11, 24, 1], [20, 24, 1.2], [6, 18, .9], [20, 11, .8], [28, 8, 1.3], [12, 12, 1.1]] as [number, number, number][]) b.prop('cristaux', x + .5, z + .5, { s }); b.props('lanterne', [[12, 28], [21, 6]]);
+  b.zone(1, 'cascade', and(sol, not(or(lac, R(12, 28, 7, 6))))).scatter([['stalagmite', 4], ['rocher2', 2]], .08, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 4], ['champi_bleu', 1]], .08, sol, { gap: 1 });
+  b.warp(12, 33.2, 7, .8, 'plaine', 79.6, 20.2, 's').warp(22, 3, 5, .7, 'verger', 21.5, 8.2, 's');
+  b.sign(18, 27, 'Quelqu’un a gravé : « L’eau cache, la lumière montre. Au nord, l’air sent la pomme. »').chest('cas1', 5, 7, 'argent', 4).chest('cas2', 29, 9, 'perle', 1, true);
+  return b.spawn(15, 31).done();
+};
 /** Grotte des Échos : galeries, lac souterrain et cristaux. */
 export const grotte = () => {
   const b = new MB('grotte', 'Grotte des Échos', 'grotte', 64, 60, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'Ici, les pas reviennent toujours', seed: 307, base: 4, dark: .72, indoor: true, amb: 'grotte' });

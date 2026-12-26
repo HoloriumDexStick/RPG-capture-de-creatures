@@ -119,7 +119,7 @@ export function boites(): Promise<void> {
   });
 }
 // ---- Luminaire
-const OU: Record<string, string> = { plaine: 'Plaine des Rosées', mare: 'mares et étangs', verger: 'Vergers de Rosépine', foret: 'Sylvombre', coeur: 'cœur de Sylvombre', grotte: 'Grotte des Échos', mines: 'mines de Hautécaille', crete: 'Crêtes d’Ardoise', sommet: 'hauts sommets', desert: 'Ambrelune', temple: 'temple enfoui', plage: 'Côte de Nacre', recif: 'récif de Nacre', abysse: 'grotte abyssale', marais: 'Fangeline', volcan: 'Mont Fournaise', neige: 'Névé d’Aubegivre', ruines: 'Grand Cadran', songes: 'Jardin des Songes' };
+const OU: Record<string, string> = { plaine: 'Plaine des Rosées', mare: 'mares et étangs', cascade: 'Grotte de la Cascade', verger: 'Vergers de Rosépine', foret: 'Sylvombre', coeur: 'cœur de Sylvombre', grotte: 'Grotte des Échos', mines: 'mines de Hautécaille', crete: 'Crêtes d’Ardoise', sommet: 'hauts sommets', desert: 'Ambrelune', temple: 'temple enfoui', plage: 'Côte de Nacre', recif: 'récif de Nacre', abysse: 'grotte abyssale', marais: 'Fangeline', volcan: 'Mont Fournaise', neige: 'Névé d’Aubegivre', ruines: 'Grand Cadran', songes: 'Jardin des Songes' };
 export function dexScreen(): Promise<void> {
   return new Promise(res => {
     const det = h('div', ''), grid = h('div', 'scr'), vu = SPECIES.filter(s => S.g.dex[s.nom]?.vu).length, pr = SPECIES.filter(s => S.g.dex[s.nom]?.pris).length;

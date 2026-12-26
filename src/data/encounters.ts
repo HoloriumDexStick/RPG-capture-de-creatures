@@ -6,6 +6,7 @@ const J2 = J, N2 = N; void J2; void N2;
 export const TABLES: Record<string, Enc[]> = {
   plaine: T([3, 6], 'Grignotin:28 Plumiau:26 Chenillume:18 Abeillon:16 Têtarseau:8 Louvio:10 Hiboulette:12 Marcaillou:6 Suiechat:3', { Louvio: { h: N } }),
   mare: T([4, 8], 'Têtarseau:40 Coquiluit:20 Lotlune:1', { Têtarseau: { eau: true } }),
+  cascade: T([7, 10], 'Chuchauve:30 Têtarseau:22 Coquiluit:22 Marcaillou:18 Quartzille:3'),
   verger: T([6, 9], 'Abeillon:26 Grignotin:20 Chenillume:18 Plumiau:18 Champidou:8 Louvio:12 Hiboulette:14 Suiechat:8 Loirgueil:3'),
   foret: T([8, 13], 'Champidou:28 Chenillume:18 Cocolampe:8 Hiboulette:22 Louvio:14 Coquiluit:12 Plumiau:10 Têtarseau:8 Mousselin:1'),
   coeur: T([12, 16], 'Champidou:20 Cocolampe:18 Louvio:18 Hiboulette:18 Coquiluit:14 Mycélion:2 Lunombelle:4 Solombelle:4 Nénufée:5 Masquerin:1'),
