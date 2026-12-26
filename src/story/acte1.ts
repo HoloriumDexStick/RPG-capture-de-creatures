@@ -11,7 +11,8 @@ export const rivalStarter = team;
 def({
   async reveil(g) {
     S.g.flags.jeu = 1; await g.wait(500); await g.say(null, '…'); await g.say('Une voix', `${S.g.nom} ? Debout, petite lanterne. L’aube traîne, encore.`, 'mere'); await g.say('Ta mère', 'Trois matins qu’elle arrive en retard. L’Archiviste dit que le Grand Cadran se fend.', 'mere'); await g.say('Ta mère', 'Elle t’attend à l’Observatoire, tout en haut du village. Prends l’escalier au nord de la place. Et mange quelque chose !', 'mere'); await g.quest('cadran', 1); await g.give('baie', 3); },
-  async mere(g, n) { if (!S.g.flags.starter) return g.talk(n!, 'Ta mère', 'L’Observatoire est au nord de la place, en haut de l’escalier. On voit sa coupole violette de partout.'); await g.talk(n!, 'Ta mère', S.g.flags.fin ? 'Tu as rendu le matin à tout le monde. Et tu n’as toujours pas rangé ta chambre.' : 'Repose-toi un peu. Tes Nimbes aussi ont l’air fatigués.'); healAll(); await g.heal(); },
+  async gite(g, n) { await g.gite(n!); },
+  async mere(g, n) { if (!S.g.flags.starter) return g.talk(n!, 'Ta mère', 'L’Observatoire est au nord de la place, en haut de l’escalier. On voit sa coupole violette de partout.'); await g.talk(n!, 'Ta mère', S.g.flags.fin ? 'Tu as rendu le matin à tout le monde. Et tu n’as toujours pas rangé ta chambre.' : 'Repose-toi un peu. Tes Nimbes aussi ont l’air fatigués.'); S.g.beacon = { map: 'maison', x: 6, z: 5 }; await g.heal(); },
   async archiviste(g, n) {
     const a = g.q('cadran'), t = (...L: string[]) => g.talk(n!, M, ...L);
     if (!S.g.flags.starter) {

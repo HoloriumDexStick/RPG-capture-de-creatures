@@ -4,7 +4,8 @@ export const verger = () => {
   b.level(E(40, 9, 27, 9, .2), 2).level(E(47, 6, 12, 5, .25), 3).level(E(62, 50, 11, 6, .2), 2); const et = E(18, 45, 7, 4.4, .35); b.lake(et, 'galets', 'sable');
   b.path([[0, 31], [9, 31], [15, 28], [24, 28], [31, 33], [37, 32], [42, 30], [48, 33], [54, 33], [60, 30], [67, 28], [77, 29]], 3).path([[42, 13], [52, 13], [61, 14]], 2).path([[61, 20], [67, 23], [70, 27]], 2).path([[29, 57], [29, 50], [30, 43]], 3).path([[27, 28], [27, 25]], 2).path([[42, 30], [42, 20], [41, 13]], 2).path([[42, 31], [44, 37], [40, 42], [46, 44], [56, 48]], 2).path([[11, 32], [13, 37], [22, 38], [30, 43], [40, 43]], 2);
   b.stairs(41, 18, 'n', 2).stairs(51, 47, 'e', 2).stairs(46, 11, 'n', 2);
-  b.house({ x: 24, z: 19, w: 6, d: 5, h: 2.4, wall: 'colombage', roof: 't_chaume', style: 'pignon', door: 2.5, chimney: true }, 'ferme_ruchelle', 5.5, 7.6);
+  b.boutique(24, 20, 'ferme_ruchelle');
+  b.gite(33, 24, 'gite_verger').path([[36, 28], [36, 31]], 2);
   b.border([['chene', 3], ['chene2', 3], ['cerisier', 2]], 3);
   b.antre(21, 7, 'cascade', 27.5, 31.2); b.saut(60, 16, 2);
   // labyrinthe de haies, planté par le grand-père de Ruchelle : un trésor au milieu, deux tours possibles
@@ -12,9 +13,9 @@ export const verger = () => {
   // rangs de cerisiers
   for (let z = 35; z < 41; z += 3) for (let x = 31; x < 42; x += 3) if (b.free(x, z, 0)) b.prop('cerisier', x + .5, z + .5); for (let z = 20; z < 27; z += 3) for (let x = 48; x < 66; x += 3) if (b.free(x, z, 0)) b.prop('cerisier', x + .5, z + .5, { s: 1 + (x % 2) * .08 }); for (let z = 18; z < 27; z += 3) for (let x = 7; x < 20; x += 3) if (b.free(x, z, 0)) b.prop('cerisier', x + .5, z + .5);
   b.zone(1, 'verger', and(or(E(13, 22, 8, 5, .3), E(57, 23, 11, 5, .3), E(35, 38, 7, 4, .3), E(28, 50, 9, 4, .4), E(63, 50, 8, 4, .3), E(28, 9, 8, 5, .4), E(56, 9, 7, 5, .4)), not(et)), ['herbe', 'herbe2']).zone(2, 'mare', et);
-  b.props('ruche', [[37, 7], [39, 6], [44, 9], [36, 10], [32, 17], [33, 19], [31, 20]]).prop('ruche', 47, 6.6, { s: 1.7, r: .8 }).prop('barque', 25, 46.4).prop('puits', 21, 28.2 - 2).prop('etal', 33.5, 24.4);
-  b.props('lampion', [[30, 26], [45, 33], [57, 27]]).props('souche_lampe', [[9, 28], [36, 27]]).props('borne', [[72, 25]]).props('caisse', [[36, 24], [31, 23]]).props('tonneau', [[31, 14], [37, 25]]);
-  b.deco([['charrette', 35, 27], ['charrette', 50, 28], ['nichoir', 12, 26], ['nichoir', 44, 27], ['nichoir', 63, 30], ['epouvantail', 30, 37], ['carillon', 22, 25], ['cairn', 52, 46], ['jardiniere', 31, 27]]);
+  b.props('ruche', [[37, 7], [39, 6], [44, 9], [36, 10], [32, 17], [33, 19], [31, 20]]).prop('ruche', 47, 6.6, { s: 1.7, r: .8 }).prop('barque', 25, 46.4).prop('puits', 21, 28.2 - 2);
+  b.props('lampion', [[30, 26], [45, 33], [57, 27]]).props('souche_lampe', [[9, 28], [40, 27]]).props('borne', [[72, 25]]).props('caisse', [[31, 23]]).props('tonneau', [[31, 14], [40, 25]]);
+  b.deco([['charrette', 22, 30], ['charrette', 50, 28], ['nichoir', 12, 26], ['nichoir', 44, 27], ['nichoir', 63, 30], ['epouvantail', 30, 37], ['carillon', 22, 25], ['cairn', 52, 46], ['jardiniere', 31, 27]]);
   b.scatter([['fleurs_r', 5], ['fleurs', 3], ['fleurs_b', 1], ['herbe2', 4]], .2, undefined, { on: ['herbe'] }).scatter([['chene', 2], ['bouleau', 2], ['cerisier', 3]], .03, undefined, { gap: 1, sep: 2 }).scatter([['buisson', 3], ['buisson_baies', 3], ['souche', 1]], .02, undefined, { gap: 1, on: ['herbe'] }).scatter([['roseaux', 1]], .35, and(E(18, 45, 9, 6.2), not(et))).scatter([['nenuphar', 1]], .15, et, { water: true });
   b.beacon('verger', 42, 30).sign(10, 33, 'Ouest : Clairval. Est : Sylvombre.\nMiel de Ruchelle à la ferme !').sign(65, 31, 'LABYRINTHE DE HAIES. Entrée libre. Sortie… si vous la trouvez.').sign(32, 53, 'Sud : Plaine des Rosées, par la colline du Vieux Chêne.').sign(67, 26, 'Est : Sylvombre. Ne quittez pas le sentier.\nOuest : Veilleuse des Vergers.');
   b.warp(27, 57.2, 5, .8, 'plaine', 60.5, 2.4, 's').warp(0, 29, .8, 5, 'clairval', 55.6, 24.5, 'o').warp(77.2, 27, .8, 5, 'foret', 2.4, 42.5, 'e');

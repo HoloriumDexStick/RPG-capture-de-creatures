@@ -38,6 +38,12 @@ export const VARIANTES: Record<string, Regle[]> = {
   // gens de Port-Nacre : cirés marine, foulards corail, robes d'écume
   'pecheur:4': [[[34, 50, 80, 101, 45, 101], [214, .62, .62]]],
   'ancien:4': [[[34, 60, 40, 60, 20, 60], [194, 1.15, .95]]],
+  // les hôtes des gîtes : une même famille, chemisier framboise comme leur toit, chacune son foulard
+  'marchande:4': [[[24, 38, 80, 101, 30, 101], [342, .9, .92]]],
+  'marchande:5': [[[24, 38, 80, 101, 30, 101], [212, .7, .85]]],
+  'marchande:6': [[[24, 38, 80, 101, 30, 101], [268, .55, .85]]],
+  'marchande:7': [[[24, 38, 80, 101, 30, 101], [96, .6, .75]]],
+  'marchande:8': [[[24, 38, 80, 101, 30, 101], [40, .3, 1.1]]],
   'marchande:3': [[[24, 38, 80, 101, 30, 101], [204, .8, .85]], [[340, 360, 68, 80, 40, 85], [8, .95, 1.12]]],
   'marchand:3': [[[140, 195, 26, 75, 10, 50], [28, 1.3, 1.5]]],
   'marchand:4': [[[140, 195, 26, 75, 10, 50], [212, 1.25, 1.45]]],

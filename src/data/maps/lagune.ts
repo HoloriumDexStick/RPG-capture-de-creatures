@@ -17,7 +17,7 @@ export const lagune = () => {
   b.saut(98, 55, 2);
   // Port-Nacre
   b.paint(E(73, 29, 13, 5.6, .1), 'paves').each(E(73, 29, 13, 5.6, .1), i => { if (!b.m.ramp[i] && b.m.height[i] === 2) b.m.path[i] = 1; });
-  b.house({ x: 61, z: 21, w: 7, d: 5, h: 2.7, wall: 'chaux', roof: 't_bleu', door: 3, chimney: true }, 'auberge_port', 6.5, 8.6).house({ x: 76, z: 21, w: 6, d: 4, h: 2.4, wall: 'planches', roof: 't_bleu', door: 2.5 }, 'criee', 5.5, 7.6).house({ x: 84, z: 23, w: 5, d: 4, h: 2.2, wall: 'chaux', roof: 't_rouge', style: 'pignon', door: 2 }, 'maison_nino', 4.5, 7.6);
+  b.gite(61, 22, 'auberge_port').boutique(76, 21, 'criee').house({ x: 84, z: 23, w: 5, d: 4, h: 2.2, wall: 'chaux', roof: 't_rouge', style: 'pignon', door: 2 }, 'maison_nino', 4.5, 7.6);
   b.beacon('lagune', 72, 30).props('lanterne', [[66, 27], [81, 26]]).props('oriflamme', [[66, 33], [79, 33]]).props('flotteurs', [[69, 40], [75, 40], [34, 40], [86, 34]]).props('torche', [[50, 6], [18, 22]]).props('borne', [[46, 12], [60, 14]]).props('casier', [[64, 32], [69, 45], [82, 28]]).prop('filet', 67.4, 45.4).prop('filet', 78.6, 45.4).prop('etal', 81, 32.4).prop('etal', 69.3, 26.3).prop('banc', 76.6, 25.5).prop('puits', 67.4, 31.1).prop('tonneau', 83.4, 28.4).prop('caisse', 84.5, 29.1);
   b.deco([['carillon', 64, 31], ['carillon', 81, 31], ['jardiniere', 70, 29], ['jardiniere', 76, 29], ['charrette', 62, 30], ['cairn', 48, 8], ['cairn', 20, 20], ['cairn', 34, 36], ['nichoir', 56, 12]]);
   // pontons : une boucle, puis l'arène

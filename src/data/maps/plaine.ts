@@ -31,7 +31,7 @@ export const plaine = () => {
   b.prop('ancien', 69, 6.6).prop('barque', 27.6, 46.4).prop('ossements', 77, 58);
   // bivouac du voyageur, à l'abri près du pont du Gué
   b.prop('tente', 31, 36.4).prop('brasero', 33.4, 37).prop('buches', 29, 36.2).prop('caisse', 32.9, 35.6, { s: .8 });
-  b.props('lanterne', [[37, 6], [42, 30]]).props('borne', [[26, 10], [50, 12], [30, 44]]).props('souche_lampe', [[35, 22], [42, 54], [10, 30]]).props('torche', [[20, 31], [54, 47]]).props('lampion', [[74, 35]]).props('cerisier', [[45, 33], [27, 15], [54, 33], [29, 50], [64, 37]]).props('saule', [[30, 30], [28, 39], [51, 30], [16, 38], [26, 53], [66, 25]]).props('souche', [[25, 14], [57, 42]]).props('banc', [[47, 34], [69, 35]]);
+  b.props('lanterne', [[37, 6], [42, 30]]).props('borne', [[26, 10], [50, 12], [30, 44]]).props('souche_lampe', [[35, 22], [42, 54], [10, 30]]).props('torche', [[20, 31], [54, 47]]).props('lampion', [[74, 35]]).props('cerisier', [[52, 33], [27, 15], [56, 33], [29, 50], [64, 37]]).props('saule', [[30, 30], [28, 39], [51, 30], [16, 38], [26, 53], [66, 25]]).props('souche', [[25, 14], [57, 42]]).props('banc', [[43, 32.6], [69, 35]]);
   b.deco([['epouvantail', 49, 9], ['charrette', 45, 6], ['cairn', 14, 20], ['cairn', 66, 19], ['cairn', 12, 12], ['nichoir', 36, 32], ['nichoir', 56, 38], ['nichoir', 33, 60], ['carillon', 34, 34], ['cairn', 74, 40]]);
   // berges : rochers dans le courant, roseaux, nénuphars seulement en eau calme
   const pres = (s: any) => (x: number, z: number) => { for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) if (s(x + i, z + j)) return true; return false; };
@@ -41,6 +41,7 @@ export const plaine = () => {
   // pied des falaises : éboulis et buissons
   const pied = (x: number, z: number) => { const h = b.m.height, i = b.i(x, z); return z > 0 && h[b.i(x, z - 1)] > h[i]; }; b.scatter([['rocher2', 4], ['buisson', 3], ['rocher', 1], ['fougere', 3]], .3, pied, { edge: true });
   b.scatter([['chene', 3], ['bouleau', 2], ['chene2', 2]], .03, not(R(43, 2, 11, 10)), { gap: 1, sep: 2 }).scatter([['fleurs', 5], ['fleurs_b', 3], ['fleurs_r', 2]], .06, (x, z) => ((x * 7 + z * 13) >> 4) % 3 !== 0, { on: ['herbe'] }).scatter([['buisson', 3], ['buisson_baies', 2]], .012, undefined, { gap: 1, on: ['herbe'] });
+  b.gite(44, 28, 'gite_plaine').path([[47, 32], [47, 36]], 2);
   b.beacon('plaine', 40, 35).sign(42, 6, 'Nord : Clairval. Sud : Côte de Nacre. Ouest : Désert d’Ambrelune.').sign(36, 36, 'Ouest : pont du Gué, puis route du désert (éboulement).\nEst : étang des Lotus et cascade de la Rosée.').sign(43, 39, 'Deux chemins vers la Côte : à l’ouest par les hautes herbes, à l’est par la colline.').sign(72, 39, 'Au nord, le long de l’étang : la cascade de la Rosée.').sign(57, 11, 'Nord : Vergers de Rosépine, par la colline.').sign(43, 57, 'Sud : Côte de Nacre. Des rochers fêlés barrent la route.');
   b.block('pl_o', 'rocher_fele', [[4, 31], [4, 32], [4, 33], [4, 30]]).block('pl_s', 'rocher_fele', [[39, 61], [40, 61], [41, 61], [38, 61]]);
   b.warp(38, 0, 5, .8, 'clairval', 29.5, 47.6, 'n').warp(4, 0, 4.6, .8, 'clairval', 7.5, 47.2, 'n').warp(58, 0, 5, .8, 'verger', 29.5, 55.2, 'n').warp(38, 65.2, 5, .8, 'lagune', 48.5, 2.4, 's');

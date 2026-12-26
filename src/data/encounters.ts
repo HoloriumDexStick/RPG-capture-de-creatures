@@ -1,8 +1,7 @@
 // Tables de rencontres : espèce, poids, niveaux, heures et milieu.
-import { BY } from './species'; import { Phase } from '../render/env'; import { PACK } from '../core/assets';
+import { BY, SPECIES } from './species'; import { Phase } from '../render/env'; import { PACK } from '../core/assets';
 export interface Enc { sp: string; w: number; lv: [number, number]; h?: Phase[]; eau?: boolean; cond?: string }
 const J: Phase[] = ['aube', 'zenith'], N: Phase[] = ['crepuscule', 'nuit'], T = (lv: [number, number], s: string, d: Record<string, Partial<Enc>> = {}): Enc[] => s.split(' ').map(x => { const [sp, w] = x.split(':'); return { sp, w: +w, lv, h: BY[sp]?.heures, ...d[sp] }; });
-const J2 = J, N2 = N; void J2; void N2;
 export const TABLES: Record<string, Enc[]> = {
   plaine: T([3, 6], 'Grignotin:28 Plumiau:26 Chenillume:18 Abeillon:16 Têtarseau:8 Louvio:10 Hiboulette:12 Marcaillou:6 Suiechat:3', { Louvio: { h: N } }),
   mare: T([4, 8], 'Têtarseau:40 Coquiluit:20 Lotlune:1', { Têtarseau: { eau: true } }),
@@ -25,10 +24,14 @@ export const TABLES: Record<string, Enc[]> = {
   ruines: T([42, 48], 'Gravelin:20 Tictaquin:20 Cadranuit:12 Encrelet:12 Mégalourd:5 Horlogarde:3 Masquerin:9 Calligrieuvre:4 Vesperoup:6'),
   songes: T([34, 42], 'Somnours:24 Nénufée:18 Masquerin:14 Lunombelle:12 Hiboulette:8 Nébulours:3 Lotusine:3 Lièvrost:6 Encrelet:8'),
 };
-/** part des formes évoluées parmi les sauvages : les croiser reste un événement, on les obtient d'abord en entraînant les siens */
-export const PART: Record<number, number> = { 2: .03, 3: .004 };
-/** seules les espèces réellement sculptées peuvent apparaître ; les poids écrits ci-dessus ne servent, entre évolués, qu'à les départager */
+/** niveau à partir duquel une espèce évoluée existe : celui de son évolution (30 quand elle demande un objet ou un lien) */
+const NIV: Record<string, number> = {}; for (const s of SPECIES) for (const e of s.evo) NIV[e.to] = Math.max(NIV[s.nom] ?? 0, e.c.lv ?? 30);
+export const nivEvo = (sp: string) => NIV[sp] ?? 1;
+/** part des formes évoluées, calée sur les anciens jeux Pokémon mais plus rare : aucune avant le niveau de l'évolution, puis 4 % vers le niveau 15 et 10 % à partir du niveau 35 ; 1 % au plus pour une dernière forme */
+export const PART = (lv: number, st: number) => st > 2 ? .01 : Math.max(.04, Math.min(.1, .04 + (lv - 15) * .003));
+/** seules les espèces dessinées peuvent apparaître ; les poids écrits ci-dessus ne servent, entre évolués, qu'à les départager */
 export const tableFor = (id: string, ph: Phase, eau: boolean): Enc[] => {
-  const L = (TABLES[id] ?? []).filter(e => PACK.creature[e.sp] && (!e.h || e.h.includes(ph)) && !!e.eau === eau), som = (st: number) => L.reduce((a, e) => a + (BY[e.sp].stade === st ? e.w : 0), 0), base = som(1);
-  return base ? L.map(e => { const st = BY[e.sp].stade; return st < 2 ? e : { ...e, w: Math.min(e.w, e.w / som(st) * base * PART[st]) }; }) : [];
+  const L = (TABLES[id] ?? []).filter(e => PACK.creature[e.sp] && (!e.h || e.h.includes(ph)) && !!e.eau === eau && nivEvo(e.sp) <= e.lv[1]), som = (st: number) => L.reduce((a, e) => a + (BY[e.sp].stade === st ? e.w : 0), 0), base = som(1);
+  if (!base) return []; const P = [2, 3].map(st => som(st) ? PART(L[0].lv[1], st) : 0), k = base / (1 - P[0] - P[1]);
+  return L.map(e => { const st = BY[e.sp].stade; return st < 2 ? e : { ...e, w: e.w / som(st) * k * P[st - 2], lv: [Math.max(e.lv[0], nivEvo(e.sp)), e.lv[1]] as [number, number] }; });
 };

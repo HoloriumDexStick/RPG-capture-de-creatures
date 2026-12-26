@@ -193,12 +193,9 @@ async function peinture() {
   }
   g.putImageData(im, 0, 0); return cv;
 }
-/** où poser le repère d'un pays : au milieu de son village (la moyenne de ses maisons), toujours au même endroit, que l'on y soit ou non ; à défaut de maisons, sur sa Veilleuse ; un lieu pas encore bâti a son point écrit ici */
-const REPERE: Record<string, [number, number]> = { grotte: [460, 139], desert: [78, 176], volcan: [90, 262], neige: [566, 92], marais: [448, 258] };
-export function repere(id: string): [number, number] {
-  if (REPERE[id]) return REPERE[id]; const r = REGIONS.find(r => r.id === id)!, m = getMap(id), B = m.buildings, b = m.beacons[0], n = B.length || 1;
-  const [x, z] = B.length ? [B.reduce((s, q) => s + q.x + q.w / 2, 0) / n, B.reduce((s, q) => s + q.z + q.d * .5, 0) / n] : [b.x, b.z]; return [Math.round(r.x + x - m.w / 2), Math.round(r.y + z - m.h / 2)];
-}
+/** le repère d'un pays est sa Veilleuse, à l'échelle exacte du continent (un pixel = une case) : on voit d'où l'on part et où l'on arrive ; un lieu pas encore bâti a son point écrit ici */
+const REPERE: Record<string, [number, number]> = { desert: [78, 176], volcan: [90, 262], neige: [566, 92], marais: [448, 258] };
+export function repere(id: string): [number, number] { if (REPERE[id]) return REPERE[id]; const r = REGIONS.find(r => r.id === id)!, m = getMap(id), b = m.beacons[0]; return [Math.round(r.x + b.x - m.w / 2), Math.round(r.y + b.z - m.h / 2)]; }
 export async function mapScreen(travel?: (id: string) => void): Promise<void> {
   const cv = await peinture(); cv.className = 'monde';
   return new Promise(res => { const cur = REG_OF[S.g.map] ?? S.g.map, inf = h('div', 'lieuc'), R = REGIONS.filter(r => S.g.vus[r.id] || cur === r.id);
