@@ -36,25 +36,22 @@ export class Sprite {
   flash(c: number | string, a: number) { const k = new THREE.Color(c); this.u.uFlash.value.set(k.r, k.g, k.b, a); }
   dispose() { this.geo.dispose(); this.mat.dispose(); this.shadow.geometry.dispose(); (this.shadow.material as any).dispose(); this.group.removeFromParent(); }
 }
-/** cellule d'exploration : accordée à tools/art/frames.mjs ; les Nimbes en grain fin (tools/art/fin/nimbe.py) ont des cellules doubles, à 64 px par unité */
+/** cellule d'exploration : accordée à tools/art/frames.mjs ; les Nimbes en grain fin (tools/art/nimbe.py) ont des cellules doubles, à 64 px par unité */
 const MW = 88, MH = 80;
 import { Dir, DV, dirOf } from '../world/dir';
-/** planche humaine : colonnes 0-3 repos, 4-11 marche, 12-19 course, 20-21 geste, 22 clignement ; lignes face, dos, profil (voir tools/art/pnj.mjs) */
-export const HW = 64, HH = 84, HN = 23;
-/** planche fine (64 px par unité), 8 directions : lignes face, 3/4 face, profil, 3/4 dos, dos (droite ; la gauche est en miroir), sol à y = HDS */
+/** planche d'un personnage (64 px par unité, tools/art/personnage.py) : colonnes 0-3 repos, 4-11 marche, 12-19 course, 20-21 geste, 22 clignement ; lignes face, 3/4 face, profil, 3/4 dos, dos (droite ; la gauche est en miroir), sol à y = HDS */
 export const DW = 96, DH = 120, DS = 112;
-export async function humanSprite(look: string) { await varier(look); if (!PACK.hd[look]) look = modeleDe(look); if (PACK.hd[look]) { const t = await texture(PACK.hd[look]), im: any = t.image, s = new Sprite(t, im.width / 23, im.height / 5, { pad: DH - DS, shadow: .36, ppu: 64 }); (s as any).hd = 1; return s; } return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), HW, HH, { pad: 8, shadow: .34 }); }
-/** le héros accroupi sur sa monture : une seule colonne, cinq vues (tools/art/fin/accroupi.py) */
+export async function humanSprite(look: string) { await varier(look); if (!PACK.hd[look]) look = modeleDe(look); const x = await texture(PACK.hd[look] ?? PACK.hd.fermier), im: any = x.image; return new Sprite(x, im.width / 23, im.height / 5, { pad: DH - DS, shadow: .36, ppu: 64 }); }
+/** le héros accroupi sur sa monture : une seule colonne, cinq vues (tools/art/accroupi.py) */
 export async function cavalier(look: string) { const f = PACK.hd[look + '_v']; if (!f) return null; const s = new Sprite(await texture(f), DW, DH, { pad: DH - DS, shadow: 0, ppu: 64 }); s.shadow.visible = false; s.group.visible = false; return s; }
 export function cavalierFrame(s: Sprite, v: [number, number]) { s.flip = v[0] < -.01; s.frame(0, Math.round(Math.atan2(Math.abs(v[0]), v[1]) / (Math.PI / 4)) * s.h); }
 export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number, o: { run?: boolean; main?: number; /** direction exacte du regard */ v?: [number, number] } = {}) {
-  const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2, q = s as any; s.flip = dir === 'o'; let c: number;
+  const q = s as any; let c: number;
   if (walk) { if (!q.pas) { q.pas = 1; q.t0 = t - .16; } q.fin = t + .1; c = o.run ? 12 + (Math.floor((t - q.t0) * 13) & 7) : 4 + (Math.floor((t - q.t0) * 9.5) & 7); }
   else if (q.pas && t < q.fin) c = 6; // les pieds se rejoignent avant l'arrêt
   else { q.pas = 0; c = o.main ? o.main > .5 ? 21 : 20 : (t + s.w * (q.ph ??= Math.random())) % 3.9 < .13 ? 22 : Math.floor(t * 2.4) & 3; }
-  if (q.hd) { const [x, z] = o.v && dirOf(o.v[0], o.v[1]) === dir ? o.v : DV[dir]; s.flip = x < -.01; const r = Math.round(Math.atan2(Math.abs(x), z) / (Math.PI / 4)); return s.frame((c * s.w) % s.tw, r * s.h); }
-  s.frame(c * HW, v * HH);
+  const [x, z] = o.v && dirOf(o.v[0], o.v[1]) === dir ? o.v : DV[dir]; s.flip = x < -.01; const r = Math.round(Math.atan2(Math.abs(x), z) / (Math.PI / 4)); s.frame((c * s.w) % s.tw, r * s.h);
 }
-export async function walkSprite(name: string) { const m = PACK.marche[name], t = m && await texture(m), k = t ? (t.image as any).width / 24 / MW : 1, s = t ? new Sprite(t, MW * k, MH * k, { pad: 10 * k, shadow: .5, ppu: 32 * k }) : new Sprite(await texture(PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); (s as any).acteur = !!m; if (m) (s as any).tailles = PACK.meta.tailles?.[name]; if (BY[name]?.arc) s.u.uArc.value = 1; return s; }
+export async function walkSprite(name: string) { const t = await texture(PACK.marche[name]), k = (t.image as any).width / 24 / MW, s = new Sprite(t, MW * k, MH * k, { pad: 10 * k, shadow: .5, ppu: 32 * k }); (s as any).tailles = PACK.meta.tailles?.[name]; if (BY[name]?.arc) s.u.uArc.value = 1; return s; }
 /** les Nimbes sont dessinés de profil tournés vers la gauche, les humains vers la droite */
-export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2, k = (s as any).tailles?.[v + (walk ? 3 : 0)] ?? 1; if (s.mesh.scale.x !== k) s.mesh.scale.set(k, k, 1); s.flip = dir === 'e'; if (s.u.uArc.value) s.u.uArc.value = s.flip ? 1 : -1; /* plus le Nimbe est grand, plus son pas et son souffle sont lents */ const g = Math.max(.6, s.group.scale.y); if ((s as any).acteur) return s.frame((walk ? (Math.floor(t * sp * 1.3 / g ** .55) & 7) + (sp > 9 ? 8 : 0) : 16 + (Math.floor(t * 2.7 / g ** .8) & 7)) * s.w, v * s.h); s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }
+export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2, k = (s as any).tailles?.[v + (walk ? 3 : 0)] ?? 1; if (s.mesh.scale.x !== k) s.mesh.scale.set(k, k, 1); s.flip = dir === 'e'; if (s.u.uArc.value) s.u.uArc.value = s.flip ? 1 : -1; /* plus le Nimbe est grand, plus son pas et son souffle sont lents */ const g = Math.max(.6, s.group.scale.y); s.frame((walk ? (Math.floor(t * sp * 1.3 / g ** .55) & 7) + (sp > 9 ? 8 : 0) : 16 + (Math.floor(t * 2.7 / g ** .8) & 7)) * s.w, v * s.h); }

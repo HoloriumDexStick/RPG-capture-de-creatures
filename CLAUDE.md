@@ -16,7 +16,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 ## Cartes
 - Jamais une simple route droite : au moins deux chemins entre deux points importants, des boucles, des raccourcis à sens unique (`saut`), des coins cachés récompensés, des détours facultatifs.
 - La géographie commande : relief, eau, bois, puis routes, puis habitants. Aucun mur invisible. On arrive toujours du côté d'où l'on vient (sortir par le bas = arriver par le haut). Un escalier a deux bords, une sortie de grotte laisse entrer le jour. La carte du monde ne dévoile rien de l'histoire. Après un changement de carte, `npm run art` remet la carte du monde à jour.
-- Une grotte dépose toujours le joueur devant la sortie par laquelle il est entré. Un coffre vidé disparaît. Le contour des continents (`tools/art/fin/monde_forme.png`) est le tracé du propriétaire : ne pas le remplacer.
+- Une grotte dépose toujours le joueur devant la sortie par laquelle il est entré. Un coffre vidé disparaît. Le contour des continents (`dessins/carte/continents.png`) est le tracé du propriétaire : ne pas le remplacer.
 - Un meuble ne cache ni porte ni façade, ne déborde pas d'un talus ; un banc se présente de face (`tools/decor.mjs`). Un talus vu de dos porte sa crête de pierres (`crete`). Les repères de la carte sont au milieu des villages (`repere`).
 - Les Nimbes évolués restent rares dans la nature (`PART` dans `encounters.ts`, moins de 4 %). Un sauvage sort de l'herbe ou de l'eau, jamais du ciel. Les légendaires ferment le Luminaire.
 - Vérifier le plan vu de dessus **et** la vue du joueur.
@@ -30,7 +30,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Capture : la lanterne se tient au-dessus du Nimbe, aspire sa lumière, luit, puis tombe au sol. Elle ne tourne pas.
 
 ## Interdits
-- Ajouter, retirer ou déplacer un objet dans `items.ts` sans relancer `python3 tools/art/fin/objets.py` : les images se décaleraient.
+- Ajouter, retirer ou déplacer un objet dans `items.ts` sans relancer `python3 tools/art/objets.py` : les images se décaleraient.
 - Ne pas modifier les planches du héros validé (`heros_a`) ni Prismosaure (variante A).
 - Aucun objet humain sur les nouveaux Nimbes. À chaque évolution : silhouette, posture, proportions et couleurs changent, avec un élément spectaculaire nouveau.
 - Ne pas déplacer ni regrouper les tags de version.
