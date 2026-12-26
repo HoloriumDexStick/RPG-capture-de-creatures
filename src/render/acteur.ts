@@ -4,12 +4,14 @@ export type Clip = 'idle' | 'tic' | 'tic2' | 'faible' | 'atk' | 'mag' | 'hit' | 
 interface C { f: number[]; d: number[]; hit: number }
 /** doivent rester accordés à tools/art/frames.mjs (COMMUN, AW, AH, AC) */
 const AW = 320, AH = 296, SOL = 44, PPU = 44, COMMUN: Record<Clip, C> = { idle: { f: [0, 1, 2, 3, 4, 5], d: [150, 150, 150, 150, 150, 150], hit: 0 }, tic: { f: [6, 0, 6, 0], d: [90, 120, 90, 60], hit: 0 }, tic2: { f: [6, 0], d: [110, 60], hit: 0 }, faible: { f: [11, 11, 0, 11], d: [420, 380, 120, 300], hit: 0 }, atk: { f: [7, 8, 8, 9], d: [280, 130, 140, 170], hit: 1 }, mag: { f: [7, 7, 8, 9, 9], d: [260, 170, 170, 150, 140], hit: 2 }, hit: { f: [10, 10, 11], d: [70, 190, 170], hit: 0 }, ko: { f: [10, 12, 13], d: [170, 170, 700], hit: 0 }, win: { f: [14, 15], d: [230, 230], hit: 0 } };
+/** gestes d'une espèce, lus dans la fiche : tous les gestes communs doivent y être */
+export const clipsDe = (M: any) => Object.fromEntries((Object.keys(COMMUN) as Clip[]).map(k => [k, { f: M[k].d.map((_: number, i: number) => M[k].s + i), d: M[k].d, hit: M[k].hit ?? 0 }])) as Record<Clip, C>;
 export class Acteur {
   s!: Sprite; C!: Record<Clip, C>; clip: Clip = 'idle'; i = 0; t = 0; vit = 1; fige = false; private r = 0; private R: number[][] | null = null; private bas = false; private row = 0; private last = performance.now(); private onHit?: () => void; private onEnd?: () => void; private boucle = 0;
   static async cree(nom: string, dos: boolean) {
     const a = new Acteur(), M = PACK.meta.acteurs?.[nom];
     const P = M ? await planche(nom).catch(e => { console.error(e); return null; }) : null;
-    if (M && P) { a.C = Object.fromEntries(Object.entries(M).filter(([k]) => k.length > 2).map(([k, q]) => [k, { f: q.d.map((_, i) => q.s + i), d: q.d, hit: q.hit ?? 0 }])) as Record<Clip, C>; a.R = dos ? P.rd : P.rf; a.s = new Sprite(await texture(dos ? P.d : P.f), AW, AH, { shadow: 1 }); const r = a.R[a.C.idle.f[0]]; { const [tx, ty] = (M as any)[dos ? 'td' : 'tf'] as [number, number]; a.tx = tx / PPU; a.haut = Math.max((ty + 26) / PPU, Math.min((AH - SOL - r[5]) / PPU, (ty + 58) / PPU)); } a.large = r[2] / PPU; a.s.shadow.scale.set(a.large * .42, a.large * .25, 1); a.neuf = true; }
+    if (M && P) { a.C = clipsDe(M); a.R = dos ? P.rd : P.rf; a.s = new Sprite(await texture(dos ? P.d : P.f), AW, AH, { shadow: 1 }); const r = a.R[a.C.idle.f[0]]; { const [tx, ty] = (M as any)[dos ? 'td' : 'tf'] as [number, number]; a.tx = tx / PPU; a.haut = Math.max((ty + 26) / PPU, Math.min((AH - SOL - r[5]) / PPU, (ty + 58) / PPU)); } a.large = r[2] / PPU; a.s.shadow.scale.set(a.large * .42, a.large * .25, 1); a.neuf = true; }
     else { a.C = COMMUN; a.row = dos ? 1 : 0; a.s = new Sprite(await texture(PACK.creature[nom]), 128, 128, { pad: 6, stretch: 1.06, shadow: 1 }); a.mesure(128, 128, 6); }
     a.t = Math.random() * 90; a.dessine(); return a;
   }

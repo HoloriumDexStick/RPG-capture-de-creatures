@@ -27,7 +27,7 @@ export class Sprite {
   flash(c: number | string, a: number) { const k = new THREE.Color(c); this.u.uFlash.value.set(k.r, k.g, k.b, a); }
   dispose() { this.geo.dispose(); this.mat.dispose(); this.shadow.geometry.dispose(); (this.shadow.material as any).dispose(); this.group.removeFromParent(); }
 }
-/** cellule d'exploration : accordée à tools/art/frames.mjs */
+/** cellule d'exploration : accordée à tools/art/frames.mjs ; les Nimbes en grain fin (tools/art/fin/nimbe.py) ont des cellules doubles, à 64 px par unité */
 const MW = 88, MH = 80;
 import { Dir, DV, dirOf } from '../world/dir';
 /** planche humaine : colonnes 0-3 repos, 4-11 marche, 12-19 course, 20-21 geste, 22 clignement ; lignes face, dos, profil (voir tools/art/pnj.mjs) */
@@ -43,6 +43,6 @@ export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number, o: { r
   if (q.hd) { const [x, z] = o.v && dirOf(o.v[0], o.v[1]) === dir ? o.v : DV[dir]; s.flip = x < -.01; const r = Math.round(Math.atan2(Math.abs(x), z) / (Math.PI / 4)); return s.frame((c * s.w) % s.tw, r * s.h); }
   s.frame(c * HW, v * HH);
 }
-export async function walkSprite(name: string) { const m = PACK.marche[name], s = m ? new Sprite(await texture(m), MW, MH, { pad: 10, shadow: .5 }) : new Sprite(await texture(PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); (s as any).acteur = !!m; return s; }
+export async function walkSprite(name: string) { const m = PACK.marche[name], t = m && await texture(m), k = t ? (t.image as any).width / 24 / MW : 1, s = t ? new Sprite(t, MW * k, MH * k, { pad: 10 * k, shadow: .5, ppu: 32 * k }) : new Sprite(await texture(PACK.creature[name]), 64, 64, { pad: 3, shadow: .5 }); (s as any).acteur = !!m; return s; }
 /** les Nimbes sont dessinés de profil tournés vers la gauche, les humains vers la droite */
-export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'e'; if ((s as any).acteur) return s.frame((walk ? (Math.floor(t * sp * 1.5) & 7) + (sp > 9 ? 8 : 0) : 16 + (Math.floor(t * 4.2) & 7)) * MW, v * MH); s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }
+export function walkFrame(s: Sprite, dir: Dir, walk: boolean, t: number, sp = 7) { const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2; s.flip = dir === 'e'; if ((s as any).acteur) return s.frame((walk ? (Math.floor(t * sp * 1.5) & 7) + (sp > 9 ? 8 : 0) : 16 + (Math.floor(t * 4.2) & 7)) * s.w, v * s.h); s.frame((v * 4 + (walk ? Math.floor(t * sp) & 3 : (Math.floor(t * 2.2) & 1) * 2)) * 64, 256); }

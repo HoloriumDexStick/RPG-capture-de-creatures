@@ -73,6 +73,14 @@ Méthode, squelettes, gestes et grille de refus : [`CREATURES.md`](CREATURES.md)
 - en combat, l'angle de rendu est déduit de la position des deux adversaires et de la caméra : **ils se regardent** ;
 - un sauvage sort de l'herbe, de l'eau ou du ciel ; il n'apparaît jamais d'un coup.
 
+### Nimbes en grain fin (à l'essai : Louvio, Abeillon, Chenillume)
+
+- Même grain que le héros : 64 px par unité en exploration, 44 en combat ; une seule palette par espèce, tirée de ses cinq vues de référence.
+- L'auréole n'est jamais dessinée sur la planche : le jeu la pose, elle peut donc se briser.
+- La lumière propre (goutte, croissant, bandes, anneaux, flamme) est marquée pixel par pixel ; elle seule brille la nuit. Les tons très clairs sont retenus pour ne pas brûler en plein soleil.
+- Un Nimbe à bout de forces s'endort en boule ; il n'est jamais montré blessé.
+- Les 97 autres espèces gardent leur dessin tant que ces trois-là ne sont pas validées.
+
 ## 9. Interface « Cadran »
 
 Un seul système pour tout le jeu (`src/ui/style.css`, `src/ui/kit.ts`) : encre bleu nuit, filet de laiton, coins coupés.

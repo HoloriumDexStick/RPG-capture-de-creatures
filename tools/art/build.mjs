@@ -10,6 +10,8 @@ const sculptOf = (d, a) => { const b = new Sculpt(); d.draw(b, a); return b; };
 // décors en volume : tout sauf la végétation basse, qui reste en touffes
 const PLAT = new Set(['herbe', 'herbe2', 'herbe_seche', 'herbe_marais', 'herbe_neige', 'herbe_cendre', 'herbe_reve', 'ble', 'fleurs', 'fleurs_b', 'fleurs_r', 'roseaux', 'fougere', 'petits_champi', 'nenuphar', 'coquillage', 'algues']);
 const VOX = {}; for (const n in PROPS) if (!PLAT.has(n)) VOX[n] = { draw: PROPS[n].draw }; for (const n in MOBILIER) VOX[n] = { draw: MOBILIER[n] }; for (const n in ARBRES) VOX[n] = { draw: ARBRES[n].tronc, arbre: 1 };
+/** Nimbes assemblés par tools/art/fin/nimbe.py : leurs planches et leurs durées sont fournies, on ne les recalcule pas */
+export const FINS = Object.fromEntries(fs.readdirSync(new URL('acteur/', A)).filter(f => f.endsWith('.meta')).map(f => [f.slice(0, -5).normalize('NFC'), JSON.parse(fs.readFileSync(new URL('acteur/' + f, A)))]));
 const TOUT = await loadCreatures(), D = n => TOUT[n.replace('dos_', '')];
 const jobs = {
   vox: async n => { const S = new Sculpt(); VOX[n].draw(S, pose({})); const v = voxelize(S), A = ARBRES[n]; if (A) { v.e = Object.keys(FEUILLES).indexOf(A.essence); v.c = A.cartes().map(([x, y, z, s, N, l, k]) => { const h = Math.hypot(...N) || 1; return [x, y, z, s, N[0] / h, N[1] / h, N[2] / h, l, k].map(q => +q.toFixed(3)); }); } return { png: () => JSON.stringify(v), w: v.n, h: v.d.length }; },
@@ -30,9 +32,9 @@ else {
   const mot = ['sculpt2.mjs', 'anime.mjs', 'squelette.mjs', 'moteur/sdf.c'].map(rd).join('');
   // espèces redessinées : la clé couvre le moteur, le squelette, les aides du fichier et le dessin ; les gestes ne touchent que les planches de combat
   const cle = n => mot + rd('especes/' + C[n].fichier).split(/^export default/m)[0] + C[n].draw + C[n].ech;
-  for (const n in C) add('creature', n, C[n].v2 ? 'c1' + cle(n) : 'v1' + files[n] + C[n].draw + C[n].fill);
-  for (const n in C) add('ico', n, 'i1' + (C[n].v2 ? cle(n) + C[n].vig : files[n] + C[n].draw));
-  for (const n in C) if (C[n].v2) { for (const k of ['', 'dos_']) add('acteur', k + n, 'a1' + cle(n) + JSON.stringify(C[n].clips)); add('marche', n, 'm1' + cle(n) + JSON.stringify(C[n].clips.idle)); }
+  for (const n in C) if (!FINS[n]) add('creature', n, C[n].v2 ? 'c1' + cle(n) : 'v1' + files[n] + C[n].draw + C[n].fill);
+  for (const n in C) if (!FINS[n]) add('ico', n, 'i1' + (C[n].v2 ? cle(n) + C[n].vig : files[n] + C[n].draw));
+  for (const n in C) if (C[n].v2 && !FINS[n]) { for (const k of ['', 'dos_']) add('acteur', k + n, 'a1' + cle(n) + JSON.stringify(C[n].clips)); add('marche', n, 'm1' + cle(n) + JSON.stringify(C[n].clips.idle)); }
   const hs = ['trait', 'corps', 'visage', 'pnj', 'pnj2'].map(f => rd(f + '.mjs')).join(''); for (const n in GENS) add('human', n, ETALON[n] ? 'h4' + ['plume', 'heros', 'heros_main'].map(f => rd(f + '.mjs')).join('') : 'h3' + hs);
   for (const n in PROPS) add('prop', n, rd('props.mjs').split('export const PROPS')[0] + PROPS[n].draw + PROPS[n].w + PROPS[n].h + PROPS[n].soft);
   const mo = f => rd(f).split(/^export const (?:MOBILIER|ARBRES|PROPS)/m)[0]; for (const n in VOX) add('vox', n, rd('voxel.mjs') + (VOX[n].arbre ? rd('arbres.mjs').replace(/^  \.\.\.E\(.*$/gm, '') + ARBRES[n].tronc + ARBRES[n].cartes : MOBILIER[n] ? mo('mobilier.mjs') + MOBILIER[n] + (n.startsWith('chaise') ? rd('mobilier.mjs').split('const chaise =')[1] : '') : mo('props.mjs') + VOX[n].draw));
@@ -47,5 +49,5 @@ if (isMainThread) { // étapes rapides : sols, bâtiments, police, atlas des dé
   { const { decodePNG: decode } = await import('./atlas.mjs'), I = Img, N = Object.keys(TOUT), im = new I(N.length * 32, 32); N.forEach((n, i) => im.blit(decode(fs.readFileSync(new URL(`ico/${n}.png`, A))), i * 32, 0)); w('vignettes.png', im.png()); }
   const ui = await import('./ui.mjs'); w('ui.png', ui.frames().png()); const { pictos } = await import('./pictos.mjs'), pi = pictos(); w('pictos.png', pi.im.png()); w('logo.png', ui.logo().png());
   const src = (await import('esbuild')).default, ts = await src.build({ entryPoints: [fileURLToPath(new URL('../../src/data/items.ts', import.meta.url))], bundle: true, write: false, format: 'esm' }), { ITEMS } = await import('data:text/javascript;base64,' + Buffer.from(ts.outputFiles[0].contents).toString('base64')), ic = ui.icons(ITEMS); w('icons.png', ic.im.png());
-  w('meta.json', JSON.stringify({ icons: ic.map, pictos: pi.noms, vignettes: Object.keys(TOUT), ground: Object.keys(GROUND), build: Object.keys(BUILD), props: meta, acteurs: Object.fromEntries(Object.entries(await loadCreatures()).filter(([, c]) => c.v2).map(([n, c]) => [n, metaActeur(c)])) }));
+  w('meta.json', JSON.stringify({ icons: ic.map, pictos: pi.noms, vignettes: Object.keys(TOUT), ground: Object.keys(GROUND), build: Object.keys(BUILD), props: meta, acteurs: Object.fromEntries(Object.entries(await loadCreatures()).filter(([n, c]) => c.v2 || FINS[n]).map(([n, c]) => [n, FINS[n] ?? metaActeur(c)])) }));
 }
