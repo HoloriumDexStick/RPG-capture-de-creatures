@@ -1,31 +1,31 @@
 {
  "nom": "Forgolin",
- "taille": 116,
- "couleurs": 42,
+ "taille": 118,
+ "couleurs": 44,
  "monde": 0.8,
  "lueur": [
   [
    18,
    62,
-   0.45,
+   0.6,
    1,
    0.93
   ]
  ],
  "tete": {
   "face": [
-   25,
-   94
+   20,
+   75
   ],
   "dos": [
-   17,
-   100
+   14,
+   75
   ]
  },
  "vignette": [
-  44,
-  0,
-  44
+  58,
+  8,
+  50
  ],
  "clips": {},
  "face": {

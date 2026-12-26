@@ -1,4 +1,4 @@
-// Le Luminaire : 100 Nimbes. Ajouter une espèce = une ligne ici + une sculpture dans tools/art/creatures.
+// Le Luminaire : 101 Nimbes. Ajouter une espèce = une ligne ici + une sculpture dans tools/art/creatures.
 import type { TypeId } from './types';
 import type { Phase } from '../render/env';
 export type Rar = 'commun' | 'peu commun' | 'rare' | 'épique' | 'légendaire';
@@ -31,7 +31,7 @@ S(8, 'Nagelune', 'onde', '70 56 62 80 72 66', 'rare', 'curieux', 4, 1.4, 35, 'Of
 S(9, 'Sélénageoire', 'onde/songe', '94 70 78 106 96 76', 'épique', 'gardien', 5, 3.1, 180, 'Offert par l’Archiviste', 'Il porte un éclat de la lune perdue. Les marées lui obéissent par politesse.', { st: 3, own: '34:lunaison', anim: 'flotte' });
 // — Plaines et village
 S(10, 'Grignotin', 'fauve', '45 48 42 34 40 58', 'commun', 'curieux', 2, .3, 2, 'Plaine des Rosées', 'Il porte la même noisette sur la tête toute sa vie. La perdre est une affaire d’honneur.', { evo: [['Loirgueil', { lv: 14 }]], heures: J });
-S(11, 'Loirgueil', 'fauve', '78 86 66 50 62 84', 'peu commun', 'gardien', 4, 1.3, 40, 'Plaine des Rosées', 'Sa queue annelée fait office d’étendard. Il accueille les orphelins de toutes les espèces.', { st: 2 });
+S(11, 'Loirgueil', 'fauve', '78 86 66 50 62 84', 'peu commun', 'gardien', 4, 1.3, 40, 'Plaine des Rosées', 'Sa queue annelée fait office d’étendard. Il accueille les orphelins de toutes les espèces.', { evo: [['Sylvaïeul', { lv: 32 }]], st: 2 });
 S(12, 'Plumiau', 'rafale', '42 46 38 42 38 62', 'commun', 'fuyard', 2, .3, 1, 'Plaine des Rosées', 'Sa houppe indique le vent avec une précision vexante pour les vraies girouettes.', { evo: [['Girouaile', { lv: 13 }]], heures: J, anim: 'marche' });
 S(13, 'Girouaile', 'rafale', '58 62 52 58 52 82', 'peu commun', 'curieux', 3, .9, 12, 'Plaine des Rosées', 'Quand il se perche sur un toit, le temps change dans l’heure.', { evo: [['Zéphalcon', { lv: 30 }]], st: 2, anim: 'marche' });
 S(14, 'Zéphalcon', 'rafale', '76 94 68 78 68 112', 'rare', 'gardien', 4, 1.7, 30, 'Crêtes d’Ardoise', 'Ses rubans de plumes sifflent un accord différent pour chaque vent.', { st: 3, anim: 'vol', own: '30:cisaille' });
@@ -47,7 +47,7 @@ S(22, 'Mycélion', 'venin/seve', '92 94 76 74 72 70', 'rare', 'agressif', 4, 1.9
 S(23, 'Louvio', 'ombre', '48 56 42 46 42 62', 'peu commun', 'rôdeur', 3, .6, 10, 'Lisières, la nuit', 'La pointe de sa queue brille pour que sa mère le retrouve. Elle le retrouve toujours.', { evo: [['Vesperoup', { lv: 26, phase: 'nuit' }]], heures: SN });
 S(24, 'Vesperoup', 'ombre', '78 104 68 78 68 104', 'rare', 'rôdeur', 4, 1.9, 70, 'Hautes lisières, la nuit', 'Un morceau de ciel nocturne en forme de loup. Les constellations de sa crinière n’existent plus ailleurs.', { st: 2, heures: N });
 S(25, 'Hiboulette', 'songe', '50 32 46 58 56 42', 'commun', 'dormeur', 2, .4, 3, 'Sylvombre, la nuit', 'Parfaitement ronde. Elle roule de sa branche en dormant et ne se réveille pas.', { evo: [['Cadranuit', { lv: 25 }]], heures: SN, anim: 'marche' });
-S(26, 'Cadranuit', 'songe/rouage', '84 58 78 104 90 66', 'rare', 'gardien', 4, 1.5, 45, 'Clochers et ruines', 'Son ventre donne l’heure exacte d’un pays qu’on n’a pas encore trouvé.', { st: 2, heures: SN, anim: 'vol' });
+S(26, 'Cadranuit', 'songe/rouage', '84 58 78 104 90 66', 'rare', 'gardien', 4, 1.5, 45, 'Clochers et ruines', 'Son ventre donne l’heure exacte d’un pays qu’on n’a pas encore trouvé.', { st: 2, heures: SN, anim: 'marche' });
 S(27, 'Coquiluit', 'lueur/onde', '46 30 64 48 50 22', 'commun', 'paisible', 3, .3, 4, 'Rivages et sous-bois humides', 'Sa coquille luit quand il pleut. Les enfants en font des processions.', { evo: [['Limaphare', { lv: 22 }]], anim: 'rampe' });
 S(28, 'Limaphare', 'lueur/onde', '88 50 104 88 86 30', 'rare', 'gardien', 6, 2.6, 320, 'Côte de Nacre', 'Un phare qui avance d’un mètre par nuit. Aucun navire n’a jamais coulé sous sa garde.', { st: 2, anim: 'rampe' });
 S(29, 'Marcaillou', 'roche', '50 54 58 28 38 44', 'commun', 'joueur', 3, .5, 18, 'Collines, grottes', 'Il se roule dans le gravier jusqu’à ce que le gravier reste.', { evo: [['Sangliroc', { lv: 22 }], ['Sanglacial', { item: 'coeur_givre' }]] });
@@ -133,4 +133,5 @@ S(97, 'Zénithar', 'braise/lueur', '104 114 96 116 90 100', 'légendaire', 'gard
 S(98, 'Vesprelle', 'foudre/venin', '98 96 88 120 100 114', 'légendaire', 'gardien', 6, 5.4, 150, 'Quand le ciel saigne', 'Troisième Heure. Ce long soupir pourpre est ce qui sépare hier de demain.', { st: 3, own: '1:heuresoir', heures: C, anim: 'flotte' });
 S(99, 'Minuitaure', 'ombre/onde', '116 122 104 86 92 92', 'légendaire', 'gardien', 6, 3.3, 480, 'À minuit juste', 'Quatrième Heure. Il garde le labyrinthe où dorment les jours passés.', { st: 3, own: '1:heurenuit', heures: N });
 S(100, 'Chronimbe', 'rouage/lueur', '112 100 112 124 112 104', 'légendaire', 'gardien', 6, 4, 0, 'Cœur du Grand Cadran', 'Le Nimbe du monde. Il ne mesure pas le temps : il l’écoute.', { st: 3, own: '1:horsdutemps', anim: 'flotte' });
+S(101, 'Sylvaïeul', 'fauve/seve', '104 92 96 82 88 48', 'rare', 'paisible', 5, 2.1, 190, 'Vieilles futaies', 'Doyen des loirs. Chaque automne, une feuille de plus rejoint sa cape ; il connaît l’histoire de chacune.', { st: 3, own: '32:canopee' });
 export const byId = (id: number) => SPECIES[id - 1];

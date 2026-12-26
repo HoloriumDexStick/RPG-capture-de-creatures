@@ -1,6 +1,6 @@
 # BESTIAIRE — Le Luminaire de Cadrane
 
-Fichier produit par `npm run docs` depuis les données réelles du jeu (`src/data/species.ts`, `encounters.ts`). 100 Nimbes, tous sculptés, animés et dotés de caractéristiques.
+Fichier produit par `npm run docs` depuis les données réelles du jeu (`src/data/species.ts`, `encounters.ts`). 101 Nimbes, tous sculptés, animés et dotés de caractéristiques.
 
 Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vitesse. L’Âme régit les capacités spéciales.
 
@@ -11,6 +11,8 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 ![Nimbes 51 à 75](docs/luminaire-3.png)
 
 ![Nimbes 76 à 100](docs/luminaire-4.png)
+
+![Nimbes 101 à 101](docs/luminaire-5.png)
 
 | N° | Nom | Types | Rareté | Caractère | Stats | Nimbe | Évolution | Habitat |
 |---|---|---|---|---|---|---|---|---|
@@ -24,7 +26,7 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 | 8 | **Nagelune** | Onde | rare | curieux | 70 / 56 / 62 / 80 / 72 / 66 | 4 | Sélénageoire (niveau 34) | Par évolution |
 | 9 | **Sélénageoire** | Onde / Songe | épique | gardien | 94 / 70 / 78 / 106 / 96 / 76 | 5 | — | Par évolution |
 | 10 | **Grignotin** | Fauve | commun | curieux | 45 / 48 / 42 / 34 / 40 / 58 | 2 | Loirgueil (niveau 14) | Plaine des Rosées, Vergers de Rosépine — aube, zénith |
-| 11 | **Loirgueil** | Fauve | peu commun | gardien | 78 / 86 / 66 / 50 / 62 / 84 | 4 | — | Vergers de Rosépine |
+| 11 | **Loirgueil** | Fauve | peu commun | gardien | 78 / 86 / 66 / 50 / 62 / 84 | 4 | Sylvaïeul (niveau 32) | Vergers de Rosépine |
 | 12 | **Plumiau** | Rafale | commun | fuyard | 42 / 46 / 38 / 42 / 38 / 62 | 2 | Girouaile (niveau 13) | Plaine des Rosées, Vergers de Rosépine, Sylvombre, Crêtes d’Ardoise — aube, zénith |
 | 13 | **Girouaile** | Rafale | peu commun | curieux | 58 / 62 / 52 / 58 / 52 / 82 | 3 | Zéphalcon (niveau 30) | Crêtes d’Ardoise, Côte de Nacre *(à venir)* |
 | 14 | **Zéphalcon** | Rafale | rare | gardien | 76 / 94 / 68 / 78 / 68 / 112 | 4 | — | Sommet des Crêtes |
@@ -114,6 +116,7 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 | 98 | **Vesprelle** | Foudre / Venin | légendaire | gardien | 98 / 96 / 88 / 120 / 100 / 114 | 6 | — | Par évolution — crépuscule |
 | 99 | **Minuitaure** | Ombre / Onde | légendaire | gardien | 116 / 122 / 104 / 86 / 92 / 92 | 6 | — | Par évolution — nuit |
 | 100 | **Chronimbe** | Rouage / Lueur | légendaire | gardien | 112 / 100 / 112 / 124 / 112 / 104 | 6 | — | Par évolution |
+| 101 | **Sylvaïeul** | Fauve / Sève | rare | paisible | 104 / 92 / 96 / 82 / 88 / 48 | 5 | — | Par évolution |
 
 ## Descriptions et capacités
 
@@ -516,4 +519,8 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 **100 · Chronimbe** — Le Nimbe du monde. Il ne mesure pas le temps : il l’écoute. *(4 m, 0 kg)*
 
 > Engrenage (1) · Hors du temps (1) · Rai de lumière (4) · Remontage (7) · Éblouir (10) · Contretemps (13) · Halo protecteur (17) · Foret (20) · Prisme (24) · Balancier (28) · Aurore (33) · Marteau-pilon (38) · Couronne solaire (43)
+
+**101 · Sylvaïeul** — Doyen des loirs. Chaque automne, une feuille de plus rejoint sa cape ; il connaît l’histoire de chacune. *(2,1 m, 190 kg)*
+
+> Charge (1) · Feuillard (4) · Griffes vives (7) · Volée de graines (10) · Hurlement (13) · Racinage (17) · Feinte (20) · Lame de rosée (24) · Pansement (28) · Chute de canopée (32) · Photosynthèse (33) · Ruée sauvage (38)
 

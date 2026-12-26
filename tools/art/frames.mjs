@@ -3,7 +3,9 @@ import fs from 'node:fs'; import { Sculpt, render, bounds } from './sculpt.mjs';
 export const BF = 128, WF = 64;
 import { ACTEURS } from './acteurs.mjs'; import { poses, duree, REPOS } from './anime.mjs';
 export async function loadCreatures() { const dir = new URL('./creatures/', import.meta.url), o = {}; for (const f of fs.readdirSync(dir).sort()) if (f.endsWith('.mjs')) Object.assign(o, (await import(new URL(f, dir))).default); for (const n in ACTEURS) o[n] = { ...o[n], ...ACTEURS[n] };
-  const d2 = new URL('./especes/', import.meta.url); for (const f of fs.readdirSync(d2).sort()) { const E = (await import(new URL(f, d2))).default; for (const n in E) o[n] = { ...o[n], ...E[n], clips: GESTES[n], v2: 1, fichier: f }; } return o; }
+  const d2 = new URL('./especes/', import.meta.url); for (const f of fs.readdirSync(d2).sort()) { const E = (await import(new URL(f, d2))).default; for (const n in E) o[n] = { ...o[n], ...E[n], clips: GESTES[n], v2: 1, fichier: f }; }
+  // espèces nées directement en grain fin : pas de sculpture, leurs planches viennent de tools/art/fin/nimbe.py
+  for (const f of fs.readdirSync(new URL('../../assets/acteur/', import.meta.url)).sort()) if (f.endsWith('.meta')) o[f.slice(0, -5).normalize('NFC')] ??= { fin: 1 }; return o; }
 const rendu = (c, a, o) => (c.v2 ? render2 : render)(build(c, a), o);
 export const VIEWS = { front: { yaw: 38, pitch: 13 }, back: { yaw: -122, pitch: 17 }, wd: { yaw: 0, pitch: 28, n: 4 }, wu: { yaw: 180, pitch: 28, n: 4 }, ws: { yaw: 90, pitch: 24, n: 4 } };
 // Orientation déduite de la scène de combat (positions des deux Nimbes et caméra) : chacun regarde l'autre.
