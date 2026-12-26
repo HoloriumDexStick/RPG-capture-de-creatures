@@ -24,7 +24,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.11 | `9855273` |
 | v0.5.12 | `a22dd68` |
 | v0.6.0 | `066345d` |
-| v0.6.1 | `COMMIT` |
+| v0.6.1 | `2a653ae` |
 
 ## v0.6.1 — La Route des Pétales devient une colline
 
