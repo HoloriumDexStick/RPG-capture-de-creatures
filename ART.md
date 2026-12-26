@@ -73,7 +73,7 @@ Méthode, squelettes, gestes et grille de refus : [`CREATURES.md`](CREATURES.md)
 - en combat, l'angle de rendu est déduit de la position des deux adversaires et de la caméra : **ils se regardent** ;
 - un sauvage sort de l'herbe, de l'eau ou du ciel ; il n'apparaît jamais d'un coup.
 
-### Nimbes en grain fin (33 espèces sur 101, liste dans `VERSIONS.md`)
+### Nimbes en grain fin (51 espèces sur 101, liste dans `VERSIONS.md`)
 
 - Même grain que le héros : 64 px par unité en exploration, 44 en combat ; une seule palette par espèce, tirée de ses cinq vues de référence.
 - L'auréole n'est jamais dessinée sur la planche : le jeu la pose, elle peut donc se briser.
