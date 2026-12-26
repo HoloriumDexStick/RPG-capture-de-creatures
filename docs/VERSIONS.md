@@ -24,6 +24,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.11 | `9855273` |
 | v0.5.12 | `a22dd68` |
 | v0.6.0 | `066345d` |
+| v0.6.1 | `COMMIT` |
+
+## v0.6.1 — La Route des Pétales devient une colline
+
+- **Route des Pétales** entièrement refaite (92 × 84 cases) : plus aucune ligne droite. Une grosse colline à trois étages, un torrent qui tombe en trois cascades, deux ponts, de longs escaliers.
+- **Quatre passages** : les lacets jusqu'à la source puis la descente, le bois du nord, le Passage des Racines sous la colline, les planches en zigzag sur le lac.
+- **Gradins** : on dévale chaque étage en deux bonds, sans retour. Une terrasse, un clos et un îlot restent à rouvrir avec les Sceaux.
+- **Plan du monde** : deux routes ne se croisent plus sans lieu. La Plaine des Rosées est un lieu rond et nommé, les Trois-Chemins s'ajoutent au sud de Sylvombre. Compte refait : 66 grandes cartes, 11 jouables.
 
 ## v0.6.0 — Route des Pétales, nouvelle carte du monde
 

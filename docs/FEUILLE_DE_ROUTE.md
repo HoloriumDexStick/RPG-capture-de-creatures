@@ -9,7 +9,8 @@ Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 ![Plan du monde](images/plan-monde.png)
 
 - **20 villes** : 8 principales (l'histoire et les Gardiens), 7 que l'on traverse en chemin, 5 qui s'ouvrent après la fin.
-- **21 routes** : traits droits, sans croisement inutile.
+- **2 carrefours** : deux routes ne se croisent jamais dans le vide, il y a toujours un lieu rond et nommé. La Plaine des Rosées (jouable) au centre, les Trois-Chemins au sud de Sylvombre.
+- **23 routes**, sans croisement inutile. Droites sur ce plan, jamais en jeu.
 - **20 lieux annexes**, au bord des routes : grottes, bois, manoir, hôtel, grands magasins, thermes, îles, mont.
 - **6 autres passages** (pointillés) : la Grotte des Échos et les Galeries de braise, déjà comptées dans les annexes, et quatre traversées en bateau, sans carte propre.
 - La fin de l'histoire n'est pas sur ce plan : la carte ne la dévoile pas.
@@ -19,10 +20,11 @@ Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 | | Prévues | Jouables | À faire |
 |---|---|---|---|
 | Villes | 20 | 4 (Clairval, Sylvombre, Hautécaille, Port-Nacre) | 16 |
-| Routes | 21 | 3 (Plaine des Rosées, Vergers de Rosépine, Route des Pétales) | 18 |
+| Carrefours | 2 | 1 (Plaine des Rosées) | 1 |
+| Routes | 23 | 2 (Vergers de Rosépine, Route des Pétales) | 21 |
 | Lieux annexes | 20 | 4 (Cascade, Échos, Mines, Marées) | 16 |
 | Fin de l'histoire | 1 | 0 | 1 |
-| **Grandes cartes** | **62** | **11** | **51** |
+| **Grandes cartes** | **66** | **11** | **55** |
 | Intérieurs | environ 100 | 18 | environ 83 |
 
 - S'ajoute le Passage des Racines, un souterrain qui appartient à la Route des Pétales : une route peut avoir le sien.
@@ -45,16 +47,16 @@ Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 
 ![La Route des Pétales vue de dessus](images/plan-route.png)
 
-La **Route des Pétales** est la première, et le modèle des suivantes. Elle semble aller tout droit, mais quatre passages mènent au même point : l'allée et ses duels, le plateau, le souterrain, les planches du lac. Des talus ramènent vite en bas, sans retour ; un rocher fêlé, des ronces et un îlot se gardent pour plus tard ; deux clairières se cachent sans panneau. Une quête fait visiter chaque passage. Chaque route aura sa forme à elle.
+La **Route des Pétales** est la première, et le modèle des suivantes. Aucune ligne droite : une grosse colline à trois étages, un torrent en cascades, et quatre passages vers le même point : les lacets qui montent à la source puis redescendent, le bois du nord qui contourne, le souterrain, les planches du lac. Des gradins se dévalent d'étage en étage, sans retour ; un rocher fêlé, des ronces et un îlot se gardent pour plus tard ; deux clairières se cachent sans panneau. Une quête fait visiter chaque passage. Chaque route aura sa forme à elle.
 
 ### Ordre de construction
 
 | Lot | Villes | Routes | Annexes | Total |
 |---|---|---|---|---|
-| **1** | Rosépine, Grand-Midi | Plaine–Rosépine, Grand-Midi–Sylvombre | Bois aux Lucioles, Grands Magasins, Manoir des Soupirs | 7 |
-| **2** | Saulnoy, Belle-Anse | 3 routes du sud | Bois des Songes, Hôtel des Falaises, Phare vieux | 8 |
+| **1** | Rosépine, Grand-Midi | Clairval–Plaine, Plaine–Rosépine, Grand-Midi–Sylvombre | Bois aux Lucioles, Grands Magasins, Manoir des Soupirs | 8 |
+| **2** | Saulnoy, Belle-Anse | 4 routes du sud | Bois des Songes, Hôtel des Falaises, Phare vieux | 9 |
 | **3** | Ambrelune, Fournaise | 2 routes de l'ouest | Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise | 8 |
-| **4** | Baie-des-Grues, Fangeline, Rochelande | 4 routes du sud-est | Caverne de Cristal, Serre oubliée | 9 |
+| **4** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
 | **5** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
 
