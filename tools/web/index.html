@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>NIMBES — Le Cadran Brisé</title>
-<meta name="claude:search" content="Prototype jouable d'un jeu de rôle en pixel art 2.5D : on explore, on rencontre et on accueille des créatures lumineuses appelées Nimbes, avec des combats au tour par tour selon l'heure du jour. Écran de départ : partie normale ou essai direct de trois créatures. Se joue au clavier.">
+<meta name="claude:search" content="Prototype jouable d'un jeu de rôle en pixel art 2.5D : on explore, on rencontre et on accueille des créatures lumineuses appelées Nimbes, avec des combats au tour par tour selon l'heure du jour. Écran de départ : partie normale ou essai direct de six créatures. Se joue au clavier.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>
 html,body{margin:0;height:100%;background:#0d0a1c;overflow:hidden}
 #d{position:fixed;inset:0;display:grid;place-content:center;gap:14px;padding:24px;background:radial-gradient(circle at 50% 35%,#3b2f78,#0d0a1c 75%);color:#f4ecff;font:17px/1.5 Georgia,serif;text-align:center}
@@ -8,12 +8,12 @@ html,body{margin:0;height:100%;background:#0d0a1c;overflow:hidden}
 #d button{font:inherit;font-size:18px;padding:13px 22px;border:2px solid #ffe28a;background:#2a2158;color:#fff;cursor:pointer}#d button:hover,#d button:focus-visible{background:#5a45a8;outline:3px solid #fff}
 </style></head>
 <body><div id="d"><h1>Nimbes</h1><p>Le Cadran Brisé, prototype</p>
-<button id="a">Voir les trois nouveaux Nimbes</button><button id="b">Commencer une partie normale</button>
-<p>Flèches ou ZQSD pour marcher, Maj pour courir, Entrée ou E pour agir, Échap pour le menu.</p><p>Louvio te suit. Entre dans les hautes herbes et touche un Nimbe pour combattre. Pour changer de compagnon : Échap, puis Équipe.</p></div>
+<button id="a">Jouer avec six nouveaux Nimbes</button><button id="b">Commencer une partie normale</button>
+<p>Flèches ou ZQSD pour marcher, Maj pour courir, Entrée ou E pour agir, Échap pour le menu.</p><p>Solombelle te suit. Entre dans les hautes herbes et touche un Nimbe pour combattre. Pour changer de compagnon : Échap, puis Équipe.</p></div>
 <script>{
-const go=q=>{globalThis.DEPART=q;const d=document.getElementById('d');d.innerHTML='<p>Chargement du jeu, environ 22 Mo…</p>';
+const go=q=>{globalThis.DEPART=q;const d=document.getElementById('d');d.innerHTML='<p>Chargement du jeu, environ 32 Mo…</p>';
 const s=u=>new Promise((o,k)=>{const e=document.createElement('script');e.src=u;e.onload=o;e.onerror=()=>k(new Error(u));document.body.append(e)});
 s('ressources.js').then(()=>s('jeu.js')).then(()=>{d.remove();window.focus()}).catch(e=>{d.textContent='Le jeu n’a pas pu se charger ('+e.message+'). Recharge la page.'})};
-document.getElementById('a').onclick=()=>go('?map=plaine&x=37&z=31&h=9&hud=1&dev=Louvio:12,Abeillon:12,Chenillume:12');
+document.getElementById('a').onclick=()=>go('?map=plaine&x=37&z=31&h=9&hud=1&dev=Solombelle:20,Cervorêt:20,Pangoforge:20,Sélénageoire:20,Suiechat:20,Girouaile:20');
 document.getElementById('b').onclick=()=>go('');
 }</script></body></html>
