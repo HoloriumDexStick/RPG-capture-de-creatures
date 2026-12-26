@@ -164,7 +164,7 @@ export function boites(): Promise<void> {
   });
 }
 // ---- Luminaire
-const OU: Record<string, string> = { plaine: 'Plaine des Rosées', mare: 'mares et étangs', cascade: 'Grotte de la Cascade', verger: 'Vergers de Rosépine', foret: 'Sylvombre', coeur: 'cœur de Sylvombre', grotte: 'Grotte des Échos', mines: 'mines de Hautécaille', crete: 'Crêtes d’Ardoise', sommet: 'hauts sommets', desert: 'Ambrelune', temple: 'temple enfoui', plage: 'Côte de Nacre', recif: 'récif de Nacre', abysse: 'grotte abyssale', marais: 'Fangeline', volcan: 'Mont Fournaise', neige: 'Névé d’Aubegivre', ruines: 'Grand Cadran', songes: 'Jardin des Songes' };
+const OU: Record<string, string> = { plaine: 'Plaine des Rosées', mare: 'mares et étangs', cascade: 'Grotte de la Cascade', verger: 'Vergers de Rosépine', petales: 'Route des Pétales', plateau: 'plateau des Pétales', racines: 'Passage des Racines', foret: 'Sylvombre', coeur: 'cœur de Sylvombre', grotte: 'Grotte des Échos', mines: 'mines de Hautécaille', crete: 'Crêtes d’Ardoise', sommet: 'hauts sommets', desert: 'Ambrelune', temple: 'temple enfoui', plage: 'Côte de Nacre', recif: 'récif de Nacre', abysse: 'grotte abyssale', marais: 'Fangeline', volcan: 'Mont Fournaise', neige: 'Névé d’Aubegivre', ruines: 'Grand Cadran', songes: 'Jardin des Songes' };
 export function dexScreen(): Promise<void> {
   return new Promise(res => {
     const det = h('div', 'pagel'), grid = h('div', 'scr cran'), vu = SPECIES.filter(s => S.g.dex[s.nom]?.vu).length, pr = SPECIES.filter(s => S.g.dex[s.nom]?.pris).length;
@@ -197,19 +197,19 @@ async function peinture() {
   g.putImageData(im, 0, 0); return cv;
 }
 /** le repère d'un pays est sa Veilleuse, à l'échelle exacte du continent (un pixel = deux cases) : on voit d'où l'on part et où l'on arrive ; un lieu pas encore bâti a son point écrit ici */
-const REPERE: Record<string, [number, number]> = { desert: [78, 176], volcan: [92, 270], neige: [576, 92], marais: [436, 266] };
-export function repere(id: string): [number, number] { if (REPERE[id]) return REPERE[id]; const r = REGIONS.find(r => r.id === id)!, m = getMap(id), b = m.beacons[0]; return [Math.round(r.x + (b.x - m.w / 2) / ECHELLE), Math.round(r.y + (b.z - m.h / 2) / ECHELLE)]; }
+const REPERE: Record<string, [number, number]> = { desert: [74, 176], volcan: [80, 274], neige: [592, 112], marais: [440, 276] };
+export function repere(id: string): [number, number] { if (REPERE[id]) return REPERE[id]; const r = REGIONS.find(r => r.id === id)!, m = getMap(id), b = m.beacons[0] ?? { x: m.w / 2, z: m.h / 2 } /* une route n'a pas de Veilleuse : son milieu */; return [Math.round(r.x + (b.x - m.w / 2) / ECHELLE), Math.round(r.y + (b.z - m.h / 2) / ECHELLE)]; }
 /** la mer continue au-delà du tableau (assets/large.png) : sur un écran plus large ou plus haut, la carte n'est jamais coupée net */
 let large: HTMLImageElement | null = null;
 async function auLarge(c: HTMLCanvasElement) { if (!large) { large = new Image(); large.src = url((PACK as any).large); await large.decode(); } const o = document.createElement('canvas'); o.width = 1120; o.height = 680; const g = o.getContext('2d')!; g.drawImage(large, 0, 0); g.drawImage(c, 240, 160); return o; }
 export async function mapScreen(travel?: (id: string) => void): Promise<void> {
   const cv = await auLarge(await peinture()); cv.className = 'monde';
   return new Promise(res => { const cur = REG_OF[S.g.map] ?? S.g.map, inf = h('div', 'lieuc'), R = REGIONS.filter(r => S.g.vus[r.id] || cur === r.id);
-    const marks = R.map(r => { const bcn = !!flag('v_' + r.id), ici = cur === r.id, [X, Y] = repere(r.id), e = st(h('div', 'nocur rep ' + (ici ? 'ici' : bcn ? 'veil' : 'vu'), h('i')), { left: X - 9 + 'px', top: Y - 9 + 'px' });
+    const marks = R.map(r => { const bcn = !r.route && !!flag('v_' + r.id), ici = cur === r.id, [X, Y] = repere(r.id), e = st(h('div', 'nocur rep ' + (ici ? 'ici' : r.route ? 'vu rte' : bcn ? 'veil' : 'vu'), h('i')), { left: X - 9 + 'px', top: Y - 9 + 'px' });
       return nav(e, async () => { if (travel && bcn && !ici && await confirm(`Destination : ${r.nom}. Voyager par la lumière des Veilleuses ?`)) { close(l); res(); travel(r.id); } }, () => { marks.forEach(m => m.classList.remove('choisi')); e.classList.add('choisi'); put(inf, h('div', 'gold', r.nom), h('div', '', r.niv ? 'Nimbes sauvages : niveaux ' + r.niv.replace('-', ' à ') : 'Village paisible'), ici ? h('div', 'dim', 'Tu es ici.') : bcn ? h('div', 'dim', travel ? 'Veilleuse éveillée : voyage possible.' : 'Veilleuse éveillée.') : null);
         // la plaque se pose à côté du repère, du côté où il y a de la place
         st(inf, { left: '0', top: '0' }); const w = inf.offsetWidth, H = inf.offsetHeight; st(inf, { left: Math.round(X + 15 + w > 632 ? X - 15 - w : X + 15) + 'px', top: Math.round(Math.max(44, Math.min(328 - H, Y - H / 2))) + 'px' }); }); });
-    const l = open(h('div', 'full carte', h('div', 'plan', cv, marks, inf), h('div', 'bande'), h('div', 'row ttl', picto('carte'), travel ? 'Voyage par les Veilleuses' : 'Carte de Cadrane'), h('div', 'bande bas'), h('div', 'row legm', ([['ici', 'Tu es ici'], ['veil', 'Veilleuse éveillée'], ['vu', 'Visité']] as [string, string][]).map(([c, t]) => h('div', 'row', h('span', 'rep ' + c, h('i')), t))), hint(...(travel ? [['ok', 'Voyager'] as [string, string]] : []), ['annuler', 'Fermer'])), { cancel: () => { close(l); res(); }, first: marks[Math.max(0, R.findIndex(r => r.id === cur))] }); });
+    const l = open(h('div', 'full carte', h('div', 'plan', cv, marks, inf), h('div', 'bande'), h('div', 'row ttl', picto('carte'), travel ? 'Voyage par les Veilleuses' : 'Carte de Cadrane'), h('div', 'bande bas'), h('div', 'row legm', ([['ici', 'Tu es ici'], ['veil', 'Veilleuse éveillée'], ['vu', 'Visité'], ['vu rte', 'Route']] as [string, string][]).map(([c, t]) => h('div', 'row', h('span', 'rep ' + c, h('i')), t))), hint(...(travel ? [['ok', 'Voyager'] as [string, string]] : []), ['annuler', 'Fermer'])), { cancel: () => { close(l); res(); }, first: marks[Math.max(0, R.findIndex(r => r.id === cur))] }); });
 }
 // ---- quêtes
 export function questScreen(): Promise<void> {

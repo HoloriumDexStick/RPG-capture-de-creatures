@@ -33,6 +33,7 @@ vec3 nuance(vec2 p){ float mv=vno(p*.075+11.); return (.86+.28*vno(p*.19))*mix(v
   if(vT.x>2.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; if(vT.x>3.5){ float f=(vT.x-4.)*1.15; if(f>.03&&.5+(vno(p*2.1)*.55+vno(p*7.)*.45-.5)*2.1<f) discard; } /* la terre éboulée se perd dans le sol, sans bord droit */ tc=texture(uG,vec3(p*.5,vT.y)); }
   else if(vT.x<.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; float h0=tq(p).g; vec2 q=p+wob(p); if(tq(vec2(q.x,p.y)).g!=h0) q.x=p.x; if(tq(q).g!=h0) q.y=p.y; float i0=tid(q); if(i0==uPl||i0==uVo||tid(p)==uPl){q=p;i0=tid(p);} vec2 uvp=p; if(i0==uLava){uvp+=vec2(sin(uTime*.25+p.y)*.12,uTime*.035);uvp=floor(uvp*32.)/32.;}
     uvp=brise(p,uvp,i0);
+    if(uIn<.5&&i0==uPl&&(tid(p+vec2(3.,0.))==uPl||tid(p-vec2(3.,0.))==uPl)&&tid(p+vec2(0.,3.))!=uPl&&tid(p-vec2(0.,3.))!=uPl) uvp=p.yx; // passerelle d'est en ouest : les planches se posent en travers
     tc=texture(uG,vec3(uvp*.5,i0)); float pa=uPr[int(i0)];
     float n1=uPr[int(tih(q+vec2(0.,-.07),h0,i0))], n2=uPr[int(tih(q+vec2(-.05,0.),h0,i0))], n3=uPr[int(tih(q+vec2(0.,.05),h0,i0))];
     if(uIn<.5){ if(max(n1,n2)>pa) tc.rgb*=.66; else if(n3<pa) tc.rgb*=1.1; tc.rgb*=nuance(p); }

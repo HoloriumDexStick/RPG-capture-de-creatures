@@ -2,33 +2,32 @@
 
 Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 
-## Où en est la carte
-
-Sept lieux sont construits sur douze. Ils occupent le milieu du continent : l'ouest, le sud-est et le nord-est sont encore vides, d'où des Veilleuses serrées les unes contre les autres.
-
-| Pays | Niveaux | État |
-|---|---|---|
-| Clairval, Plaine des Rosées, Vergers de Rosépine | 3-9 | fait |
-| Sylvombre, Grotte des Échos | 8-17 | fait |
-| Crêtes d’Ardoise | 15-22 | fait |
-| Côte de Nacre | 19-30 | fait |
-| Désert d’Ambrelune | 20-29 | à construire |
-| Marais de Fangeline | 25-31 | à construire |
-| Mont Fournaise | 32-38 | à construire |
-| Névé d’Aubegivre | 36-42 | à construire |
-| Le Grand Cadran | 42-48 | à construire |
-
 ## Le plan du monde
 
-**Proposition, à valider par le propriétaire.** Rien de ce plan n'est encore dans le jeu ; les noms nouveaux sont provisoires.
+**Validé par le propriétaire.** Chaque ville, chaque route (trait jaune) et chaque lieu annexe (carré vert) est une carte à part entière. Les noms nouveaux sont provisoires. Le dessin du continent est déjà dans le jeu ; un lieu n'y a son repère que lorsqu'il est jouable.
 
 ![Plan du monde](images/plan-monde.png)
 
-- **20 villes** : 8 principales (l'histoire et les Gardiens), 7 que l'on traverse forcément en chemin, 5 qui s'ouvrent après la fin.
-- **21 routes** : traits droits, sans croisement inutile. La Plaine des Rosées et les Vergers de Rosépine, déjà faits, en sont deux morceaux.
-- **6 autres passages** (pointillés) : la Grotte des Échos, les Galeries de braise sous la mer, et quatre traversées en bateau ou sur le dos d'un Nimbe.
-- **20 lieux annexes**, au bord des routes : grottes, bois, manoir, hôtel, grands magasins, thermes, îles, mont. Quatre sont déjà jouables.
-- Le Grand Cadran, fin de l'histoire, n'est pas sur ce plan : la carte ne le dévoile pas.
+- **20 villes** : 8 principales (l'histoire et les Gardiens), 7 que l'on traverse en chemin, 5 qui s'ouvrent après la fin.
+- **21 routes** : traits droits, sans croisement inutile.
+- **20 lieux annexes**, au bord des routes : grottes, bois, manoir, hôtel, grands magasins, thermes, îles, mont.
+- **6 autres passages** (pointillés) : la Grotte des Échos et les Galeries de braise, déjà comptées dans les annexes, et quatre traversées en bateau, sans carte propre.
+- La fin de l'histoire n'est pas sur ce plan : la carte ne la dévoile pas.
+
+### Le compte des cartes
+
+| | Prévues | Jouables | À faire |
+|---|---|---|---|
+| Villes | 20 | 4 (Clairval, Sylvombre, Hautécaille, Port-Nacre) | 16 |
+| Routes | 21 | 3 (Plaine des Rosées, Vergers de Rosépine, Route des Pétales) | 18 |
+| Lieux annexes | 20 | 4 (Cascade, Échos, Mines, Marées) | 16 |
+| Fin de l'histoire | 1 | 0 | 1 |
+| **Grandes cartes** | **62** | **11** | **51** |
+| Intérieurs | environ 100 | 18 | environ 83 |
+
+- S'ajoute le Passage des Racines, un souterrain qui appartient à la Route des Pétales : une route peut avoir le sien.
+- Sylvombre, Hautécaille et Port-Nacre partagent aujourd'hui leur carte avec la nature qui les entoure (forêt, crêtes, côte).
+- Intérieurs à faire, estimation : un gîte et une boutique pour chacune des 16 villes (32), deux maisons par ville (32), 4 lieux de Gardien, une quinzaine de salles et d'étages dans les annexes.
 
 ### Ce que l'histoire gagne dans les villes traversées
 
@@ -44,20 +43,20 @@ Sept lieux sont construits sur douze. Ils occupent le milieu du continent : l'ou
 
 ### Comment est faite une route
 
-![Plan d'une route](images/plan-route.png)
+![La Route des Pétales vue de dessus](images/plan-route.png)
 
-Une route est étroite et semble aller tout droit, mais elle offre plusieurs passages vers le même point : le chemin rapide avec ses duels, un détour en hauteur, un détour par l'eau, un sentier caché pour les curieux. Les sauts ramènent vite, et un obstacle se débloque plus tard. Chaque route a sa forme à elle : ce plan n'est qu'un exemple.
+La **Route des Pétales** est la première, et le modèle des suivantes. Elle semble aller tout droit, mais quatre passages mènent au même point : l'allée et ses duels, le plateau, le souterrain, les planches du lac. Des talus ramènent vite en bas, sans retour ; un rocher fêlé, des ronces et un îlot se gardent pour plus tard ; deux clairières se cachent sans panneau. Une quête fait visiter chaque passage. Chaque route aura sa forme à elle.
 
 ### Ordre de construction
 
-| Lot | Contenu |
-|---|---|
-| **1** | nouvelle carte du monde ; Rosépine, Grand-Midi et leurs routes, jusqu'à Sylvombre |
-| **2** | Saulnoy, Belle-Anse et le sud du premier continent |
-| **3** | Ambrelune, Fournaise et l'ouest |
-| **4** | Baie-des-Grues, Fangeline, Rochelande |
-| **5** | Nid-du-Vent, Aubegivre, puis le Grand Cadran |
-| **6** | les cinq villes d'après l'histoire |
+| Lot | Villes | Routes | Annexes | Total |
+|---|---|---|---|---|
+| **1** | Rosépine, Grand-Midi | Plaine–Rosépine, Grand-Midi–Sylvombre | Bois aux Lucioles, Grands Magasins, Manoir des Soupirs | 7 |
+| **2** | Saulnoy, Belle-Anse | 3 routes du sud | Bois des Songes, Hôtel des Falaises, Phare vieux | 8 |
+| **3** | Ambrelune, Fournaise | 2 routes de l'ouest | Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise | 8 |
+| **4** | Baie-des-Grues, Fangeline, Rochelande | 4 routes du sud-est | Caverne de Cristal, Serre oubliée | 9 |
+| **5** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
+| **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
 
 ## Harmoniser ce qui existe
 

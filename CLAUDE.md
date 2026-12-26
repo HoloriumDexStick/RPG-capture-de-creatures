@@ -23,6 +23,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Un comptoir touche le mur : on ne passe jamais à côté (`accueil` dans `interieurs.ts`).
 - **Aucune texture coupée par un trait** : deux matières se rejoignent par un bord irrégulier (rive, talus, mur de grotte, pente, haie). Le sol, l'eau et la forêt continuent au-delà de la carte (`elargir`, `lisiere`). Une chute d'eau tombe d'un seul front (`chutes`).
 - Sur la carte du monde, un lieu reste **petit** (`ECHELLE` dans `regions.ts` : 1 pixel = 2 cases) ; le reste du continent garde de la place pour la suite. Un escalier ne se prend que par ses deux bouts (`flanc`), le héros ne marche jamais dans la roche (`recul`). Une entrée de grotte est une ombre noire pleine.
+- Plan du monde validé (`docs/FEUILLE_DE_ROUTE.md`) : chaque ville, chaque route et chaque lieu annexe est une carte. Une route a l'air droite mais offre plusieurs passages ; modèle : `petales.ts`. Sur la carte du monde, aucune grande zone vide : chaque pays a ses couleurs, ses essences et ses repères.
 - Vérifier le plan vu de dessus **et** la vue du joueur.
 
 ## Interface

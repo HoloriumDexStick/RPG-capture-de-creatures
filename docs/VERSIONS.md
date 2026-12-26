@@ -23,6 +23,16 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.10 | `b479f69` |
 | v0.5.11 | `9855273` |
 | v0.5.12 | `a22dd68` |
+| v0.6.0 | `COMMIT` |
+
+## v0.6.0 — Route des Pétales, nouvelle carte du monde
+
+- **Route des Pétales** (niveaux 8 à 11), entre les Vergers et Sylvombre : une allée de cerisiers en apparence toute droite, et quatre façons de la suivre (l'allée, le plateau, un souterrain, les planches du lac). 6 Veilleurs, 11 coffres et objets cachés, deux clairières secrètes ; une crête, un clos et un îlot à rouvrir avec les Sceaux.
+- **Passage des Racines** : le souterrain de cette route, avec ses propres Nimbes et sa salle haute.
+- **Quête** « Trois fleurs de lune » : l'herboriste fait visiter tous les passages.
+- **Carte du monde** : les lieux ont rejoint leur place du plan validé. Les campagnes vides ont disparu : désert, neige, marais et terres de lave s'étendent jusqu'à leurs vraies limites, avec plateaux, champs, moulins, mesas, arche, pyramide, sources chaudes, chaîne de montagnes, cercle de pierres, colonnes, cristaux, rivières et récifs. Une route visitée a son petit repère rond.
+- **Ponts** : un pont posé en hauteur n'est plus noyé. **Passerelles** : les planches se posent en travers du chemin, à Port-Nacre aussi.
+- `FEUILLE_DE_ROUTE.md` : compte exact des cartes à faire. Les nouveaux moulins, ruines et montagnes de la carte du monde sont un décor : ces endroits ne se visitent pas encore.
 
 ## v0.5.12 — Haies du labyrinthe
 
