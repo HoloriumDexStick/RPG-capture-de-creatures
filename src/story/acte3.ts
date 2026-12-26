@@ -7,7 +7,7 @@ def({
     if (!S.g.flags.t_g_roche) {
       if (!S.g.flags.vu_bastan) { S.g.flags.vu_bastan = 1; await t('…', '… Tu as chassé les manteaux noirs de ma mine.', 'Bien.', 'Ils voulaient cette pierre. Elle bat comme un cœur, à midi pile. Depuis la fêlure, elle bat à côté.'); }
       if (!(await g.confirm('Affronter Bastan ?'))) return t('La montagne attend. Elle a l’habitude.'); if (!(await g.duel('g_roche'))) return;
-      await t('Hm. Solide.', 'Mon père disait : « On ne garde pas une montagne. On la mérite. » Prends le Sceau.'); await g.seal('sceau_roche'); await t('Ce poing ouvre les rochers fêlés. Il y en a deux dans ta Plaine : l’un vers la mer, l’autre vers le désert.', 'Coraline garde la côte, Zahir garde les sables. Commence par où tu veux. Mais ne traîne pas.'); await g.quest('cadran', 8); return; }
+      await t('Hm. Solide.', 'Mon père disait : « On ne garde pas une montagne. On la mérite. » Prends le Sceau.'); await g.seal('sceau_roche'); await t('Ce poing ouvre les rochers fêlés. Il y en a deux dans ta Plaine : l’un vers la mer, l’autre vers le désert.', 'Oriane garde la côte, Zahir garde les sables. Commence par où tu veux. Mais ne traîne pas.'); await g.quest('cadran', 8); return; }
     await t('Hm. Encore debout. Bien.'); },
   async noctar1(g) {
     S.g.flags.noctar1 = 1; await g.say(null, 'Le vent tombe d’un seul coup. Même les oiseaux se taisent.'); const n = await g.w.addNpc({ id: 'noctar', look: 'noctar', x: g.w.p.x, z: g.w.p.z + 5, dir: 'n' }); g.sound('surprise'); await g.walk('noctar', g.w.p.x, g.w.p.z + 1.7, 2.2); g.face('', 's'); g.music('rival');

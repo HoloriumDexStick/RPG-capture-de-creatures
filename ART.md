@@ -146,3 +146,9 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 - Tout est lumière : énergie (`src/render/lumiere.ts`, 20 silhouettes calculées, en pixels), éclairs, tranches, ondes et étincelles (`src/render/fx.ts`). Jamais d’objet dessiné posé sur la scène.
 - Une entrée par capacité dans `src/render/effets.ts`, jamais partagée ; un test le vérifie.
 - Le cœur est clair, le bord garde la couleur de l’élément ; la créature touchée reste lisible hors de l’instant de l’impact.
+
+## Objets et badges
+
+- Les icônes viennent de trois planches peintes, dans `tools/art/fin/objets/`. `python3 tools/art/fin/objets.py` les découpe et fabrique `assets/icons.png` (128 px par objet, dans l'ordre de `src/data/items.ts`).
+- Une famille partage sa matière (laiton, verre, émail cerclé d'or), mais chaque objet a sa propre silhouette, reconnaissable en petit.
+- Tout nouvel objet doit avoir son dessin : le script s'arrête s'il en manque un.

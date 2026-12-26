@@ -9,7 +9,23 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.1.0 | [`8f2b5d9b7b`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/8f2b5d9b7b621b57fb16df36a1d19bde55608f3d) |
 | v0.2.0 | [`d17caf472f`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/d17caf472f968e3b12e2d8741b504caa4db201ff) |
 | v0.3.0 | [`ad7b734119`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/ad7b7341190c524539dccd334ee0adbdbd973b69) |
-| v0.4.0 | le commit « v0.4.0 » de cette branche |
+| v0.4.0 | `2975f5d73654f9e6e2811e9a5cc38268a76741e3` |
+| v0.5.0 | le commit « v0.5.0 » de cette branche |
+
+## v0.5.0 — La Côte de Nacre
+
+- **Côte de Nacre** : deux étages de falaises, la crique du naufrage, Port-Nacre et trois intérieurs, le phare du cap, une boucle de pontons, la Grotte des Marées, puis le récif et trois îles que l’on atteint en marchant sur l’eau.
+- **Oriane**, troisième Gardienne, et l’acte « La mer immobile » : reprendre la Perle aux Éteigneurs, puis l’affronter au bout des pontons. Son Sceau permet de marcher sur l’eau.
+- Deux quêtes secondaires (le coffre à pattes, les lumières sur l’eau) et douze nouveaux duels sur la Côte, dont une revanche de Naël.
+- **Cartes refaites** : Clairval, la Plaine, les Vergers et Sylvombre ont plusieurs routes, des boucles, des talus à sens unique et des coins cachés ; un labyrinthe de haies aux Vergers ; la Grotte de la Cascade relie la Plaine aux Vergers. Quatre duels de plus.
+- **Objets et badges repeints** : les trente objets du sac ont chacun leur dessin ; chaque Sceau a sa forme.
+- **Équipe de six** et boîtes de trente places, remplies dans l’ordre des captures.
+- **Combat** : une altération ne pousse plus les PV hors du cadre ; Énergie et Anneau sont nommés à côté de leur jauge.
+- Les Nimbes gardent la même taille en tournant et en marchant ; on ne reste plus bloqué aux escaliers ; mobilier d’extérieur remis à l’échelle du héros.
+
+Vérifié : tests automatiques et histoire de la Côte jouée dans Chromium sous Linux, duels remplacés par une victoire automatique. Non vérifié : un vrai poste Windows.
+
+Limites connues : le Désert d’Ambrelune et les régions suivantes n’existent pas encore.
 
 ## v0.4.0 — Toute la distribution au nouveau standard
 

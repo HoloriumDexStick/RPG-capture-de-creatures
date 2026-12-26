@@ -51,13 +51,13 @@ Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 | 11 | **Loirgueil** | Normal | peu commun | gardien | 78 / 86 / 66 / 50 / 62 / 84 | 4 | Sylvaïeul (niveau 32) | Vergers de Rosépine |
 | 12 | **Sylvaïeul** | Normal / Plante | rare | paisible | 104 / 92 / 96 / 82 / 88 / 48 | 5 | — | Par évolution |
 | 13 | **Plumiau** | Vol | commun | fuyard | 42 / 46 / 38 / 42 / 38 / 62 | 2 | Girouaile (niveau 13) | Plaine des Rosées, Vergers de Rosépine, Sylvombre, Crêtes d’Ardoise — aube, zénith |
-| 14 | **Girouaile** | Vol | peu commun | curieux | 58 / 62 / 52 / 58 / 52 / 82 | 3 | Zéphalcon (niveau 30) | Crêtes d’Ardoise, Côte de Nacre *(à venir)* |
+| 14 | **Girouaile** | Vol | peu commun | curieux | 58 / 62 / 52 / 58 / 52 / 82 | 3 | Zéphalcon (niveau 30) | Crêtes d’Ardoise, Côte de Nacre |
 | 15 | **Zéphalcon** | Vol | rare | gardien | 76 / 94 / 68 / 78 / 68 / 112 | 4 | — | Sommet des Crêtes |
 | 16 | **Chenillume** | Lumière | commun | paisible | 44 / 34 / 42 / 46 / 44 / 34 | 2 | Cocolampe (niveau 9) | Plaine des Rosées, Vergers de Rosépine, Sylvombre |
 | 17 | **Cocolampe** | Lumière | peu commun | dormeur | 56 / 30 / 78 / 50 / 66 / 20 | 4 | Solombelle (niveau 18, à midi (zénith))<br>Lunombelle (niveau 18, à la nuit)<br>Solombelle (niveau 18, à l’aube)<br>Lunombelle (niveau 18, à la brune (crépuscule)) | Sylvombre, Cœur de Sylvombre |
 | 18 | **Solombelle** | Lumière / Feu | rare | joueur | 70 / 56 / 62 / 98 / 74 / 92 | 3 | — | Cœur de Sylvombre — aube, zénith |
 | 19 | **Lunombelle** | Rêve / Lumière | rare | paisible | 74 / 48 / 64 / 100 / 86 / 80 | 3 | — | Cœur de Sylvombre, Jardin des Songes *(à venir)* — crépuscule, nuit |
-| 20 | **Têtarseau** | Eau | commun | curieux | 52 / 44 / 50 / 42 / 46 / 40 | 2 | Crapuisard (niveau 20) | Plaine des Rosées, Étangs, Sylvombre, Côte de Nacre *(à venir)* |
+| 20 | **Têtarseau** | Eau | commun | curieux | 52 / 44 / 50 / 42 / 46 / 40 | 2 | Crapuisard (niveau 20) | Plaine des Rosées, Étangs, undefined, Sylvombre, Côte de Nacre |
 | 21 | **Crapuisard** | Eau / Roche | peu commun | paisible | 98 / 78 / 92 / 62 / 74 / 38 | 5 | — | Marais de Fangeline *(à venir)* |
 | 22 | **Champidou** | Plante / Poison | commun | paisible | 56 / 40 / 48 / 48 / 48 / 36 | 2 | Mycélion (niveau 24) | Vergers de Rosépine, Sylvombre, Cœur de Sylvombre, Marais de Fangeline *(à venir)* |
 | 23 | **Mycélion** | Poison / Plante | rare | agressif | 92 / 94 / 76 / 74 / 72 / 70 | 4 | — | Cœur de Sylvombre, Marais de Fangeline *(à venir)* |
@@ -65,9 +65,9 @@ Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 | 25 | **Vesperoup** | Obscur | rare | rôdeur | 78 / 104 / 68 / 78 / 68 / 104 | 4 | — | Grand Cadran *(à venir)* — nuit |
 | 26 | **Hiboulette** | Rêve | commun | dormeur | 50 / 32 / 46 / 58 / 56 / 42 | 2 | Cadranuit (niveau 25) | Plaine des Rosées, Vergers de Rosépine, Sylvombre, Cœur de Sylvombre, Jardin des Songes *(à venir)* — crépuscule, nuit |
 | 27 | **Cadranuit** | Rêve / Rouage | rare | gardien | 84 / 58 / 78 / 104 / 90 / 66 | 4 | — | Grand Cadran *(à venir)* — crépuscule, nuit |
-| 28 | **Coquiluit** | Lumière / Eau | commun | paisible | 46 / 30 / 64 / 48 / 50 / 22 | 3 | Limaphare (niveau 22) | Étangs, Sylvombre, Cœur de Sylvombre, Grotte des Échos, Côte de Nacre *(à venir)* |
-| 29 | **Limaphare** | Lumière / Eau | rare | gardien | 88 / 50 / 104 / 88 / 86 / 30 | 6 | — | Récif de Nacre *(à venir)* |
-| 30 | **Marcaillou** | Roche | commun | joueur | 50 / 54 / 58 / 28 / 38 / 44 | 3 | Sangliroc (niveau 22)<br>Sanglacial (avec Cœur de givre) | Plaine des Rosées, Grotte des Échos, Mines de Hautécaille, Crêtes d’Ardoise |
+| 28 | **Coquiluit** | Lumière / Eau | commun | paisible | 46 / 30 / 64 / 48 / 50 / 22 | 3 | Limaphare (niveau 22) | Étangs, undefined, Sylvombre, Cœur de Sylvombre, Grotte des Échos, Côte de Nacre |
+| 29 | **Limaphare** | Lumière / Eau | rare | gardien | 88 / 50 / 104 / 88 / 86 / 30 | 6 | — | Récif de Nacre |
+| 30 | **Marcaillou** | Roche | commun | joueur | 50 / 54 / 58 / 28 / 38 / 44 | 3 | Sangliroc (niveau 22)<br>Sanglacial (avec Cœur de givre) | Plaine des Rosées, undefined, Grotte des Échos, Mines de Hautécaille, Crêtes d’Ardoise |
 | 31 | **Sangliroc** | Roche | peu commun | agressif | 92 / 104 / 98 / 44 / 62 / 58 | 5 | — | Mines de Hautécaille, Crêtes d’Ardoise, Sommet des Crêtes |
 | 32 | **Sanglacial** | Glace / Roche | rare | agressif | 88 / 96 / 92 / 66 / 76 / 64 | 5 | — | Névé d’Aubegivre *(à venir)* |
 | 33 | **Abeillon** | Vol / Poison | commun | agressif | 40 / 54 / 40 / 42 / 38 / 66 | 2 | Ruchelle (niveau 21) | Plaine des Rosées, Vergers de Rosépine — aube, zénith |
@@ -76,11 +76,11 @@ Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 | 36 | **Fumatou** | Feu / Obscur | rare | rôdeur | 72 / 78 / 62 / 94 / 70 / 104 | 3 | — | Mont Fournaise *(à venir)* |
 | 37 | **Cabrioche** | Roche / Vol | commun | joueur | 50 / 56 / 52 / 32 / 42 / 58 | 3 | Spiroc (niveau 26) | Crêtes d’Ardoise |
 | 38 | **Spiroc** | Roche / Vol | rare | gardien | 82 / 102 / 88 / 52 / 66 / 86 | 5 | — | Sommet des Crêtes |
-| 39 | **Chuchauve** | Obscur / Vol | commun | fuyard | 42 / 46 / 38 / 48 / 42 / 64 | 2 | Murmurion (niveau 23) | Grotte des Échos, Mines de Hautécaille, Grotte des Abysses *(à venir)* |
-| 40 | **Murmurion** | Obscur / Vol | peu commun | rôdeur | 74 / 74 / 64 / 92 / 72 / 102 | 3 | — | Mines de Hautécaille, Grotte des Abysses *(à venir)* |
+| 39 | **Chuchauve** | Obscur / Vol | commun | fuyard | 42 / 46 / 38 / 48 / 42 / 64 | 2 | Murmurion (niveau 23) | undefined, Grotte des Échos, Mines de Hautécaille, Grotte des Abysses |
+| 40 | **Murmurion** | Obscur / Vol | peu commun | rôdeur | 74 / 74 / 64 / 92 / 72 / 102 | 3 | — | Mines de Hautécaille, Grotte des Abysses |
 | 41 | **Taupignon** | Rouage / Roche | commun | curieux | 48 / 56 / 60 / 30 / 40 / 38 | 3 | Foretaupe (niveau 25) | Grotte des Échos, Mines de Hautécaille |
 | 42 | **Foretaupe** | Rouage / Roche | rare | agressif | 84 / 110 / 96 / 48 / 60 / 62 | 5 | — | Mines de Hautécaille |
-| 43 | **Quartzille** | Lumière / Roche | peu commun | timide | 44 / 38 / 58 / 56 / 56 / 46 | 3 | Prismosaure (avec Prisme pur) | Grotte des Échos, Mines de Hautécaille |
+| 43 | **Quartzille** | Lumière / Roche | peu commun | timide | 44 / 38 / 58 / 56 / 56 / 46 | 3 | Prismosaure (avec Prisme pur) | undefined, Grotte des Échos, Mines de Hautécaille |
 | 44 | **Prismosaure** | Lumière / Roche | épique | gardien | 80 / 66 / 98 / 108 / 94 / 56 | 6 | — | Par évolution |
 | 45 | **Scaraboule** | Roche | commun | paisible | 46 / 58 / 62 / 34 / 44 / 38 | 3 | Scarasol (niveau 27, à midi (zénith)) | Désert d’Ambrelune *(à venir)*, Temple enseveli *(à venir)* — aube, zénith |
 | 46 | **Scarasol** | Roche / Feu | rare | gardien | 80 / 98 / 102 / 74 / 76 / 52 | 6 | — | Temple enseveli *(à venir)*, Mont Fournaise *(à venir)* — aube, zénith |
@@ -90,17 +90,17 @@ Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 | 50 | **Saguerrier** | Plante / Roche | rare | gardien | 90 / 106 / 88 / 58 / 72 / 56 | 5 | — | Désert d’Ambrelune *(à venir)* |
 | 51 | **Sabrelin** | Poison | commun | agressif | 44 / 58 / 42 / 46 / 42 / 62 | 2 | Cobrazier (niveau 27) | Désert d’Ambrelune *(à venir)*, Temple enseveli *(à venir)* |
 | 52 | **Cobrazier** | Poison / Feu | rare | agressif | 78 / 88 / 70 / 98 / 74 / 80 | 4 | — | Désert d’Ambrelune *(à venir)*, Temple enseveli *(à venir)*, Mont Fournaise *(à venir)* |
-| 53 | **Pincoffre** | Eau / Rouage | commun | timide | 46 / 58 / 66 / 30 / 46 / 34 | 3 | Crabastion (niveau 26) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)* |
-| 54 | **Crabastion** | Eau / Rouage | rare | gardien | 82 / 100 / 116 / 48 / 78 / 40 | 6 | — | Récif de Nacre *(à venir)* |
-| 55 | **Médusine** | Eau / Foudre | commun | paisible | 48 / 32 / 42 / 58 / 58 / 50 | 2 | Médorage (niveau 28) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)*, Grotte des Abysses *(à venir)* — crépuscule, nuit |
-| 56 | **Médorage** | Foudre / Eau | rare | agressif | 84 / 50 / 72 / 110 / 96 / 74 | 4 | — | Récif de Nacre *(à venir)* — crépuscule, nuit |
-| 57 | **Hippocorail** | Eau | peu commun | fuyard | 48 / 50 / 52 / 48 / 50 / 56 | 3 | Poulalgue (niveau 24) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)* |
-| 58 | **Poulalgue** | Eau / Plante | peu commun | joueur | 64 / 68 / 64 / 62 / 64 / 74 | 4 | Chevalgue (niveau 36) | Récif de Nacre *(à venir)* |
-| 59 | **Chevalgue** | Eau / Plante | rare | gardien | 82 / 90 / 78 / 78 / 80 / 92 | 4 | — | Récif de Nacre *(à venir)* |
-| 60 | **Lanterlotte** | Obscur / Eau | peu commun | rôdeur | 50 / 56 / 46 / 54 / 46 / 48 | 3 | Lanterreur (niveau 29) | Grotte des Abysses *(à venir)* |
-| 61 | **Lanterreur** | Obscur / Eau | rare | rôdeur | 74 / 80 / 62 / 72 / 58 / 54 | 4 | Abyssaire (niveau 40) | Grotte des Abysses *(à venir)* |
-| 62 | **Abyssaire** | Obscur / Eau | épique | agressif | 98 / 104 / 80 / 90 / 72 / 58 | 4 | — | Grotte des Abysses *(à venir)* |
-| 63 | **Tortîlot** | Eau / Plante | peu commun | paisible | 54 / 40 / 66 / 44 / 56 / 24 | 4 | Archipelte (niveau 30) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)* |
+| 53 | **Pincoffre** | Eau / Rouage | commun | timide | 46 / 58 / 66 / 30 / 46 / 34 | 3 | Crabastion (niveau 26) | Côte de Nacre, Récif de Nacre |
+| 54 | **Crabastion** | Eau / Rouage | rare | gardien | 82 / 100 / 116 / 48 / 78 / 40 | 6 | — | Récif de Nacre |
+| 55 | **Médusine** | Eau / Foudre | commun | paisible | 48 / 32 / 42 / 58 / 58 / 50 | 2 | Médorage (niveau 28) | Côte de Nacre, Récif de Nacre, Grotte des Abysses — crépuscule, nuit |
+| 56 | **Médorage** | Foudre / Eau | rare | agressif | 84 / 50 / 72 / 110 / 96 / 74 | 4 | — | Récif de Nacre — crépuscule, nuit |
+| 57 | **Hippocorail** | Eau | peu commun | fuyard | 48 / 50 / 52 / 48 / 50 / 56 | 3 | Poulalgue (niveau 24) | Côte de Nacre, Récif de Nacre |
+| 58 | **Poulalgue** | Eau / Plante | peu commun | joueur | 64 / 68 / 64 / 62 / 64 / 74 | 4 | Chevalgue (niveau 36) | Récif de Nacre |
+| 59 | **Chevalgue** | Eau / Plante | rare | gardien | 82 / 90 / 78 / 78 / 80 / 92 | 4 | — | Récif de Nacre |
+| 60 | **Lanterlotte** | Obscur / Eau | peu commun | rôdeur | 50 / 56 / 46 / 54 / 46 / 48 | 3 | Lanterreur (niveau 29) | Grotte des Abysses |
+| 61 | **Lanterreur** | Obscur / Eau | rare | rôdeur | 74 / 80 / 62 / 72 / 58 / 54 | 4 | Abyssaire (niveau 40) | Grotte des Abysses |
+| 62 | **Abyssaire** | Obscur / Eau | épique | agressif | 98 / 104 / 80 / 90 / 72 / 58 | 4 | — | Grotte des Abysses |
+| 63 | **Tortîlot** | Eau / Plante | peu commun | paisible | 54 / 40 / 66 / 44 / 56 / 24 | 4 | Archipelte (niveau 30) | Côte de Nacre, Récif de Nacre |
 | 64 | **Archipelte** | Eau / Plante | épique | paisible | 118 / 72 / 114 / 76 / 92 / 28 | 6 | — | Par évolution |
 | 65 | **Roselane** | Plante / Vol | peu commun | timide | 72 / 68 / 60 / 84 / 76 / 88 | 3 | — | Marais de Fangeline *(à venir)* — aube, zénith |
 | 66 | **Vasouille** | Poison / Roche | commun | dormeur | 58 / 58 / 56 / 40 / 44 / 30 | 3 | Alligorge (niveau 28) | Marais de Fangeline *(à venir)* |
@@ -128,8 +128,8 @@ Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 | 88 | **Mégalourd** | Roche / Rouage | épique | gardien | 100 / 114 / 128 / 62 / 76 / 28 | 6 | — | Grand Cadran *(à venir)* |
 | 89 | **Tictaquin** | Rouage | peu commun | joueur | 44 / 46 / 54 / 48 / 48 / 56 | 3 | Horlogarde (12 Nimbes brisés) | Temple enseveli *(à venir)*, Grand Cadran *(à venir)* |
 | 90 | **Horlogarde** | Rouage / Lumière | épique | gardien | 82 / 94 / 100 / 90 / 84 / 68 | 6 | — | Grand Cadran *(à venir)* |
-| 91 | **Encrelet** | Obscur / Eau | peu commun | timide | 46 / 42 / 44 / 60 / 50 / 58 | 2 | Calligrieuvre (niveau 30) | Grotte des Abysses *(à venir)*, Grand Cadran *(à venir)*, Jardin des Songes *(à venir)* |
-| 92 | **Calligrieuvre** | Obscur / Rêve | épique | gardien | 80 / 58 / 72 / 114 / 92 / 74 | 4 | — | Grotte des Abysses *(à venir)*, Grand Cadran *(à venir)* |
+| 91 | **Encrelet** | Obscur / Eau | peu commun | timide | 46 / 42 / 44 / 60 / 50 / 58 | 2 | Calligrieuvre (niveau 30) | Grotte des Abysses, Grand Cadran *(à venir)*, Jardin des Songes *(à venir)* |
+| 92 | **Calligrieuvre** | Obscur / Rêve | épique | gardien | 80 / 58 / 72 / 114 / 92 / 74 | 4 | — | Grotte des Abysses, Grand Cadran *(à venir)* |
 | 93 | **Somnours** | Rêve | peu commun | dormeur | 66 / 44 / 52 / 54 / 56 / 26 | 3 | Nébulours (niveau 32, à la nuit) | Jardin des Songes *(à venir)* |
 | 94 | **Nébulours** | Rêve / Obscur | épique | paisible | 116 / 92 / 84 / 104 / 88 / 48 | 5 | — | Jardin des Songes *(à venir)* |
 | 95 | **Masquerin** | Obscur / Rêve | rare | rôdeur | 68 / 90 / 62 / 88 / 68 / 106 | 3 | — | Cœur de Sylvombre, Grand Cadran *(à venir)*, Jardin des Songes *(à venir)* — crépuscule, nuit |

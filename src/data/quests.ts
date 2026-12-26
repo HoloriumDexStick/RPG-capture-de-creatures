@@ -12,5 +12,8 @@ q('soie', 'Le fil de lumière', '3 lanternes des heures', ['La tisserande de Syl
 q('enigme', 'L’homme qui parle deux fois', 'Éclat de sagesse', ['Réponds à l’énigme du vieil homme, dans la Grotte des Échos.']);
 q('cerfvolant', 'Le cerf-volant qui clignait de l’œil', '2 lanternes d’or', ['Le cerf-volant de Martin s’est posé sur la butte, au pied de l’escalier de Hautécaille, à l’est.', 'Va raconter à Martin ce que tu as vu.']);
 q('mineur', 'Jeannot l’explorateur', '2 éclats de sagesse', ['Jeannot est descendu dans les mines de Hautécaille et a pris la galerie de gauche.', 'Rassure Marthe, au refuge de Hautécaille.']);
+q('maree', 'La mer immobile', 'Le Sceau d’Oriane', ['Trouve la Gardienne Oriane à Port-Nacre, à l’est de la côte.', 'Entre dans la Grotte des Marées, à l’ouest de la plage, et reprends la Perle aux Éteigneurs.', 'La mer est revenue ! Affronte Oriane, au bout des pontons de Port-Nacre.']);
+q('danse', 'Des lumières sur l’eau', 'Perle de lune et 2 lanternes des heures', ['Montre une Médusine à Nino, à Port-Nacre. Elles sortent la nuit, dans l’eau.']);
+q('coffre', 'Le coffre à pattes', '1 200 éclats et 2 lanternes d’or', ['Le coffre de Barnabé s’est enfui. Poursuis-le : la plage, la crique, puis le cap du phare.', 'Va raconter l’histoire à Barnabé, sur le quai de Port-Nacre.']);
 export function currentGoal() { const f = S.g.suivi ? Q[S.g.suivi] : null; for (const x of [f, ...QUESTS.filter(q => q.main)]) if (x) { const s = S.g.quests[x.id] ?? 0; if (s > 0 && s <= x.pas.length) return { nom: x.nom, txt: x.pas[s - 1] }; } return null; }
 export const questState = (q: Quest) => { const s = S.g.quests[q.id] ?? 0; return s === 0 ? 'inconnue' : s > q.pas.length ? 'finie' : 'en cours'; };
