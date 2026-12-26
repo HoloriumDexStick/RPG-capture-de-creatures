@@ -71,7 +71,7 @@ Méthode, squelettes, gestes et grille de refus : [`DESSINER_UN_NIMBE.md`](DESSI
 - neuf gestes par espèce redessinée, propres à son caractère ;
 - oreilles, queue, feuilles et eau suivent le corps **en retard** (ressort amorti calculé) ;
 - en combat, l'angle de rendu est déduit de la position des deux adversaires et de la caméra : **ils se regardent** ;
-- un sauvage sort de l'herbe, de l'eau ou du ciel ; il n'apparaît jamais d'un coup.
+- un sauvage sort de l'herbe ou de l'eau ; il n'apparaît jamais d'un coup.
 
 ### Nimbes en grain fin (les 104 espèces)
 
@@ -114,8 +114,7 @@ Grille de refus — un seul « non » et on recommence :
 
 ## 11. Outils
 
-Tout est produit par du code versionné (`npm run art`) : aucun fichier d'une bibliothèque tierce, chaque image peut être refaite.
-`sculpt.mjs` (ancien) et `sculpt2.mjs` (relief orienté, moteur C compilé en WebAssembly) sculptent et rendent en pixels, `voxel.mjs` transforme une sculpture en volume, `anime.mjs` calcule les poses.
+Liste et commandes : [`TECHNIQUE.md`](TECHNIQUE.md), « Graphismes ». Aucun fichier d'une bibliothèque tierce ; les dessins d'origine sont dans `dessins/`.
 
 ## 12. Standard des personnages (héros validé comme référence)
 
@@ -129,7 +128,7 @@ Tout est produit par du code versionné (`npm run art`) : aucun fichier d'une bi
 
 **Animation** : respiration et clignement ; marche et course de 8 images par direction (`docs/images/heros_marche.gif`, `docs/images/heros_course.gif`). Contrôle obligatoire : les deux jambes alternent réellement, les bras s’opposent aux jambes, la course a deux phases de vol, les accessoires restent du bon côté.
 
-**Fabrication, en toute transparence** : les planches sources (`dessins/personnages/heros_a/`) viennent d’un générateur d’images (ElevenLabs), à partir de descriptions écrites pour ce projet. Aucune image d’un autre artiste n’a été transmise. `tools/art/fin/natif.py` et `personnage.py` les ramènent ensuite à une vraie grille de pixels et à une palette commune, détourent, corrigent les erreurs, remettent les images dans l’ordre et assemblent `assets/hd/`. Commande : `python3 tools/art/fin/monter.py heros_a`.
+**Fabrication, en toute transparence** : les planches sources (`dessins/personnages/heros_a/`) viennent d’un générateur d’images (ElevenLabs), à partir de descriptions écrites pour ce projet. Aucune image d’un autre artiste n’a été transmise. `tools/art/natif.py` et `personnage.py` les ramènent ensuite à une vraie grille de pixels et à une palette commune, détourent, corrigent les erreurs, remettent les images dans l’ordre et assemblent `assets/hd/`. Commande : `python3 tools/art/personnage.py heros_a`.
 
 **Superposition des vêtements** : un vêtement porté au-dessus cache celui du dessous, sans qu’un pixel dépasse (col sous l’écharpe, cheveux sur la capuche). La consigne est écrite dans chaque demande, de l’intérieur vers l’extérieur, avec le côté exact de chaque accessoire. Toute planche qui y manque est refaite ou corrigée.
 
@@ -149,8 +148,9 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 
 ## Objets et badges
 
-- Les icônes viennent de trois planches peintes, dans `dessins/objets/`. `python3 tools/art/objets.py` les découpe et fabrique `assets/icons.png` (128 px par objet, dans l'ordre de `src/data/items.ts`).
+- Les icônes viennent de planches peintes, dans `dessins/objets/`. `python3 tools/art/objets.py` les découpe et fabrique `assets/icons.png` (128 px par objet, dans l'ordre de `src/data/items.ts`).
 - Une famille partage sa matière (laiton, verre, émail cerclé d'or), mais chaque objet a sa propre silhouette, reconnaissable en petit.
+- Les neuf lanternes sont **la même lanterne**, sobre : changent le métal, le verre, la flamme et un petit signe sur le toit (`lanternes.py`). Pas d'ailes, de bijoux ni de volutes : un objet du sac reste un objet.
 - Tout nouvel objet doit avoir son dessin : le script s'arrête s'il en manque un.
 
 ## Orientation et volume du décor
@@ -165,7 +165,7 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 
 ## Robes prismatiques
 
-`src/data/prismes.ts` donne pour chaque espèce ses couleurs maîtresses et ce qu'elles deviennent ; `src/render/prisme.ts` en tire une table de couleurs unique, appliquée par la carte graphique (combat, monde) et sur les images de l'interface. Une même idée par lignée ; les contours, les ombres et la lumière propre restent ceux du dessin. Ne jamais employer une simple rotation de teinte.
+`src/data/prismes.ts` donne pour chaque espèce ses couleurs maîtresses et ce qu'elles deviennent ; `src/render/prisme.ts` en tire une table de couleurs unique, appliquée par la carte graphique (combat, monde) et sur les images de l'interface. Une même idée par lignée ; les contours, les ombres et la lumière propre restent ceux du dessin. Ne jamais employer une simple rotation de teinte. Le contour prend la teinte de la zone qu'il borde et ne s'éclaircit jamais (`node tools/test.mjs prismatiques`).
 
 ## Carte du monde
 
@@ -173,10 +173,6 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 - Deux nuages cachent des lieux futurs ; rien n'est écrit dessus.
 
 `tools/art/monde.mjs` (lancé par `npm run art`) dessine `assets/monde.png` en 640×360, un pixel par case. Les régions bâties y sont tracées d'après leurs vraies cartes (sols, chemins, falaises, arbres, maisons, passages) : après toute modification d'une carte, relancer la commande. La moitié basse de l'image donne le pays de chaque pixel ; le jeu s'en sert pour réduire les terres inconnues à une silhouette. Style : aplats, petits dessins cernés, lumière d'en haut à gauche, aucune roche dans l'eau, rien qui dévoile l'histoire.
-
-## Robes prismatiques
-
-Une idée par lignée, dans `src/data/prismes.ts`. Le contour prend la teinte de la zone qu'il borde et ne s'éclaircit jamais (`node tools/test.mjs prismatiques`).
 
 ## Rochers et entrées de grotte
 
@@ -186,3 +182,8 @@ Ils reprennent la texture des falaises voisines (`falaise()` dans `tools/art/rue
 - `tools/art/palmier.mjs` : tronc annelé en volume et palmes peintes sur cartes (96 × 120 pixels), même grain et même lumière que les feuillages d'`arbres.mjs`.
 - `src/render/capture.ts` : toute la mise en scène de la capture ; `grains()` (`sprite.ts`) donne les couleurs réelles du Nimbe à sa poussière de lumière.
 - Pose d'arrêt de profil : tirée de la planche debout, jamais d'une image de marche (`reglage.json` de chaque personnage).
+
+## Gîtes, boutiques, arbres morts et bords de falaise (v0.5.7)
+- Un gîte et une boutique se reconnaissent de loin, partout pareils : toit framboise et lune dorée ; toit turquoise, auvent rayé et bourse. Ces deux toits ne servent à rien d'autre.
+- Un arbre mort est un vrai arbre : racines, fût tordu, fourches de plus en plus fines, cime cassée, creux, champignons (`sec` et `ramure` dans `props.mjs`). Même écorce que les arbres vivants.
+- Le sol qui retombe en haut d'une falaise garde le grain, la teinte et la lumière du dessus : aucun bord droit.

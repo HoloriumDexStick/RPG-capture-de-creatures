@@ -17,13 +17,16 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Jamais une simple route droite : au moins deux chemins entre deux points importants, des boucles, des raccourcis à sens unique (`saut`), des coins cachés récompensés, des détours facultatifs.
 - La géographie commande : relief, eau, bois, puis routes, puis habitants. Aucun mur invisible. On arrive toujours du côté d'où l'on vient (sortir par le bas = arriver par le haut). Un escalier a deux bords, une sortie de grotte laisse entrer le jour. La carte du monde ne dévoile rien de l'histoire. Après un changement de carte, `npm run art` remet la carte du monde à jour.
 - Une grotte dépose toujours le joueur devant la sortie par laquelle il est entré. Un coffre vidé disparaît. Le contour des continents (`dessins/carte/continents.png`) est le tracé du propriétaire : ne pas le remplacer.
-- Un meuble ne cache ni porte ni façade, ne déborde pas d'un talus ; un banc se présente de face (`tools/decor.mjs`). Un talus vu de dos porte sa crête de pierres (`crete`). Les repères de la carte sont au milieu des villages (`repere`).
-- Les Nimbes évolués restent rares dans la nature (`PART` dans `encounters.ts`, moins de 4 %). Un sauvage sort de l'herbe ou de l'eau, jamais du ciel. Les légendaires ferment le Luminaire.
+- Un meuble ne cache ni porte ni façade, ne déborde pas d'un talus ; un banc se présente de face (`tools/decor.mjs`). Un talus vu de dos porte sa crête de pierres (`crete`). Les repères de la carte sont sur les Veilleuses (`repere`).
+- Les Nimbes évolués restent rares dans la nature (`PART` dans `encounters.ts`) : aucun sous son niveau d'évolution, environ 4 % vers le niveau 15, 10 % à partir du niveau 35, 1 % pour une dernière forme. Un sauvage sort de l'herbe ou de l'eau, jamais du ciel. Les légendaires ferment le Luminaire.
+- Une **Veilleuse** sert seulement à voyager. On se soigne et on dort au **gîte** (`gite` : toit framboise, lune dorée), on achète à la **boutique** (`boutique` : toit turquoise, auvent rayé). Un de chaque par village, toujours la même façade, jamais ces toits ailleurs.
 - Vérifier le plan vu de dessus **et** la vue du joueur.
 
 ## Interface
 - Le nom de celui qui parle a sa ligne à lui, séparée du texte. Aucun texte ne chevauche ni ne sort de son cadre.
 - Une jauge se comprend au dessin : une rangée d'icônes peintes (anneaux d'or, cristaux bleus) plutôt qu'un mot. En combat, ni « Anneau », ni « Énergie », ni le type de l'adversaire ne sont écrits. Un portrait n'est jamais coupé par son cadre. Vocabulaire : **Énergie** (coût des capacités), **Anneau** (protection au-dessus de la tête), **éclats** (argent), **Nimbe** (la créature), **Ardeur** (points d'entraînement, 250 par statistique et 500 en tout), **objet tenu**, **Prismatique** (robe rare).
+
+- Un objet du sac reste sobre : pas d'ornements inutiles. Les neuf lanternes sont la même lanterne (`tools/art/lanternes.py`).
 
 ## Mouvements
 - Un personnage immobile est debout, les deux pieds au sol : jamais une image de marche.
@@ -34,6 +37,9 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Ne pas modifier les planches du héros validé (`heros_a`) ni Prismosaure (variante A).
 - Aucun objet humain sur les nouveaux Nimbes. À chaque évolution : silhouette, posture, proportions et couleurs changent, avec un élément spectaculaire nouveau.
 - Ne pas déplacer ni regrouper les tags de version.
+
+## Rangement
+`dessins/` = dessins d'origine, seuls à retoucher ; `assets/` et `dist/` = fabriqués ; `docs/` = documents ; à la racine, seulement README, CLAUDE.md, JOUER.bat et la configuration. Pas d'essais, d'anciennes versions ni de fichiers inutilisés dans le dépôt.
 
 ## Commandes
 `npm run art` (dessins) → `npm run build` → `node tools/test.mjs <section>` (données, acteurs, combats, objets, prismatiques, sauvegardes, scripts, évolutions, cartes, progression) → `npm run docs`. `npx tsc --noEmit` doit rester muet. `dist/` est versionné.

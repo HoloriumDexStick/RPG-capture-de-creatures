@@ -1,66 +1,40 @@
-# Dessiner un être vivant de Cadrane
+# Dessiner un Nimbe
 
-Ce guide décrit la méthode employée pour les espèces **redessinées** et pour les personnages. Il sert de standard aux suivantes.
-État exact, espèce par espèce : `BESTIAIRE.md`.
-
-## Ce qui n'allait pas (constat sur la v0.3.0)
-
-| Défaut | Cause | Remède |
-|---|---|---|
-| aspect « pâte à modeler » | volumes lisses, ombrés en dégradés réguliers | relief orienté : poil, plumes, écailles, plis, laine, écorce, qui cassent la lumière et la silhouette |
-| mêmes corps, accessoires différents | pattes en tubes, tête ronde commune | un squelette par famille, des proportions par espèce |
-| membres flottants | pieds placés à l'œil | pied posé d'abord, genou et coude calculés ensuite (cinématique inverse) |
-| regards vides | même œil pour tous | iris, pupille, paupière et inclinaison propres |
-| dessins flous en combat | rendus petits puis agrandis | dessin à la taille d'affichage : 1 pixel du dessin ≈ 2 pixels d'écran en 720p |
+Les cent quatre espèces ont leurs dessins. Ce guide sert à en corriger une ou à en ajouter une nouvelle. Fiches : [BESTIAIRE.md](BESTIAIRE.md).
 
 ## Ordre de travail
 
-1. **L'animal réel.** Nommer son modèle (pangolin, bourdon, loir…) et sa posture : digitigrade, plantigrade, onguligrade, rampant, dressé.
-2. **Le squelette.** Hauteur du garrot, attaches des membres, longueur de chaque os. Outils : `ik`, `patte`, `foulee`, `doigts`.
-3. **Les masses.** Cage thoracique, bassin, encolure ; la ligne du dos raconte le caractère.
-4. **La tête.** Crâne, museau, mâchoire articulée, oreilles creuses, yeux.
-5. **La matière.** `peau(poil(...))`, `ecaille`, `laine`, `pli`, `ecorce` ; puis mèches, plaques ou plumes réellement posées.
-6. **L'idée Nimbe.** Un seul trait fantastique, intégré à l'anatomie (mousse du garrot, queue-braise, dalles d'ardoise).
-7. **Contrôle à taille réelle**, de face, de dos, de profil, puis en jeu.
+1. **L'animal réel.** Nommer son modèle (pangolin, bourdon, loir…) et sa posture.
+2. **La silhouette.** On la reconnaît en noir, à la taille du jeu.
+3. **Un seul trait fantastique**, qui pousse sur le corps : mousse du garrot, queue-braise, dalles d'ardoise. Aucun objet humain.
+4. **La famille.** À chaque évolution : silhouette, posture, proportions et couleurs changent, avec un élément spectaculaire nouveau. Comparer les stades côte à côte avant d'animer.
+5. **Les cinq vues** : face, trois quarts face, profil, trois quarts dos, dos, à la même stature.
+6. **Les gestes**, puis le contrôle en jeu, de jour et de nuit.
 
-```bash
-node tools/art/voir.mjs planche.png Sangliroc 2 vues
-```
+## Le dossier d'un Nimbe : `dessins/nimbes/<nom>/`
 
-```bash
-node tools/art/voir.mjs planche.png Sangliroc 1 atk front 7
-```
-
-## Familles présentes
-
-| Famille | Espèces |
+| Fichier | Contenu |
 |---|---|
-| onguligrade | Mousselin, Marcaillou, Sangliroc |
-| digitigrade | Louvio, Suiechat |
-| plantigrade cuirassé | Tisonnet |
-| rongeur dressé | Grignotin, Loirgueil |
-| oiseau | Plumiau, Hiboulette |
-| insecte volant | Abeillon |
-| rampant annelé | Chenillume |
-| amphibien | Lotlune, Têtarseau |
-| champignon marcheur | Champidou |
+| `tour.png` | les cinq vues, sur fond transparent |
+| un `.webp` animé par geste | repos, attaques, coup reçu, fatigue, marche… |
+| `reglage.json` | taille, clips, durées, lumières, place du Nimbe |
 
-## Neuf gestes par espèce
+```bash
+python3 tools/art/nimbe.py <nom>
+```
 
-`idle` (respirer, regarder), `tic` et `tic2` (deux manies), `atk` et `mag` (deux façons d'attaquer), `hit`, `ko`, `win`,
-`faible` (sous un quart des points de vie). S'y ajoutent marche, course et repos vus de face, de dos et de profil.
+```bash
+npm run art && npm run build && npm run docs
+```
 
-- Une attaque = anticipation lente (0,4 à 1 s), frappe brève, tenue, récupération souple. `npm test` le vérifie.
+Une espèce nouvelle demande aussi une ligne dans `src/data/species.ts`, sa robe prismatique dans `src/data/prismes.ts` et des lieux où la croiser dans `src/data/encounters.ts`. `npm test` signale ce qui manque.
+
+## Les gestes
+
+- Une attaque = anticipation lente, frappe brève, tenue, récupération souple.
 - Un geste appartient à une espèce : si on peut l'échanger avec un voisin, il est à refaire.
-- Apparition, accueil dans la lanterne, évolution et disparition sont joués par la scène (lumière, silhouette, déplacement) et sont communs à toutes les espèces.
-
-## Personnages
-
-`tools/art/humains2.mjs`. Un squelette commun, mais chacun a sa taille (1,08 à 1,92), sa carrure, son ventre, son dos plus ou moins voûté,
-son visage (mâchoire, nez, paupières, sourcils, rides, taches), sa coiffure, la coupe de ses vêtements et sa façon de se tenir.
-
-- En jeu : repos, marche, course, geste de la main ; trois orientations.
-- En dialogue : portrait qui cligne, parle, et prend l'air joyeux, inquiet ou fâché selon la réplique.
+- L'auréole n'est jamais dessinée sur la planche : le jeu la pose, elle peut donc se briser.
+- Apparition, capture, évolution et disparition sont jouées par la scène et communes à toutes les espèces.
 
 ## Grille de refus
 

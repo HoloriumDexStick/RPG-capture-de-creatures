@@ -15,28 +15,37 @@ TypeScript, rendu WebGL par Three.js, assemblage par esbuild. Aucune ressource e
 | `src/ui` | Boîte à outils d’interface, menus, dialogues, affichage |
 | `src/story` | Chef d’orchestre (`game.ts`) et scripts par acte |
 | `src/core` | Boucle, entrées, audio, sauvegardes, hasard, ressources |
+| `dessins` | Dessins d'origine (Nimbes, personnages, objets, interface, carte) : la seule source à retoucher |
+| `assets` | Images fabriquées par `tools/art` à partir de `dessins` et du code |
 | `tools/art` | Fabrique de graphismes |
+| `tools` | Assemblage, tests, documents, essais |
 
 ## Graphismes
 
-Le parti pris est décrit dans [ART.md](ART.md). Tout part de sculptures mathématiques (champs de distance, `sculpt.mjs`), exploitées de deux façons :
+Le parti pris est décrit dans [ART.md](ART.md). Deux chaînes, selon ce que l'on dessine :
 
-- **décor** : `voxel.mjs` les convertit en volumes de cubes de 1/32 u (faces fusionnées, normales lissées, occlusion précalculée), instanciés par secteur dans `src/render/voxels.ts` ; les feuillages sont des bouquets de cartes (`arbres.mjs`) ; les pièces ont leur coque dans `src/render/rooms.ts` ;
-- **vivants** : elles sont rendues en sprites. `acteurs.mjs` contient les sculptures articulées et les clips des espèces de référence, `anime.mjs` interpole les images-clés puis ajoute l’inertie, `src/render/acteur.ts` joue le tout en combat. Les autres espèces utilisent les gestes communs de `frames.mjs`.
+- **décor** (code) : `arbres.mjs`, `palmier.mjs`, `rue.mjs` (extérieur), `mobilier.mjs` (intérieur) et `props.mjs` (petite nature) sculptent des volumes que `voxel.mjs` convertit en cubes fins ; `ground.mjs` peint les sols et les murs ; `monde.mjs` la carte du monde. Tout est refait par `npm run art`, qui ne recalcule que ce qui a changé ;
+- **vivants, objets, interface** (planches) : `nimbe.py`, `personnage.py`, `accroupi.py`, `objets.py`, `lanternes.py` et `interface.py` lisent `dessins/` et écrivent dans `assets/`. `natif.py` ramène un dessin à sa vraie grille de pixels.
 
-`npm run art` ne refait que ce qui a changé (cache par empreinte). Toucher `sculpt.mjs`, `kit.mjs` ou `frames.mjs` refait les cent espèces : compter une douzaine de minutes.
+| Pour refaire… | Commande |
+|---|---|
+| un Nimbe | `python3 tools/art/nimbe.py <nom>` |
+| un personnage | `python3 tools/art/personnage.py <nom>` |
+| les lanternes, puis les icônes du sac | `python3 tools/art/lanternes.py && python3 tools/art/objets.py` |
+| les cadres et jauges | `python3 tools/art/interface.py` |
+| le décor et la carte du monde | `npm run art` |
+
+Ensuite, toujours : `npm run build`.
 
 Une rivière se déclare par sa source et ses méandres (`river`), un pont par sa case et son axe (`pont`) : berges, courant, cascades et hauteur du tablier en découlent.
 
 ## Ajouter…
 
-- **un Nimbe** : une ligne dans `src/data/species.ts`, une sculpture dans `tools/art/creatures/`, puis `npm run art && npm run build && npm run docs` ;
-- **son jeu d’acteur** : une entrée dans `tools/art/acteurs.mjs` avec sept clips (`idle tic atk mag hit ko win`) ; `npm test` vérifie anticipation, impact et récupération ;
-- **un Nimbe en grain fin** (les 104 espèces) : `tour.png` (cinq vues), un `.webp` animé par geste et `reglage.json` (taille, clips, durées, lumières, place du Nimbe) dans `dessins/nimbes/<nom>/`, puis `python3 tools/art/nimbe.py <nom>`, `npm run art` et `npm run build`. L’outil écrit les planches de combat, d’exploration, des menus et la vignette ; le fichier `assets/acteur/<Nom>.meta` signale à `npm run art` de ne plus recalculer cette espèce depuis sa sculpture ;
+- **un Nimbe** : une ligne dans `src/data/species.ts`, sa robe prismatique dans `src/data/prismes.ts`, puis dans `dessins/nimbes/<nom>/` : `tour.png` (cinq vues), un `.webp` animé par geste et `reglage.json` (taille, clips, durées, lumières, place). Lancer `python3 tools/art/nimbe.py <nom>`, `npm run art`, `npm run build`, `npm run docs` ;
 - **un personnage** : ses planches et son `reglage.json` dans `dessins/personnages/<nom>/`, puis `python3 tools/art/personnage.py <nom>` et `npm run build` ; `look: '<nom>'` l’emploie ;
 - **une variante de figurant** : une ligne dans `src/render/variantes.ts` (teintes visées, teinte d’arrivée), employée par `look: '<nom>:2'` ; elle est calculée à la première apparition ;
 - **une capacité** : une ligne dans `src/data/moves.ts` ;
-- **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, et une table dans `encounters.ts` ;
+- **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, une table dans `encounters.ts`, sa place dans `src/data/regions.ts` ; un village a son `gite(…)`, sa `boutique(…)` et sa Veilleuse ;
 - **une scène** : une fonction dans un fichier de `src/story/`, importé par `tout.ts`.
 
 `npm test` signale toute référence manquante, tout lieu inaccessible et tout combat bloqué.

@@ -5,6 +5,8 @@ Chaque modèle comporte : cinq vues au repos, marche de huit images de face, de 
 
 **Règle de conception** : on doit reconnaître quelqu’un à sa seule silhouette noire. Un trait de silhouette, un métier lisible, un défaut attachant.
 
+![Expressions des personnages](images/personnages_expressions.png)
+
 ## Premiers rôles
 
 | Personnage | Rôle | Silhouette | Tempérament |
@@ -18,13 +20,13 @@ Chaque modèle comporte : cinq vues au repos, marche de huit images de face, de 
 
 ## Les sept Gardiens
 
-Ysaure et Bastan sont jouables. Les cinq autres sont **dessinés et animés mais pas encore dans l’histoire** : leur région n’existe pas encore. Leurs noms et équipes sont des propositions.
+Ysaure, Bastan et Oriane sont jouables. Les quatre autres sont **dessinés et animés mais pas encore dans l’histoire** : leur région n’existe pas encore. Leurs noms et équipes sont des propositions.
 
 | Gardien | Lieu | Silhouette | Tempérament | Équipe |
 |---|---|---|---|---|
 | **Ysaure**, Plante | Sylvombre | chevelure en canopée, un nid dedans | patiente, amusée | Champidou, Cocolampe, Mousselin |
 | **Bastan**, Roche | mines des Crêtes | bloc, barbe en trois tresses de pierre | presque muet | Gravelin, Quartzille, Taupignon, Sangliroc |
-| *Oriane*, Eau | Côte de Nacre | vague de boucles turquoise | rire énorme, colères de tempête | Hippocorail, Crabastion, Médorage, Archipelte |
+| **Oriane**, Eau | Côte de Nacre | vague de boucles turquoise | rire énorme, colères de tempête | Hippocorail, Crabastion, Médorage, Archipelte |
 | *Dunya*, Sable | Désert d’Ambrelune | une seule tresse à anneaux d’or | duelliste, pas un mot de trop | Scarasol, Gerboisable, Saguerrier, Chacirage |
 | *Célestin*, Poison | Marais de Fangeline | chapeau champignon géant, long corps voûté | chuchote, goûte tout, très poli | Mycélion, Ruchelle, Alligorge, Cobrazier |
 | *Pétronille*, Feu | Mont Fournaise | cheveux en flamme, petite et trapue | parle trop fort, artificière à moitié sourde | Fourmilave, Flambrose, Pangoforge, Taurogne |

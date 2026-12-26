@@ -2,28 +2,45 @@
 
 RPG d’exploration et de capture de créatures en pixel art 2,5D, entièrement en français, solo et hors ligne.
 
-![La Plaine des Rosées](docs/capture-plaine.png)
+![La Plaine des Rosées](docs/images/capture-plaine.png)
 
-| Maison | Combat |
-|---|---|
-| ![Maison](docs/capture-maison.png) | ![Combat](docs/capture-combat.png) |
+| Village | Gîte | Combat |
+|---|---|---|
+| ![Clairval](docs/images/capture-clairval.png) | ![Gîte](docs/images/capture-maison.png) | ![Combat](docs/images/capture-combat.png) |
 
 Le Grand Cadran qui règle les heures de Cadrane s’est brisé. Autour de chaque heure vivent les **Nimbes**, des créatures couronnées d’un anneau de lumière. Tu es Veilleur : tu les accueilles dans tes lanternes, tu réunis les Sceaux et tu empêches Noctar d’arrêter le temps sur la nuit.
 
-Tout est original : univers, créatures, graphismes, musiques et sons sont produits par le code de ce dépôt. Une exception : les dessins sources du héros (nouveau standard, en validation) viennent d’un générateur d’images, à partir de descriptions écrites pour ce projet, puis sont convertis, corrigés et assemblés ici (voir `ART.md`, § 12).
-
 ## Jouer sous Windows
 
-1. Récupère le dépôt (bouton **Code → Download ZIP** sur GitHub, ou `git clone`) et décompresse-le.
-2. Double-clique sur **`JOUER.bat`**. Le jeu s’ouvre dans sa propre fenêtre avec Edge ou Chrome, déjà présents sur Windows. Rien à installer, aucune connexion nécessaire.
-   Pour voir et essayer tout de suite les 104 Nimbes, choisis **Démo : tous les Nimbes** (jamais enregistrée automatiquement).
-3. Autre possibilité : ouvre `dist/index.html` dans un navigateur récent.
+1. Bouton vert **Code → Download ZIP** en haut de cette page, puis décompresse le fichier.
+2. Double-clique sur **`JOUER.bat`**. Rien à installer, aucune connexion nécessaire : le jeu s’ouvre avec Edge ou Chrome.
+3. Pour voir tout de suite les 104 Nimbes, choisis **Démo : tous les Nimbes** sur l’écran titre.
 
-Pour rejouer une ancienne version, suis les liens de [VERSIONS.md](VERSIONS.md) : chaque version est complète et prête à lancer.
+Les sauvegardes restent dans le navigateur : garde le même navigateur et le même dossier. Le menu Sauvegarder permet aussi d’exporter une partie. Pour rejouer une ancienne version : [docs/VERSIONS.md](docs/VERSIONS.md).
 
-Les sauvegardes sont conservées par le navigateur : utilise toujours le même et le même dossier. Le menu Sauvegarder permet aussi d’exporter une partie.
+## Où trouver quoi
 
-## Commandes
+| Je cherche… | C’est ici |
+|---|---|
+| **le jeu, prêt à lancer** | `JOUER.bat` (il ouvre le dossier `dist/`) |
+| la liste des créatures, avec images et statistiques | [docs/BESTIAIRE.md](docs/BESTIAIRE.md) |
+| les personnages, leurs rôles et leurs variantes | [docs/PERSONNAGES.md](docs/PERSONNAGES.md) |
+| ce qui a changé à chaque version | [docs/VERSIONS.md](docs/VERSIONS.md) |
+| ce qui est prévu, et les cartes à venir | [docs/FEUILLE_DE_ROUTE.md](docs/FEUILLE_DE_ROUTE.md) |
+| les règles de dessin | [docs/ART.md](docs/ART.md) |
+| comment ajouter un Nimbe | [docs/DESSINER_UN_NIMBE.md](docs/DESSINER_UN_NIMBE.md) |
+| comment le code est rangé | [docs/TECHNIQUE.md](docs/TECHNIQUE.md) |
+
+| Dossier | Ce qu’il contient |
+|---|---|
+| `dessins/` | **les dessins d’origine**, ceux que l’on retouche : `nimbes/<nom>/`, `personnages/<nom>/`, `objets/`, `interface/`, `carte/` |
+| `src/` | le programme : règles, histoire, cartes, affichage |
+| `tools/` | les outils qui fabriquent les images et vérifient le jeu |
+| `assets/` | les images préparées pour le jeu, **fabriquées** à partir de `dessins/` : ne pas les modifier à la main |
+| `dist/` | le jeu terminé, **fabriqué** lui aussi |
+| `docs/` | les documents ci-dessus et leurs images |
+
+## Commandes du jeu
 
 | Action | Clavier | Souris |
 |---|---|---|
@@ -35,16 +52,28 @@ Les sauvegardes sont conservées par le navigateur : utilise toujours le même e
 
 Toutes les touches se changent dans **Réglages**.
 
-## L’idée centrale : le Cadran
+## Les idées du jeu
 
-Un combat se joue au tour par tour sous un cadran à quatre heures. Il avance tous les trois tours, et l’heure en cours **exalte** trois types : dégâts accrus et coût réduit. L’**Aiguille**, une fois par combat, le tourne d’un cran.
+- **Le Cadran** : un combat se joue au tour par tour sous un cadran à quatre heures. Il avance tous les trois tours ; l’heure en cours rend trois types plus forts et moins coûteux. L’**Aiguille**, une fois par combat, le tourne d’un cran.
+- **L’Énergie** paie les capacités et revient à chaque tour.
+- **L’Anneau** au-dessus de la tête protège chaque Nimbe. Les coups efficaces le fissurent ; brisé, son porteur est sonné et bien plus facile à accueillir.
+- **L’heure du monde** passe aussi pendant l’exploration et change les Nimbes que l’on croise.
+- **Dans chaque village** : un **gîte** (toit framboise, lune dorée) pour soigner et dormir, une **boutique** (toit turquoise, auvent rayé, bourse). Les **Veilleuses** servent à voyager de l’une à l’autre.
 
-- **Éclat** : l’énergie des capacités, qui revient à chaque tour.
-- **Nimbe** : l’anneau de chaque créature. Des coups efficaces le fissurent ; brisé, son porteur est sonné, plus fragile et bien plus facile à accueillir.
-- **Heure du monde** : elle passe aussi pendant l’exploration et change les Nimbes que l’on croise.
+## Modifier le jeu
 
-## Développer
+Il faut Node 20 ou plus.
 
-Node 20 ou plus : `npm install`, puis `npm run build` (produit `dist/`), `npm test`, `npm run check`, `npm run art` (graphismes), `npm run docs` (bestiaire).
+```bash
+npm install
+```
 
-Voir [ART.md](ART.md) (charte artistique), [VERSIONS.md](VERSIONS.md), [ROADMAP.md](ROADMAP.md), [BESTIARY.md](BESTIARY.md) et [TECHNICAL.md](TECHNICAL.md).
+```bash
+npm run art && npm run build
+```
+
+`npm test` vérifie tout le jeu, `npm run check` le code, `npm run docs` refait le bestiaire. Détails dans [docs/TECHNIQUE.md](docs/TECHNIQUE.md).
+
+## Origine des images
+
+Univers, créatures, textes, musiques, sons et code sont originaux. Les personnages, les Nimbes, les objets et une partie de l’interface partent de planches produites par un générateur d’images (ElevenLabs) à partir de descriptions écrites pour ce projet ; elles sont ensuite converties, corrigées et animées ici. Les décors, les arbres, les maisons, les sols et la carte du monde sont sculptés ou dessinés par le code du dépôt.

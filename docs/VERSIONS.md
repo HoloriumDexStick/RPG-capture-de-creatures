@@ -17,6 +17,16 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.4 | `68283c8` |
 | v0.5.5 | `9caac61` |
 | v0.5.6 | `4ae5d09` |
+| v0.5.7 | `COMMIT057` |
+
+## v0.5.7 — Gîtes et boutiques, lanternes sobres, arbres morts, dépôt rangé
+
+- **Gîtes et boutiques** : chaque village a les siens, toujours avec la même façade. Gîte : toit framboise et lune dorée, allumée la nuit ; on y soigne ses Nimbes, on y dort jusqu'à l'heure choisie, et on y revient après une défaite. Boutique : toit turquoise, auvent rayé, bourse.
+- **Veilleuses** : elles servent seulement à voyager. Sur la carte du monde, chaque repère est à l'endroit exact de sa Veilleuse.
+- **Nimbes évolués** : leur part suit le niveau du lieu, comme dans les jeux Pokémon. Aucun dans les premières zones, environ 4 % vers le niveau 15, 10 % à partir du niveau 35, 1 % pour une dernière forme, jamais sous le niveau où l'espèce évolue.
+- **Lanternes** : les neuf partagent la même forme simple ; changent le métal, la flamme et un petit signe.
+- **Décor** : arbres morts, arbres brûlés, souches, cactus, coraux et buissons secs resculptés. Le haut des falaises n'a plus de rectangles sombres.
+- **Dépôt** : anciens dessins, essais et outils inutilisés supprimés ; dessins d'origine dans `dessins/`, documents dans `docs/`, sommaire dans le README.
 
 ## v0.5.6 — Capture à la lanterne, palmiers, Nimbes évolués rares, décor bien placé
 
