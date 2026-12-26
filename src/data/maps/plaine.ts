@@ -20,7 +20,7 @@ export const plaine = () => {
   // deux bois au milieu des routes ; celui du nord cache une clairière, que l'on gagne par une trouée au sud-est
   const trouee = or(E(43.5, 16, 2.8, 2, .05), R(45, 17, 1, 5)); b.each(trouee, i => { b.m.path[i] ||= 2; }); b.mass(and(or(E(43.5, 16, 7, 5.4, .16), E(42, 47, 6, 7.4, .16)), not(trouee)), [['chene', 4], ['chene2', 3], ['bouleau', 2]]);
   // talus : des collines vers les chemins
-  b.saut(11, 18, 2).saut(8, 10, 2, 'o').saut(54, 45, 2, 'o').saut(64, 21, 2); b.antre(79, 19, 'cascade', 5.5, 12.4);
+  b.saut(11, 18, 2).saut(64, 21, 2); b.antre(79, 19, 'cascade', 5.5, 12.4);
   // herbes hautes : habitats des Nimbes
   b.zone(1, 'plaine', and(or(E(30, 8, 6, 5, .3), E(53, 19, 5, 4, .3), E(52, 45, 7, 4.4, .3), E(49, 60, 6, 3.4, .3), E(10, 24, 7, 4, .3), E(8, 57, 6, 5, .3), E(75, 47, 5.6, 8, .3), E(31, 43, 6, 5, .3), E(31, 56, 5, 5, .3), E(18, 8, 7, 4, .2), E(65, 10, 6, 4, .3)), not(eau)), ['herbe', 'herbe2']);
   b.zone(2, 'mare', eau);

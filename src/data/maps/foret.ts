@@ -18,7 +18,7 @@ export const foret = () => {
   b.path([[9, 39], [9, 42]], 2).path([[16, 39], [16, 42]], 2); b.prop('etal', 5.5, 45.6).prop('puits', 12.5, 46.4).props('tonneau', [[13, 36], [20, 37]]).props('caisse', [[6, 40]]).prop('banc', 19.4, 41).props('lanterne', [[4, 40], [13, 40], [21, 47], [36, 45], [57, 37], [63, 22], [66, 9], [66, 47]]);
   b.border(BOIS, 4);
   b.mass(or(R(4, 5, 80, 4), R(74, 27, 6, 3), R(78, 29, 8, 4), R(73, 33, 4, 13), R(73, 45, 13, 2)), BOIS);
-  b.saut(39, 13, 2, 'e').saut(58, 55, 2, 'o');
+  b.saut(39, 13, 2, 'e');
   b.zone(1, 'foret', and(or(E(33, 34, 8, 6, .35), E(58, 32, 5, 6, .35), E(74, 38, 8, 6, .35), E(10, 55, 6, 8, .35), E(24, 57, 5, 6, .35), E(54, 60, 6, 8, .4), E(39, 28, 6, 8, .35), E(56, 49, 6, 4, .3)), not(riv)), ['fougere', 'herbe', 'fougere']);
   b.zone(2, 'coeur', and(or(E(14, 16, 6, 6, .35), E(34, 17, 6, 6, .35), E(76, 12, 7, 6, .35), E(72, 55, 8, 6, .3)), not(riv)), ['fougere', 'herbe2']).zone(3, 'mare', riv);
   b.scatter([['pin', 4], ['chene2', 3], ['chene', 2]], .13, not(or(E(24, 17, 9, 7), E(12, 41, 7, 5))), { gap: 1, sep: 1 }).scatter([['champignon', 3], ['souche', 3], ['buisson', 3], ['rocher2', 2], ['champi_bleu', 1]], .035, undefined, { gap: 1 }).scatter([['fougere', 6], ['petits_champi', 3], ['herbe', 2], ['fleurs_b', 1]], .24).scatter([['roseaux', 1]], .3, and(E(37, 60, 13, 10), not(riv))).scatter([['nenuphar', 1]], .12, riv, { water: true });

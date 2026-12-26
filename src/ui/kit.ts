@@ -2,7 +2,7 @@
 import { CFG } from '../core/state';
 import CSS from './style.css';
 import { PACK, url } from '../core/assets';
-import { TYPES, TypeId } from '../data/types';
+import { TYPES, TypeId } from '../data/types'; import { BY } from '../data/species';
 import { STATUS, StatusId } from '../data/moves';
 import { pressed, mouse } from '../core/input';
 import { sound } from '../core/audio';
@@ -14,7 +14,7 @@ export function add(e: Node, ...kids: Kid[]) { for (const k of kids) if (Array.i
 export const st = (e: HTMLElement, s: Partial<CSSStyleDeclaration>) => { for (const k in s) if (k.startsWith('--')) e.style.setProperty(k, String((s as any)[k])); else (e.style as any)[k] = (s as any)[k]; return e; };
 export async function initUI() {
   const ff = new FontFace('Cadran', `url(data:font/ttf;base64,${PACK.font})`); await ff.load(); (document as any).fonts.add(ff); document.head.append(Object.assign(document.createElement('style'), { textContent: CSS })); root = h('div#ui'); document.body.append(root);
-  const im = new Image(); im.src = url((PACK as any).ui); await im.decode(); for (let i = 0; i < 6; i++) { const c = document.createElement('canvas'); c.width = c.height = 32; c.getContext('2d')!.drawImage(im, -i * 32, 0); root.style.setProperty('--f' + i, `url(${c.toDataURL()})`); } root.style.setProperty('--vig', `url(${url((PACK as any).vignettes)})`); root.style.setProperty('--pictos', `url(${url((PACK as any).pictos)})`); root.style.setProperty('--icons', `url(${url((PACK as any).icons)})`);
+  const im = new Image(); im.src = url((PACK as any).ui); await im.decode(); for (let i = 0; i < 6; i++) { const c = document.createElement('canvas'); c.width = c.height = 32; c.getContext('2d')!.drawImage(im, -i * 32, 0); root.style.setProperty('--f' + i, `url(${c.toDataURL()})`); } root.style.setProperty('--vig', `url(${url((PACK as any).vignettes)})`); root.style.setProperty('--pictos', `url(${url((PACK as any).pictos)})`); root.style.setProperty('--signes', `url(${url((PACK as any).signes)})`); root.style.setProperty('--icons', `url(${url((PACK as any).icons)})`);
   const c = document.createElement('canvas'); c.width = 320; c.height = 180; const g = c.getContext('2d')!; for (let i = 0; i < 90; i++) { g.fillStyle = ['#8a7ad8', '#fff0b0', '#ffffff'][i % 3]; g.globalAlpha = .2 + Math.random() * .6; const x = Math.random() * 320 | 0, y = Math.random() * 180 | 0; g.fillRect(x, y, 1, 1); if (i % 11 === 0) { g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); } } root.style.setProperty('--stars', `url(${c.toDataURL()})`); addEventListener('resize', fit); fit();
 }
 /** taille des dialogues : toujours un nombre entier de points d'écran par pixel de la police */
@@ -53,7 +53,7 @@ export function sheetURL(k: 'creature' | 'human' | 'hd', n: string) { const id =
 /** vignette d'un Nimbe (32 px pour k = .5) */
 export const icon = (sp: string, k = .5, o: { prisme?: boolean; sil?: boolean } = {}) => { const z = k * 2, i = (PACK.meta as any).vignettes.indexOf(sp); return st(h('div', 'ic' + (o.sil ? ' sil' : '')), i < 0 ? {} : { width: 32 * z + 'px', height: 32 * z + 'px', backgroundSize: `auto ${32 * z}px`, backgroundPosition: `${-32 * z * i}px 0`, filter: o.prisme && !o.sil ? 'hue-rotate(150deg) saturate(1.2)' : '' }); };
 /** portrait de face animé (128 px × k) */
-export function figure(sp: string, k = 1, o: { sil?: boolean; prisme?: boolean; anim?: boolean } = {}) { const e = st(h('div', 'px' + (o.sil ? ' sil' : '')), { width: 128 * k + 'px', height: 128 * k + 'px', backgroundImage: `url(${sheetURL('creature', sp)})`, backgroundSize: `${2048 * k}px ${320 * k}px`, imageRendering: 'pixelated', filter: o.prisme && !o.sil ? 'hue-rotate(150deg) saturate(1.2)' : '' }); if (o.anim !== false && !o.sil) { let i = 0; const t = setInterval(() => { if (!e.isConnected && i > 3) { clearInterval(t); return; } i++; e.style.backgroundPosition = `${-(i % 6) * 128 * k}px 0`; }, 150); } return e; }
+export function figure(sp: string, k = 1, o: { sil?: boolean; prisme?: boolean; anim?: boolean } = {}) { const e = st(h('div', 'px' + (o.sil ? ' sil' : '')), { width: 128 * k + 'px', height: 128 * k + 'px', backgroundImage: `url(${sheetURL('creature', sp)})`, backgroundSize: `${2048 * k}px ${320 * k}px`, imageRendering: 'pixelated', filter: o.prisme && !o.sil ? 'hue-rotate(150deg) saturate(1.2)' : '' }); if (o.anim !== false && !o.sil) { let i = 0; const t = setInterval(() => { if (!e.isConnected && i > 3) { clearInterval(t); return; } i++; e.style.backgroundPosition = `${-(i % 6) * 128 * k}px 0`; }, 190 + 60 * Math.log2(1 + (BY[sp]?.taille ?? 1))); } return e; }
 /** portrait animé 96x112 : cligne, et parle tant que `parle(true)` ; humeur 'joie' | 'peine' | 'colere' */
 export type Humeur = '' | 'joie' | 'peine' | 'colere';
 export function face(look: string, k = 1, hum: Humeur = '') { if (!PACK.hd[look + '_p']) look = modeleDe(look); const fin = !!PACK.hd[look + '_p'], y0 = fin ? 0 : 252, e = st(h('div', 'px'), { width: 96 * k + 'px', height: 112 * k + 'px', backgroundImage: `url(${fin ? sheetURL('hd', look + '_p') : sheetURL('human', PACK.human[look] ? look : 'fermier')})`, backgroundSize: fin ? `${1152 * k}px ${112 * k}px` : `${1472 * k}px ${364 * k}px` }); let parle = false, n = 0, cl = 8 + Math.random() * 14; const pose = (i: number) => { e.style.backgroundPosition = `${-96 * k * i}px ${-y0 * k}px`; }, repos = { '': 0, joie: 4, peine: 6, colere: 7 }[hum]; pose(repos); const t = setInterval(() => { if (!e.isConnected && n > 2) return clearInterval(t); n++; if (parle) return pose(hum === 'joie' ? [5, 4][n & 1] : hum && n % 3 === 0 ? repos : [2, 3, 0, 3, 2, 0][n % 6]); if (--cl < 0) { pose(hum ? repos : 1); cl = 14 + Math.random() * 22; } else pose(repos); }, 110); return Object.assign(e, { parle: (v: boolean) => { parle = v; } }); }
@@ -64,4 +64,7 @@ export function toast(...k: Kid[]) { root.querySelectorAll('.toast').forEach((e,
 export function put(e: Element, ...k: Kid[]) { e.replaceChildren(); add(e, ...k); }
 
 /** somme d'argent, milliers séparés */
+/** petit signe peint : monnaie, heures, énergie, anneau, aiguille */
+const SIGNES = ['eclat', 'aube', 'zenith', 'crepuscule', 'nuit', 'energie', 'anneau', 'aiguille', 'eclats'];
+export const signe = (n: string, z = 14) => st(h('i', 'sig'), { width: z + 'px', height: z + 'px', backgroundPosition: `${-SIGNES.indexOf(n) * z}px 0`, backgroundSize: `auto ${z}px` });
 export const argent = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' éclat' + (n > 1 ? 's' : '');

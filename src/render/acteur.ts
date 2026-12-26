@@ -5,14 +5,17 @@ interface C { f: number[]; d: number[]; hit: number }
 /** doivent rester accordés à tools/art/frames.mjs (COMMUN, AW, AH, AC) */
 const AW = 320, AH = 296, SOL = 44, PPU = 44, COMMUN: Record<Clip, C> = { idle: { f: [0, 1, 2, 3, 4, 5], d: [150, 150, 150, 150, 150, 150], hit: 0 }, tic: { f: [6, 0, 6, 0], d: [90, 120, 90, 60], hit: 0 }, tic2: { f: [6, 0], d: [110, 60], hit: 0 }, faible: { f: [11, 11, 0, 11], d: [420, 380, 120, 300], hit: 0 }, atk: { f: [7, 8, 8, 9], d: [280, 130, 140, 170], hit: 1 }, mag: { f: [7, 7, 8, 9, 9], d: [260, 170, 170, 150, 140], hit: 2 }, hit: { f: [10, 10, 11], d: [70, 190, 170], hit: 0 }, ko: { f: [10, 12, 13], d: [170, 170, 700], hit: 0 }, win: { f: [14, 15], d: [230, 230], hit: 0 } };
 /** gestes d'une espèce, lus dans la fiche : tous les gestes communs doivent y être */
+/** souffle au repos : la durée d'un cycle suit la taille de l'espèce (m), battements d'ailes compris ; les attaques gardent leur rythme */
+const LENT: Partial<Record<Clip, number>> = { tic: 1.3, tic2: 1.3, win: 1.15 };
+export function souffle(C: Record<Clip, C>, nom: string) { const g = Math.log2(1 + (BY[nom]?.taille ?? 1)), T = C.idle.d.reduce((a, b) => a + b, 0), but = T < 700 ? Math.min(1750, 720 + 330 * g) : Math.min(3900, 1750 + 700 * g), k = Math.max(1, but / T); return Object.fromEntries((Object.keys(C) as Clip[]).map(c => [c, { ...C[c], d: C[c].d.map(v => Math.round(v * (c === 'idle' ? k : c === 'faible' ? Math.max(1, k * .75) : LENT[c] ?? 1))) }])) as Record<Clip, C>; }
 export const clipsDe = (M: any) => Object.fromEntries((Object.keys(COMMUN) as Clip[]).map(k => [k, { f: M[k].d.map((_: number, i: number) => M[k].s + i), d: M[k].d, hit: M[k].hit ?? 0 }])) as Record<Clip, C>;
 export class Acteur {
   s!: Sprite; C!: Record<Clip, C>; clip: Clip = 'idle'; i = 0; t = 0; vit = 1; fige = false; private r = 0; private R: number[][] | null = null; private bas = false; private row = 0; private last = performance.now(); private onHit?: () => void; private onEnd?: () => void; private boucle = 0;
   static async cree(nom: string, dos: boolean) {
     const a = new Acteur(), M = PACK.meta.acteurs?.[nom];
     const P = M ? await planche(nom).catch(e => { console.error(e); return null; }) : null;
-    if (M && P) { a.C = clipsDe(M); a.R = dos ? P.rd : P.rf; a.s = new Sprite(await texture(dos ? P.d : P.f), AW, AH, { shadow: 1 }); const r = a.R[a.C.idle.f[0]]; { const [tx, ty] = (M as any)[dos ? 'td' : 'tf'] as [number, number]; a.tx = tx / PPU; a.haut = Math.max((ty + 26) / PPU, Math.min((AH - SOL - r[5]) / PPU, (ty + 58) / PPU)); } a.large = r[2] / PPU; a.s.shadow.scale.set(a.large * .42, a.large * .25, 1); a.neuf = true; }
-    else { a.C = COMMUN; a.row = dos ? 1 : 0; a.s = new Sprite(await texture(PACK.creature[nom]), 128, 128, { pad: 6, stretch: 1.06, shadow: 1 }); a.mesure(128, 128, 6); }
+    if (M && P) { a.C = souffle(clipsDe(M), nom); a.R = dos ? P.rd : P.rf; a.s = new Sprite(await texture(dos ? P.d : P.f), AW, AH, { shadow: 1 }); const r = a.R[a.C.idle.f[0]]; { const [tx, ty] = (M as any)[dos ? 'td' : 'tf'] as [number, number]; a.tx = tx / PPU; a.haut = Math.max((ty + 26) / PPU, Math.min((AH - SOL - r[5]) / PPU, (ty + 58) / PPU)); } a.large = r[2] / PPU; a.s.shadow.scale.set(a.large * .42, a.large * .25, 1); a.neuf = true; }
+    else { a.C = souffle(COMMUN, nom); a.row = dos ? 1 : 0; a.s = new Sprite(await texture(PACK.creature[nom]), 128, 128, { pad: 6, stretch: 1.06, shadow: 1 }); a.mesure(128, 128, 6); }
     if (BY[nom]?.arc) a.s.u.uArc.value = dos ? 1 : -1; a.t = Math.random() * 90; a.dessine(); return a;
   }
   /** hauteur du sommet du sprite au repos, en unités : l'auréole s'y pose */

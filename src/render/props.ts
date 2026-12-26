@@ -21,12 +21,14 @@ export async function propMaterial() {
 export async function buildProps(map: MapData, list: PropInst[]) { const g = new THREE.Group(), vol = list.filter(p => PACK.vox[p.id]), plat = list.filter(p => !PACK.vox[p.id] && p.id !== 'bloc'); if (vol.length) g.add(await buildVoxels(map, vol)); if (plat.length) g.add(await buildTufts(map, plat)); return g; }
 async function buildTufts(map: MapData, list: PropInst[], CH = 14) {
   const { m, d } = await propMaterial(), [AW, AH] = PACK.meta.props._ as any, g = new THREE.Group(), ch = new Map<string, PropInst[]>();
+  // chaque touffe devient un vrai petit massif : cinq gerbes posées à des profondeurs différentes, chacune un peu tournée
+  list = list.flatMap(p => { const s = p.s ?? 1, q = hash2(p.x * 31, p.z * 47) * 6.28; return [0, 1, 2, 3, 4].map(k => { const a = q + k * 1.257, r = (k ? .3 : 0) * s, h = hash2(p.x * 11 + k * 3.7, p.z * 13 + k); return { ...p, x: p.x + Math.cos(a) * r * 1.15, z: p.z + Math.sin(a) * r * .8, s: s * (.78 + h * .42), flip: h > .5, rot: (hash2(p.z * 17 + k, p.x * 19) - .5) * 80 }; }); });
   for (const p of list) { const k = Math.floor(p.x / CH) + ',' + Math.floor(p.z / CH); (ch.get(k) ?? ch.set(k, []).get(k)!).push(p); }
   for (const L of ch.values()) {
     const n = L.length, P = new Float32Array(n * 12), N = new Float32Array(n * 12), T = new Float32Array(n * 8), B = new Float32Array(n * 16), W = new Float32Array(n * 4), I: number[] = [];
     L.forEach((p, i) => { const r = prop(p.id), s = p.s ?? 1, w = r.w / 32 * s, h = r.h / 32 * s * STRETCH, y = (p.y ?? groundY(map, p.x, p.z)) - r.pad / 32 * s * STRETCH * .8, x0 = p.x - w / 2, sw = (SWAY[p.id] ?? 0) * h * .8, low = LOW.has(p.id) ? 1 : 0, z = p.z + r.pad / 32 * .3, fl = p.flip ?? hash2(p.x * 97, p.z * 89) > .5, u0 = r.x / AW, u1 = (r.x + r.w) / AW, v0 = 1 - r.y / AH, v1 = 1 - (r.y + r.h) / AH;
       const v = [[x0, y, 0], [x0 + w, y, 0], [x0 + w, y + h, sw], [x0, y + h, sw]], uv = [[0, v1], [1, v1], [1, v0], [0, v0]];
-      v.forEach((q, j) => { const o = i * 4 + j; P.set([q[0], q[1], z], o * 3); N.set([0, .72, .69], o * 3); T.set([(uv[j][0] ? 1 : 0) !== (fl ? 1 : 0) ? u1 : u0, uv[j][1]], o * 2); B.set([p.x, y, p.z, low], o * 4); W[o] = q[2]; }); I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); });
+      const ca = Math.cos((p.rot ?? 0) / 57.3), sa = Math.sin((p.rot ?? 0) / 57.3); v.forEach((q, j) => { const o = i * 4 + j, dx = q[0] - p.x; P.set([p.x + dx * ca, q[1], z - dx * sa], o * 3); N.set([0, .72, .69], o * 3); T.set([(uv[j][0] ? 1 : 0) !== (fl ? 1 : 0) ? u1 : u0, uv[j][1]], o * 2); B.set([p.x, y, p.z, low], o * 4); W[o] = q[2]; }); I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); });
     const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(P, 3)); q.setAttribute('normal', new THREE.BufferAttribute(N, 3)); q.setAttribute('uv', new THREE.BufferAttribute(T, 2)); q.setAttribute('aB', new THREE.BufferAttribute(B, 4)); q.setAttribute('aW', new THREE.BufferAttribute(W, 1)); q.setIndex(I);
     const me = new THREE.Mesh(q, m); me.customDepthMaterial = d; me.castShadow = true; me.receiveShadow = false; g.add(me);
   }

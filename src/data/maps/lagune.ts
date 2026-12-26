@@ -14,7 +14,7 @@ export const lagune = () => {
   // routes
   b.path([[48, 0], [48, 8], [36, 11], [25, 11], [20, 18], [20, 26], [27, 31], [32, 36]], 3).path([[48, 8], [58, 10], [68, 12], [72, 18], [72, 30]], 3).path([[20, 24], [11, 25], [9, 31], [13, 38]], 2).path([[32, 31], [44, 29], [56, 28], [72, 30]], 2).path([[32, 36], [38, 43], [50, 48], [62, 50], [72, 48]], 3, 'sable').path([[13, 38], [20, 41], [32, 42]], 2, 'sable').path([[72, 30], [72, 48]], 3).path([[72, 30], [84, 30], [88, 37], [87, 44], [87, 51], [92, 51], [96, 52]], 2).path([[72, 49], [82, 50], [89, 50]], 2, 'sable');
   b.stairs(19, 18, 'n', 3).stairs(71, 18, 'n', 3).stairs(9, 30, 'n', 2).stairs(31, 33, 'n', 3).stairs(71, 37, 'n', 3).stairs(87, 37, 'n', 2).stairs(90, 50, 'e', 2);
-  b.saut(46, 17, 2).saut(47, 35, 2).saut(98, 55, 2);
+  b.saut(98, 55, 2);
   // Port-Nacre
   b.paint(E(73, 29, 13, 5.6, .1), 'paves').each(E(73, 29, 13, 5.6, .1), i => { if (!b.m.ramp[i] && b.m.height[i] === 2) b.m.path[i] = 1; });
   b.house({ x: 61, z: 21, w: 7, d: 5, h: 2.7, wall: 'chaux', roof: 't_bleu', door: 3, chimney: true }, 'auberge_port', 6.5, 8.6).house({ x: 76, z: 21, w: 6, d: 4, h: 2.4, wall: 'planches', roof: 't_bleu', door: 2.5 }, 'criee', 5.5, 7.6).house({ x: 84, z: 23, w: 5, d: 4, h: 2.2, wall: 'chaux', roof: 't_rouge', style: 'pignon', door: 2 }, 'maison_nino', 4.5, 7.6);

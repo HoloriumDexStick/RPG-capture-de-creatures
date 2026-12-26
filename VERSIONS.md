@@ -10,7 +10,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.2.0 | [`d17caf472f`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/d17caf472f968e3b12e2d8741b504caa4db201ff) |
 | v0.3.0 | [`ad7b734119`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/ad7b7341190c524539dccd334ee0adbdbd973b69) |
 | v0.4.0 | `2975f5d73654f9e6e2811e9a5cc38268a76741e3` |
-| v0.5.0 | le commit « v0.5.0 » de cette branche |
+| v0.5.0 | [`a6a005eaf1`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/a6a005eaf1c753a4005cb112004b68c575cc7f8d) |
+| v0.5.1 | le commit « v0.5.1 » de cette branche |
+
+## v0.5.1 — Décor vivant et carte du continent
+
+- **Carte du monde** repeinte : un continent découpé, avec golfes, isthmes et îles ; le Mont Fournaise est au sud du désert. Les terres inconnues restent sous la brume, qui se lève région par région.
+- **Souffle et pas des Nimbes** ralentis selon leur taille.
+- **Décor** : arbres, rochers, réverbères et bancs orientés différemment ; coffres, panneaux, poteaux de carrefour, roseaux, fleurs, fougères et touffes d'herbe en volume.
+- **Pentes à dévaler** : la terre fait partie du relief et le Veilleur glisse dessus. Sept pentes retirées, une énigme ajoutée aux Crêtes d'Ardoise.
+- **Grottes** : parois et sommets de murs en roche pleine.
+- **Marcher sur l'eau** : action à déclencher au bord de l'eau, avec le Sceau de l'Onde.
+- **Compagnon** : il attend dehors quand on entre dans une maison et ressort une fois le porche dépassé.
+- **Habitants** : ils reprennent leur ronde après une conversation ; ceux qui restent sur place regardent autour d'eux.
+- **Interface** : icônes peintes pour les éclats et les heures, types favorisés à côté du cadran de combat, menus ouverts contre l'élément choisi, vignettes d'évolution nettes.
 
 ## v0.5.0 — La Côte de Nacre
 

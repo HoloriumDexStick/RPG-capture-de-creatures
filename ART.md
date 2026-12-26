@@ -152,3 +152,10 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 - Les icônes viennent de trois planches peintes, dans `tools/art/fin/objets/`. `python3 tools/art/fin/objets.py` les découpe et fabrique `assets/icons.png` (128 px par objet, dans l'ordre de `src/data/items.ts`).
 - Une famille partage sa matière (laiton, verre, émail cerclé d'or), mais chaque objet a sa propre silhouette, reconnaissable en petit.
 - Tout nouvel objet doit avoir son dessin : le script s'arrête s'il en manque un.
+
+## Orientation et volume du décor
+- Aucun objet n'est un simple panneau plat. La petite végétation est modelée à 32 px par unité avec une lumière douce (`doux` dans `voxel.mjs`) ; l'herbe est faite de cinq gerbes posées à des profondeurs différentes.
+- Un objet a une orientation (`rot`, en degrés). La nature est tournée au hasard, toujours pareil au même endroit ; un réverbère penche vers le chemin, un banc regarde le chemin ou l'eau, un panneau varie de ±35°. Un objet que l'on tourne a un dos (`DOS` dans `build.mjs`).
+- Une pente à dévaler est du terrain, pas un objet. Elle est rare : retour rapide ou énigme.
+- Dans une grotte, le sommet des murs est en roche et se fond dans l'ombre.
+- Planches peintes de l'interface : `tools/art/fin/interface/`, découpées par `interface.py`. Les régions de la carte sont placées dans `src/data/regions.ts`.

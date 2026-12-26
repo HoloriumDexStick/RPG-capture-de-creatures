@@ -1,4 +1,4 @@
-import { Humeur, h, st, open, close, nav, btn, face, figure, Layer, Kid, refresh } from './kit';
+import { Humeur, h, st, open, close, nav, btn, face, figure, Layer, Kid, refresh, root, scale, VW, VH } from './kit';
 import { CFG } from '../core/state'; import { sound } from '../core/audio'; import { pressed } from '../core/input';
 let cur: { l: Layer; box: HTMLElement } | null = null;
 export const closeDialog = () => { if (cur) { close(cur.l); cur = null; } };
@@ -17,5 +17,6 @@ export function say(name: string | null, text: string, look?: string, hold = fal
   });
 }
 export async function ask<T>(name: string | null, text: string, opts: [string, T][], look?: string, cancel?: T): Promise<T> { await say(name, text, look, true); const r = await choose(opts, cancel); closeDialog(); return r; }
-export function choose<T>(opts: [string, T][], cancel?: T): Promise<T> { return new Promise(ok => { const end = (v: T) => { close(l); ok(v); }; const c = h('div', 'cho fr col', opts.map(([t, v]) => btn(t, () => end(v)))); if (cur) c.style.bottom = cur.box.offsetHeight + 14 + 'px'; const l = open(h('div', 'lay', c), { cancel: cancel !== undefined ? () => end(cancel) : undefined }); }); }
+/** menu de choix ; `pres` : l'élément cliqué, le menu s'ouvre contre lui */
+export function choose<T>(opts: [string, T][], cancel?: T, pres?: HTMLElement): Promise<T> { return new Promise(ok => { const end = (v: T) => { close(l); ok(v); }; const c = h('div', 'cho fr col', opts.map(([t, v]) => btn(t, () => end(v)))); if (cur) c.style.bottom = cur.box.offsetHeight + 14 + 'px'; const l = open(h('div', 'lay', c), { cancel: cancel !== undefined ? () => end(cancel) : undefined }); if (pres?.isConnected) { const R = root.getBoundingClientRect(), q = pres.getBoundingClientRect(), k = scale, w = c.offsetWidth, H = c.offsetHeight, x = (q.right - R.left) / k, gauche = q.width / k > 120 ? x - 26 : x + 3; st(c, { right: 'auto', bottom: 'auto', left: Math.round(gauche + w > VW - 6 ? (q.left - R.left) / k - w - 3 : gauche) + 'px', top: Math.round(Math.max(6, Math.min(VH - H - 6, (q.top - R.top) / k + 4))) + 'px' }); } }); }
 export const confirm = (q: string, oui = 'Oui', non = 'Non') => ask(null, q, [[oui, true], [non, false]], undefined, false);

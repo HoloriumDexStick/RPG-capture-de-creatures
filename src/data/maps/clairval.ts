@@ -19,7 +19,7 @@ export const clairval = () => {
   b.props('tonneau', [[41, 20], [41, 21], [15, 27]]).props('caisse', [[36, 22], [47, 31]]).props('sac', [[33, 21], [40, 39]]).props('jarre', [[23, 19], [22, 20]]).prop('barque', 16.6, 36.4).prop('statue', 24.6, 13.5);
   b.props('cerisier', [[23, 31], [36, 31], [20, 14], [38, 12], [47, 26]]).prop('fleurs_r', 17.5, 22.5).prop('fleurs', 21.4, 22.6).prop('fleurs_b', 36.5, 21.6).prop('fleurs_r', 39.6, 21.6);
   b.beacon('clairval', 29, 26);
-  b.border(TREES, 3).saut(24, 17, 2).saut(39, 11, 2).scatter([['chene', 3], ['bouleau', 2], ['chene2', 2]], .05, or(R(0, 34, 58, 16), R(0, 0, 18, 24), R(42, 0, 16, 22)), { gap: 1, sep: 2 });
+  b.border(TREES, 3).saut(39, 11, 2).scatter([['chene', 3], ['bouleau', 2], ['chene2', 2]], .05, or(R(0, 34, 58, 16), R(0, 0, 18, 24), R(42, 0, 16, 22)), { gap: 1, sep: 2 });
   b.scatter([['fleurs', 4], ['fleurs_b', 2], ['fleurs_r', 1], ['herbe2', 5]], .13, undefined, { on: ['herbe'] }).scatter([['buisson', 3], ['buisson_baies', 1], ['rocher2', 1]], .018, undefined, { on: ['herbe'], gap: 1 }).scatter([['roseaux', 3]], .3, and(E(13, 33, 8.5, 6.4), not(E(13, 33, 5, 3))), { water: false }).scatter([['nenuphar', 1]], .14, E(13, 33, 5, 3.4), { water: true });
   b.sign(32, 34, 'CLAIRVAL — « Ici, l’heure est toujours belle. »\nSud : Plaine des Rosées.').sign(47, 23, 'Est : Vergers de Rosépine. Prenez un Nimbe avec vous !');
   b.sign(10, 41, 'Sentier des hautes herbes : un autre chemin vers la Plaine des Rosées.').warp(4.6, 49, 4.4, 1, 'plaine', 6, 2.4, 's').warp(27, 49, 5, 1, 'plaine', 40, 2.2, 's').warp(57, 23, 1, 4, 'verger', 2.2, 30.5, 'e');
