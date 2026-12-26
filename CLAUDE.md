@@ -22,6 +22,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Une **Veilleuse** sert seulement à voyager. On se soigne et on dort au **gîte** (`gite` : toit framboise), on achète à la **boutique** (`boutique` : toit turquoise, auvent rayé). Un de chaque par **ville**, toujours la même façade sans médaillon, jamais ces toits ailleurs. Aucun soin sur les routes : entre deux villes, une ou deux cartes de route et des lieux annexes, comme dans Pokémon.
 - Un comptoir touche le mur : on ne passe jamais à côté (`accueil` dans `interieurs.ts`).
 - **Aucune texture coupée par un trait** : deux matières se rejoignent par un bord irrégulier (rive, talus, mur de grotte, pente, haie). Le sol, l'eau et la forêt continuent au-delà de la carte (`elargir`, `lisiere`). Une chute d'eau tombe d'un seul front (`chutes`).
+- Sur la carte du monde, un lieu reste **petit** (`ECHELLE` dans `regions.ts` : 1 pixel = 2 cases) ; le reste du continent garde de la place pour la suite. Un escalier ne se prend que par ses deux bouts (`flanc`), le héros ne marche jamais dans la roche (`recul`). Une entrée de grotte est une ombre noire pleine.
 - Vérifier le plan vu de dessus **et** la vue du joueur.
 
 ## Interface
@@ -33,6 +34,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Un type s'affiche **toujours** avec son image et son nom (`typeTag`). Toute valeur seule dans sa case commence par une majuscule.
 - Le nom d'un Nimbe passe par `nomNimbe` : irisé et suivi d'une étoile s'il est prismatique. Un Nimbe reçu se montre dans un cadre, jamais posé sur la carte.
 - Cadres : seuls les coins sont dessinés (`tools/art/ui.mjs`), bords et fond viennent du CSS ; jamais d'image étirée. Une liste montre des lignes entières (`cran`). Regarder aussi en 1366×768 et en écran large.
+- Rien de l'interface ne s'affiche avant que son décor soit prêt.
 - Une seule sauvegarde, pas de bouton Charger. Le menu Pause montre la carte du joueur, pas l'équipe.
 - Les chiffres des objets suivent leur équivalent Pokémon (tableau dans `docs/TECHNIQUE.md`).
 

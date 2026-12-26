@@ -5,7 +5,7 @@ import { GScene, app, anim, wipeIn, wipeOut, project, setScene } from '../core/a
 import { S, CFG, cond, flag, give, seen, save, has } from '../core/state';
 import { axis, held, pressed, flush, mouse, keyName } from '../core/input';
 import { music, ambience, sound, cry } from '../core/audio';
-import { lisiere, MapData, groundY, NpcDef, PropInst, rambarde } from '../world/types';
+import { lisiere, MapData, groundY, NpcDef, PropInst, rambarde, flanc, recul } from '../world/types';
 import { Dir, DV, dirOf, opp } from '../world/dir';
 import { reach } from '../world/builder';
 import { getMap, MAPS } from '../data/maps';
@@ -80,8 +80,10 @@ export class World implements GScene {
   degager(o: { x: number; z: number; y: number }) { if (this.tient(o.x, o.z)) return; for (let d = .08; d < 3; d += .08) for (let g = 0; g < 16; g++) { const x = o.x + Math.cos(g * Math.PI / 8) * d, z = o.z + Math.sin(g * Math.PI / 8) * d; if (this.tient(x, z) && !this.hitCol(x, z, .24)) { o.x = x; o.z = z; o.y = groundY(this.m, x, z); return; } } }
   hitCol(x: number, z: number, r: number) { const L = this.cols.get(Math.floor(z) * 512 + Math.floor(x)); if (L) for (const c of L) { const d = Math.hypot(x - c.x, z - c.z); if (d < c.r + r) return c; } return null; }
   push(o: { x: number; z: number; y: number }, dx: number, dz: number, r = .24, water?: boolean, npcs = true) {
-    let nx = o.x + dx, nz = o.z + dz; const pris = rambarde(this.m, o.x, o.z, r), solid = (x: number, z: number) => !this.free(x, z, o.y, r, water) || (!pris && rambarde(this.m, x, z, r)); if (solid(nx, o.z)) nx = o.x; if (solid(nx, nz)) nz = o.z;
+    let nx = o.x + dx, nz = o.z + dz; const pris = rambarde(this.m, o.x, o.z, r), solid = (x: number, z: number) => !this.free(x, z, o.y, r, water) || flanc(this.m, this.tile(o.x, o.z), this.tile(x, z)) || (!pris && rambarde(this.m, x, z, r)); if (solid(nx, o.z)) nx = o.x; if (solid(nx, nz)) nz = o.z;
     for (let it = 0; it < 2; it++) { const L = [...(this.cols.get(Math.floor(nz) * 512 + Math.floor(nx)) ?? []), ...(npcs ? this.npcs.filter(n => n !== (o as any)).map(n => ({ x: n.x, z: n.z, r: .3 })) : [])]; for (const c of L) { const a = nx - c.x, b = nz - c.z, d = Math.hypot(a, b), m = c.r + r; if (d < m && d > .001) { const ax = c.x + a / d * m, az = c.z + b / d * m; if (!solid(ax, az)) { nx = ax; nz = az; } else { nx = o.x; nz = o.z; } } } }
+    // jamais les pieds dans la roche ni dans un muret : on glisse le long de la paroi, sans se coincer
+    if (o === this.p) { const L = Math.hypot(dx, dz), [a, b] = recul(this.m, nx, nz), lim = (v: number) => Math.max(-L, Math.min(L, v)); if (a && !solid(nx + lim(a), nz)) nx += lim(a); if (b && !solid(nx, nz + lim(b))) nz += lim(b); }
     const mv = Math.hypot(nx - o.x, nz - o.z) > .0005; o.x = nx; o.z = nz; o.y = groundY(this.m, nx, nz); return mv;
   }
   // ---- boucle

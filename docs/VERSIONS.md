@@ -22,6 +22,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.9 | `7713cef` |
 | v0.5.10 | `b479f69` |
 
+## v0.5.11 — Bords, escaliers, entrée des grottes, carte du monde à l'échelle
+
+- **Talus** : le personnage garde ses distances avec la roche, en haut comme au pied. Il glisse le long de la paroi sans se coincer.
+- **Escaliers** : on ne les prend que par le bas ou par le haut, jamais par le côté.
+- **Entrée en combat** : les panneaux n'apparaissent plus vides sur l'écran sombre ; ils arrivent avec le décor.
+- **Entrée des grottes** : une ombre noire pleine sous l'arche de pierre.
+- **Carte du monde** : chaque lieu tient dans environ un quart de la place d'avant. Les lieux sont reliés par des routes, et le reste des continents attend les régions à venir. Le tracé des côtes n'a pas changé.
+
 ## v0.5.10 — Audit du graphisme : plus de textures coupées
 
 Aucune nouvelle carte : tout ce qui existe a été passé en revue, en exploration et dans les interfaces.

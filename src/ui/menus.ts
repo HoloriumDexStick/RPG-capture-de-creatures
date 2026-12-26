@@ -5,7 +5,7 @@ import { picto, put, h, st, open, close, nav, btn, bar, typeTag, stTag, icon, fi
 import { say, ask, confirm, choose } from './dialog';
 import { S, CFG, KEYS0, has, give, take, save, load, peek, saveCfg, TEAM, numeroter, flag, exportSave, importSave, Save } from '../core/state';
 import { Creature, stats, pvMax, nomDe, spOf, NATURES, STATN, ardTotal, gagneArd, ARD_MAX, ARD_TOTAL, xpFor, LVMAX, heal, evolution, gainXp } from '../creatures/creature';
-import { SPECIES, BY, EvoCond, Species } from '../data/species'; import { MOVES, STATUS, UNIQUES } from '../data/moves'; import { ITEMS, Cat } from '../data/items'; import { TYPES, TYPE_IDS, efficacite } from '../data/types'; import { QUESTS, questState, currentGoal } from '../data/quests'; import { REGIONS, REG_OF } from '../data/regions'; import { TABLES } from '../data/encounters';
+import { SPECIES, BY, EvoCond, Species } from '../data/species'; import { MOVES, STATUS, UNIQUES } from '../data/moves'; import { ITEMS, Cat } from '../data/items'; import { TYPES, TYPE_IDS, efficacite } from '../data/types'; import { QUESTS, questState, currentGoal } from '../data/quests'; import { REGIONS, REG_OF, ECHELLE } from '../data/regions'; import { TABLES } from '../data/encounters';
 import { PH_N, PH_C, dial } from './hud'; import { phaseAt } from '../render/env'; import { sound, cry, volumes, music } from '../core/audio'; import { listenKey, keyName, mouse } from '../core/input'; import { PACK, url } from '../core/assets'; import { app, resize } from '../core/app'; import { learnFlow, evolutionScene } from '../scenes/progress'; import { getMap, MAPS } from '../data/maps';
 /** touches utiles en bas de page : flèches dessinées, autres touches par leur nom */
 const FL: Record<string, string> = { Gauche: 'fgauche', Droite: 'fdroite', Haut: 'fhaut', Bas: 'fbas' };
@@ -196,9 +196,9 @@ async function peinture() {
   }
   g.putImageData(im, 0, 0); return cv;
 }
-/** le repère d'un pays est sa Veilleuse, à l'échelle exacte du continent (un pixel = une case) : on voit d'où l'on part et où l'on arrive ; un lieu pas encore bâti a son point écrit ici */
-const REPERE: Record<string, [number, number]> = { desert: [78, 176], volcan: [90, 262], neige: [566, 92], marais: [448, 258] };
-export function repere(id: string): [number, number] { if (REPERE[id]) return REPERE[id]; const r = REGIONS.find(r => r.id === id)!, m = getMap(id), b = m.beacons[0]; return [Math.round(r.x + b.x - m.w / 2), Math.round(r.y + b.z - m.h / 2)]; }
+/** le repère d'un pays est sa Veilleuse, à l'échelle exacte du continent (un pixel = deux cases) : on voit d'où l'on part et où l'on arrive ; un lieu pas encore bâti a son point écrit ici */
+const REPERE: Record<string, [number, number]> = { desert: [78, 176], volcan: [92, 270], neige: [576, 92], marais: [436, 266] };
+export function repere(id: string): [number, number] { if (REPERE[id]) return REPERE[id]; const r = REGIONS.find(r => r.id === id)!, m = getMap(id), b = m.beacons[0]; return [Math.round(r.x + (b.x - m.w / 2) / ECHELLE), Math.round(r.y + (b.z - m.h / 2) / ECHELLE)]; }
 /** la mer continue au-delà du tableau (assets/large.png) : sur un écran plus large ou plus haut, la carte n'est jamais coupée net */
 let large: HTMLImageElement | null = null;
 async function auLarge(c: HTMLCanvasElement) { if (!large) { large = new Image(); large.src = url((PACK as any).large); await large.decode(); } const o = document.createElement('canvas'); o.width = 1120; o.height = 680; const g = o.getContext('2d')!; g.drawImage(large, 0, 0); g.drawImage(c, 240, 160); return o; }

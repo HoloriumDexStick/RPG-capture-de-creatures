@@ -37,3 +37,12 @@ export function groundY(m: MapData, x: number, z: number) {
   const gl = m.glisse?.[k]; if (gl) return (h + pente(gl === 1 ? 1 - v : gl === 2 ? u : gl === 3 ? v : 1 - u)) * LV;
   if (!r) return h * LV - (m.water[k] ? .28 : 0); return (h + Math.max(0, Math.min(1, r === 1 ? 1 - v : r === 2 ? u : r === 3 ? v : 1 - u))) * LV;
 }
+const COTES: [number, number][] = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+/** flanc d'escalier : on ne monte ni ne descend une marche que par ses deux bouts */
+export function flanc(m: MapData, a: number, b: number) { if (a === b || a < 0 || b < 0) return false; const dx = Math.abs(a % m.w - b % m.w); return [a, b].some(k => m.ramp[k] && (m.ramp[k] % 2 ? dx > 0 : dx === 0) && m.ramp[a] !== m.ramp[b]); }
+/** place des pieds : la roche d'un talus déborde de sa case et un escalier a deux murets ; renvoie le pas à faire pour ne pas marcher dedans. Entre deux parois serrées, on passe au milieu. */
+export function recul(m: MapData, x: number, z: number): [number, number] {
+  if (m.indoor && !m.dark) return [0, 0]; const i = Math.floor(x), j = Math.floor(z), k = j * m.w + i; if (i < 0 || j < 0 || i >= m.w || j >= m.h || m.glisse?.[k] || m.pont?.[k]) return [0, 0];
+  const porche = m.toits?.some((t, n) => n % 2 === 0 && t === k), [o, e, n, s] = COTES.map(([a, b], c) => { const X = i + a, Z = j + b, q = Z * m.w + X; if (X < 0 || Z < 0 || X >= m.w || Z >= m.h || m.glisse?.[q] || m.pont?.[q]) return 0; if (flanc(m, k, q)) return .37; if (m.ramp[k] || m.ramp[q] || porche && c === 2) return 0; const d = m.height[q] - m.height[k]; return d > 0 ? [.66, .66, .6, .35][c] : d < 0 ? [.3, .3, .42, .3][c] : 0; });
+  const pas = (u: number, a: number, b: number) => { let lo = a, hi = 1 - b; if (lo > hi) lo = hi = Math.max(.32, Math.min(.68, a / (a + b))); return u < lo ? lo - u : u > hi ? hi - u : 0; }; return [pas(x - i, o, e), pas(z - j, n, s)];
+}

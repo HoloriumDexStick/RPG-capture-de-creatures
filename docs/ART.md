@@ -172,7 +172,7 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 - Le contour des continents est `dessins/carte/continents.png` (blanc = terre), tiré du tracé du propriétaire. Pour changer une côte, on retouche cette image, puis `npm run art`.
 - Deux nuages cachent des lieux futurs ; rien n'est écrit dessus.
 
-`tools/art/monde.mjs` (lancé par `npm run art`) dessine `assets/monde.png` en 640×360, un pixel par case. Les régions bâties y sont tracées d'après leurs vraies cartes (sols, chemins, falaises, arbres, maisons, passages) : après toute modification d'une carte, relancer la commande. La moitié basse de l'image donne le pays de chaque pixel ; le jeu s'en sert pour réduire les terres inconnues à une silhouette. Style : aplats, petits dessins cernés, lumière d'en haut à gauche, aucune roche dans l'eau, rien qui dévoile l'histoire.
+`tools/art/monde.mjs` (lancé par `npm run art`) dessine `assets/monde.png` en 640×360, un pixel pour deux cases (`ECHELLE`). Les régions bâties y sont tracées d'après leurs vraies cartes (sols, chemins, falaises, arbres, maisons, passages) : après toute modification d'une carte, relancer la commande. La moitié basse de l'image donne le pays de chaque pixel ; le jeu s'en sert pour réduire les terres inconnues à une silhouette. Style : aplats, petits dessins cernés, lumière d'en haut à gauche, aucune roche dans l'eau, rien qui dévoile l'histoire.
 
 ## Rochers et entrées de grotte
 
