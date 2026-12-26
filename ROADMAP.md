@@ -9,6 +9,7 @@
 - [x] **v0.4.0** — Généralisation : Clairval, Vergers, Sylvombre et Crêtes au niveau de la Plaine ; jeu d’acteur des espèces de ces régions.
 - [x] **v0.5.0** — Côte de Nacre, cartes à plusieurs routes, objets et badges repeints, équipe de six.
 - [x] **v0.5.1** — Décor orienté et en volume, pentes, grottes pleines, marche sur l'eau, carte du continent.
+- [x] **v0.5.2** — Voguer sur Nageombre, natures au hasard, combat, boîtes et fiches réagencés, Alligorge et Cervorêt redessinés.
 - [ ] **v0.5.x** — Désert d’Ambrelune.
 - [ ] **v0.6.0** — Marais de Fangeline et Mont Fournaise.
 - [ ] **v0.7.0** — Névé d’Aubegivre et Jardin des Songes.

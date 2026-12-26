@@ -11,7 +11,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.3.0 | [`ad7b734119`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/ad7b7341190c524539dccd334ee0adbdbd973b69) |
 | v0.4.0 | `2975f5d73654f9e6e2811e9a5cc38268a76741e3` |
 | v0.5.0 | [`a6a005eaf1`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/a6a005eaf1c753a4005cb112004b68c575cc7f8d) |
-| v0.5.1 | le commit « v0.5.1 » de cette branche |
+| v0.5.1 | `575947a` |
+| v0.5.2 | le commit « v0.5.2 » de cette branche |
+
+## v0.5.2 — Voguer, et une interface plus claire
+
+- **Voguer** : on ne marche plus sur l'eau. Avec le Sceau de l'Onde, Nageombre, une petite ombre marine, porte le Veilleur sur son dos.
+- **Natures** : chaque Nimbe naît avec une nature tirée au hasard parmi 22 (20 augmentent une statistique de 10 % et en baissent une autre d'autant, 2 ne changent rien). Toutes les espèces peuvent toutes les avoir. Les anciennes sauvegardes gardent leurs effets.
+- **Combat** : panneaux avec médaillon, anneaux d'or et cristaux d'énergie peints, sans mots inutiles ; le type de l'adversaire n'est plus affiché.
+- **Boîtes** : l'équipe en colonne (têtes et niveaux), le résumé complet du Nimbe choisi au centre, la boîte sur toute la hauteur.
+- **Équipe et fiche** : portrait à gauche, nom et types à droite, statistiques en colonne, nature avec ses flèches.
+- **Menu Pause** : icônes peintes.
+- **Dialogues** : portraits plus petits et entiers, dans un cadre.
+- **Alligorge et Cervorêt** redessinés et réanimés, plus simples, dans le ton des autres.
+- **Décor** : arbres seulement retournés à gauche ou à droite, puits, coffres, menhirs, rochers fêlés et colonnes refaits ; sol mis à niveau sous toutes les maisons ; panneaux mieux placés.
 
 ## v0.5.1 — Décor vivant et carte du continent
 

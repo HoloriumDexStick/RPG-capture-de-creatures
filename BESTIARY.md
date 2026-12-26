@@ -36,7 +36,7 @@ Gravelin → Mégalourd · Tictaquin → Horlogarde · Encrelet → Calligrieuvr
 Somnours → Nébulours · Masquerin · Vouivreau → Vouivrage → Tempestriel<br>
 Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 
-| N° | Nom | Types | Rareté | Caractère | Stats | Nimbe | Évolution | Habitat |
+| N° | Nom | Types | Rareté | En liberté | Stats | Nimbe | Évolution | Habitat |
 |---|---|---|---|---|---|---|---|---|
 | 1 | **Mousselin** | Plante | rare | timide | 50 / 48 / 48 / 56 / 52 / 56 | 3 | Sylvandre (niveau 16) | Sylvombre |
 | 2 | **Sylvandre** | Plante | rare | gardien | 66 / 62 / 62 / 76 / 68 / 71 | 4 | Cervorêt (niveau 34) | Par évolution |

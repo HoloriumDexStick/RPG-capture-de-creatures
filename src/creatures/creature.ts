@@ -3,18 +3,18 @@ import { MOVES, StatusId } from '../data/moves';
 import { Rng } from '../core/rng';
 import type { Phase } from '../render/env';
 export interface Creature { uid: string; sp: string; surnom?: string; lv: number; xp: number; pv: number; iv: number[]; tp: number; moves: string[]; st?: StatusId | null; stN?: number; lien: number; prisme?: boolean; bris: number; lieu: string; lanterne: string; ot?: string; /** rang de capture */ no?: number }
-/** Signes de naissance : +10 % / −10 % (indices 1..5 : Atk Déf Magie Rés Vit) */
-export const SIGNES: [string, number, number][] = [['du Cadran', 0, 0], ['du Marteau', 1, 3], ['de la Flèche', 1, 2], ['du Rempart', 2, 1], ['de la Tour', 2, 5], ['de la Plume', 3, 1], ['du Puits', 3, 5], ['du Voile', 4, 1], ['de la Cloche', 4, 5], ['du Lièvre', 5, 2], ['de la Comète', 5, 4]];
+/** Natures, tirées au hasard pour chaque Nimbe : +10 % sur une statistique, −10 % sur une autre (indices 1..5 : Atk Déf Magie Rés Vit). L'ordre est gardé par les sauvegardes : on n'ajoute qu'à la fin */
+export const NATURES: [string, number, number][] = [['Équilibré', 0, 0], ['Bagarreur', 1, 3], ['Casse-cou', 1, 2], ['Prudent', 2, 1], ['Têtu', 2, 5], ['Rêveur', 3, 1], ['Studieux', 3, 5], ['Patient', 4, 1], ['Placide', 4, 5], ['Espiègle', 5, 2], ['Étourdi', 5, 4], ['Fougueux', 1, 4], ['Costaud', 1, 5], ['Bourru', 2, 3], ['Fier', 2, 4], ['Curieux', 3, 2], ['Distrait', 3, 4], ['Tendre', 4, 2], ['Loyal', 4, 3], ['Joueur', 5, 1], ['Pressé', 5, 3], ['Tranquille', 0, 0]];
 export const STATN = ['PV', 'Attaque', 'Défense', 'Magie', 'Résistance', 'Vitesse'];
 export const xpFor = (lv: number) => lv <= 1 ? 0 : Math.floor(.8 * lv ** 3 + 4 * lv);
 export const LVMAX = 60;
 export const spOf = (c: Creature): Species => BY[c.sp];
 export const nomDe = (c: Creature) => c.surnom || c.sp;
-export function stats(c: Creature) { const b = BY[c.sp].base, [, up, dn] = SIGNES[c.tp]; return b.map((v, i) => { let x = Math.floor((2 * v + c.iv[i]) * c.lv / 100) + (i ? 5 : c.lv + 10); if (i && i === up && up !== dn) x = Math.floor(x * 1.1); if (i && i === dn && up !== dn) x = Math.floor(x * .9); return x; }); }
+export function stats(c: Creature) { const b = BY[c.sp].base, [, up, dn] = NATURES[c.tp]; return b.map((v, i) => { let x = Math.floor((2 * v + c.iv[i]) * c.lv / 100) + (i ? 5 : c.lv + 10); if (i && i === up && up !== dn) x = Math.floor(x * 1.1); if (i && i === dn && up !== dn) x = Math.floor(x * .9); return x; }); }
 export const pvMax = (c: Creature) => stats(c)[0];
 let n = 0;
 export function make(sp: string, lv: number, o: Partial<Creature> & { rng?: Rng } = {}): Creature {
-  const r = o.rng ?? new Rng(), s = BY[sp]; if (!s) throw new Error('Espèce inconnue ' + sp); const c: Creature = { uid: Date.now().toString(36) + (n++).toString(36) + r.int(0, 1e6).toString(36), sp, lv, xp: xpFor(lv), pv: 1, iv: Array.from({ length: 6 }, () => r.int(0, 31)), tp: r.int(0, SIGNES.length - 1), moves: movesAt(sp, lv), st: null, stN: 0, lien: 40, bris: 0, lieu: '', lanterne: 'verre', prisme: r.chance(1 / 160) };
+  const r = o.rng ?? new Rng(), s = BY[sp]; if (!s) throw new Error('Espèce inconnue ' + sp); const c: Creature = { uid: Date.now().toString(36) + (n++).toString(36) + r.int(0, 1e6).toString(36), sp, lv, xp: xpFor(lv), pv: 1, iv: Array.from({ length: 6 }, () => r.int(0, 31)), tp: r.int(0, NATURES.length - 1), moves: movesAt(sp, lv), st: null, stN: 0, lien: 40, bris: 0, lieu: '', lanterne: 'verre', prisme: r.chance(1 / 160) };
   const { rng, ...q } = o; Object.assign(c, q); ensureFree(c); c.pv = pvMax(c); return c;
 }
 /** les quatre dernières capacités apprises à ce niveau, dont au moins deux qui frappent */

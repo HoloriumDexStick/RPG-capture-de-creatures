@@ -155,7 +155,10 @@ Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md
 
 ## Orientation et volume du décor
 - Aucun objet n'est un simple panneau plat. La petite végétation est modelée à 32 px par unité avec une lumière douce (`doux` dans `voxel.mjs`) ; l'herbe est faite de cinq gerbes posées à des profondeurs différentes.
-- Un objet a une orientation (`rot`, en degrés). La nature est tournée au hasard, toujours pareil au même endroit ; un réverbère penche vers le chemin, un banc regarde le chemin ou l'eau, un panneau varie de ±35°. Un objet que l'on tourne a un dos (`DOS` dans `build.mjs`).
+- Un objet a une orientation (`rot`, en degrés). Un arbre est seulement retourné, vers la gauche ou vers la droite, jamais de biais (il paraîtrait moins fourni) ; les rochers sont tournés au hasard, toujours pareil au même endroit ; un réverbère penche vers le chemin, un banc regarde le chemin ou l'eau, un panneau varie de ±35°. Un objet que l'on tourne a un dos (`DOS` dans `build.mjs`).
+- La pierre a toujours des éclats, des fentes et de la mousse (`pierre` dans `rue.mjs`) : jamais une surface lisse.
+- Le sol est mis à niveau sous chaque maison (`house`). Un panneau se place à côté du passage qu'il annonce, jamais devant ni contre un mur.
+- Sur l'eau, le Veilleur est assis sur le dos de Nageombre ; il ne marche jamais sur l'eau.
 - Une pente à dévaler est du terrain, pas un objet. Elle est rare : retour rapide ou énigme.
 - Dans une grotte, le sommet des murs est en roche et se fond dans l'ombre.
 - Planches peintes de l'interface : `tools/art/fin/interface/`, découpées par `interface.py`. Les régions de la carte sont placées dans `src/data/regions.ts`.

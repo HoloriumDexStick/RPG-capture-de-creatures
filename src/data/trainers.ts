@@ -24,7 +24,7 @@ T('g_seve', 'Ysaure, Gardienne des Plantes', 'g_seve', 'Champidou:14 Cocolampe:1
 T('sa2', 'Naël', 'rival', 'Girouaile:15 Loirgueil:15 @:16', 700, 'Une Lame de feuille ? Ysaure m’a dit de repasser « quand j’aurais appris à écouter ». On compare ?', 'D’accord, d’accord. J’écoute, maintenant.', 'Je passe par la grotte. Ne te perds pas dans l’écho !', { music: 'rival', ai: 1 });
 // Grotte des Échos
 T('gr1', 'Gontran, mineur', 'mineur_h', 'Taupignon:14 Marcaillou:15', 440, 'Écho ? Écho ? Ah non, c’est quelqu’un.', 'Quelqu’un… elqu’un… un…', 'Les cristaux de Quartzille chantent la nuit. En do.');
-T('gr2', 'Pim, chercheur d’échos', 'enfant_a:2', 'Chuchauve:14 Chuchauve:14 Quartzille:14', 460, 'J’ai crié mon prénom hier. Il n’est toujours pas revenu.', 'Oh ! Le voilà ! « Pim ! »', 'De l’autre côté du lac, il y a un îlot. Il faudrait savoir marcher sur l’eau…');
+T('gr2', 'Pim, chercheur d’échos', 'enfant_a:2', 'Chuchauve:14 Chuchauve:14 Quartzille:14', 460, 'J’ai crié mon prénom hier. Il n’est toujours pas revenu.', 'Oh ! Le voilà ! « Pim ! »', 'De l’autre côté du lac, il y a un îlot. Il faudrait quelque chose qui nage, et qui veuille bien de nous sur son dos…');
 T('et4', 'Éteigneuse Suie', 'eteigneur', 'Loirgueil:16 Murmurion:17', 600, 'Fin du chemin. Noctar veut le silence dans les Crêtes.', 'Tu fais beaucoup trop de lumière…', 'Va. Le froid là-haut fera le reste.', { music: 'rival' });
 // Crêtes d'Ardoise
 T('cr1', 'Maxence, grimpeur', 'montagnard', 'Cabrioche:16 Marcaillou:16', 520, 'On grimpe avec les jambes, on se bat avec le souffle.', 'À bout de souffle…', 'Cabrioche saute plus haut que son ombre. Littéralement. J’ai mesuré.');

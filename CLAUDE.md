@@ -20,7 +20,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 
 ## Interface
 - Le nom de celui qui parle a sa ligne à lui, séparée du texte. Aucun texte ne chevauche ni ne sort de son cadre.
-- Une jauge a toujours un nom écrit à côté. Vocabulaire : **Énergie** (coût des capacités), **Anneau** (protection au-dessus de la tête), **éclats** (argent), **Nimbe** (la créature).
+- Une jauge se comprend au dessin : une rangée d'icônes peintes (anneaux d'or, cristaux bleus) plutôt qu'un mot. En combat, ni « Anneau », ni « Énergie », ni le type de l'adversaire ne sont écrits. Un portrait n'est jamais coupé par son cadre. Vocabulaire : **Énergie** (coût des capacités), **Anneau** (protection au-dessus de la tête), **éclats** (argent), **Nimbe** (la créature).
 
 ## Interdits
 - Ne pas modifier les planches du héros validé (`heros_a`) ni Prismosaure (variante A).

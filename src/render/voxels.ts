@@ -22,9 +22,11 @@ async function decode(v: Vox) {
 export const geoOf = (id: string) => { let g = geos.get(id); if (!g) geos.set(id, g = decode(PACK.vox[id])); return g; };
 /** végétation basse modelée : elle ondule au vent et s'écarte devant le Veilleur */
 export const SOUPLE = new Set(['roseaux', 'algues', 'fougere', 'fleurs', 'fleurs_b', 'fleurs_r']);
-/** la nature n'a pas de face avant : chaque arbre, rocher ou touffe est tourné au hasard (toujours le même) */
+/** la nature n'a pas de face avant : chaque rocher ou touffe est tourné au hasard (toujours le même) */
 const LIBRE: Record<string, number> = { roseaux: 180, algues: 180, fougere: 180, fleurs: 180, fleurs_b: 180, fleurs_r: 180, petits_champi: 180, coquillage: 180, nenuphar: 180 };
-for (const n of ['chene', 'chene2', 'automne', 'bouleau', 'cerisier', 'pin', 'pin_neige', 'saule', 'mort', 'charbon', 'palmier', 'onirique', 'cactus', 'cactus2', 'champignon', 'champi_bleu', 'buisson', 'buisson_baies', 'buisson_sec', 'rocher', 'rocher2', 'rocher_gres', 'rocher_neige', 'rocher_lave', 'stalagmite', 'cristaux', 'cristaux_r', 'corail', 'ossements', 'souche', 'jarre', 'sac', 'meule']) LIBRE[n] = 62;
+for (const n of ['rocher', 'rocher2', 'rocher_gres', 'rocher_neige', 'rocher_lave', 'stalagmite', 'cristaux', 'cristaux_r', 'corail', 'ossements', 'souche', 'jarre', 'sac', 'meule']) LIBRE[n] = 62;
+/** arbres et buissons sont dessinés pour être vus de face : jamais de biais, seulement retournés vers la gauche ou vers la droite */
+const MIROIR = new Set(['mort', 'charbon', 'palmier', 'cactus', 'cactus2', 'champignon', 'champi_bleu', 'buisson_sec']);
 let mats: { v: THREE.MeshLambertMaterial; vs: THREE.MeshLambertMaterial; f: THREE.MeshLambertMaterial; fd: THREE.MeshDepthMaterial } | null = null;
 const FLAT = 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;';
 const UP = [0, Math.cos(39 * Math.PI / 180), -Math.sin(39 * Math.PI / 180)];
@@ -55,6 +57,6 @@ export async function buildVoxels(map: MapData, list: PropInst[], CH = 8) {
   const g = new THREE.Group(), M = await voxelMaterials(), lots = new Map<string, PropInst[]>(); for (const p of list) { const k = p.id + '|' + Math.floor(p.x / CH) + ',' + Math.floor(p.z / CH); (lots.get(k) ?? lots.set(k, []).get(k)!).push(p); }
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
   for (const L of lots.values()) { const id = L[0].id, v = PACK.vox[id], G: [THREE.BufferGeometry, THREE.Material, THREE.Material | null][] = []; if (v.n) G.push([await geoOf(id), SOUPLE.has(id) ? M.vs : M.v, null]); if (v.c) G.push([cardGeo(id), M.f, M.fd]);
-    for (const [geo, mat, dep] of G) { const I = new THREE.InstancedMesh(geo, mat, L.length); L.forEach((p, i) => { const s = p.s ?? 1, fl = (p.flip ?? (v.c ? hash2(p.x * 97, p.z * 89) > .5 : false)) ? -1 : 1; m.compose(new THREE.Vector3(p.x, p.y ?? groundY(map, p.x, p.z), p.z), q.setFromAxisAngle(Y, (p.rot ?? (hash2(p.x * 53, p.z * 71) * 2 - 1) * (LIBRE[id] ?? 0)) * Math.PI / 180), new THREE.Vector3(s * fl, s, s)); I.setMatrixAt(i, m); }); I.computeBoundingSphere(); I.castShadow = !SOUPLE.has(id) || id === 'roseaux'; I.receiveShadow = true; if (!dep) { const { plein, ombre } = geo.userData; I.onBeforeShadow = () => geo.setDrawRange(plein, ombre); I.onAfterShadow = () => geo.setDrawRange(0, plein); } if (dep) I.customDepthMaterial = dep as THREE.Material; (I as any).keep = 1; g.add(I); } }
+    for (const [geo, mat, dep] of G) { const I = new THREE.InstancedMesh(geo, mat, L.length); L.forEach((p, i) => { const s = p.s ?? 1, fl = (p.flip ?? (v.c || MIROIR.has(id) ? hash2(p.x * 97, p.z * 89) > .5 : false)) ? -1 : 1; m.compose(new THREE.Vector3(p.x, p.y ?? groundY(map, p.x, p.z), p.z), q.setFromAxisAngle(Y, (p.rot ?? (hash2(p.x * 53, p.z * 71) * 2 - 1) * (LIBRE[id] ?? 0)) * Math.PI / 180), new THREE.Vector3(s * fl, s, s)); I.setMatrixAt(i, m); }); I.computeBoundingSphere(); I.castShadow = !SOUPLE.has(id) || id === 'roseaux'; I.receiveShadow = true; if (!dep) { const { plein, ombre } = geo.userData; I.onBeforeShadow = () => geo.setDrawRange(plein, ombre); I.onAfterShadow = () => geo.setDrawRange(0, plein); } if (dep) I.customDepthMaterial = dep as THREE.Material; (I as any).keep = 1; g.add(I); } }
   return g;
 }

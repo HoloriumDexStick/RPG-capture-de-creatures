@@ -8,7 +8,7 @@ export const cascade = () => {
   for (const [x, z, s] of [[11, 24, 1], [20, 24, 1.2], [6, 18, .9], [20, 11, .8], [28, 8, 1.3], [12, 12, 1.1]] as [number, number, number][]) b.prop('cristaux', x + .5, z + .5, { s }); b.props('lanterne', [[12, 28], [21, 6]]);
   b.zone(1, 'cascade', and(sol, not(or(lac, R(12, 28, 7, 6))))).scatter([['stalagmite', 4], ['rocher2', 2]], .08, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 4], ['champi_bleu', 1]], .08, sol, { gap: 1 });
   b.warp(12, 33.2, 7, .8, 'plaine', 79.6, 20.2, 's').warp(22, 3, 5, .7, 'verger', 21.5, 8.2, 's');
-  b.sign(18, 27, 'Quelqu’un a gravé : « L’eau cache, la lumière montre. Au nord, l’air sent la pomme. »').chest('cas1', 5, 7, 'argent', 4).chest('cas2', 29, 9, 'perle', 1, true);
+  b.sign(17, 27, 'Quelqu’un a gravé : « L’eau cache, la lumière montre. Au nord, l’air sent la pomme. »').chest('cas1', 5, 7, 'argent', 4).chest('cas2', 29, 9, 'perle', 1, true);
   return b.spawn(15, 31).done();
 };
 /** Grotte des Échos : galeries, lac souterrain et cristaux. */

@@ -30,7 +30,7 @@ I('luminaire', 'Le Luminaire', 'cles', 0, 'livre', '#c89aff', 'Le registre de to
 I('aiguille', 'L’Aiguille', 'cles', 0, 'aiguille', '#ffd85a', 'Un fragment du Grand Cadran. Une fois par combat, tourne l’heure d’un cran.');
 I('sceau_seve', 'Lame de feuille', 'cles', 0, 'cle', '#7ad05a', 'Tranche les ronces qui barrent les chemins.');
 I('sceau_roche', 'Poing de roche', 'cles', 0, 'cle', '#d0a070', 'Brise les rochers fêlés.');
-I('sceau_onde', 'Marche-onde', 'cles', 0, 'cle', '#5ab0f0', 'Permet de marcher sur l’eau.');
+I('sceau_onde', 'Appel de l’onde', 'cles', 0, 'cle', '#5ab0f0', 'Appelle Nageombre, une petite ombre marine : elle te porte sur son dos, d’une rive à l’autre.');
 I('sceau_sable', 'Voile des sables', 'cles', 0, 'cle', '#f0c060', 'Protège des tempêtes et double la course.');
 I('sceau_brume', 'Lanterne de brume', 'cles', 0, 'cle', '#b0e04a', 'Dissipe les brumes empoisonnées et éclaire les grottes.');
 I('sceau_braise', 'Cœur ignifugé', 'cles', 0, 'cle', '#f0603a', 'Permet de traverser la lave refroidie et d’éteindre les feux.');

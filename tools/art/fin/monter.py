@@ -63,7 +63,7 @@ def zone(R):
     """boite du visage deduite des images : la ou au moins deux expressions s'ecartent nettement du neutre"""
     n=R[0][...,:3].astype(int);d=sum((np.abs(e[...,:3].astype(int)-n).sum(2)>110).astype(int) for e in R[1:])>1;y,x=np.nonzero(d);a,b=np.percentile(x,[1.5,98.5]);c,e=np.percentile(y,[1.5,98.5]);return int(a)-3,int(c)-3,int(b)+4,int(e)+4
 def expressions(D,C):
-    """boucle d'expressions -> bustes 96x112. Toutes les images partagent une grille ; hors du visage, tout vient du portrait neutre,
+    """boucle d'expressions -> bustes 116x112 (96x112 pour le heros), jamais rognes. Toutes les images partagent une grille ; hors du visage, tout vient du portrait neutre,
     et la frange du neutre reste devant : une meche ne peut ni bouger ni se dedoubler."""
     q=C['portraits'];g=Image.open(os.path.join(D,'expressions.gif'));F=[]
     for i in range(g.n_frames):g.seek(i);F.append(detourer(g.convert('RGBA')))
@@ -74,9 +74,9 @@ def expressions(D,C):
     H=est(n)&(y<q.get('frange',0));O=[n]
     for e in R[1:]:
         z=n.copy();k=m&~H&(e[...,3]>0);z[k]=e[k];f=k&est(e)&(y<q.get('frange',0));z[f]=[*q.get('peau',[0,0,0]),255];O.append(z) # meche deplacee dans l'expression : la peau reprend sa place
-    S=Image.new('RGBA',(96*len(O),112));dx=(96-w)//2+q.get('dx',0)
+    L=96 if os.path.basename(D).startswith('heros') else 116;assert w<=L or L==96,('buste trop large',D,w);S=Image.new('RGBA',(L*len(O),112));dx=(L-w)//2+(q.get('dx',0) if L==96 else 0)
     for i,o in enumerate(O):
-        t=Image.new('RGBA',(96,112));t.paste(Image.fromarray(o),(dx,112-h));S.paste(t,(96*i,0))
+        t=Image.new('RGBA',(L,112));t.paste(Image.fromarray(o),(dx,112-h));S.paste(t,(L*i,0))
     return S
 def retouche(o,v,C,pal):
     """correction de costume (reglage 'cou') : le col du manteau ne passe plus devant l'echarpe. Sur chaque ligne de l'anneau, on part de l'echarpe
