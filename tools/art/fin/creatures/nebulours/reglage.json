@@ -152,5 +152,6 @@
  },
  "noyau": 0,
  "clair": 0.8,
- "clair_monde": 0.92
+ "clair_monde": 0.92,
+ "coeur": 0
 }
