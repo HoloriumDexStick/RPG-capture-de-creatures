@@ -1,6 +1,6 @@
 # BESTIAIRE — Le Luminaire de Cadrane
 
-Fichier produit par `npm run docs` depuis les données réelles du jeu (`src/data/species.ts`, `encounters.ts`). 101 Nimbes, tous sculptés, animés et dotés de caractéristiques.
+Fichier produit par `npm run docs` depuis les données réelles du jeu (`src/data/species.ts`, `encounters.ts`). 103 Nimbes, tous sculptés, animés et dotés de caractéristiques.
 
 Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vitesse. L’Âme régit les capacités spéciales.
 
@@ -12,7 +12,7 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 
 ![Nimbes 76 à 100](docs/luminaire-4.png)
 
-![Nimbes 101 à 101](docs/luminaire-5.png)
+![Nimbes 101 à 103](docs/luminaire-5.png)
 
 | N° | Nom | Types | Rareté | Caractère | Stats | Nimbe | Évolution | Habitat |
 |---|---|---|---|---|---|---|---|---|
@@ -71,9 +71,9 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 | 53 | **Crabastion** | Onde / Rouage | rare | gardien | 82 / 100 / 116 / 48 / 78 / 40 | 6 | — | Récif de Nacre *(à venir)* |
 | 54 | **Médusine** | Onde / Foudre | commun | paisible | 48 / 32 / 42 / 58 / 58 / 50 | 2 | Médorage (niveau 28) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)*, Grotte des Abysses *(à venir)* — crépuscule, nuit |
 | 55 | **Médorage** | Foudre / Onde | rare | agressif | 84 / 50 / 72 / 110 / 96 / 74 | 4 | — | Récif de Nacre *(à venir)* — crépuscule, nuit |
-| 56 | **Hippocorail** | Onde | peu commun | fuyard | 48 / 50 / 52 / 48 / 50 / 56 | 3 | Chevalgue (niveau 27) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)* |
+| 56 | **Hippocorail** | Onde | peu commun | fuyard | 48 / 50 / 52 / 48 / 50 / 56 | 3 | Poulalgue (niveau 24) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)* |
 | 57 | **Chevalgue** | Onde / Sève | rare | gardien | 82 / 90 / 78 / 78 / 80 / 92 | 4 | — | Récif de Nacre *(à venir)* |
-| 58 | **Lanterlotte** | Ombre / Onde | peu commun | rôdeur | 50 / 56 / 46 / 54 / 46 / 48 | 3 | Abyssaire (niveau 30) | Grotte des Abysses *(à venir)* |
+| 58 | **Lanterlotte** | Ombre / Onde | peu commun | rôdeur | 50 / 56 / 46 / 54 / 46 / 48 | 3 | Lanterreur (niveau 29) | Grotte des Abysses *(à venir)* |
 | 59 | **Abyssaire** | Ombre / Onde | épique | agressif | 98 / 104 / 80 / 90 / 72 / 58 | 4 | — | Grotte des Abysses *(à venir)* |
 | 60 | **Tortîlot** | Onde / Sève | peu commun | paisible | 54 / 40 / 66 / 44 / 56 / 24 | 4 | Archipelte (niveau 30) | Côte de Nacre *(à venir)*, Récif de Nacre *(à venir)* |
 | 61 | **Archipelte** | Onde / Sève | épique | paisible | 118 / 72 / 114 / 76 / 92 / 28 | 6 | — | Par évolution |
@@ -117,6 +117,8 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 | 99 | **Minuitaure** | Ombre / Onde | légendaire | gardien | 116 / 122 / 104 / 86 / 92 / 92 | 6 | — | Par évolution — nuit |
 | 100 | **Chronimbe** | Rouage / Lueur | légendaire | gardien | 112 / 100 / 112 / 124 / 112 / 104 | 6 | — | Par évolution |
 | 101 | **Sylvaïeul** | Fauve / Sève | rare | paisible | 104 / 92 / 96 / 82 / 88 / 48 | 5 | — | Par évolution |
+| 102 | **Poulalgue** | Onde / Sève | peu commun | joueur | 64 / 68 / 64 / 62 / 64 / 74 | 4 | Chevalgue (niveau 36) | Récif de Nacre *(à venir)* |
+| 103 | **Lanterreur** | Ombre / Onde | rare | rôdeur | 74 / 80 / 62 / 72 / 58 / 54 | 4 | Abyssaire (niveau 40) | Grotte des Abysses *(à venir)* |
 
 ## Descriptions et capacités
 
@@ -216,7 +218,7 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 
 > Griffombre (1) · Charge (1) · Embuscade (7) · Griffes vives (10) · Éclipse (13) · Hurlement (17) · Voracité (20) · Feinte (24) · Rayon noir (28) · Morsure du néant (38)
 
-**025 · Hiboulette** — Parfaitement ronde. Elle roule de sa branche en dormant et ne se réveille pas. *(0,4 m, 3 kg)*
+**025 · Hiboulette** — Parfaitement ronde et toujours épuisée. Elle roule de sa branche en dormant et ne se réveille pas. *(0,4 m, 3 kg)*
 
 > Rêverie (1) · Charge (1) · Berceuse (7) · Griffes vives (10) · Présage (13) · Hurlement (17) · Miroir d’âme (20) · Feinte (24) · Dévore-rêve (28) · Grand cauchemar (38)
 
@@ -312,7 +314,7 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 
 > Feuillard (1) · Charge (1) · Volée de graines (7) · Griffes vives (10) · Racinage (13) · Hurlement (17) · Lame de rosée (20) · Feinte (24) · Photosynthèse (28) · Chute de canopée (38)
 
-**049 · Saguerrier** — Il monte la garde devant les oasis. Il fleurit une nuit par an, et pleure un peu. *(2,5 m, 180 kg)*
+**049 · Saguerrier** — Il garde les oasis à poings nus. Il fleurit une nuit par an, et pleure un peu. *(2,5 m, 180 kg)*
 
 > Feuillard (1) · Jet de caillou (4) · Volée de graines (7) · Carapace (10) · Racinage (13) · Sables mouvants (17) · Lame de rosée (20) · Fissure (24) · Photosynthèse (28) · Éboulis (33) · Chute de canopée (38) · Météore (43)
 
@@ -344,7 +346,7 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 
 > Giclée (1) · Charge (1) · Bouclier d’écume (7) · Griffes vives (10) · Ressac (13) · Hurlement (17) · Bain de brume (20) · Feinte (24) · Grande marée (28) · Maelström (38)
 
-**057 · Chevalgue** — Monture des chevaliers engloutis. Il attend encore les siens devant leurs heaumes vides. *(2 m, 110 kg)*
+**057 · Chevalgue** — Aucune main ne l’a jamais monté. Quand il galope, le courant change de sens pour le suivre. *(2 m, 110 kg)*
 
 > Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Volée de graines (10) · Ressac (13) · Racinage (17) · Bain de brume (20) · Lame de rosée (24) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
 
@@ -416,7 +418,7 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 
 > Frimas (1) · Charge (1) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Blizzard (38)
 
-**075 · Empergel** — Son manteau est tissé d’aurores gelées. Il ne le prête qu’aux petits. *(1,8 m, 120 kg)*
+**075 · Empergel** — Son plumage a gardé la couleur des aurores. Il n’y abrite que les petits. *(1,8 m, 120 kg)*
 
 > Frimas (1) · Charge (1) · Verglas (7) · Griffes vives (10) · Gelure (13) · Hurlement (17) · Manteau de neige (20) · Feinte (24) · Stalactite (28) · Blizzard (38)
 
@@ -468,11 +470,11 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 
 > Engrenage (1) · Rai de lumière (4) · Remontage (7) · Éblouir (10) · Contretemps (13) · Halo protecteur (17) · Foret (20) · Prisme (24) · Balancier (28) · Aurore (33) · Marteau-pilon (38) · Couronne solaire (43)
 
-**088 · Encrelet** — Écrit sans arrêt, à huit mains. Le début est très bon. *(0,4 m, 3 kg)*
+**088 · Encrelet** — Il dessine sans arrêt, du bout de ses huit bras trempés d’encre. Le début est très bon. *(0,4 m, 3 kg)*
 
 > Griffombre (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
 
-**089 · Calligrieuvre** — Archive tout ce qui sera oublié. Votre nom y est, avec une jolie majuscule. *(2,1 m, 60 kg)*
+**089 · Calligrieuvre** — Il retient tout ce qui sera oublié et le trace en or sur sa peau. Votre nom y est, avec une jolie majuscule. *(2,1 m, 60 kg)*
 
 > Griffombre (1) · Rêverie (4) · Embuscade (7) · Berceuse (10) · Éclipse (13) · Présage (17) · Voracité (20) · Miroir d’âme (24) · Rayon noir (28) · Dévore-rêve (33) · Morsure du néant (38) · Grand cauchemar (43)
 
@@ -523,4 +525,12 @@ Statistiques dans l’ordre : PV / Attaque / Défense / Âme / Résistance / Vit
 **101 · Sylvaïeul** — Doyen des loirs. Chaque automne, une feuille de plus rejoint sa cape ; il connaît l’histoire de chacune. *(2,1 m, 190 kg)*
 
 > Charge (1) · Feuillard (4) · Griffes vives (7) · Volée de graines (10) · Hurlement (13) · Racinage (17) · Feinte (20) · Lame de rosée (24) · Pansement (28) · Chute de canopée (32) · Photosynthèse (33) · Ruée sauvage (38)
+
+**102 · Poulalgue** — Ses pattes ont poussé avant qu’il sache s’en servir. Il fait la course avec les vagues et perd avec panache. *(1,1 m, 46 kg)*
+
+> Giclée (1) · Feuillard (4) · Bouclier d’écume (7) · Volée de graines (10) · Ressac (13) · Racinage (17) · Bain de brume (20) · Lame de rosée (24) · Grande marée (28) · Photosynthèse (33) · Maelström (38) · Chute de canopée (43)
+
+**103 · Lanterreur** — Il essaie de faire peur et n’y arrive qu’une fois sur deux. L’autre fois, il a mordu sa propre lanterne. *(1,4 m, 62 kg)*
+
+> Griffombre (1) · Giclée (4) · Embuscade (7) · Bouclier d’écume (10) · Éclipse (13) · Ressac (17) · Voracité (20) · Bain de brume (24) · Rayon noir (28) · Grande marée (33) · Morsure du néant (38) · Maelström (43)
 

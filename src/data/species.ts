@@ -1,4 +1,4 @@
-// Le Luminaire : 101 Nimbes. Ajouter une espèce = une ligne ici + une sculpture dans tools/art/creatures.
+// Le Luminaire : 103 Nimbes. Ajouter une espèce = une ligne ici + une sculpture dans tools/art/creatures.
 import type { TypeId } from './types';
 import type { Phase } from '../render/env';
 export type Rar = 'commun' | 'peu commun' | 'rare' | 'épique' | 'légendaire';
@@ -46,7 +46,7 @@ S(21, 'Champidou', 'seve/venin', '56 40 48 48 48 36', 'commun', 'paisible', 2, .
 S(22, 'Mycélion', 'venin/seve', '92 94 76 74 72 70', 'rare', 'agressif', 4, 1.9, 130, 'Cœur de Sylvombre', 'Sa crinière est un champignon unique. Son rugissement sème la forêt de demain.', { st: 2 });
 S(23, 'Louvio', 'ombre', '48 56 42 46 42 62', 'peu commun', 'rôdeur', 3, .6, 10, 'Lisières, la nuit', 'La pointe de sa queue brille pour que sa mère le retrouve. Elle le retrouve toujours.', { evo: [['Vesperoup', { lv: 26, phase: 'nuit' }]], heures: SN });
 S(24, 'Vesperoup', 'ombre', '78 104 68 78 68 104', 'rare', 'rôdeur', 4, 1.9, 70, 'Hautes lisières, la nuit', 'Un morceau de ciel nocturne en forme de loup. Les constellations de sa crinière n’existent plus ailleurs.', { st: 2, heures: N });
-S(25, 'Hiboulette', 'songe', '50 32 46 58 56 42', 'commun', 'dormeur', 2, .4, 3, 'Sylvombre, la nuit', 'Parfaitement ronde. Elle roule de sa branche en dormant et ne se réveille pas.', { evo: [['Cadranuit', { lv: 25 }]], heures: SN, anim: 'marche' });
+S(25, 'Hiboulette', 'songe', '50 32 46 58 56 42', 'commun', 'dormeur', 2, .4, 3, 'Sylvombre, la nuit', 'Parfaitement ronde et toujours épuisée. Elle roule de sa branche en dormant et ne se réveille pas.', { evo: [['Cadranuit', { lv: 25 }]], heures: SN, anim: 'marche' });
 S(26, 'Cadranuit', 'songe/rouage', '84 58 78 104 90 66', 'rare', 'gardien', 4, 1.5, 45, 'Clochers et ruines', 'Son ventre donne l’heure exacte d’un pays qu’on n’a pas encore trouvé.', { st: 2, heures: SN, anim: 'marche' });
 S(27, 'Coquiluit', 'lueur/onde', '46 30 64 48 50 22', 'commun', 'paisible', 3, .3, 4, 'Rivages et sous-bois humides', 'Sa coquille luit quand il pleut. Les enfants en font des processions.', { evo: [['Limaphare', { lv: 22 }]], anim: 'rampe' });
 S(28, 'Limaphare', 'lueur/onde', '88 50 104 88 86 30', 'rare', 'gardien', 6, 2.6, 320, 'Côte de Nacre', 'Un phare qui avance d’un mètre par nuit. Aucun navire n’a jamais coulé sous sa garde.', { st: 2, anim: 'rampe' });
@@ -72,7 +72,7 @@ S(45, 'Scarasol', 'roche/braise', '80 98 102 74 76 52', 'rare', 'gardien', 6, 1.
 S(46, 'Gerboisable', 'fauve/rafale', '56 74 54 48 56 112', 'peu commun', 'fuyard', 2, .5, 3, 'Désert d’Ambrelune', 'Ses oreilles sont des voiles. Par bon vent, il ne touche plus le sol.', { anim: 'bond' });
 S(47, 'Chacirage', 'songe/braise', '68 72 60 94 74 96', 'rare', 'rôdeur', 3, 1.4, 20, 'Dunes, au crépuscule', 'On le voit là où il n’est pas. Là où il est, on ne voit rien.', { heures: SN });
 S(48, 'Cactipic', 'seve', '52 56 56 40 46 32', 'commun', 'timide', 3, .5, 11, 'Désert d’Ambrelune', 'Il adore les câlins. C’est tout le drame de sa vie.', { evo: [['Saguerrier', { lv: 28 }]] });
-S(49, 'Saguerrier', 'seve/roche', '90 106 88 58 72 56', 'rare', 'gardien', 5, 2.5, 180, 'Désert profond', 'Il monte la garde devant les oasis. Il fleurit une nuit par an, et pleure un peu.', { st: 2 });
+S(49, 'Saguerrier', 'seve/roche', '90 106 88 58 72 56', 'rare', 'gardien', 5, 2.5, 180, 'Désert profond', 'Il garde les oasis à poings nus. Il fleurit une nuit par an, et pleure un peu.', { st: 2 });
 S(50, 'Sabrelin', 'venin', '44 58 42 46 42 62', 'commun', 'agressif', 2, .8, 5, 'Désert d’Ambrelune', 'Il nage sous le sable. Seule la pointe de sa queue dépasse, et ce n’est pas un hasard.', { evo: [['Cobrazier', { lv: 27 }]], anim: 'rampe' });
 S(51, 'Cobrazier', 'venin/braise', '78 88 70 98 74 80', 'rare', 'agressif', 4, 3.2, 90, 'Ruines ensablées', 'Sa coiffe est un brasier. Les caravanes s’y réchauffent, à distance raisonnable.', { st: 2, anim: 'rampe' });
 // — Lagune
@@ -80,10 +80,10 @@ S(52, 'Pincoffre', 'onde/rouage', '46 58 66 30 46 34', 'commun', 'timide', 3, .4
 S(53, 'Crabastion', 'onde/rouage', '82 100 116 48 78 40', 'rare', 'gardien', 6, 2.3, 350, 'Hauts-fonds', 'Il transporte un château fort. Le pont-levis fonctionne ; le propriétaire est absent.', { st: 2 });
 S(54, 'Médusine', 'onde/foudre', '48 32 42 58 58 50', 'commun', 'paisible', 2, .5, 2, 'Lagune, la nuit', 'Elle danse sur les vagues. Applaudir la fait rougir, puis grésiller.', { evo: [['Médorage', { lv: 28 }]], heures: SN, anim: 'flotte' });
 S(55, 'Médorage', 'foudre/onde', '84 50 72 110 96 74', 'rare', 'agressif', 4, 2.4, 40, 'Haute mer, par temps d’orage', 'Un nuage tombé à l’eau qui n’a jamais pardonné.', { st: 2, heures: SN, anim: 'flotte' });
-S(56, 'Hippocorail', 'onde', '48 50 52 48 50 56', 'peu commun', 'fuyard', 3, .5, 4, 'Récifs de Nacre', 'Une petite branche de corail qui a voulu voyager.', { evo: [['Chevalgue', { lv: 27 }]], anim: 'flotte' });
-S(57, 'Chevalgue', 'onde/seve', '82 90 78 78 80 92', 'rare', 'gardien', 4, 2, 110, 'Récifs de Nacre', 'Monture des chevaliers engloutis. Il attend encore les siens devant leurs heaumes vides.', { st: 2, anim: 'flotte' });
-S(58, 'Lanterlotte', 'ombre/onde', '50 56 46 54 46 48', 'peu commun', 'rôdeur', 3, .5, 8, 'Grotte abyssale', 'Son leurre est si joli qu’elle s’y laisse prendre elle-même.', { evo: [['Abyssaire', { lv: 30 }]], anim: 'flotte' });
-S(59, 'Abyssaire', 'ombre/onde', '98 104 80 90 72 58', 'épique', 'agressif', 4, 3.6, 260, 'Grotte abyssale', 'La dernière lumière que voient les imprudents. Elle est magnifique.', { st: 2, anim: 'flotte' });
+S(56, 'Hippocorail', 'onde', '48 50 52 48 50 56', 'peu commun', 'fuyard', 3, .5, 4, 'Récifs de Nacre', 'Une petite branche de corail qui a voulu voyager.', { evo: [['Poulalgue', { lv: 24 }]], anim: 'flotte' });
+S(57, 'Chevalgue', 'onde/seve', '82 90 78 78 80 92', 'rare', 'gardien', 4, 2, 110, 'Récifs de Nacre', 'Aucune main ne l’a jamais monté. Quand il galope, le courant change de sens pour le suivre.', { st: 3, anim: 'flotte' });
+S(58, 'Lanterlotte', 'ombre/onde', '50 56 46 54 46 48', 'peu commun', 'rôdeur', 3, .5, 8, 'Grotte abyssale', 'Son leurre est si joli qu’elle s’y laisse prendre elle-même.', { evo: [['Lanterreur', { lv: 29 }]], anim: 'flotte' });
+S(59, 'Abyssaire', 'ombre/onde', '98 104 80 90 72 58', 'épique', 'agressif', 4, 3.6, 260, 'Grotte abyssale', 'La dernière lumière que voient les imprudents. Elle est magnifique.', { st: 3, anim: 'flotte' });
 S(60, 'Tortîlot', 'onde/seve', '54 40 66 44 56 24', 'peu commun', 'paisible', 4, .6, 22, 'Lagune de Nacre', 'Un palmier a pris racine sur son dos. Ils négocient les siestes à l’ombre.', { evo: [['Archipelte', { lv: 30 }]] });
 S(61, 'Archipelte', 'onde/seve', '118 72 114 76 92 28', 'épique', 'paisible', 6, 4.8, 900, 'Large de Port-Nacre', 'Figure sur certaines cartes. Les cartographes préfèrent ne plus en parler.', { st: 2 });
 // — Marais
@@ -102,7 +102,7 @@ S(72, 'Fourmilave', 'braise/rouage', '84 88 82 72 66 62', 'peu commun', 'paisibl
 S(73, 'Flambrose', 'braise/rafale', '70 56 58 98 76 94', 'rare', 'paisible', 3, 1.8, 14, 'Lacs de lave', 'Dort debout sur une patte dans la lave. L’autre a froid.', { anim: 'marche' });
 // — Neiges
 S(74, 'Manchotte', 'givre', '54 46 52 48 50 42', 'commun', 'joueur', 3, .5, 9, 'Névé d’Aubegivre', 'Glisse sur le ventre pour aller plus vite, et sur le reste par accident.', { evo: [['Empergel', { lv: 29 }]] });
-S(75, 'Empergel', 'givre', '92 78 96 88 92 52', 'rare', 'gardien', 5, 1.8, 120, 'Névé d’Aubegivre', 'Son manteau est tissé d’aurores gelées. Il ne le prête qu’aux petits.', { st: 2 });
+S(75, 'Empergel', 'givre', '92 78 96 88 92 52', 'rare', 'gardien', 5, 1.8, 120, 'Névé d’Aubegivre', 'Son plumage a gardé la couleur des aurores. Il n’y abrite que les petits.', { st: 2 });
 S(76, 'Lapivre', 'givre', '44 46 42 50 46 68', 'commun', 'fuyard', 2, .4, 3, 'Névé d’Aubegivre', 'Ses bonds ne laissent pas d’empreintes : elles s’excusent et rebouchent la neige.', { evo: [['Lièvrost', { lv: 28, phase: 'aube' }]], anim: 'bond' });
 S(77, 'Lièvrost', 'givre/songe', '74 72 64 100 80 106', 'rare', 'gardien', 3, 1.4, 25, 'Névé, à l’aube', 'Ses bois sont du givre de fenêtre. On y devine des paysages.', { st: 2, anim: 'bond', heures: A });
 S(78, 'Mammouflon', 'givre/fauve', '66 60 56 36 48 34', 'commun', 'paisible', 3, .9, 70, 'Névé d’Aubegivre', 'Une boule de laine avec une trompe. La trompe est en option par grand froid.', { evo: [['Mastoneige', { lv: 31 }]] });
@@ -117,8 +117,8 @@ S(84, 'Gravelin', 'roche/rouage', '50 52 70 34 46 26', 'commun', 'gardien', 4, .
 S(85, 'Mégalourd', 'roche/rouage', '100 114 128 62 76 28', 'épique', 'gardien', 6, 3.4, 1400, 'Ruines du Cadran', 'Obéit à un ordre donné il y a mille ans. Il aimerait bien une mise à jour.', { st: 2 });
 S(86, 'Tictaquin', 'rouage', '44 46 54 48 48 56', 'peu commun', 'joueur', 3, .4, 7, 'Ruines du Cadran', 'Avance de sept secondes chaque jour. Il vit déjà la semaine prochaine.', { evo: [['Horlogarde', { bris: 12 }]] });
 S(87, 'Horlogarde', 'rouage/lueur', '82 94 100 90 84 68', 'épique', 'gardien', 6, 2.2, 230, 'Ruines du Cadran', 'Chevalier du temps juste. Il s’éveille en brisant les faux Nimbes.', { st: 2 });
-S(88, 'Encrelet', 'ombre/onde', '46 42 44 60 50 58', 'peu commun', 'timide', 2, .4, 3, 'Bibliothèques noyées', 'Écrit sans arrêt, à huit mains. Le début est très bon.', { evo: [['Calligrieuvre', { lv: 30 }]], anim: 'flotte' });
-S(89, 'Calligrieuvre', 'ombre/songe', '80 58 72 114 92 74', 'épique', 'gardien', 4, 2.1, 60, 'Bibliothèques noyées', 'Archive tout ce qui sera oublié. Votre nom y est, avec une jolie majuscule.', { st: 2, anim: 'flotte' });
+S(88, 'Encrelet', 'ombre/onde', '46 42 44 60 50 58', 'peu commun', 'timide', 2, .4, 3, 'Bibliothèques noyées', 'Il dessine sans arrêt, du bout de ses huit bras trempés d’encre. Le début est très bon.', { evo: [['Calligrieuvre', { lv: 30 }]], anim: 'flotte' });
+S(89, 'Calligrieuvre', 'ombre/songe', '80 58 72 114 92 74', 'épique', 'gardien', 4, 2.1, 60, 'Bibliothèques noyées', 'Il retient tout ce qui sera oublié et le trace en or sur sa peau. Votre nom y est, avec une jolie majuscule.', { st: 2, anim: 'flotte' });
 // — Songes
 S(90, 'Somnours', 'songe', '66 44 52 54 56 26', 'peu commun', 'dormeur', 3, .7, 25, 'Jardin des Songes', 'Dort sur un nuage tiré de ses propres rêves. Le nuage ronfle.', { evo: [['Nébulours', { lv: 32, phase: 'nuit' }]], anim: 'flotte' });
 S(91, 'Nébulours', 'songe/ombre', '116 92 84 104 88 48', 'épique', 'paisible', 5, 3.2, 200, 'Jardin des Songes', 'Une galaxie roulée en boule. Ses câlins ont une gravité certaine.', { st: 2 });
@@ -134,4 +134,6 @@ S(98, 'Vesprelle', 'foudre/venin', '98 96 88 120 100 114', 'légendaire', 'gardi
 S(99, 'Minuitaure', 'ombre/onde', '116 122 104 86 92 92', 'légendaire', 'gardien', 6, 3.3, 480, 'À minuit juste', 'Quatrième Heure. Il garde le labyrinthe où dorment les jours passés.', { st: 3, own: '1:heurenuit', heures: N });
 S(100, 'Chronimbe', 'rouage/lueur', '112 100 112 124 112 104', 'légendaire', 'gardien', 6, 4, 0, 'Cœur du Grand Cadran', 'Le Nimbe du monde. Il ne mesure pas le temps : il l’écoute.', { st: 3, own: '1:horsdutemps', anim: 'flotte' });
 S(101, 'Sylvaïeul', 'fauve/seve', '104 92 96 82 88 48', 'rare', 'paisible', 5, 2.1, 190, 'Vieilles futaies', 'Doyen des loirs. Chaque automne, une feuille de plus rejoint sa cape ; il connaît l’histoire de chacune.', { st: 3, own: '32:canopee' });
+S(102, 'Poulalgue', 'onde/seve', '64 68 64 62 64 74', 'peu commun', 'joueur', 4, 1.1, 46, 'Récifs de Nacre', 'Ses pattes ont poussé avant qu’il sache s’en servir. Il fait la course avec les vagues et perd avec panache.', { evo: [['Chevalgue', { lv: 36 }]], st: 2, anim: 'flotte' });
+S(103, 'Lanterreur', 'ombre/onde', '74 80 62 72 58 54', 'rare', 'rôdeur', 4, 1.4, 62, 'Grotte abyssale', 'Il essaie de faire peur et n’y arrive qu’une fois sur deux. L’autre fois, il a mordu sa propre lanterne.', { evo: [['Abyssaire', { lv: 40 }]], st: 2, anim: 'flotte' });
 export const byId = (id: number) => SPECIES[id - 1];

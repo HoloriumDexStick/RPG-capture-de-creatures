@@ -1,7 +1,7 @@
 {
  "nom": "Hiboulette",
- "taille": 88,
- "couleurs": 38,
+ "taille": 82,
+ "couleurs": 44,
  "monde": 0.8,
  "lueur": [],
  "tete": {
@@ -15,8 +15,8 @@
   ]
  },
  "vignette": [
-  20,
-  0,
+  22,
+  6,
   50
  ],
  "clips": {},
