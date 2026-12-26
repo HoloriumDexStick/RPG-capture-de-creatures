@@ -11,9 +11,9 @@ html,body{margin:0;height:100%;background:#0d0a1c;overflow:hidden}
 <button id="a">Jouer avec six nouveaux Nimbes</button><button id="b">Commencer une partie normale</button>
 <p>Flèches ou ZQSD pour marcher, Maj pour courir, Entrée ou E pour agir, Échap pour le menu.</p><p>Solombelle te suit. Entre dans les hautes herbes et touche un Nimbe pour combattre. Pour changer de compagnon : Échap, puis Équipe.</p></div>
 <script>{
-const go=q=>{globalThis.DEPART=q;const d=document.getElementById('d');d.innerHTML='<p>Chargement du jeu, environ 32 Mo…</p>';
+const go=q=>{globalThis.DEPART=q;const d=document.getElementById('d');d.innerHTML='<p>Chargement du jeu, environ 35 Mo…</p>';
 const s=u=>new Promise((o,k)=>{const e=document.createElement('script');e.src=u;e.onload=o;e.onerror=()=>k(new Error(u));document.body.append(e)});
-s('ressources.js').then(()=>s('jeu.js')).then(()=>{d.remove();window.focus()}).catch(e=>{d.textContent='Le jeu n’a pas pu se charger ('+e.message+'). Recharge la page.'})};
+s('ressources.js').then(async()=>{for(let i=1;i<=NIMBES_LOTS;i++)await s(`ressources-${i}.js`)}).then(()=>s('jeu.js')).then(()=>{d.remove();window.focus()}).catch(e=>{d.textContent='Le jeu n’a pas pu se charger ('+e.message+'). Recharge la page.'})};
 document.getElementById('a').onclick=()=>go('?map=plaine&x=37&z=31&h=9&hud=1&dev=Solombelle:20,Cervorêt:20,Pangoforge:20,Sélénageoire:20,Suiechat:20,Girouaile:20');
 document.getElementById('b').onclick=()=>go('');
 }</script></body></html>

@@ -1,6 +1,6 @@
 # TECHNIQUE
 
-TypeScript, rendu WebGL par Three.js, assemblage par esbuild. Aucune ressource externe : `dist/` contient `index.html`, `jeu.js` et `ressources.js` (images et police en base64), et fonctionne sans serveur.
+TypeScript, rendu WebGL par Three.js, assemblage par esbuild. Aucune ressource externe : `dist/` contient `index.html`, `jeu.js` et les fichiers `ressources*.js` (images et police en base64, découpées par lots de 16 Mo), et fonctionne sans serveur.
 
 ## Organisation
 

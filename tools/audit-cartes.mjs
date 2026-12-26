@@ -1,7 +1,7 @@
 // Contrôle des décors : objets qui se chevauchent, plantés sur un chemin, dans l'eau, au bord d'une falaise ou devant une porte. Usage : node tools/audit-cartes.mjs [carte]
 import fs from 'node:fs'; import { fileURLToPath } from 'node:url'; import esbuild from 'esbuild';
 
-globalThis.location = { search: '' }; (0, eval)(fs.readFileSync(new URL('../dist/ressources.js', import.meta.url), 'utf8'));
+globalThis.location = { search: '' }; for (const f of ['ressources.js', ...fs.readdirSync(new URL('../dist/', import.meta.url)).filter(f => /^ressources-\d+\.js$/.test(f))]) (0, eval)(fs.readFileSync(new URL('../dist/' + f, import.meta.url), 'utf8'));
 const p = f => fileURLToPath(new URL('../' + f, import.meta.url)), out = await esbuild.build({ stdin: { contents: "export * from './src/data/regions'; export * as maps from './src/data/maps'; export { groundY } from './src/world/types'; export * as B from './src/world/builder'", resolveDir: p(''), loader: 'ts' }, bundle: true, write: false, format: 'esm', logLevel: 'error' }), D = await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].contents).toString('base64'));
 const G = JSON.parse(fs.readFileSync(p('assets/meta.json'))).ground, only = process.argv[2]; let tot = 0;
 for (const id in D.maps.MAPS) { if (only && id !== only) continue; const m = D.maps.getMap(id), L = [], k = (x, z) => Math.floor(z) * m.w + Math.floor(x), P = m.props.filter(q => (q.r ?? 0) > 0); if (only) console.log(Object.keys(m), JSON.stringify(m.props[0]));
