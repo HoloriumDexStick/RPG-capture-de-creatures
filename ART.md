@@ -78,6 +78,8 @@ Méthode, squelettes, gestes et grille de refus : [`CREATURES.md`](CREATURES.md)
 - Même grain que le héros : 64 px par unité en exploration, 44 en combat ; une seule palette par espèce, tirée de ses cinq vues de référence.
 - L'auréole n'est jamais dessinée sur la planche : le jeu la pose, elle peut donc se briser.
 - La lumière propre (goutte, croissant, bandes, anneaux, flamme) est marquée pixel par pixel ; elle seule brille la nuit, à chaque image du geste, sans clignoter. Les tons très clairs sont retenus pour ne pas brûler en plein soleil.
+- Des pièces répétées (cristaux, plaques, épines) ne sont jamais toutes de la même taille ni de la même forme : une géante, une cassée, une fine, des petites, des angles différents.
+- Une espèce peut avoir une lumière multicolore (`arc: true` dans `species.ts`, Prismosaure) : une seule teinte le jour, l’arc-en-ciel dans le noir, qui glisse lentement sur le corps.
 - Un Nimbe à bout de forces s'endort en boule ; il n'est jamais montré blessé.
 - **Une évolution change au premier coup d'œil** : silhouette, posture, proportions et couleurs, plus un élément spectaculaire nouveau. On garde les idées de la famille, jamais le même animal « en plus grand » ou « debout ». On compare les stades côte à côte avant d'animer.
 - **Un Nimbe est un animal sauvage** : il ne tient, ne porte et n'enfile aucun objet fait ou posé par un humain (arme, livre, chapeau, écharpe, tissu, selle). Ce qui l'habille pousse sur lui : crête, plumage, collerette de peau, épines, mousse. La règle vaut pour les nouvelles espèces. Les objets des autres espèces déjà dessinées (Horlogarde, Minuitaure, Feufollaire, Sabrelin…) sont validés tels quels : ne pas les retirer.

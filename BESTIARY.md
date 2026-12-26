@@ -316,7 +316,7 @@ Aubelyre · Zénithar · Vesprelle · Minuitaure · Chronimbe
 
 > Rai de lumière (1) · Jet de caillou (4) · Éblouir (7) · Carapace (10) · Halo protecteur (13) · Sables mouvants (17) · Prisme (20) · Fissure (24) · Aurore (28) · Éboulis (33) · Couronne solaire (38) · Météore (43)
 
-**044 · Prismosaure** — La lumière entre blanche et sort en arc-en-ciel, un peu flattée. *(2,7 m, 300 kg)*
+**044 · Prismosaure** — Le jour, ses cristaux sont roses et sages. La nuit, ils rendent toutes les couleurs qu’ils ont bues. *(2,7 m, 300 kg)*
 
 > Rai de lumière (1) · Jet de caillou (4) · Éblouir (7) · Carapace (10) · Halo protecteur (13) · Sables mouvants (17) · Prisme (20) · Fissure (24) · Aurore (28) · Éboulis (33) · Couronne solaire (38) · Météore (43)
 

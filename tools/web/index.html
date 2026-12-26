@@ -8,12 +8,13 @@ html,body{margin:0;height:100%;background:#0d0a1c;overflow:hidden}
 #d button{font:inherit;font-size:18px;padding:13px 22px;border:2px solid #ffe28a;background:#2a2158;color:#fff;cursor:pointer}#d button:hover,#d button:focus-visible{background:#5a45a8;outline:3px solid #fff}
 </style></head>
 <body><div id="d"><h1>Nimbes</h1><p>Le Cadran Brisé, prototype</p>
-<button id="a">Jouer avec six grands Nimbes</button><button id="b">Commencer une partie normale</button>
+<button id="a">Jouer avec six grands Nimbes</button><button id="c">Voir Prismosaure la nuit</button><button id="b">Commencer une partie normale</button>
 <p>Flèches ou ZQSD pour marcher, Maj pour courir, Entrée ou E pour agir, Échap pour le menu.</p><p>Les 103 Nimbes sont redessinés. Renardore te suit. Entre dans les hautes herbes et touche un Nimbe pour combattre. Pour changer de compagnon : Échap, puis Équipe.</p></div>
 <script>{
 const go=q=>{globalThis.DEPART=q;const d=document.getElementById('d');d.innerHTML='<p>Chargement du jeu, environ 75 Mo…</p>';
 const s=u=>new Promise((o,k)=>{const e=document.createElement('script');e.src=u;e.onload=o;e.onerror=()=>k(new Error(u));document.body.append(e)});
 s('ressources.js').then(async()=>{for(let i=1;i<=NIMBES_LOTS;i++)await s(`ressources-${i}.js`)}).then(()=>s('jeu.js')).then(()=>{d.remove();window.focus()}).catch(e=>{d.textContent='Le jeu n’a pas pu se charger ('+e.message+'). Recharge la page.'})};
 document.getElementById('a').onclick=()=>go('?map=plaine&x=37&z=31&h=9&hud=1&dev=Renardore:20,Tempestriel:20,Zénithar:20,Taurogne:20,Horlogarde:20,Lotusine:20');
+document.getElementById('c').onclick=()=>go('?map=plaine&x=37&z=31&h=22&hud=1&dev=Prismosaure:20,Quartzille:20,Renardore:20');
 document.getElementById('b').onclick=()=>go('');
 }</script></body></html>

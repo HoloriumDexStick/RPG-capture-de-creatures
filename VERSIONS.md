@@ -31,6 +31,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 - **Sylvaïeul**, nouvelle espèce : troisième stade de Grignotin et Loirgueil, au niveau 32.
 - **Deux évolutions du milieu**, nouvelles espèces : Hippocorail devient Poulalgue (niv. 24) puis Chevalgue (niv. 36) ; Lanterlotte devient Lanterreur (niv. 29) puis Abyssaire (niv. 40).
 - **Plus d’objets humains** sur huit Nimbes, redessinés et réanimés sans changer l’animal : Chevalgue a le dos nu, Saguerrier se bat à poings nus, Hiboulette n’a plus de bonnet mais tombe de fatigue, Manchotte porte une crête de plumes, le manteau d’Empergel est son plumage, Mastoneige n’a plus de tissu, Encrelet et Calligrieuvre ont les tentacules libres.
+- **Prismosaure** redessiné : à la place des plaques toutes pareilles, un affleurement de quartz rose irrégulier (colonne géante, colonne tranchée net, longue aiguille, pointes de toutes tailles). Roses le jour, ses cristaux s’allument de toutes les couleurs la nuit et dans les grottes sombres.
 - Luminaire et bestiaire : chaque famille est rangée à la suite, dans l’ordre de ses évolutions, et les planches de `BESTIARY.md` montrent un cadre par famille ; les numéros ont donc changé (les sauvegardes retiennent les noms, elles restent valables).
 - Hiboulette, Cadranuit, Plumiau et Girouaile marchent désormais au sol, comme leur nouveau dessin ; un Nimbe volant qui s’évanouit se pose avant de s’endormir.
 - Corrigé : le K.O. d’un Nimbe redessiné bloquait le combat (défaut apparu après la v0.3.0, jamais publié) ; un test le surveille.
