@@ -19,6 +19,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.5.6 | `4ae5d09` |
 | v0.5.7 | `003f4aa` |
 | v0.5.8 | `f612ba0` |
+| v0.5.9 | `7713cef` |
 
 ## v0.5.9 — Évolution par l'Éclat de sagesse, cadre de capture, étoile prismatique
 
