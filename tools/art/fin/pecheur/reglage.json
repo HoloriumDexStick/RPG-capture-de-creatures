@@ -1,0 +1,36 @@
+{
+ "taille": 108,
+ "couleurs": 44,
+ "portraits": {
+  "hauteur": 108,
+  "couleurs": 80
+ },
+ "cellule": [
+  112,
+  124,
+  116
+ ],
+ "paupieres": {
+  "s": [
+   [
+    65,
+    43,
+    69,
+    48
+   ]
+  ],
+  "se": [
+   [
+    68,
+    43,
+    71,
+    48
+   ]
+  ]
+ },
+ "tete": [
+  0.24,
+  0.4
+ ],
+ "poussiere": 6
+}

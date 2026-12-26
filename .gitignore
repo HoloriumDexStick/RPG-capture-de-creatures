@@ -2,3 +2,4 @@ node_modules/
 release/
 .cache/
 *.log
+__pycache__/

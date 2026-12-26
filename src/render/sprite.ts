@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { PACK, texture } from '../core/assets';
 import { STRETCH } from './props';
 import { bind, HEAD } from './shared';
+import { modeleDe, varier } from './variantes';
 export class Sprite {
   mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; geo: THREE.PlaneGeometry; shadow: THREE.Mesh; group = new THREE.Group();
   u = { uFlash: { value: new THREE.Vector4(1, 1, 1, 0) }, uDis: { value: 0 }, uSink: { value: -99 }, uHue: { value: 0 }, uLit: { value: 0 } };
@@ -33,7 +34,7 @@ import { Dir, DV, dirOf } from '../world/dir';
 export const HW = 64, HH = 84, HN = 23;
 /** planche fine (64 px par unité), 8 directions : lignes face, 3/4 face, profil, 3/4 dos, dos (droite ; la gauche est en miroir), sol à y = HDS */
 export const DW = 96, DH = 120, DS = 112;
-export async function humanSprite(look: string) { if (PACK.hd[look]) { const t = await texture(PACK.hd[look]), im: any = t.image, s = new Sprite(t, im.width / 23, im.height / 5, { pad: DH - DS, shadow: .36, ppu: 64 }); (s as any).hd = 1; return s; } return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), HW, HH, { pad: 8, shadow: .34 }); }
+export async function humanSprite(look: string) { await varier(look); if (!PACK.hd[look]) look = modeleDe(look); if (PACK.hd[look]) { const t = await texture(PACK.hd[look]), im: any = t.image, s = new Sprite(t, im.width / 23, im.height / 5, { pad: DH - DS, shadow: .36, ppu: 64 }); (s as any).hd = 1; return s; } return new Sprite(await texture(PACK.human[look] ?? PACK.human.fermier), HW, HH, { pad: 8, shadow: .34 }); }
 export function humanFrame(s: Sprite, dir: Dir, walk: boolean, t: number, o: { run?: boolean; main?: number; /** direction exacte du regard */ v?: [number, number] } = {}) {
   const v = dir === 's' ? 0 : dir === 'n' ? 1 : 2, q = s as any; s.flip = dir === 'o'; let c: number;
   if (walk) { if (!q.pas) { q.pas = 1; q.t0 = t - .16; } q.fin = t + .1; c = o.run ? 12 + (Math.floor((t - q.t0) * 13) & 7) : 4 + (Math.floor((t - q.t0) * 9.5) & 7); }

@@ -36,7 +36,7 @@ export const plaine = () => {
   b.beacon('plaine', 44, 37).sign(43, 4, 'Nord : Clairval. Sud : Côte de Nacre. Ouest : Désert d’Ambrelune.').sign(36, 36, 'Ouest : pont du Gué, puis route du désert (éboulement).\nEst : étang des Lotus et cascade de la Rosée.').sign(38, 58, 'Sud : Côte de Nacre. Route coupée par un éboulement.');
   b.block('pl_o', 'rocher_fele', [[4, 31], [4, 32], [4, 33], [4, 30]]).block('pl_s', 'rocher_fele', [[39, 61], [40, 61], [41, 61], [38, 61]]);
   b.warp(38, 0, 5, .8, 'clairval', 29.5, 47.6, 'n');
-  b.npc({ id: 'pl1', look: 'enfant_a', x: 38, z: 17, dir: 'e', trainer: 'pl1', sight: 4 }).npc({ id: 'pl2', look: 'enfant_b', x: 17, z: 31, dir: 's', trainer: 'pl2', sight: 4 }).npc({ id: 'pl3', look: 'fermier', x: 55, z: 35, dir: 's', trainer: 'pl3', sight: 4 }).npc({ id: 'campeur', look: 'nomade', x: 32, z: 37, talk: 'campeur' }).npc({ id: 'panier_pt', look: 'enfant_a', x: 10, z: 43, talk: 'panier', show: 'jamais' });
+  b.npc({ id: 'pl1', look: 'enfant_a:3', x: 38, z: 17, dir: 'e', trainer: 'pl1', sight: 4 }).npc({ id: 'pl2', look: 'villageoise:3', x: 17, z: 31, dir: 's', trainer: 'pl2', sight: 4 }).npc({ id: 'pl3', look: 'fermier:2', x: 55, z: 35, dir: 's', trainer: 'pl3', sight: 4 }).npc({ id: 'campeur', look: 'nomade', x: 32, z: 37, talk: 'campeur' }).npc({ id: 'panier_pt', look: 'enfant_a', x: 10, z: 43, talk: 'panier', show: 'jamais' });
   b.chest('pla1', 14, 6, 'argent', 2).chest('pla2', 72, 11, 'nectar', 2).chest('pla3', 63, 45, 'miel').chest('pla4', 7, 47, 'verre', 5).chest('plah1', 77, 56, 'perle', 1, true).chest('plah2', 48, 7, 'poussiere', 1, true).chest('plah3', 10, 38, 'eclat_sagesse', 1, true);
   b.trigger(8, 41, 4, 4, 'panier', { cond: 'q:panier==1' });
   return b.spawn(40, 3).done();

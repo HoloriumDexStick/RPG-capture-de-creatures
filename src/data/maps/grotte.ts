@@ -12,7 +12,7 @@ export const grotte = () => {
   b.scatter([['stalagmite', 5], ['rocher', 1], ['rocher2', 3]], .1, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 4], ['champi_bleu', 1]], .06, sol, { gap: 1 });
   b.prop('barque', 24.4, 31.4).beacon('grotte', 28, 45).sign(34, 50, 'Grotte des Échos. Sud : Sylvombre. Nord : Crêtes d’Ardoise.\nUne lanterne porte loin, ici.');
   b.warp(29, 57.2, 7, .8, 'foret', 64.5, 2.2, 's').warp(44, 0, 6, .8, 'cretes', 23.5, 65.4, 'n');
-  b.npc({ id: 'gr1', look: 'mineur', x: 43, z: 37, dir: 's', trainer: 'gr1', sight: 4 }).npc({ id: 'gr2', look: 'enfant_a', x: 18, z: 41, dir: 'e', trainer: 'gr2', sight: 5 }).npc({ id: 'et4', look: 'eteigneur', x: 46, z: 8, dir: 's', trainer: 'et4', sight: 4 }).npc({ id: 'echo', look: 'ancien', x: 30, z: 22, dir: 'e', talk: 'echo' });
+  b.npc({ id: 'gr1', look: 'mineur_h', x: 43, z: 37, dir: 's', trainer: 'gr1', sight: 4 }).npc({ id: 'gr2', look: 'enfant_a:2', x: 18, z: 41, dir: 'e', trainer: 'gr2', sight: 5 }).npc({ id: 'et4', look: 'eteigneur', x: 46, z: 8, dir: 's', trainer: 'et4', sight: 4 }).npc({ id: 'echo', look: 'ancien:2', x: 30, z: 22, dir: 'e', talk: 'echo' });
   b.chest('gr1', 14, 21, 'eclat_sagesse', 1).chest('gr2', 55, 42, 'abysse', 3).chest('gr3', 24, 9, 'or', 2).chest('gr4', 9, 40, 'infusion', 2).chest('grh1', 9, 9, 'poussiere', 2, true);
   return b.spawn(32, 55).done();
 };

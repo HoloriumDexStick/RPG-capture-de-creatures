@@ -105,7 +105,7 @@ Grille de refus — un seul « non » et on recommence :
 Tout est produit par du code versionné (`npm run art`) : aucun fichier d'une bibliothèque tierce, chaque image peut être refaite.
 `sculpt.mjs` (ancien) et `sculpt2.mjs` (relief orienté, moteur C compilé en WebAssembly) sculptent et rendent en pixels, `voxel.mjs` transforme une sculpture en volume, `anime.mjs` calcule les poses.
 
-## 12. Nouveau standard des personnages (en validation : le héros seulement)
+## 12. Standard des personnages (héros validé comme référence)
 
 **Format** : 64 px par unité, donc un pixel du dessin = un pixel d’écran en 720p. Le héros mesure environ 93 px, soit trois têtes. Huit directions : cinq dessinées (face, 3/4 face, profil, 3/4 dos, dos), trois obtenues par miroir. La lanterne et la sacoche changent donc de côté vers la gauche : limite acceptée.
 
@@ -119,4 +119,12 @@ Tout est produit par du code versionné (`npm run art`) : aucun fichier d'une bi
 
 **Fabrication, en toute transparence** : les planches sources (`tools/art/fin/heros_a/`) viennent d’un générateur d’images (ElevenLabs), à partir de descriptions écrites pour ce projet. Aucune image d’un autre artiste n’a été transmise. `tools/art/fin/natif.py` et `monter.py` les ramènent ensuite à une vraie grille de pixels et à une palette commune, détourent, corrigent les erreurs, remettent les images dans l’ordre et assemblent `assets/hd/`. Commande : `python3 tools/art/fin/monter.py heros_a`.
 
-**Pas encore fait** : gestes (parler, donner, lancer) ; deuxième héros et 24 autres personnages, encore à l’ancien format, visiblement en dessous à côté de lui.
+**Superposition des vêtements** : un vêtement porté au-dessus cache celui du dessous, sans qu’un pixel dépasse (col sous l’écharpe, cheveux sur la capuche). La consigne est écrite dans chaque demande, de l’intérieur vers l’extérieur, avec le côté exact de chaque accessoire. Toute planche qui y manque est refaite ou corrigée.
+
+**Portraits** : les douze expressions sont demandées en une seule animation où tout est verrouillé sauf sourcils, paupières, joues et bouche. Une mèche ne bouge donc jamais d’une expression à l’autre.
+
+**Réglages de `monter.py`** (`reglage.json` de chaque personnage) : `taille`, `cellule`, `couleurs`, `portraits`, `paupieres` (avec `paupieres_finales`), `sous` (ligne de peau servant à la paupière), `repos` (reprend une image de marche), `greffe` (rend au repos un accessoire oublié), `gomme` (efface ce qui dépasse en haut), `poussiere` (points isolés), `tete` et `carrure` (même largeur de tête au repos et en marche).
+
+**Contrôle** : tête de même largeur au repos et en marche (écart d’environ 8 % au plus) ; clignement relu agrandi sept fois ; accessoires suivis image par image ; vue de groupe dans le jeu.
+
+Distribution complète, variantes et manques : [`PERSONNAGES.md`](PERSONNAGES.md).

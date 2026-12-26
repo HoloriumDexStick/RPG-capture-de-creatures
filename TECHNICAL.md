@@ -32,6 +32,8 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 
 - **un Nimbe** : une ligne dans `src/data/species.ts`, une sculpture dans `tools/art/creatures/`, puis `npm run art && npm run build && npm run docs` ;
 - **son jeu d’acteur** : une entrée dans `tools/art/acteurs.mjs` avec sept clips (`idle tic atk mag hit ko win`) ; `npm test` vérifie anticipation, impact et récupération ;
+- **un personnage** : ses planches et son `reglage.json` dans `tools/art/fin/<nom>/`, puis `python3 monter.py <nom>` depuis `tools/art/fin` et `npm run build` ; `look: '<nom>'` l’emploie ;
+- **une variante de figurant** : une ligne dans `src/render/variantes.ts` (teintes visées, teinte d’arrivée), employée par `look: '<nom>:2'` ; elle est calculée à la première apparition ;
 - **une capacité** : une ligne dans `src/data/moves.ts` ;
 - **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, et une table dans `encounters.ts` ;
 - **une scène** : une fonction dans un fichier de `src/story/`, importé par `tout.ts`.
