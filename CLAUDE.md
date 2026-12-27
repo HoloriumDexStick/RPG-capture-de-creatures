@@ -36,6 +36,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Le nom d'un Nimbe passe par `nomNimbe` : irisé et suivi d'une étoile s'il est prismatique. Un Nimbe reçu se montre dans un cadre, jamais posé sur la carte.
 - Cadres : seuls les coins sont dessinés (`tools/art/ui.mjs`), bords et fond viennent du CSS ; jamais d'image étirée. Une liste montre des lignes entières (`cran`). Regarder aussi en 1366×768 et en écran large.
 - Rien de l'interface ne s'affiche avant que son décor soit prêt.
+- Un nouveau champ de sauvegarde s'ajoute aussi dans `assainit` (`src/core/state.ts`), sinon il est effacé à la lecture.
 - Une seule sauvegarde, pas de bouton Charger. Le menu Pause montre la carte du joueur, pas l'équipe.
 - Les chiffres des objets suivent leur équivalent Pokémon (tableau dans `docs/TECHNIQUE.md`).
 

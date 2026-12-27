@@ -1,5 +1,5 @@
 // Jeu d'acteur des Nimbes en combat : clips par espèce (acteurs) ou gestes communs, même interface.
-import { PACK, texture, planche } from '../core/assets'; import { app } from '../core/app'; import { Sprite } from './sprite'; import { BY } from '../data/species';
+import { PACK, texture, grande, planche } from '../core/assets'; import { app } from '../core/app'; import { Sprite } from './sprite'; import { BY } from '../data/species';
 export type Clip = 'idle' | 'tic' | 'tic2' | 'faible' | 'atk' | 'mag' | 'hit' | 'ko' | 'win';
 interface C { f: number[]; d: number[]; hit: number }
 /** doivent rester accordés à tools/art/frames.mjs (COMMUN, AW, AH, AC) */
@@ -14,7 +14,7 @@ export class Acteur {
   static async cree(nom: string, dos: boolean) {
     const a = new Acteur(), M = PACK.meta.acteurs?.[nom];
     const P = M ? await planche(nom).catch(e => { console.error(e); return null; }) : null;
-    if (M && P) { a.C = souffle(clipsDe(M), nom); a.R = dos ? P.rd : P.rf; a.s = new Sprite(await texture(dos ? P.d : P.f), AW, AH, { shadow: 1 }); const r = a.R[a.C.idle.f[0]]; { const [tx, ty] = (M as any)[dos ? 'td' : 'tf'] as [number, number]; a.tx = tx / PPU; a.haut = Math.max((ty + 26) / PPU, Math.min((AH - SOL - r[5]) / PPU, (ty + 58) / PPU)); } a.large = r[2] / PPU; a.s.shadow.scale.set(a.large * .42, a.large * .25, 1); a.neuf = true; }
+    if (M && P) { a.C = souffle(clipsDe(M), nom); a.R = dos ? P.rd : P.rf; a.s = new Sprite(await grande(dos ? P.d : P.f), AW, AH, { shadow: 1 }); const r = a.R[a.C.idle.f[0]]; { const [tx, ty] = (M as any)[dos ? 'td' : 'tf'] as [number, number]; a.tx = tx / PPU; a.haut = Math.max((ty + 26) / PPU, Math.min((AH - SOL - r[5]) / PPU, (ty + 58) / PPU)); } a.large = r[2] / PPU; a.s.shadow.scale.set(a.large * .42, a.large * .25, 1); a.neuf = true; }
     else { a.C = souffle(COMMUN, nom); a.row = dos ? 1 : 0; a.s = new Sprite(await texture(PACK.creature[nom]), 128, 128, { pad: 6, stretch: 1.06, shadow: 1 }); a.mesure(128, 128, 6); }
     if (BY[nom]?.arc) a.s.u.uArc.value = dos ? 1 : -1; a.t = Math.random() * 90; a.dessine(); return a;
   }

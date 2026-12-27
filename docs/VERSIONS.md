@@ -26,6 +26,34 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.6.0 | `066345d` |
 | v0.6.1 | `2a653ae` |
 
+## v0.6.2 — Audit complet : solidité, sécurité, fluidité
+
+**Parties sauvegardées**
+- Un fichier de partie abîmé ou trafiqué est remis dans les règles du jeu, champ par champ, au lieu de bloquer. La copie de secours n'est plus jamais remplacée par une partie abîmée.
+- Une partie enregistrée à un endroit devenu inaccessible reprend au point libre le plus proche.
+- Un message prévient si l'enregistrement échoue, et avant de fermer la page si la partie n'est pas sauvegardée.
+
+**Blocages corrigés**
+- Double K.-O. au dernier tour : la partie pouvait rester coincée sans Nimbe debout.
+- Une erreur pendant un combat ou un changement de carte rend la main au joueur.
+- Réglages illisibles, carte graphique interrompue, fichier du jeu manquant : le jeu démarre, reprend, ou explique en clair ce qui manque.
+- Manette débranchée : le héros ne continue plus à marcher tout seul.
+
+**Sécurité**
+- Le jeu refuse désormais toute connexion à Internet et tout programme ajouté dans sa page.
+- Petit serveur d'essai durci ; `JOUER.bat` corrigé pour les dossiers dont le nom contient des espaces.
+
+**Fluidité**
+- Mémoire de la carte graphique libérée à chaque changement de carte et après chaque combat.
+- Objets en volume lus deux fois plus vite, et ceux qui sont hors de l'image ne sont plus dessinés.
+- La musique se met en pause quand la fenêtre est cachée.
+
+**À l'image**
+- Les talus vus de côté sont de vraies pentes de pierre, plus de fines fissures dans l'herbe.
+- Les ronds dans l'eau ne restent plus d'une carte à l'autre. Aide lisible sur la carte du monde. Deux enfants ne s'appellent plus Nino.
+
+Vérifié : tous les tests, dont 4 000 parties abîmées au hasard, et essais dans Chromium sous Linux. Pas vérifié : `JOUER.bat` sur un vrai Windows, le son à l'oreille, la fluidité sur une vraie carte graphique.
+
 ## v0.6.1 — La Route des Pétales devient une colline
 
 - **Route des Pétales** entièrement refaite (92 × 84 cases) : plus aucune ligne droite. Une grosse colline à trois étages, un torrent qui tombe en trois cascades, deux ponts, de longs escaliers.

@@ -8,15 +8,18 @@ export const PACK: Pack = (globalThis as any).NIMBES_ASSETS;
 export interface Planche { f: string; d: string; rf: number[][]; rd: number[][] }
 const planches = new Map<string, Promise<Planche>>();
 /** charge (une fois) dist/nimbes/<espèce>.js */
-export function planche(nom: string): Promise<Planche> { let p = planches.get(nom); if (!p) { p = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = `nimbes/${nom.normalize('NFD').replace(/[^\w]/g, '')}.js`; s.onload = () => { const q = (globalThis as any).NIMBES_PLANCHES?.[nom]; q ? ok(q) : ko(new Error('Planche vide : ' + nom)); }; s.onerror = () => { planches.delete(nom); ko(new Error('Planche introuvable : ' + nom)); }; document.head.append(s); }); planches.set(nom, p); } return p; }
+export function planche(nom: string): Promise<Planche> { let p = planches.get(nom); if (!p) { p = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = `nimbes/${nom.normalize('NFD').replace(/[^\w]/g, '')}.js`; s.onload = () => { const q = (globalThis as any).NIMBES_PLANCHES?.[nom]; if (q) ok(q); else { planches.delete(nom); ko(new Error('Planche vide : ' + nom)); } }; s.onerror = () => { planches.delete(nom); ko(new Error('Planche introuvable : ' + nom)); }; document.head.append(s); }); planches.set(nom, p); } return p; }
 export const url = (b64: string) => 'data:image/png;base64,' + b64;
 const imgs = new Map<string, Promise<HTMLImageElement>>();
 export function image(b64: string): Promise<HTMLImageElement> {
-  let p = imgs.get(b64); if (!p) { p = new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url(b64); }); imgs.set(b64, p); if (imgs.size > 160) imgs.delete(imgs.keys().next().value); } return p;
+  let p = imgs.get(b64); if (!p) { p = new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { imgs.delete(b64); ko(new Error('Image illisible')); }; i.src = url(b64); }); imgs.set(b64, p); if (imgs.size > 160) imgs.delete(imgs.keys().next().value); } return p;
 }
 const texs = new Map<string, Promise<THREE.Texture>>();
 export function pixelTexture(im: TexImageSource | HTMLImageElement, repeat = false) { const t = new THREE.Texture(im as any); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.premultiplyAlpha = false; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; return t; }
 export function texture(b64: string, repeat = false) { const k = (repeat ? 'r' : '') + b64.slice(-60) + b64.length; let p = texs.get(k); if (!p) { p = image(b64).then(i => pixelTexture(i, repeat)); texs.set(k, p); } return p; }
+const garde: THREE.Texture[] = [];
+/** grande planche de combat : seules les seize dernières restent dans la carte graphique (une planche y pèse jusqu'à 7 Mo) ; une planche plus ancienne y revient d'elle-même */
+export async function grande(b64: string) { const t = await texture(b64), i = garde.indexOf(t); if (i >= 0) garde.splice(i, 1); garde.push(t); if (garde.length > 16) garde.shift()!.dispose(); return t; }
 export function prop(name: string): Rect { const r = PACK.meta.props[name]; if (!r) throw new Error('Décor inconnu : ' + name); return { x: r[0], y: r[1], w: r[2], h: r[3], pad: r[4] }; }
 /** Texture-tableau : une couche par type de sol. */
 export async function layers(b64: string, n: number, mips = true) {

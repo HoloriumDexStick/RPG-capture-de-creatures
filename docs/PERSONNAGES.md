@@ -42,7 +42,7 @@ Ysaure, Bastan et Oriane sont jouables. Les quatre autres sont **dessinés et an
 | `villageoise` | Lise | `:2` Ondine, `:3` Odile |
 | `ancien` | Vieil Anselme | `:2` Vieil Écho, `:3` Sire Granit |
 | `ancienne` | Mamie Jeanne | `:2` Doyenne Ardoise |
-| `enfant_a` | Nino | `:2` Pim, Martin · `:3` Tom, Jeannot · `:4` Basil |
+| `enfant_a` | Tilio | `:2` Pim, Martin · `:3` Tom, Jeannot · `:4` Nino, Basil |
 | `enfant_b` | Rosalie | `:2` Capucine · `:3` Lison · `:4` Aline |
 | `fermier` | Basile | `:2` Père Hector · `:3` Rémi |
 | `apicultrice` | Dame Ruchelle | `:2` vendeuse de miel |

@@ -96,7 +96,7 @@ export class Battle {
   }
   needSwitch() { return !this.over && this.b[0].c.pv <= 0; }
   replace(i: number) { this.ev = []; this.swap(0, i); return this.ev; }
-  end(r: Result) { this.over = r; this.e({ t: 'end', r }); return this.ev; }
+  end(r: Result) { this.over = r; /* les deux derniers tombent ensemble : la victoire reste acquise, et l'on ne repart jamais avec une équipe entière à terre */ if (r !== 'lose' && !this.o.team.some(c => c.pv > 0)) { const c = this.b[0].c; c.pv = 1; this.msg(`${nomDe(c)} se relève de justesse…`); } this.e({ t: 'end', r }); return this.ev; }
   /** choix de l'adversaire ; o.ai : 0 sauvage, 1 normal, 2 expert */
   think(): string | 'focus' | null {
     const F = this.b[1], P = this.b[0], ai = this.o.ai ?? (this.o.wild ? 0 : 1); if (F.bris) return F.c.moves[0];

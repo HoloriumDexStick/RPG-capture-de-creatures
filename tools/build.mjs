@@ -1,6 +1,6 @@
 // Construit dist/ : index.html + jeu.js + ressources*.js (jouable par double-clic, sans serveur).
 import { fileURLToPath } from 'node:url';
-import fs from 'node:fs'; import esbuild from 'esbuild';
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; import esbuild from 'esbuild';
 const R = new URL('../', import.meta.url), p = f => new URL(f, R), b64 = f => fs.readFileSync(p(f)).toString('base64'), dir = d => Object.fromEntries(fs.readdirSync(p(d)).filter(f => f.endsWith('.png')).sort().map(f => [f.slice(0, -4), b64(d + '/' + f)]));
 fs.mkdirSync(p('dist/'), { recursive: true });
 const pack = { creature: dir('assets/creature'), marche: dir('assets/marche'), hd: dir('assets/hd'), ground: b64('assets/ground.png'), build: b64('assets/build.png'), feuilles: b64('assets/feuilles.png'), vox: Object.fromEntries(fs.readdirSync(p('assets/vox')).sort().map(f => [f.slice(0, -5), JSON.parse(fs.readFileSync(p('assets/vox/' + f)))])), details: b64('assets/details.png'), props: b64('assets/props.png'), font: b64('assets/cadran.ttf'), meta: JSON.parse(fs.readFileSync(p('assets/meta.json'))) };
@@ -17,8 +17,11 @@ fs.writeFileSync(p('dist/ressources.js'), `globalThis.NIMBES_ASSETS=${JSON.strin
 parts.forEach((L, i) => fs.writeFileSync(p(`dist/ressources-${i + 1}.js`), `{const A=globalThis.NIMBES_ASSETS;\n${L.join('')}}`)); for (const f of fichiers) poids += fs.statSync(p('dist/' + f)).size;
 const V = JSON.parse(fs.readFileSync(p('package.json'))).version;
 const r = await esbuild.build({ entryPoints: [fileURLToPath(p('src/main.ts'))], bundle: true, minify: true, format: 'iife', target: 'es2021', outfile: fileURLToPath(p('dist/jeu.js')), define: { VERSION: JSON.stringify(V) }, loader: { '.css': 'text' }, legalComments: 'none', metafile: true, logLevel: 'warning' });
+// page d'explication si un fichier manque ; règles de sécurité : rien ne peut être chargé d'ailleurs ni envoyé ailleurs, seul ce petit script est permis dans la page
+const SECOURS = `addEventListener('error',function(e){var s=e.target;if(s&&s.tagName==='SCRIPT'&&s.src&&!/nimbes\\/[^/]*$/.test(s.src))NIMBES_PANNE('Il manque le fichier « '+s.src.split('/').pop()+' ». Garde le dossier « dist » complet, ou télécharge le jeu de nouveau.')},true);function NIMBES_PANNE(t){if(document.getElementById('panne'))return;var d=document.createElement('div');d.id='panne';d.textContent=t;document.body.appendChild(d)}`;
+const REGLES = `default-src 'none'; script-src 'self' file: 'sha256-${createHash('sha256').update(SECOURS).digest('base64')}'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'`;
 fs.writeFileSync(p('dist/index.html'), `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>NIMBES — Le Cadran Brisé</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#0d0a1c;overflow:hidden}</style></head>
-<body>${fichiers.map(f => `<script src="${f}"></script>`).join('')}<script src="jeu.js"></script></body></html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${REGLES}"><title>NIMBES — Le Cadran Brisé</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#0d0a1c;overflow:hidden}#panne,.perdu::after{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:12vw;text-align:center;font:20px/1.5 'Segoe UI',sans-serif;color:#ffe9b0;background:#0d0a1c}.perdu::after{content:'L’image a été interrompue par l’ordinateur. Le jeu reprend dans un instant…'}</style><script>${SECOURS}</script></head>
+<body><noscript>NIMBES a besoin de JavaScript : active-le dans ton navigateur, puis recharge la page.</noscript>${fichiers.map(f => `<script src="${f}"></script>`).join('')}<script src="jeu.js"></script></body></html>
 `);
 console.log('v' + V, 'jeu.js', (fs.statSync(p('dist/jeu.js')).size / 1e6).toFixed(2), `Mo · ressources (${fichiers.length} fichiers)`, (poids / 1e6).toFixed(2), 'Mo · nimbes/', (po / 1e6).toFixed(2), 'Mo');

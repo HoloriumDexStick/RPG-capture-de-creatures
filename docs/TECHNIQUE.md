@@ -54,6 +54,15 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 
 `localStorage`, une seule partie (`nimbes.save.partie`), somme de contrôle, copie de secours du fichier précédent et migration des champs absents. Export et import en texte. Les quatre emplacements d'avant la v0.5.8 ne sont jamais effacés : la plus récente de ces parties est reprise tant qu'aucune nouvelle sauvegarde n'existe. La démo n'écrit pas.
 
+Toute partie lue passe par `assainit` (`src/core/state.ts`) et `saine` (`src/creatures/sain.ts`) : chaque valeur est ramenée dans les limites du jeu et **un champ inconnu est supprimé**. Un nouveau champ de sauvegarde doit donc y être ajouté. `World.sure` replace un joueur enregistré hors des chemins.
+
+## Solidité et sécurité
+
+- `runBattle` (`src/scenes/battle.ts`) entoure le combat : une erreur ferme tout et rend la main sur la carte. `World.load` libère toujours le verrou.
+- `dist/index.html` porte une politique de sécurité (écrite par `tools/build.mjs`) : aucun accès réseau, aucun script ajouté. Un script en ligne doit y déclarer son empreinte.
+- Une texture créée pour une carte ou un combat est libérée avec lui (`userData.fin`) ; seules les 16 dernières grandes planches de combat restent en mémoire (`grande`).
+- Les objets en volume lourds sont rangés par petits carrés (`lourd` dans `voxels.ts`) pour ne dessiner que ceux de l'image.
+
 ## Essais rapides
 
 `dist/index.html?map=plaine&x=38&z=30&h=9&dev=Mousselin:12,Louvio:7&s=seve,roche` place directement le joueur : carte, position, heure, équipe, sceaux.
