@@ -28,6 +28,17 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.6.2 | `6067857` |
 | v0.7.0 | `d947449` |
 
+## v0.7.1 — Audit des personnages
+
+Les 34 modèles et leurs 41 variantes ont été regardés de face, de dos, de profil, au repos, en marche, yeux fermés et en portrait.
+
+- **Variantes** : la couleur ne déborde plus sur la peau, les lèvres, les lunettes, les bijoux, les clés, les chapeaux ou les cannes ; planche et portrait portent les mêmes couleurs. Jupes des villageoises distinctes des cheveux, foulard de lin et barbe blanche plus lisibles.
+- **Marche** : Dunya, Oriane, les éteigneurs, le nomade, l'apicultrice et la marchande gardent les mêmes couleurs qu'à l'arrêt.
+- **Dessins coupés** : cheveux de la forgeronne, turban du nomade et capuche des éteigneurs entiers en marche.
+- **Accessoires et carrure** : bâton d'Oriane et sceptre de Noctar présents aussi de trois quarts dos ; dos du mineur aussi large à l'arrêt qu'en marche.
+- **Yeux fermés** : plus de point blanc ni de trait oublié (douze personnages) ; points isolés et taches roses effacés.
+- Contrôles automatiques : pièce de variante inconnue, dessin coupé en haut d'une case.
+
 ## v0.7.0 — Éditeur de cartes
 
 **Éditeur de cartes** (`EDITEUR.bat`)

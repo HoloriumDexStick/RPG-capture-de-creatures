@@ -134,7 +134,7 @@ Liste et commandes : [`TECHNIQUE.md`](TECHNIQUE.md), « Graphismes ». Aucun fic
 
 **Portraits** : les douze expressions sont demandées en une seule animation où tout est verrouillé sauf sourcils, paupières, joues et bouche. Une mèche ne bouge donc jamais d’une expression à l’autre.
 
-**Réglages de `personnage.py`** (`reglage.json` de chaque personnage) : `taille`, `cellule`, `couleurs`, `portraits`, `paupieres` (avec `paupieres_finales`), `sous` (ligne de peau servant à la paupière), `repos` (reprend une image de marche), `greffe` (rend au repos un accessoire oublié), `gomme` (efface ce qui dépasse en haut), `poussiere` (points isolés), `tete` et `carrure` (même largeur de tête au repos et en marche).
+**Réglages de `personnage.py`** (`reglage.json` de chaque personnage) : `taille`, `cellule`, `couleurs`, `portraits`, `paupieres` (avec `paupieres_finales`), `sous` (ligne de peau servant à la paupière), `repos` (reprend une image de marche), `greffe` (rend au repos un accessoire oublié), `gomme` (efface ce qui dépasse en haut), `poussiere` (points isolés), `tete` et `carrure` (même largeur de tête au repos et en marche), `corps` (mêmes couleurs au repos et en marche), `epaules` (dos trop étroit), `emprunt` et `remplace` (accessoire oublié par une vue), `efface`, `teint` et `regard` (retouches au pixel : planche, repos, yeux fermés). Rien ne doit toucher le haut d’une case : agrandir `cellule`.
 
 **Contrôle** : tête de même largeur au repos et en marche (écart d’environ 8 % au plus) ; clignement relu agrandi sept fois ; accessoires suivis image par image ; vue de groupe dans le jeu.
 

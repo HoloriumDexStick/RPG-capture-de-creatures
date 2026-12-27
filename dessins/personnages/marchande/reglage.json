@@ -44,5 +44,11 @@
   ]
  },
  "sous": 3,
- "paupieres_finales": 1
+ "paupieres_finales": 1,
+ "corps": {
+  "s": [
+   "tete",
+   "peau"
+  ]
+ }
 }

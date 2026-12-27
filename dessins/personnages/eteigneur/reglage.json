@@ -4,5 +4,13 @@
  "portraits": {
   "hauteur": 108,
   "couleurs": 80
+ },
+ "cellule": [
+  96,
+  128,
+  120
+ ],
+ "corps": {
+  "n": "corps"
  }
 }

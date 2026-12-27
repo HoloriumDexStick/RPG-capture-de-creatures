@@ -58,5 +58,15 @@
   ]
  },
  "sous": 0,
- "paupieres_finales": 1
+ "paupieres_finales": 1,
+ "epaules": {
+  "ne": [
+   1.16,
+   0.34
+  ],
+  "n": [
+   1.24,
+   0.34
+  ]
+ }
 }

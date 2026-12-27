@@ -44,7 +44,7 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 
 - **un Nimbe** : une ligne dans `src/data/species.ts`, sa robe prismatique dans `src/data/prismes.ts`, puis dans `dessins/nimbes/<nom>/` : `tour.png` (cinq vues), un `.webp` animé par geste et `reglage.json` (taille, clips, durées, lumières, place). Lancer `python3 tools/art/nimbe.py <nom>`, `npm run art`, `npm run build`, `npm run docs` ;
 - **un personnage** : ses planches et son `reglage.json` dans `dessins/personnages/<nom>/`, puis `python3 tools/art/personnage.py <nom>` et `npm run build` ; `look: '<nom>'` l’emploie ;
-- **une variante de figurant** : une ligne dans `src/render/variantes.ts` (teintes visées, teinte d’arrivée), employée par `look: '<nom>:2'` ; elle est calculée à la première apparition ;
+- **une variante de figurant** : une ligne dans `src/render/variantes.ts` (`VARIANTES` : couleur d’arrivée de chaque pièce ; `PIECES` : où se trouve la pièce sur la planche et sur le portrait — couleur, hauteur, taille d’un seul tenant), employée par `look: '<nom>:2'` ; elle est calculée à la première apparition ;
 - **une capacité** : une ligne dans `src/data/moves.ts` ;
 - **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, une table dans `encounters.ts`, sa place dans `src/data/regions.ts` ; un village a son `gite(…)`, sa `boutique(…)` et sa Veilleuse ;
 - **une scène** : une fonction dans un fichier de `src/story/`, importé par `tout.ts`.

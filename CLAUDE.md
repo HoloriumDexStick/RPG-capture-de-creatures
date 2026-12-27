@@ -47,6 +47,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 
 ## Interdits
 - Ajouter, retirer ou déplacer un objet dans `items.ts` sans relancer `python3 tools/art/objets.py` : les images se décaleraient.
+- Une variante (`src/render/variantes.ts`) ne teinte que la pièce visée, jamais la peau, les bijoux ni les accessoires ; mêmes couleurs sur la planche et le portrait, au repos et en marche.
 - Ne pas modifier les planches du héros validé (`heros_a`) ni Prismosaure (variante A).
 - Aucun objet humain sur les nouveaux Nimbes. À chaque évolution : silhouette, posture, proportions et couleurs changent, avec un élément spectaculaire nouveau.
 - Ne pas déplacer ni regrouper les tags de version.
