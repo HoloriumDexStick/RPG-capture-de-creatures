@@ -30,6 +30,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.7.1 | `770794d` |
 | v0.7.2 | `3b708c7` |
 
+## v0.7.3 — Couleurs des variantes, au pixel près
+
+Portraits (12 expressions) et planches de marche des figurants recolorés, repris de près :
+
+- pointes de cheveux, contours, nœuds et cols oubliés par la teinte (fauconnière, villageoise, enfants, mère, aubergiste, apicultrice, guide) : ils suivent maintenant leur pièce ;
+- couleurs qui débordaient sur le cou, l’oreille, la bouche, les dents, les yeux, les lacets, le panier, la main, la pioche ou la canne à pêche : retirées ;
+- une zone de `variantes.ts` peut désigner des endroits à ne jamais teinter (`s`) et rattraper les nuances de bord (`l`).
+
 ## v0.7.2 — Visage du nomade
 
 - La correction des couleurs de marche de la v0.7.1 mettait une bande orange sur le bas du visage du nomade : seule sa tunique est désormais ajustée.
