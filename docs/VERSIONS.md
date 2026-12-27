@@ -27,6 +27,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.6.1 | `2a653ae` |
 | v0.6.2 | `6067857` |
 | v0.7.0 | `d947449` |
+| v0.7.1 | `770794d` |
 
 ## v0.7.1 — Audit des personnages
 
