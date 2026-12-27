@@ -70,6 +70,7 @@ Une couleur ne se devine pas. Chaque dessin à variantes possède son **plan de 
 2. **Regarder le plan.** `python3 tools/art/pieces.py <dossier> <nom>` montre chaque pose et chaque expression à côté de la même en couleurs vives : ce qui est vif sera teinté, le reste jamais. On corrige le plan, pas le code.
 3. **Recolorer.** Dans `VARIANTES`, une seule couleur par pièce : la couleur moyenne voulue. Les ombres et les lumières sont calculées à partir du dessin ; l’or s’assombrit en brun, le vert en bleu, le bleu en violet, et le contour reste presque noir.
 4. **Contrôler.** `node tools/test.mjs acteurs` refuse un plan de mauvaise taille, un pixel peint dans le vide, un pixel isolé, un oubli au milieu d’une pièce, une pièce qui change d’une image à l’autre, un pixel teinté hors du plan ou resté de l’ancienne couleur.
+   Si la peau elle-même est dessinée avec la couleur des cheveux (rousses), on corrige le **dessin** : zones `carnation` dans `reglage.json`, puis `python3 tools/art/personnage.py <nom>`. Un contour manquant se pose avec `portraits.traits`.
 5. **Regarder le résultat** : toutes les poses sans exception (cinq vues, marche, yeux fermés), les douze expressions, puis en jeu.
 
 ## Reste à faire

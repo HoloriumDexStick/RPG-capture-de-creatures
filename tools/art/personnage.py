@@ -107,6 +107,7 @@ def expressions(D,C):
     for i,o in enumerate(O):
         t=Image.new('RGBA',(L,112));t.paste(Image.fromarray(o),(dx,112-h));t=np.asarray(t).copy()
         for x0,y0,x1,y1,ton in q.get('taches',[]):z=t[y0:y1,x0:x1];c=z[...,:3].astype(int);k=(z[...,3]>0)&(c[...,0]>120)&(c[...,2]>=c[...,1]-12);z[k,:3]=ton # tache rose oubliee par le dessin
+        for x0,y0,x1,y1,ton in q.get('traits',[]):t[y0:y1,x0:x1]=[*ton,255] # contour oublie par le dessin (entre une meche et l'oreille)
         S.paste(Image.fromarray(t),(L*i,0))
     return S
 def retouche(o,v,C,pal):
@@ -196,6 +197,17 @@ def carrures(D,C,P5,pal):
     for l,(a,b) in ((1,(0,2)),(3,(2,4))): # les trois quarts sans marche prennent la moyenne de leurs voisines
         if VUES[l] not in M:A[l]=(A[a]*A[b])**.5
     return A,M
+def carnation(S,nom,zones,n,l):
+    """reglage 'carnation' : de la peau dessinee avec l'orange des cheveux (creux de l'oreille, bord du front, cou) reprend un vrai ton de peau dans l'ombre. zones = {ligne: [[x0,y0,x1,y1], ...]}
+    en coordonnees de cellule ; n colonnes, l lignes. Seuls changent les pixels que le plan de pieces laisse a la peau"""
+    f=os.path.join(ICI,'../pieces',nom+'.png')
+    if not zones or not os.path.exists(f):return S
+    a=np.asarray(S).copy();P=np.asarray(Image.open(f).convert('RGB')).max(2)>127;h,w=a.shape[0]//l,a.shape[1]//n;Z=np.zeros(P.shape,bool)
+    for k,B in zones.items():
+        for x0,y0,x1,y1 in B:
+            for c in range(n):Z[int(k)*h+y0:int(k)*h+y1,c*w+x0:c*w+x1]=1
+    r,g,b=(a[...,i].astype(int) for i in range(3));t=60*(g-b)/np.maximum(r-b,1);q=Z&~P&(a[...,3]>0)&(r>=150)&(r-b>.55*r)&(t>=10)&(t<34);v=r[q][:,None]
+    a[q,:3]=np.where(v>=225,(238,156,118),np.where(v>=205,(226,140,104),np.where(v>=180,(204,116,86),(172,92,70))));return Image.fromarray(a)
 def planche(nom):
     global W,H,G
     D=os.path.join(ICI,nom);C=json.load(open(os.path.join(D,'reglage.json')));ZT[:]=C.get('tete',[.10,.27]);W,H,G=C.get('cellule',[96,120,112]);P5=tour(os.path.join(D,'tour.png'),C);tons=lambda P:np.array(sorted({tuple(c[:3]) for a in P for c in a.reshape(-1,4) if c[3]}),float);A,M=carrures(D,C,P5,tons(P5))
@@ -246,8 +258,8 @@ def planche(nom):
             R=C.get(allure,{});L=cycle(f,R.get('hauteur',{}).get(v,len(brut)),pal,brut if k is None else a,'cou' in C,M.get(v,1),C.get('corps',{}).get(v));L=[unir(retouche(o,v,C,pal) if allure=='marche' else o,C,pal) for o in L];L=[poussiere(gomme(o,v,C)) for o in L]
             ht=[bas(o)-np.flatnonzero((o[...,3]>0).any(1))[0] for o in L];vol={k:max(ht)-ht[k]+R.get('elan',2) for k in R.get('vol',[])} # phases de vol : la tete reste a hauteur, ce sont les pieds qui quittent le sol
             for i,k in enumerate(R.get('ordre',{}).get(v,range(8))):pose(L[k],d+i,l,-R.get('saut',{}).get(v,[0]*8)[i]-vol.get(k,0))
-    os.makedirs(os.path.join(ICI,'../../assets/hd'),exist_ok=True);S.save(os.path.join(ICI,'../../assets/hd',nom+'.png'))
-    if os.path.exists(os.path.join(D,'expressions.gif')):expressions(D,C).save(os.path.join(ICI,'../../assets/hd',nom+'_p.png')) # sans boucle d'expressions, pas de portrait : le jeu garde l'ancien
+    os.makedirs(os.path.join(ICI,'../../assets/hd'),exist_ok=True);S=carnation(S,nom,C.get('carnation'),23,5);S.save(os.path.join(ICI,'../../assets/hd',nom+'.png'))
+    if os.path.exists(os.path.join(D,'expressions.gif')):carnation(expressions(D,C),nom+'_p',C.get('portraits',{}).get('carnation'),12,1).save(os.path.join(ICI,'../../assets/hd',nom+'_p.png')) # sans boucle d'expressions, pas de portrait : le jeu garde l'ancien
     return S
 if __name__=='__main__':
     for n in sys.argv[1:]:

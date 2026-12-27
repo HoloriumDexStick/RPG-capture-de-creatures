@@ -33,7 +33,13 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.7.4 | `7462a7a` |
 | v0.8.0 | `c335272` |
 | v0.8.1 | `fa7fcdb` |
-| v0.8.2 | dernier commit de la branche |
+| v0.8.2 | `120a2fc` |
+| v0.8.3 | dernier commit de la branche |
+
+## v0.8.3 — Oreilles et fronts : villageoise et fauconnière
+
+- Villageoise : le creux de l’oreille, le bord du front et l’ombre du cou étaient **dessinés** avec l’orange des cheveux ; à côté d’une chevelure brune ou noire, cela faisait un liseré. Ils reçoivent un vrai ton de peau dans l’ombre (réglage `carnation`), sur la villageoise d’origine aussi.
+- Fauconnière : l’oreille est la même sur les douze expressions, un trait la sépare de la mèche, et les mèches oubliées (bord du front, nuque, côté droit) suivent la chevelure en marche comme à l’arrêt.
 
 ## v0.8.2 — Visage de la villageoise
 

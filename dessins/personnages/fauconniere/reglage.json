@@ -3,7 +3,26 @@
  "couleurs": 44,
  "portraits": {
   "hauteur": 108,
-  "couleurs": 80
+  "couleurs": 80,
+  "visage": [
+   19,
+   15,
+   75,
+   106
+  ],
+  "traits": [
+   [
+    83,
+    46,
+    87,
+    47,
+    [
+     94,
+     52,
+     38
+    ]
+   ]
+  ]
  },
  "cellule": [
   104,
