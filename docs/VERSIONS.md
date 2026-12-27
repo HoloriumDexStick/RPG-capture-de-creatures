@@ -32,7 +32,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.7.3 | `9fb77ba` |
 | v0.7.4 | `7462a7a` |
 | v0.8.0 | `c335272` |
-| v0.8.1 | dernier commit de la branche |
+| v0.8.1 | `fa7fcdb` |
+| v0.8.2 | dernier commit de la branche |
+
+## v0.8.2 — Visage de la villageoise
+
+- Ses cheveux roux ont presque la couleur de sa peau : l’intérieur des oreilles, le cou, une partie des joues et le haut du front étaient rangés dans les cheveux et changeaient de couleur. La limite est retracée à la main, image par image (marche, repos, douze expressions).
+- Ses cils restent noirs ; les cheveux dans l’ombre du menton suivent enfin les autres.
+- Nouveau contrôle : aucun ton de peau dans ses cheveux.
 
 ## v0.8.1 — Toutes les poses regardées
 
