@@ -29,6 +29,10 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.7.0 | `d947449` |
 | v0.7.1 | `770794d` |
 
+## v0.7.2 — Visage du nomade
+
+- La correction des couleurs de marche de la v0.7.1 mettait une bande orange sur le bas du visage du nomade : seule sa tunique est désormais ajustée.
+
 ## v0.7.1 — Audit des personnages
 
 Les 34 modèles et leurs 41 variantes ont été regardés de face, de dos, de profil, au repos, en marche, yeux fermés et en portrait.
