@@ -31,7 +31,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.7.2 | `3b708c7` |
 | v0.7.3 | `9fb77ba` |
 | v0.7.4 | `7462a7a` |
-| v0.8.0 | dernier commit de la branche |
+| v0.8.0 | `c335272` |
+| v0.8.1 | dernier commit de la branche |
+
+## v0.8.1 — Toutes les poses regardées
+
+- Chaque pose des 18 modèles à variantes (33 par modèle) a été regardée en couleurs finales.
+- Tache orange sur l’ourlet de la villageoise (yeux fermés, marche) et près de sa main ; restes rouges au dos, au col et à la manche du mineur : corrigés dans le plan de pièces.
+- Nouveau contrôle : une image de repos (souffle, yeux fermés) garde exactement les pièces de la première.
 
 ## v0.8.0 — Protocole de recoloration
 

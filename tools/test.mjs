@@ -35,6 +35,7 @@ await sec('acteurs', async () => {
       T(!vide && !faux, `${m + s} : plan mal peint (${vide} dans le vide, ${faux} de couleur inconnue)`);
       if (s) for (let y = 0; y < H; y++) for (let x = 0; x < w; x++) for (let c = 1; c < 12; c++) if (K(y * W + x) >= 0 && K(y * W + x) === K(y * W + x + c * w) && E[y * W + x] !== E[y * W + x + c * w]) ecart++;
       if (!s) for (const l of [0, 2, 4]) for (let y = l * h; y < l * h + h; y++) for (let x = 4 * w; x < 12 * w; x++) if (E[y * W + x] !== E[y * W + x + 8 * w]) ecart++;
+      if (!s) for (let y = 0; y < H; y++) for (let x = 0; x < w; x++) for (const c of [3, 20, 21, 22]) if (K(y * W + x) >= 0 && K(y * W + x) === K(y * W + x + c * w) && E[y * W + x] !== E[y * W + x + c * w]) ecart++;
       T(ecart <= (s ? 20 : 0), `${m + s} : ${ecart} pixels identiques rangés dans deux pièces selon l'image`);
       const part = new Map(); for (let i = 0; i < W * H; i++) if (K(i) >= 0) { const q = part.get(K(i)) ?? [0, 0, 0, 0]; q[E[i]]++; part.set(K(i), q); }
       for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (K(i) < 0) continue; const v = [0, 0, 0, 0]; for (const j of [-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1]) v[E[i + j]]++; if (E[i] && !v[E[i]]) seuls++; if (!E[i]) for (let c = 1; c < 4; c++) { const q = part.get(K(i)); if (v[c] >= 7 && q[c] > .8 * (q[0] + q[1] + q[2] + q[3])) trous++; } }
