@@ -29,6 +29,7 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.7.0 | `d947449` |
 | v0.7.1 | `770794d` |
 | v0.7.2 | `3b708c7` |
+| v0.7.3 | `9fb77ba` |
 
 ## v0.7.3 — Couleurs des variantes, au pixel près
 
