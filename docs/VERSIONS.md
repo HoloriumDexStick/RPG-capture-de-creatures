@@ -31,6 +31,10 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.7.2 | `3b708c7` |
 | v0.7.3 | `9fb77ba` |
 
+## v0.7.4 — Derniers pixels
+
+- Haut de la tresse de la villageoise, nœud du chapeau de l’apicultrice et bord des cheveux de la fauconnière : plus aucun reste de l’ancienne couleur.
+
 ## v0.7.3 — Couleurs des variantes, au pixel près
 
 Portraits (12 expressions) et planches de marche des figurants recolorés, repris de près :
