@@ -31,6 +31,16 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.7.2 | `3b708c7` |
 | v0.7.3 | `9fb77ba` |
 | v0.7.4 | `7462a7a` |
+| v0.8.0 | dernier commit de la branche |
+
+## v0.8.0 — Protocole de recoloration
+
+Les couleurs des 41 variantes ne sont plus devinées d’après la teinte et la hauteur des pixels : c’était la cause des débordements répétés.
+
+- **Plan de pièces** : chacun des 18 modèles est décomposé au pixel près, planche de marche et douze expressions (`dessins/pieces/`, 36 images). Seuls les pixels du plan changent de couleur.
+- **Vraies rampes** : une couleur moyenne par pièce ; ombres et lumières suivent celles du dessin. Les blonds s’ombrent en brun doré, plus en vert.
+- Défauts corrigés au passage : pelle confondue avec la barbe du mineur, canne avec le manteau de l’ancien, panier et genoux avec la jupe de la villageoise, robe avec les cheveux de la tisserande, plumes et œil de la fauconnière, plis du pantalon du fermier, corset de la mère.
+- **Contrôles automatiques** : pixel isolé, oublié, hors du plan, ou pièce qui change d’une image à l’autre ; `tools/art/pieces.py` montre les plans en couleurs vives.
 
 ## v0.7.4 — Derniers pixels
 

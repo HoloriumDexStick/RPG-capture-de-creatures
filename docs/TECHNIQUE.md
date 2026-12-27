@@ -32,6 +32,7 @@ Le parti pris est décrit dans [ART.md](ART.md). Deux chaînes, selon ce que l'o
 |---|---|
 | un Nimbe | `python3 tools/art/nimbe.py <nom>` |
 | un personnage | `python3 tools/art/personnage.py <nom>` |
+| plans de pièces, en couleurs vives | `python3 tools/art/pieces.py <dossier de sortie> [noms]` |
 | les lanternes, puis les icônes du sac | `python3 tools/art/lanternes.py && python3 tools/art/objets.py` |
 | les cadres et jauges | `python3 tools/art/interface.py` |
 | le décor et la carte du monde | `npm run art` |
@@ -44,7 +45,7 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 
 - **un Nimbe** : une ligne dans `src/data/species.ts`, sa robe prismatique dans `src/data/prismes.ts`, puis dans `dessins/nimbes/<nom>/` : `tour.png` (cinq vues), un `.webp` animé par geste et `reglage.json` (taille, clips, durées, lumières, place). Lancer `python3 tools/art/nimbe.py <nom>`, `npm run art`, `npm run build`, `npm run docs` ;
 - **un personnage** : ses planches et son `reglage.json` dans `dessins/personnages/<nom>/`, puis `python3 tools/art/personnage.py <nom>` et `npm run build` ; `look: '<nom>'` l’emploie ;
-- **une variante de figurant** : une ligne dans `src/render/variantes.ts` (`VARIANTES` : couleur d’arrivée de chaque pièce ; `PIECES` : où se trouve la pièce sur la planche et sur le portrait — couleur, hauteur, taille d’un seul tenant, `l` nuances de bord à rattraper, `s` endroits à ne jamais teinter), employée par `look: '<nom>:2'` ; elle est calculée à la première apparition ;
+- **une variante de figurant** : une ligne dans `src/render/variantes.ts` (`VARIANTES` : couleur moyenne de chaque pièce), employée par `look: '<nom>:2'` et calculée à la première apparition. Les pièces sont peintes dans `dessins/pieces/` ; protocole dans [`PERSONNAGES.md`](PERSONNAGES.md) ;
 - **une capacité** : une ligne dans `src/data/moves.ts` ;
 - **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, une table dans `encounters.ts`, sa place dans `src/data/regions.ts` ; un village a son `gite(…)`, sa `boutique(…)` et sa Veilleuse ;
 - **une scène** : une fonction dans un fichier de `src/story/`, importé par `tout.ts`.

@@ -45,7 +45,7 @@ Double-clique sur **`EDITEUR.bat`** : l’éditeur de cartes s’ouvre dans sa p
 
 | Dossier | Ce qu’il contient |
 |---|---|
-| `dessins/` | **les dessins d’origine**, ceux que l’on retouche : `nimbes/<nom>/`, `personnages/<nom>/`, `objets/`, `interface/`, `carte/` |
+| `dessins/` | **les dessins d’origine**, ceux que l’on retouche : `nimbes/<nom>/`, `personnages/<nom>/`, `pieces/` (plans de recoloration), `objets/`, `interface/`, `carte/` |
 | `src/` | le programme : règles, histoire, cartes, affichage |
 | `cartes/` | les cartes faites avec l’éditeur et ajoutées au jeu (dossier créé avec la première) |
 | `tools/` | les outils qui fabriquent les images et vérifient le jeu |

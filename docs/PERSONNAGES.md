@@ -60,7 +60,17 @@ Ysaure, Bastan et Oriane sont jouables. Les quatre autres sont **dessinés et an
 | `forgeronne` | Brune | |
 | `forgeron` | Colin | |
 
-Une variante change vêtements, cheveux ou barbe, jamais la silhouette : on évite donc de placer deux variantes d’un même modèle côte à côte. Elle s’écrit dans `src/render/variantes.ts` et ne pèse rien. Seule la pièce visée change de couleur : peau, lèvres, bijoux, clés, lunettes et accessoires gardent la leur.
+Une variante change vêtements, cheveux ou barbe, jamais la silhouette : on évite donc de placer deux variantes d’un même modèle côte à côte.
+
+## Protocole de recoloration
+
+Une couleur ne se devine pas. Chaque dessin à variantes possède son **plan de pièces**, une image de la même taille rangée dans `dessins/pieces/` (`<nom>.png` pour la marche, `<nom>_p.png` pour les portraits) : rouge = première pièce, vert = deuxième, bleu = troisième, noir = ne change jamais (peau, yeux, lèvres, bijoux, outils, broderies…). L’ordre des pièces est dans `PIECES` (`src/render/variantes.ts`).
+
+1. **Décomposer.** Peindre le plan au pixel près, trait de contour compris (il suit la pièce qu’il cerne). Un pixel identique d’une expression à l’autre garde la même pièce.
+2. **Regarder le plan.** `python3 tools/art/pieces.py <dossier> <nom>` montre chaque pose et chaque expression à côté de la même en couleurs vives : ce qui est vif sera teinté, le reste jamais. On corrige le plan, pas le code.
+3. **Recolorer.** Dans `VARIANTES`, une seule couleur par pièce : la couleur moyenne voulue. Les ombres et les lumières sont calculées à partir du dessin ; l’or s’assombrit en brun, le vert en bleu, le bleu en violet, et le contour reste presque noir.
+4. **Contrôler.** `node tools/test.mjs acteurs` refuse un plan de mauvaise taille, un pixel peint dans le vide, un pixel isolé, un oubli au milieu d’une pièce, une pièce qui change d’une image à l’autre, un pixel teinté hors du plan ou resté de l’ancienne couleur.
+5. **Regarder le résultat** : cinq vues, marche, douze expressions, puis en jeu.
 
 ## Reste à faire
 
