@@ -1,16 +1,19 @@
 import type { Dir } from './dir';
+import type { Trainer } from '../data/trainers'; import type { Enc } from '../data/encounters';
 export interface PropInst { id: string; x: number; z: number; s?: number; r?: number; flip?: boolean; tag?: string; y?: number; /** pivot autour de la verticale, en degrés */ rot?: number }
 export interface Building { x: number; z: number; w: number; d: number; h: number; wall: string; roof: string; door?: number; doorK?: number; style?: 'pignon' | 'plat' | 'tour'; round?: boolean; stone?: boolean; chimney?: boolean; /** enseigne commune : mêmes murs, même toit partout */ sign?: 'gite' | 'boutique' }
 export interface Warp { x: number; z: number; w: number; d: number; to: string; tx: number; tz: number; dir?: Dir; cond?: string; msg?: string; sound?: string }
-export interface NpcDef { id: string; look: string; x: number; z: number; dir?: Dir; move?: 'fixe' | 'flane'; talk?: string; trainer?: string; sight?: number; show?: string; name?: string; creature?: string; size?: number }
+export interface NpcDef { id: string; look: string; x: number; z: number; dir?: Dir; move?: 'fixe' | 'flane'; talk?: string; trainer?: string; sight?: number; show?: string; name?: string; creature?: string; size?: number; /** personnage écrit dans l'éditeur : ce qu'il dit et ce qu'il fait */ dit?: Dit }
+export interface Dit { nom: string; phrases: string[]; /** ce qu'il répète une fois son cadeau remis */ apres?: string[]; role?: 'parle' | 'soigne' | 'vend'; don?: [string, number]; vend?: string[] }
 export interface Chest { id: string; x: number; z: number; item: string; n?: number; hidden?: boolean }
 export interface Obstacle { id: string; kind: 'ronces' | 'rocher_fele' | 'feu'; x: number; z: number }
-export interface Sign { x: number; z: number; text: string }
+export interface Sign { x: number; z: number; text: string; /** dans l'éditeur, le poteau de bois est rangé avec son texte */ bois?: string; rot?: number; flip?: boolean }
 export interface Light { x: number; z: number; y: number; c: number; i: number; r: number; night?: boolean; jour?: boolean }
 export interface MapData {
   id: string; name: string; sub?: string; biome: string; w: number; h: number; indoor?: boolean; dark?: number; music: string; amb?: string;
   height: Uint8Array; ground: Uint8Array; side: Uint8Array; water: Uint8Array; ramp: Uint8Array; solid: Uint8Array; zone: Uint8Array; path: Uint8Array;
   props: PropInst[]; buildings: Building[]; warps: Warp[]; npcs: NpcDef[]; chests: Chest[]; obstacles: Obstacle[]; signs: Sign[]; lights: Light[]; beacons: { x: number; z: number; id: string }[];
+  /** dresseurs et rencontres propres à une carte de l'éditeur */ dresseurs?: Record<string, Trainer>; tables?: Record<string, Enc[]>;
   spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; sauts?: Saut[]; /** cases couvertes par une pente à dévaler : 1..4 = descend vers N,E,S,O */ toits?: number[]; glisse?: Uint8Array; pont?: Uint8Array; flow?: Float32Array;
 }
 /** lisière : au-delà du bord, les arbres et les rochers du pourtour se répètent en miroir, sauf dans l'axe des routes */

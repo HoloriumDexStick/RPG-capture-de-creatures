@@ -35,7 +35,7 @@ for (const n of ['rocher', 'rocher2', 'rocher_t', 'rocher2_t', 'rocher_g', 'roch
 /** arbres et buissons sont dessinés pour être vus de face : jamais de biais, seulement retournés vers la gauche ou vers la droite */
 const MIROIR = new Set(['mort', 'charbon', 'palmier', 'cactus', 'cactus2', 'champignon', 'champi_bleu', 'buisson_sec']);
 /** un rocher est un morceau de la falaise voisine : brun dans les collines de terre, violet dans les grottes, gris ailleurs */
-const roche = (m: MapData, p: PropInst) => { if (p.id !== 'rocher' && p.id !== 'rocher2') return p.id; const s = PACK.meta.ground[m.side[Math.max(0, Math.min(m.h - 1, Math.floor(p.z))) * m.w + Math.max(0, Math.min(m.w - 1, Math.floor(p.x)))]]; return p.id + (s === 'f_terre' ? '_t' : s === 'f_grotte' ? '_g' : ''); };
+export const roche = (m: MapData, p: PropInst) => { if (p.id !== 'rocher' && p.id !== 'rocher2') return p.id; const s = PACK.meta.ground[m.side[Math.max(0, Math.min(m.h - 1, Math.floor(p.z))) * m.w + Math.max(0, Math.min(m.w - 1, Math.floor(p.x)))]]; return p.id + (s === 'f_terre' ? '_t' : s === 'f_grotte' ? '_g' : ''); };
 let mats: { v: THREE.MeshLambertMaterial; vs: THREE.MeshLambertMaterial; f: THREE.MeshLambertMaterial; fd: THREE.MeshDepthMaterial } | null = null;
 const FLAT = 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;';
 const UP = [0, Math.cos(39 * Math.PI / 180), -Math.sin(39 * Math.PI / 180)];

@@ -1,6 +1,6 @@
 // Tables de rencontres : espèce, poids, niveaux, heures et milieu.
 import { BY, SPECIES } from './species'; import { Phase } from '../render/env'; import { PACK } from '../core/assets';
-export interface Enc { sp: string; w: number; lv: [number, number]; h?: Phase[]; eau?: boolean; cond?: string }
+export interface Enc { sp: string; w: number; lv: [number, number]; h?: Phase[]; eau?: boolean; cond?: string; /** liste composée dans l'éditeur : prise telle quelle */ libre?: boolean }
 const J: Phase[] = ['aube', 'zenith'], N: Phase[] = ['crepuscule', 'nuit'], T = (lv: [number, number], s: string, d: Record<string, Partial<Enc>> = {}): Enc[] => s.split(' ').map(x => { const [sp, w] = x.split(':'); return { sp, w: +w, lv, h: BY[sp]?.heures, ...d[sp] }; });
 export const TABLES: Record<string, Enc[]> = {
   plaine: T([3, 6], 'Grignotin:28 Plumiau:26 Chenillume:18 Abeillon:16 Têtarseau:8 Louvio:10 Hiboulette:12 Marcaillou:6 Suiechat:3', { Louvio: { h: N } }),
@@ -34,7 +34,8 @@ export const nivEvo = (sp: string) => NIV[sp] ?? 1;
 export const PART = (lv: number, st: number) => st > 2 ? .01 : Math.max(.04, Math.min(.1, .04 + (lv - 15) * .003));
 /** seules les espèces dessinées peuvent apparaître ; les poids écrits ci-dessus ne servent, entre évolués, qu'à les départager */
 export const tableFor = (id: string, ph: Phase, eau: boolean): Enc[] => {
-  const L = (TABLES[id] ?? []).filter(e => PACK.creature[e.sp] && (!e.h || e.h.includes(ph)) && !!e.eau === eau && nivEvo(e.sp) <= e.lv[1]), som = (st: number) => L.reduce((a, e) => a + (BY[e.sp].stade === st ? e.w : 0), 0), base = som(1);
+  const O = TABLES[id] ?? []; if (O[0]?.libre) return O.filter(e => PACK.creature[e.sp] && (!e.h || e.h.includes(ph)) && !!e.eau === eau);
+  const L = O.filter(e => PACK.creature[e.sp] && (!e.h || e.h.includes(ph)) && !!e.eau === eau && nivEvo(e.sp) <= e.lv[1]), som = (st: number) => L.reduce((a, e) => a + (BY[e.sp].stade === st ? e.w : 0), 0), base = som(1);
   if (!base) return []; const P = [2, 3].map(st => som(st) ? PART(L[0].lv[1], st) : 0), k = base / (1 - P[0] - P[1]);
   return L.map(e => { const st = BY[e.sp].stade; return st < 2 ? e : { ...e, w: e.w / som(st) * k * P[st - 2], lv: [Math.max(e.lv[0], nivEvo(e.sp)), e.lv[1]] as [number, number] }; });
 };

@@ -97,7 +97,7 @@ vec3 nuance(vec2 p){ float mv=vno(p*.075+11.); return (.86+.28*vno(p*.19))*mix(v
   if (m.dark) { const nuit = new THREE.Mesh(new THREE.PlaneGeometry(W + 160, H + 160), new THREE.MeshBasicMaterial({ color: 0 })); nuit.rotation.x = -Math.PI / 2; nuit.position.set(W / 2, -.6, H / 2); group.add(nuit); }
   if (m.indoor && !m.dark && m.void !== undefined) group.add(await buildRoom(m)); const wm = buildWater(m, marge); if (wm) group.add(wm); group.position.set(-marge, 0, -marge); return group;
 }
-const WATER: Record<string, [string, string, string]> = { defaut: ['#2f7fc0', '#58c0d8', '#f0fbff'], marais: ['#3f6a50', '#6f9a5c', '#c8dc9a'], lagune: ['#1f86b8', '#5fe0d4', '#ffffff'], reve: ['#5a4ac0', '#b48cf0', '#fff0ff'], grotte: ['#22407a', '#3f7ab8', '#b0e8ff'], neige: ['#4a86b8', '#9ad4ec', '#ffffff'], desert: ['#2a90a8', '#6fd8c8', '#ffffff'] };
+export const WATER: Record<string, [string, string, string]> = { defaut: ['#2f7fc0', '#58c0d8', '#f0fbff'], marais: ['#3f6a50', '#6f9a5c', '#c8dc9a'], lagune: ['#1f86b8', '#5fe0d4', '#ffffff'], reve: ['#5a4ac0', '#b48cf0', '#fff0ff'], grotte: ['#22407a', '#3f7ab8', '#b0e8ff'], neige: ['#4a86b8', '#9ad4ec', '#ffffff'], desert: ['#2a90a8', '#6fd8c8', '#ffffff'] };
 const NAT = new Set(['herbe', 'foret', 'savane', 'terre', 'sable', 'boue', 'neige', 'cendre', 'grotte', 'reve', 'galets', 'ruine']);
 export function buildWater(m: MapData, marge = 0) {
   const W = m.w, H = m.h, P: number[] = [], S: number[] = [], F: number[] = [], I: number[] = [], VP: number[] = [], VU: number[] = [], VE: number[] = [], VI: number[] = []; let any = false; const PLK = G('plancher'), wet = (k: number) => m.water[k] || m.pont?.[k] === 2;

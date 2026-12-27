@@ -27,6 +27,21 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.6.1 | `2a653ae` |
 | v0.6.2 | `6067857` |
 
+## v0.7.0 — Éditeur de cartes
+
+**Éditeur de cartes** (`EDITEUR.bat`)
+- Application à part, dans sa propre fenêtre, sans installation ni connexion. Elle emploie les vraies images et le vrai moteur du jeu.
+- Peindre le sol, le relief, l'eau, la nature, les hautes herbes et les zones infranchissables ; falaises, cascades, rives et sens des escaliers se font tout seuls.
+- Poser et régler maisons (avec intérieur créé en un clic), habitants, dresseurs, Nimbes, coffres, objets cachés, panneaux, Veilleuse, obstacles, messages, passages et entrées de grotte.
+- Cartes de plein air dans neuf pays, grottes à creuser, pièces ; ouverture et modification des cartes du jeu, sans toucher aux originales.
+- Copier-coller de zones, annuler et refaire, vérification des lieux inaccessibles, vue en 3D, essai immédiat, enregistrement automatique, export et import de fichiers.
+- Un fichier posé dans `cartes/` entre dans le jeu à la construction suivante.
+
+**K.-O.**
+- Une défaite ramène au gîte de la dernière ville traversée (ou à la maison au tout début). L'hôte soigne l'équipe, et un dixième des éclats est perdu en tombant.
+
+**Vérifications** : aller-retour de toutes les cartes du jeu dans l'éditeur, fichiers abîmés refusés, chaque outil, 1 200 gestes au hasard, place du réveil dans chaque gîte.
+
 ## v0.6.2 — Audit complet : solidité, sécurité, fluidité
 
 **Parties sauvegardées**

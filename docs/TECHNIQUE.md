@@ -1,6 +1,6 @@
 # TECHNIQUE
 
-TypeScript, rendu WebGL par Three.js, assemblage par esbuild. Aucune ressource externe : `dist/` contient `index.html`, `jeu.js` et les fichiers `ressources*.js` (images et police en base64, découpées par lots de 16 Mo), et fonctionne sans serveur.
+TypeScript, rendu WebGL par Three.js, assemblage par esbuild. Aucune ressource externe : `dist/` contient `index.html` et `jeu.js` (le jeu), `editeur.html` et `editeur.js` (l’éditeur de cartes) et les fichiers `ressources*.js` (images et police en base64, découpées par lots de 16 Mo), et fonctionne sans serveur.
 
 ## Organisation
 
@@ -14,6 +14,7 @@ TypeScript, rendu WebGL par Three.js, assemblage par esbuild. Aucune ressource e
 | `src/render` | Terrain, décors, bâtiments, sprites, ciel, particules, post-traitement |
 | `src/ui` | Boîte à outils d’interface, menus, dialogues, affichage |
 | `src/story` | Chef d’orchestre (`game.ts`) et scripts par acte |
+| `src/editeur` | Éditeur de cartes : `plan.ts` (gestes, sans affichage), `vue.ts` (plan vu de dessus), `vignettes.ts` (images tirées des vrais modèles), `catalogue.ts` (rayons et noms français), `essai.ts` (jouer la carte), `main.ts` (écran) |
 | `src/core` | Boucle, entrées, audio, sauvegardes, hasard, ressources |
 | `dessins` | Dessins d'origine (Nimbes, personnages, objets, interface, carte) : la seule source à retoucher |
 | `assets` | Images fabriquées par `tools/art` à partir de `dessins` et du code |
@@ -49,6 +50,14 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 - **une scène** : une fonction dans un fichier de `src/story/`, importé par `tout.ts`.
 
 `npm test` signale toute référence manquante, tout lieu inaccessible et tout combat bloqué.
+
+## Éditeur de cartes
+
+- L’éditeur emploie les mêmes ressources, les mêmes modèles et le même moteur que le jeu : un décor ajouté au jeu y apparaît après `npm run build`. Il lui faut seulement un nom et un rayon dans `src/editeur/catalogue.ts` ; `npm test` refuse un décor oublié.
+- `src/world/carte.ts` traduit une carte du jeu en plan à modifier (`epurer`), un plan en carte jouable (`achever`), et lit ou écrit les fichiers (`lire`, `ecrire`, `lireLot`, `ecrireLot`). Tout fichier est nettoyé à la lecture ; un fichier abîmé est refusé avec une explication.
+- **Ajouter une carte au jeu** : poser le fichier téléchargé dans `cartes/`, puis `npm run build`. Une carte qui porte le nom d’une carte du jeu la remplace ; une nouvelle doit encore être reliée par un passage depuis une carte existante.
+- Les cartes de l’éditeur vivent dans la base `nimbes.editeur` du navigateur, séparée des parties. Un essai n’écrit jamais dans la partie du joueur.
+- Un habitant créé dans l’éditeur suit le script `perso` (`src/story/libre.ts`) : il parle, soigne, vend ou offre.
 
 ## Sauvegardes
 

@@ -18,11 +18,23 @@ Le Grand Cadran qui règle les heures de Cadrane s’est brisé. Autour de chaqu
 
 Les sauvegardes restent dans le navigateur : garde le même navigateur et le même dossier. Le menu Sauvegarder permet aussi d’exporter une partie. Pour rejouer une ancienne version : [docs/VERSIONS.md](docs/VERSIONS.md).
 
+## Dessiner ses propres cartes
+
+Double-clique sur **`EDITEUR.bat`** : l’éditeur de cartes s’ouvre dans sa propre fenêtre, avec tous les sols, décors, maisons, personnages et Nimbes du jeu.
+
+![L’éditeur de cartes](docs/images/capture-editeur.png)
+
+- **Peindre** : sol, relief (falaises, escaliers, pentes), eau (cascades et ponts), bois, hautes herbes, zones infranchissables.
+- **Poser** : maisons avec leur intérieur, habitants, dresseurs, Nimbes, coffres, panneaux, passages entre cartes, entrées de grotte.
+- **Voir en 3D** montre le vrai rendu, **Jouer** fait marcher dans la carte, **Vérifier** cherche ce qui coincerait.
+- Tout s’enregistre seul sur l’ordinateur. **Télécharger** crée un fichier : posé dans `cartes/` puis suivi de `npm run build`, il entre dans le jeu.
+
 ## Où trouver quoi
 
 | Je cherche… | C’est ici |
 |---|---|
 | **le jeu, prêt à lancer** | `JOUER.bat` (il ouvre le dossier `dist/`) |
+| **l’éditeur de cartes** | `EDITEUR.bat` |
 | la liste des créatures, avec images et statistiques | [docs/BESTIAIRE.md](docs/BESTIAIRE.md) |
 | les personnages, leurs rôles et leurs variantes | [docs/PERSONNAGES.md](docs/PERSONNAGES.md) |
 | ce qui a changé à chaque version | [docs/VERSIONS.md](docs/VERSIONS.md) |
@@ -35,6 +47,7 @@ Les sauvegardes restent dans le navigateur : garde le même navigateur et le mê
 |---|---|
 | `dessins/` | **les dessins d’origine**, ceux que l’on retouche : `nimbes/<nom>/`, `personnages/<nom>/`, `objets/`, `interface/`, `carte/` |
 | `src/` | le programme : règles, histoire, cartes, affichage |
+| `cartes/` | les cartes faites avec l’éditeur et ajoutées au jeu (dossier créé avec la première) |
 | `tools/` | les outils qui fabriquent les images et vérifient le jeu |
 | `assets/` | les images préparées pour le jeu, **fabriquées** à partir de `dessins/` : ne pas les modifier à la main |
 | `dist/` | le jeu terminé, **fabriqué** lui aussi |

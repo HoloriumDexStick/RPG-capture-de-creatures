@@ -20,6 +20,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Un meuble ne cache ni porte ni façade, ne déborde pas d'un talus ; un banc se présente de face (`tools/decor.mjs`). Un talus vu de dos porte sa crête de pierres (`crete`). Les repères de la carte sont sur les Veilleuses (`repere`).
 - Les Nimbes évolués restent rares dans la nature (`PART` dans `encounters.ts`) : aucun sous son niveau d'évolution, environ 4 % vers le niveau 15, 10 % à partir du niveau 35, 1 % pour une dernière forme. Un sauvage sort de l'herbe ou de l'eau, jamais du ciel. Les légendaires ferment le Luminaire.
 - Une **Veilleuse** sert seulement à voyager. On se soigne et on dort au **gîte** (`gite` : toit framboise), on achète à la **boutique** (`boutique` : toit turquoise, auvent rayé). Un de chaque par **ville**, toujours la même façade sans médaillon, jamais ces toits ailleurs. Aucun soin sur les routes : entre deux villes, une ou deux cartes de route et des lieux annexes, comme dans Pokémon.
+- Après une défaite, on se réveille au gîte de la dernière ville traversée : l'hôte soigne, un dixième des éclats est perdu (`lost` dans `game.ts`).
 - Un comptoir touche le mur : on ne passe jamais à côté (`accueil` dans `interieurs.ts`).
 - **Aucune texture coupée par un trait** : deux matières se rejoignent par un bord irrégulier (rive, talus, mur de grotte, pente, haie). Le sol, l'eau et la forêt continuent au-delà de la carte (`elargir`, `lisiere`). Une chute d'eau tombe d'un seul front (`chutes`).
 - Sur la carte du monde, un lieu reste **petit** (`ECHELLE` dans `regions.ts` : 1 pixel = 2 cases) ; le reste du continent garde de la place pour la suite. Un escalier ne se prend que par ses deux bouts (`flanc`), le héros ne marche jamais dans la roche (`recul`). Une entrée de grotte est une ombre noire pleine.
@@ -51,7 +52,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Ne pas déplacer ni regrouper les tags de version.
 
 ## Rangement
-`dessins/` = dessins d'origine, seuls à retoucher ; `assets/` et `dist/` = fabriqués ; `docs/` = documents ; à la racine, seulement README, CLAUDE.md, JOUER.bat et la configuration. Pas d'essais, d'anciennes versions ni de fichiers inutilisés dans le dépôt.
+`dessins/` = dessins d'origine, seuls à retoucher ; `assets/` et `dist/` = fabriqués ; `docs/` = documents ; `cartes/` = cartes faites avec l'éditeur ; à la racine, seulement README, CLAUDE.md, JOUER.bat, EDITEUR.bat et la configuration. Un nouveau décor reçoit un nom et un rayon dans `src/editeur/catalogue.ts` : l'éditeur reste toujours à jour. Pas d'essais, d'anciennes versions ni de fichiers inutilisés dans le dépôt.
 
 ## Commandes
-`npm run art` (dessins) → `npm run build` → `node tools/test.mjs <section>` (données, acteurs, combats, objets, prismatiques, sauvegardes, scripts, évolutions, cartes, progression) → `npm run docs`. `npx tsc --noEmit` doit rester muet. `dist/` est versionné.
+`npm run art` (dessins) → `npm run build` → `node tools/test.mjs <section>` (données, acteurs, combats, objets, prismatiques, sauvegardes, scripts, évolutions, cartes, éditeur, gîtes, progression) → `npm run docs`. `npx tsc --noEmit` doit rester muet. `dist/` est versionné.
