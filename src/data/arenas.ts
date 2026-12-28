@@ -10,6 +10,7 @@ const D: Record<string, A> = {
   lagune: { g: 'sable', alt: 'galets', side: 'f_gres', back: [['palmier', 3], ['corail', 1]], low: [['coquillage', 2], ['herbe', 2]], mid: [['corail', 2], ['rocher2', 1]], lake: true },
   marais: { g: 'boue', alt: 'foret', side: 'f_terre', back: [['saule', 4], ['mort', 3]], low: [['herbe_marais', 7], ['roseaux', 3], ['petits_champi', 1]], mid: [['souche', 2], ['champignon', 1]], lake: true },
   volcan: { g: 'cendre', alt: 'lave', side: 'f_basalte', back: [['charbon', 3], ['rocher_lave', 3]], low: [['herbe_cendre', 5]], mid: [['rocher_lave', 2], ['ossements', 1]] },
+  thermes: { g: 'galets', alt: 'sable', side: 'f_gres', back: [['rocher_gres', 3], ['pin', 2]], low: [['herbe_seche', 3]], mid: [['rocher2', 2]], lake: true },
   neige: { g: 'neige', alt: 'glace', side: 'f_glace', back: [['pin_neige', 5], ['rocher_neige', 1]], low: [['herbe_neige', 4]], mid: [['rocher_neige', 1], ['cristaux', 1]] },
   ruines: { g: 'ruine', alt: 'laiton', side: 'f_mur', back: [['colonne', 4], ['colonne_brisee', 2], ['engrenage', 2]], low: [['herbe', 2]], mid: [['colonne_brisee', 1], ['engrenage', 1]] },
   reve: { g: 'reve', alt: 'glace', side: 'f_reve', back: [['onirique', 5], ['cristaux_r', 2]], low: [['herbe_reve', 7], ['fleurs_b', 1]], mid: [['cristaux_r', 1], ['champi_bleu', 1]] },

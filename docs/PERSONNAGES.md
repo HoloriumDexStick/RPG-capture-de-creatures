@@ -1,6 +1,6 @@
 # PERSONNAGES
 
-Trente-quatre modèles au nouveau standard, plus quarante et une variantes de figurants. Aucun habitant n’utilise encore l’ancien format.
+Trente-quatre modèles au nouveau standard, plus quarante-six variantes de figurants. Aucun habitant n’utilise encore l’ancien format.
 Chaque modèle comporte : cinq vues au repos, marche de huit images de face, de profil et de dos, clignement, douze expressions de portrait.
 
 **Règle de conception** : on doit reconnaître quelqu’un à sa seule silhouette noire. Un trait de silhouette, un métier lisible, un défaut attachant.
@@ -20,16 +20,16 @@ Chaque modèle comporte : cinq vues au repos, marche de huit images de face, de 
 
 ## Les sept Gardiens
 
-Ysaure, Bastan et Oriane sont jouables. Les quatre autres sont **dessinés et animés mais pas encore dans l’histoire** : leur région n’existe pas encore. Leurs noms et équipes sont des propositions.
+Ysaure, Bastan, Oriane, Dunya et Pétronille sont jouables. Les deux autres sont **dessinés et animés mais pas encore dans l’histoire** : leur région n’existe pas encore. Leurs noms et équipes sont des propositions.
 
 | Gardien | Lieu | Silhouette | Tempérament | Équipe |
 |---|---|---|---|---|
 | **Ysaure**, Plante | Sylvombre | chevelure en canopée, un nid dedans | patiente, amusée | Champidou, Cocolampe, Mousselin |
 | **Bastan**, Roche | mines des Crêtes | bloc, barbe en trois tresses de pierre | presque muet | Gravelin, Quartzille, Taupignon, Sangliroc |
 | **Oriane**, Eau | Côte de Nacre | vague de boucles turquoise | rire énorme, colères de tempête | Hippocorail, Crabastion, Médorage, Archipelte |
-| *Dunya*, Sable | Désert d’Ambrelune | une seule tresse à anneaux d’or | duelliste, pas un mot de trop | Scarasol, Gerboisable, Saguerrier, Chacirage |
+| **Dunya**, Sable | Ambrelune | une seule tresse à anneaux d’or | duelliste, pas un mot de trop | Scarasol, Gerboisable, Saguerrier, Chacirage |
 | *Célestin*, Poison | Marais de Fangeline | chapeau champignon géant, long corps voûté | chuchote, goûte tout, très poli | Mycélion, Ruchelle, Alligorge, Cobrazier |
-| *Pétronille*, Feu | Mont Fournaise | cheveux en flamme, petite et trapue | parle trop fort, artificière à moitié sourde | Fourmilave, Flambrose, Pangoforge, Taurogne |
+| **Pétronille**, Feu | Fournaise | cheveux en flamme, petite et trapue | parle trop fort, artificière à moitié sourde | Fourmilave, Flambrose, Pangoforge, Taurogne |
 | *Ansgar*, Glace | Névé d’Aubegivre | capuche de fourrure en halo, barbe de glaçons | écoute la glace depuis quatre-vingts ans | Empergel, Lièvrost, Renardore, Mastoneige |
 
 Équipe finale proposée pour Noctar : Vesperoup, Cadranuit, Calligrieuvre, Nébulours, Horlogarde. Naël garde Girouaile et Loirgueil, qu’on voit évoluer d’une rencontre à l’autre.

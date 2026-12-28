@@ -19,10 +19,12 @@ const RAYONS: Record<string, string[]> = {
   port: ['abysse', 'heures', 'foulard', 'monocle', 'grelot', 'coeur_ardent', 'gourde', 'ruban', 'loupe', 'griffe_ivoire', 'plume_hate', 'double_anneau', 'reserve', 'miroir', 'veilleuse_poche', 'sou', 'breloque_onde', 'breloque_foudre', 'breloque_rafale', 'breloque_givre'],
   saulnoy: ['eveil', 'echo', 'heures', 'encens', 'cape', 'coquille', 'racine', 'breloque_songe', 'breloque_onde', 'breloque_fauve'],
   belleanse: ['abysse', 'heures', 'ancre', 'reserve', 'plume_hate', 'miroir', 'loupe', 'gourde', 'grelot', 'breloque_lueur', 'breloque_onde', 'breloque_rafale'],
+  ambrelune: ['heures', 'eveil', 'felure', 'loupe', 'gourde', 'racine', 'foulard', 'cape', 'montre', 'sou', 'miroir', ...AROMES, 'breloque_roche', 'breloque_venin', 'breloque_songe'],
+  fournaise: ['heures', 'felure', 'marteau', 'coeur_ardent', 'griffe_ivoire', 'double_anneau', 'medaille', 'monocle', 'tisane', ...SANGLES, 'breloque_braise', 'breloque_rouage', 'breloque_roche'],
 };
 const RANG = ['lanternes', 'soins', 'elevage', 'tenus', 'tresors', 'cles'];
 export const rayon = (lieu: string, sceaux: number, plus: string[] = []) => [...new Set([...(['ruchelle', 'parfumerie', 'lanternes', 'etoffes'].includes(lieu) ? [] : fonds(sceaux)), ...RAYONS[lieu], ...plus])].sort((a, b) => RANG.indexOf(ITEMS[a].cat) - RANG.indexOf(ITEMS[b].cat));
-const BIOME: Record<string, string[]> = { plaine: ['breloque_fauve', 'breloque_seve', 'breloque_rafale'], foret: ['breloque_seve', 'breloque_songe', 'breloque_venin'], lagune: ['breloque_onde', 'breloque_foudre'], montagne: ['breloque_roche', 'breloque_givre', 'breloque_rouage'], grotte: ['breloque_ombre', 'breloque_roche', 'breloque_lueur'] };
+const BIOME: Record<string, string[]> = { desert: ['breloque_roche', 'breloque_venin', 'breloque_seve'], volcan: ['breloque_braise', 'breloque_rouage', 'breloque_roche'], thermes: ['breloque_onde', 'breloque_braise', 'breloque_roche'], plaine: ['breloque_fauve', 'breloque_seve', 'breloque_rafale'], foret: ['breloque_seve', 'breloque_songe', 'breloque_venin'], lagune: ['breloque_onde', 'breloque_foudre'], montagne: ['breloque_roche', 'breloque_givre', 'breloque_rouage'], grotte: ['breloque_ombre', 'breloque_roche', 'breloque_lueur'] };
 /** une trouvaille au sol, selon le pays */
 export function trouvaille(biome: string, r: Rng): [string, number] {
   const T: [string[], number][] = [[['baie'], 18], [['nectar'], 9], [['verre'], 9], [SOIN_STATUT, 9], [FRUITS, 18], [['miel'], 7], [['encens'], 5], [['poussiere'], 6], [['braisette'], 4], [AROMES, 3], [['tisane'], 1], [['eclat_sagesse'], 3], [BIOME[biome] ?? BIOME.plaine, 4], [['fiole_cou', 'grelot_clair', 'plume_hate', 'racine', 'miroir', 'plume_eleve'], 2.4], [['perle'], 1.4], [['astrale'], .25]];

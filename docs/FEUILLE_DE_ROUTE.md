@@ -19,13 +19,13 @@ Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 
 | | Prévues | Jouables | À faire |
 |---|---|---|---|
-| Villes | 20 | 8 (Clairval, Rosépine, Grand-Midi, Sylvombre, Hautécaille, Saulnoy, Belle-Anse, Port-Nacre) | 12 |
+| Villes | 20 | 10 (Clairval, Rosépine, Grand-Midi, Sylvombre, Hautécaille, Saulnoy, Belle-Anse, Port-Nacre, Ambrelune, Fournaise) | 10 |
 | Carrefours | 2 | 1 (Plaine des Rosées) | 1 |
-| Routes | 23 | 9 (Vieux Gué, Ruches, Vergers, Pétales, Gorge, Saules, Salines, Ajoncs, Corniche) | 14 |
-| Lieux annexes | 20 | 10 (Cascade, Échos, Mines, Marées, Lucioles, Grands Magasins, Manoir, Songes, Hôtel, Phare vieux) | 10 |
+| Routes | 23 | 11 (Vieux Gué, Ruches, Vergers, Pétales, Gorge, Saules, Salines, Ajoncs, Corniche, Dunes, Scories) | 12 |
+| Lieux annexes | 20 | 14 (Cascade, Échos, Mines, Marées, Lucioles, Grands Magasins, Manoir, Songes, Hôtel, Phare vieux, Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise) | 6 |
 | Fin de l'histoire | 1 | 0 | 1 |
-| **Grandes cartes** | **66** | **28** | **38** |
-| Intérieurs | environ 100 | 48 | environ 52 |
+| **Grandes cartes** | **66** | **36** | **30** |
+| Intérieurs | environ 100 | 56 | environ 44 |
 
 - S'ajoute le Passage des Racines, un souterrain qui appartient à la Route des Pétales : une route peut avoir le sien.
 - Sylvombre, Hautécaille et Port-Nacre partagent aujourd'hui leur carte avec la nature qui les entoure (forêt, crêtes, côte).
@@ -68,7 +68,7 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 |---|---|---|---|---|
 | **1 (fait, v0.9.0)** | Rosépine, Grand-Midi | Clairval–Plaine, Plaine–Rosépine, Grand-Midi–Sylvombre | Bois aux Lucioles, Grands Magasins, Manoir des Soupirs | 8 |
 | **2 (fait, v0.10.0)** | Saulnoy, Belle-Anse | 4 routes du sud | Bois des Songes, Hôtel des Falaises, Phare vieux | 9 |
-| **3** | Ambrelune, Fournaise | 2 routes de l'ouest | Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise | 8 |
+| **3 (fait, v0.12.0)** | Ambrelune, Fournaise | 2 routes de l'ouest | Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise | 8 |
 | **4** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
 | **5** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |

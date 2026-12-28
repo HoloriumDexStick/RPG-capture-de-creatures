@@ -37,7 +37,30 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.8.3 | `7988bcd` |
 | v0.9.0 | `058e755` |
 | v0.10.0 | `5d0754a` |
-| v0.11.0 | dernier commit de la branche |
+| v0.11.0 | `fc745f5` |
+| v0.12.0 | dernier commit de la branche |
+
+## v0.12.0 — Troisième lot du monde : l’ouest, d’Ambrelune à Fournaise
+
+**Huit nouveaux lieux** (et trois étages souterrains), leurs intérieurs, leurs habitants, 33 dresseurs, cinq quêtes et 74 coffres.
+
+- **Route des Dunes** : trois grandes dunes en croissant, qu’on contourne ou qu’on franchit par la crête.
+- **Gorges rousses** : un labyrinthe de falaises sur quatre hauteurs, avec un rocher à pousser.
+- **Ambrelune** : une ville qui dort le jour ; son marché ouvre à la nuit, autour d’un sablier haut comme une maison.
+- **Route des Scories** : le sable devient cendre, puis lave. Un mur de vent la coupe en deux.
+- **Tombeau des Sabliers** : une pyramide qu’on escalade, et deux étages de salles. On retourne des sabliers pour ouvrir les portes.
+- **Thermes de Cendre** : quatre terrasses de bassins chauds ; les geysers soulèvent le héros d’un étage à l’autre.
+- **Fournaise** : une ville de forges coupée par une rivière de lave.
+- **Galeries de braise** : deux étages sous la montagne, trois évents à rouvrir, et un passage jusqu’à la Côte de Nacre.
+
+**L’histoire avance.** Dunya donne le **Sceau des Sables**, qui calme les tourbillons ; Pétronille, le **Sceau de Braise**, qui éteint les feux. Tous les feux posés depuis la v0.11.0 s’ouvrent donc enfin. Naël revient, les Éteigneurs aussi.
+
+- Deux obstacles de plus dans le jeu : les **tourbillons** et la lave. Quatorze nouveaux culs-de-sac fermés pour de bon.
+- Trois mécanismes nouveaux ou étendus, dans le jeu et dans l’éditeur : geyser, sablier, lave.
+- Carte du monde : le désert et le pays du volcan sont dessinés.
+- Cinq nouvelles tenues d’habitants.
+
+Pas encore là : remonter une cascade ; les villes du sud-est et du nord-est.
 
 ## v0.11.0 — Grottes à étages et vrais culs-de-sac
 

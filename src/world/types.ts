@@ -7,14 +7,14 @@ export interface Warp { x: number; z: number; w: number; d: number; to: string; 
 export interface NpcDef { id: string; look: string; x: number; z: number; dir?: Dir; move?: 'fixe' | 'flane'; talk?: string; trainer?: string; sight?: number; show?: string; name?: string; creature?: string; size?: number; /** dort debout : des « z » montent de sa tête */ dort?: boolean; /** personnage écrit dans l'éditeur : ce qu'il dit et ce qu'il fait */ dit?: Dit }
 export interface Dit { nom: string; phrases: string[]; /** ce qu'il répète une fois son cadeau remis */ apres?: string[]; role?: 'parle' | 'soigne' | 'vend'; don?: [string, number]; vend?: string[] }
 export interface Chest { id: string; x: number; z: number; item: string; n?: number; hidden?: boolean }
-export interface Obstacle { id: string; kind: 'ronces' | 'rocher_fele' | 'feu'; x: number; z: number }
+export interface Obstacle { id: string; kind: 'ronces' | 'rocher_fele' | 'feu' | 'tempete'; x: number; z: number }
 export interface Sign { x: number; z: number; text: string; /** dans l'éditeur, le poteau de bois est rangé avec son texte */ bois?: string; rot?: number; flip?: boolean }
 export interface Light { x: number; z: number; y: number; c: number; i: number; r: number; night?: boolean; jour?: boolean; show?: string }
 export interface MapData {
   id: string; name: string; sub?: string; biome: string; w: number; h: number; indoor?: boolean; dark?: number; music: string; amb?: string;
   height: Uint8Array; ground: Uint8Array; side: Uint8Array; water: Uint8Array; ramp: Uint8Array; solid: Uint8Array; zone: Uint8Array; path: Uint8Array;
   props: PropInst[]; buildings: Building[]; warps: Warp[]; npcs: NpcDef[]; chests: Chest[]; obstacles: Obstacle[]; signs: Sign[]; lights: Light[]; beacons: { x: number; z: number; id: string }[];
-  /** objets à pousser, dalles, leviers, portes, cadrans, miroirs, lucioles */ enigmes?: Enigme[]; /** heure propre au lieu */ heure?: number; /** nom du cadran qui règle l'heure de plusieurs cartes à la fois */ domaine?: string; /** quartiers qui vivent chacun à leur heure */ heures?: { x: number; z: number; r: number; h: number }[]; /** nuit épaisse en plein air, 0..1 : on ne voit que ce que l'on éclaire */ ombre?: number;
+  /** objets à pousser, dalles, leviers, portes, cadrans, miroirs, lucioles */ enigmes?: Enigme[]; /** heure propre au lieu */ heure?: number; /** ici, le liquide est de la lave : jamais franchissable, et elle éclaire */ lave?: boolean; /** nom du cadran qui règle l'heure de plusieurs cartes à la fois */ domaine?: string; /** quartiers qui vivent chacun à leur heure */ heures?: { x: number; z: number; r: number; h: number }[]; /** nuit épaisse en plein air, 0..1 : on ne voit que ce que l'on éclaire */ ombre?: number;
   /** dresseurs et rencontres propres à une carte de l'éditeur */ dresseurs?: Record<string, Trainer>; tables?: Record<string, Enc[]>;
   spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; sauts?: Saut[]; /** cases couvertes par une pente à dévaler : 1..4 = descend vers N,E,S,O */ toits?: number[]; glisse?: Uint8Array; pont?: Uint8Array; flow?: Float32Array;
 }

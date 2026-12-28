@@ -49,8 +49,10 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 - **une capacité** : une ligne dans `src/data/moves.ts` ;
 - **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, une table dans `encounters.ts`, sa place dans `src/data/regions.ts` ; un village a son `gite(…)`, sa `boutique(…)` et sa Veilleuse ;
 - **une énigme** : `b.enigme(sorte, id, x, z)` et `b.porte(id, condition, aspect, cases)` sur la carte. Les règles sont dans `src/world/enigmes.ts` (sans affichage), la mise en scène dans `src/scenes/mecanismes.ts`. Une pièce résolue est notée `e_<id>`, l’heure d’un cadran `h_<domaine>` ; `domaine` relie plusieurs cartes à une même heure ;
+- **un geyser** : `b.enigme('geyser', id, x, z, { vers: [X, Z], si: 'e_vanne' })` soulève le héros jusqu’à `vers` ; il ne souffle que si `si` est vrai. Un sablier est un levier d’aspect `sablier` ;
+- **la lave** : `b.lave(forme)`, un lac qui brille et qu’on ne traverse pas, même à dos de Nimbe ;
 - **un étage de grotte** : `strates(b, [[forme, niveau]…])` pose les terrasses (la dernière l’emporte) et leurs parois ; `niche` creuse une échelle vers une autre carte, `crevasse` un trou où l’on tombe (`chute` sur le passage). Deux terrasses doivent se toucher pour qu’un escalier les relie ;
-- **un cul-de-sac fermé** : `b.block(id, 'ronces' | 'rocher_fele' | 'feu', cases)` à son seul accès, un coffre derrière. `node tools/test.mjs progression` refuse un obstacle qu’on peut contourner ;
+- **un cul-de-sac fermé** : `b.block(id, 'ronces' | 'rocher_fele' | 'tempete' | 'feu', cases)` à son seul accès, un coffre derrière ; `barre(b, zone, cases_ouvertes, décors, niveau)` referme le reste par une rangée de rochers. `node tools/test.mjs progression` refuse un obstacle qu’on peut contourner ;
 - **un décor qui change avec l’histoire** : `show` sur un objet ou une lumière prend la même condition qu’un habitant (phare éteint ou allumé) ; elle est relue à l’entrée dans la carte. `dort: true` : un habitant dort debout, sans se tourner ;
 - **une scène** : une fonction dans un fichier de `src/story/`, importé par `tout.ts`.
 

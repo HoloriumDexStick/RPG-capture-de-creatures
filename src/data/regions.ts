@@ -6,7 +6,7 @@ export const ECHELLE = 2;
 export const REGIONS: Region[] = [
   { id: 'clairval', nom: 'Clairval', x: 222, y: 110, r: 46, niv: '', liens: [['gue'], ['verger']] },
   { id: 'gue', nom: 'Route du Vieux Gué', x: 222, y: 143, r: 30, niv: '3-5', route: true, liens: [['plaine']] },
-  { id: 'plaine', nom: 'Plaine des Rosées', x: 222, y: 178, r: 58, niv: '3-6', liens: [['saules', [216, 197]], ['desert'], ['ruchers', [238, 154], [262, 152], [272, 166]]] },
+  { id: 'plaine', nom: 'Plaine des Rosées', x: 222, y: 178, r: 58, niv: '3-6', liens: [['saules', [216, 197]], ['dunes'], ['ruchers', [238, 154], [262, 152], [272, 166]]] },
   { id: 'ruchers', nom: 'Route des Ruches', x: 294, y: 146, r: 34, niv: '6-9', route: true, liens: [['verger', [272, 128]], ['rosepine', [310, 130]]] },
   { id: 'verger', nom: 'Vergers de Rosépine', x: 266, y: 112, r: 40, niv: '6-9', route: true, liens: [['rosepine']] },
   { id: 'rosepine', nom: 'Rosépine', x: 318, y: 110, r: 40, niv: '', liens: [['petales']] },
@@ -16,7 +16,9 @@ export const REGIONS: Region[] = [
   { id: 'foret', nom: 'Sylvombre', x: 477, y: 204, r: 56, niv: '8-16', liens: [['grotte', [486, 170], [474, 152]], ['marais', [466, 236], [442, 246]]] },
   { id: 'grotte', nom: 'Grotte des Échos', x: 462, y: 142, r: 32, niv: '12-17', liens: [['cretes', [464, 112]]] },
   { id: 'cretes', nom: 'Crêtes d’Ardoise', x: 462, y: 84, r: 58, niv: '15-22', liens: [['neige', [492, 110], [560, 112]]] },
-  { id: 'desert', nom: 'Désert d’Ambrelune', x: 80, y: 176, r: 62, niv: '20-29', liens: [['volcan']] },
+  { id: 'dunes', nom: 'Route des Dunes', x: 144, y: 176, r: 44, niv: '22-27', route: true, liens: [['ambrelune']] },
+  { id: 'ambrelune', nom: 'Ambrelune', x: 80, y: 176, r: 48, niv: '', liens: [['scories']] },
+  { id: 'scories', nom: 'Route des Scories', x: 76, y: 227, r: 44, niv: '25-32', route: true, liens: [['fournaise']] },
   { id: 'saules', nom: 'Route des Saules', x: 195, y: 212, r: 34, niv: '18-22', route: true, liens: [['saulnoy']] },
   { id: 'saulnoy', nom: 'Saulnoy', x: 234, y: 212, r: 38, niv: '', liens: [['salines'], ['ajoncs']] },
   { id: 'salines', nom: 'Route des Salines', x: 228, y: 240, r: 34, niv: '19-23', route: true, liens: [['lagune']] },
@@ -25,7 +27,7 @@ export const REGIONS: Region[] = [
   { id: 'corniche', nom: 'Route de la Corniche', x: 268, y: 266, r: 34, niv: '23-27', route: true, liens: [['belleanse']] },
   { id: 'lagune', nom: 'Côte de Nacre', x: 222, y: 272, r: 66, niv: '19-30', liens: [['corniche']] },
   { id: 'marais', nom: 'Marais de Fangeline', x: 440, y: 282, r: 60, niv: '25-31', liens: [] },
-  { id: 'volcan', nom: 'Mont Fournaise', x: 80, y: 280, r: 58, niv: '32-38', liens: [] },
+  { id: 'fournaise', nom: 'Fournaise', x: 70, y: 280, r: 58, niv: '30-36', liens: [] },
   { id: 'neige', nom: 'Névé d’Aubegivre', x: 592, y: 112, r: 54, niv: '36-42', liens: [] },
   { id: 'ruines', nom: 'Le Grand Cadran', x: 112, y: 62, r: 34, niv: '42-48', liens: [] },
 ];

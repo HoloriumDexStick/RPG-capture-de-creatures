@@ -24,6 +24,7 @@ export const VARIANTES: Record<string, Record<string, string>> = {
   'pecheur:4': { cire: '#456a9c' },
   // guides : bonnet rouge et poncho gris-bleu ; bonnet vert et poncho lie-de-vin
   'montagnard:2': { bonnet: '#9a3634', poncho: '#6f86a6' },
+  'montagnard:4': { bonnet: '#4a5088', poncho: '#b47a34' },
   'montagnard:3': { bonnet: '#3f6d45', poncho: '#96435a' },
   // tisserande : châle d'or, cheveux noirs argentés
   'sorciere:2': { chale: '#a07c34', cheveux: '#5c566c' },
@@ -53,12 +54,16 @@ export const VARIANTES: Record<string, Record<string, string>> = {
   'marchand:4': { gilet: '#36587e' },
   // voyageuses du Névé et de Port-Nacre
   'fauconniere:2': { cheveux: '#8e4a34', tunique: '#74303a' },
+  'fauconniere:4': { cheveux: '#4a4250', tunique: '#94702e' },
   'fauconniere:3': { cheveux: '#86b4cc', tunique: '#2a5c66' },
   // mineurs : salopette verte ; chemise bleue ; chemise verte et barbe blanche
   'mineur:2': { salopette: '#3f6352' },
+  'mineur:3': { salopette: '#7d5c34' },
   'mineur_h:2': { chemise: '#426d8c' },
   'mineur_h:3': { chemise: '#658a4e', barbe: '#c9c0bc' },
   'nomade:2': { turban: '#8f2e3e' },
+  'nomade:3': { turban: '#33508f' },
+  'nomade:4': { turban: '#c08a34' },
   'fermier:2': { pantalon: '#4f6484', gilet: '#84402f' },
   'fermier:3': { pantalon: '#6b8450', gilet: '#a5793a' },
 };

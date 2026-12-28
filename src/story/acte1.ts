@@ -1,7 +1,7 @@
 import { rayon } from '../data/butin'; import { nbSceaux } from '../core/state';
 // Acte I : Clairval, la Plaine des Rosées et les Vergers de Rosépine.
 import { fond } from '../ui/fond';
-import { def } from './scripts'; import { S, take, has, healAll } from '../core/state'; import { make, nomDe, spOf } from '../creatures/creature'; import { typeTag, figure, h, st, root, open, close, nav, wait } from '../ui/kit'; import { BY } from '../data/species'; import { cry } from '../core/audio'; import { phaseAt } from '../render/env'; import type { Game } from './game';
+import { def, SCRIPTS } from './scripts'; import { S, take, has, healAll } from '../core/state'; import { make, nomDe, spOf } from '../creatures/creature'; import { typeTag, figure, h, st, root, open, close, nav, wait } from '../ui/kit'; import { BY } from '../data/species'; import { cry } from '../core/audio'; import { phaseAt } from '../render/env'; import type { Game } from './game';
 const M = 'Maëlle Orso', RI = 'Naël';
 export const RIVAL = 'rival';
 /** quête de l'herboriste : un pétale par fleur de lune, dans l'ordre que l'on veut */
@@ -59,5 +59,5 @@ async function rival1(g: Game) { await g.sound('porte'); await g.wait(300); cons
 void spOf; void root; void wait;
 def({
   async vend_miel(g, n) { await g.shop('Miel de Ruchelle', n!.d.look, rayon('ruchelle', nbSceaux())); },
-  async campeur(g, n) { await g.talk(n!, 'Nadir', 'Je viens d’Ambrelune, au-delà des rochers. L’éboulement m’a coupé la route du retour.', 'Alors je campe. Les Lotlune dansent sur l’étang de l’est, à la pleine nuit. Je n’en ai vu qu’une.'); },
+  async campeur(g, n) { if (S.g.flags.t_g_roche || g.q('nadir')) return SCRIPTS.nadir(g, n); await g.talk(n!, 'Nadir', 'Je viens d’Ambrelune, au-delà des rochers. L’éboulement m’a coupé la route du retour.', 'Alors je campe. Les Lotlune dansent sur l’étang de l’est, à la pleine nuit. Je n’en ai vu qu’une.'); },
 });

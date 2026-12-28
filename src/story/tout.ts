@@ -5,4 +5,5 @@ import './acte2';
 import './acte3';
 import './acte4';
 import './sud';
+import './ouest';
 import './libre';
