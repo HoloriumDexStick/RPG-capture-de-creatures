@@ -51,14 +51,29 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 
 ### Ce qu’on retient des grandes cartes du genre
 
-Étude faite carte par carte sur Pokémon Noir 2 et Blanc 2. On garde les principes, jamais les cartes, les textes ni les dessins.
+Étude faite sur les jeux Pokémon de quatrième et cinquième générations : formes, blocages, mécanismes, moment où chaque passage s’ouvre, construction. On garde les principes, jamais les cartes, les textes ni les dessins.
 
-- **Une route, une idée de forme** : serpent, étages, gorge que l’on passe dessus puis dessous, passerelles, île… Deux routes voisines n’ont pas la même forme, et une petite suit une grande.
-- **Voir avant de pouvoir** : depuis le chemin principal, on aperçoit un objet ou une entrée que l’on atteindra plus tard.
-- **Un barrage a un visage** : un personnage ou un événement ferme le passage, et on comprend quand il s’ouvre.
-- **Une ville, une silhouette** : on la reconnaît d’un coup d’œil, et presque chaque porte donne quelque chose.
-- **Une énigme par lieu** : montrée une fois en facile, puis combinée. Courte, sans long texte, toujours recommençable.
-- **Le raccourci qui reste** : la première traversée est longue, le retour est court.
+**Le plein dessine la carte.**
+
+| | Route | Grotte | Nos routes d’avant l’ouest |
+|---|---|---|---|
+| Sol où l’on marche | 40 % | 33 % | 60 % |
+| Largeur du chemin | 7 cases | 3 cases | 13 cases |
+| Plein entre deux chemins | 2 cases | 4 cases | souvent rien |
+| Un virage toutes les | 15 cases | 9 cases | peu |
+
+- **Une masse au milieu** (lac, colline, gouffre) que l’on contourne et que l’on ne traverse pas à la première visite.
+- **Le chemin principal se bloque peu, et brièvement** : 16 à 25 verrous dans tout un jeu, ouverts 0 à 2 Sceaux plus tard. Un sur deux est un personnage ou un événement, avec une raison qui vient du lieu, et une autre direction reste ouverte.
+- **Les recoins se bloquent longtemps** : environ quatre sur dix demandent de revenir, trois Sceaux plus tard en moyenne, parfois six. On les voit depuis le chemin.
+- **Un lieu, un mécanisme** : montré sans danger, puis seul, puis combiné. Se tromper coûte un pas en arrière, jamais un blocage.
+- **Le retour est court** : saut, raccourci ouvert une fois pour toutes, ou sortie au fond.
+- **La variété vient du répertoire** : une douzaine de formes, chacune trois ou quatre fois au plus. D’une carte à la suivante, cinq traits sur sept changent (forme, axe, largeur, longueur, matière, ciel, verrou).
+- **Eau et lave** : un bassin compact, avec une source ; jamais un filet qui serpente.
+- **Dresseurs** : sur le chemin, à un virage ou un bout de pont ; un ou deux par route ne s’évitent pas.
+- **Objets visibles** : au bout d’un endroit étroit, vus avant d’être atteints.
+- **Une ville, une silhouette** : un métier, une matière, un vide au centre, deux hauteurs, un recoin qui attend un Sceau.
+
+**Ordre de construction d’une carte** : une phrase qui la résume ; les entrées ; la masse centrale ; l’axe qui la contourne ; la boucle ; les bords ; les hauteurs ; les haies ; l’eau ; puis l’herbe, les dresseurs, les objets et les panneaux.
 
 **Fait en v0.9.0.** Les énigmes de NIMBES s’appuient sur les quatre heures du Cadran, avec toujours un moyen, sur place, de changer l’heure. Quatre mécanismes existent, dans le jeu et dans l’éditeur : objet que l’on pousse, levier ou dalle, cadran qui change l’heure d’un lieu, lumière qui ne montre qu’autour de soi (et les miroirs qui la conduisent).
 

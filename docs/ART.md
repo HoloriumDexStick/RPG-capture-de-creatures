@@ -184,6 +184,7 @@ Ils reprennent la texture des falaises voisines (`falaise()` dans `tools/art/rue
 - Pose d'arrêt de profil : tirée de la planche debout, jamais d'une image de marche (`reglage.json` de chaque personnage).
 
 ## Gîtes, boutiques, arbres morts et bords de falaise (v0.5.7)
+- **L’ouest est antique** (`src/render/antique.ts`) : Ambrelune est grecque (chaux éclatante, bleu, coupole ou fronton, frise à méandres), Fournaise et les Thermes sont romains (enduit ocre, soubassement rouge, arcades, tuiles rondes). Un style de maison = un pays.
 - Un gîte et une boutique se reconnaissent de loin, partout pareils : toit framboise pour l'un ; toit turquoise et auvent rayé pour l'autre. Ces deux toits ne servent à rien d'autre, et la façade ne porte aucun médaillon.
 - À l'intérieur, le comptoir touche le mur et fait un angle (`accueil` dans `interieurs.ts`) : on ne passe pas derrière, et rien ne se mêle à la personne qui accueille.
 - Deux faces ne sont jamais dans le même plan (mur, plinthe, poutre, terrain) : c'est ce qui fait clignoter un intérieur quand on marche.

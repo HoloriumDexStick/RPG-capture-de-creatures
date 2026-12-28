@@ -39,7 +39,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.10.0 | `5d0754a` |
 | v0.11.0 | `fc745f5` |
 | v0.12.0 | `567a2e8` |
-| v0.13.0 | dernier commit de la branche |
+| v0.13.0 | `711701c` |
+| v0.13.1 | dernier commit de la branche |
+
+## v0.13.1 — La lave a une source, l’ouest a son architecture
+
+- **Route des Scories** : les deux coulées qui traversaient la carte sans raison sont remplacées par **un seul fleuve**. Il sort de la Petite Bouche, tombe dans un bassin, se sépare en deux bras autour d’une île, puis file vers la mer.
+- **Fournaise** : sa coulée naît dans une gueule de roche, en haut de la ville. Sur la carte du monde, tout descend du volcan.
+- **Ambrelune** devient **grecque** : chaux blanche, volets bleus, coupoles, frontons et colonnes de marbre.
+- **Fournaise et les Thermes** deviennent **romains** : toits de tuiles rondes, arcades, soubassements rouges, chaînes de brique.
+- Le gîte garde son toit framboise et la boutique son toit turquoise à auvent rayé.
+- Six modèles de maisons en plus dans l’éditeur.
+- Étude des cartes de quatrième et cinquième générations résumée dans la feuille de route.
+
+Pas encore là : les cartes d’avant l’ouest n’ont pas été resserrées ; l’intérieur des maisons de l’ouest n’a pas changé.
 
 ## v0.13.0 — L’ouest résiste
 

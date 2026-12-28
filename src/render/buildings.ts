@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Building, MapData, PropInst, groundY } from '../world/types';
 import { PACK, layers, texture } from '../core/assets';
 import { buildProps } from './props'; import { hash2 } from '../core/rng';
-import { bind, HEAD, U } from './shared';
+import { bind, HEAD, U } from './shared'; import { antique } from './antique';
 let mats: any = null;
 export const NIGHT = { value: 0 };
 export async function buildMaterials() {
@@ -24,6 +24,7 @@ export async function buildBuildings(m: MapData, list: Building[]) {
   const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, lay: number, top = lay, s = 1) => { const h = y1 - y0; poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [[0, h], [x1 - x0, h], [x1 - x0, 0], [0, 0]], lay, [.72, .72, 1, 1].map(q => q * s) as any); poly([[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], [[0, h], [z1 - z0, h], [z1 - z0, 0], [0, 0]], lay, .85 * s); poly([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], [[0, h], [z1 - z0, h], [z1 - z0, 0], [0, 0]], lay, .85 * s); poly([[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], [[0, h], [x1 - x0, h], [x1 - x0, 0], [0, 0]], lay, .8 * s); poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], [[0, z1 - z0], [x1 - x0, z1 - z0], [x1 - x0, 0], [0, 0]], top, s); };
   const flo: number[][] = []; for (const b of list) {
     const y = groundY(m, b.x + b.w / 2, b.z + b.d / 2), W = LAY(b.wall), R = LAY(b.roof), x0 = b.x + .1, x1 = b.x + b.w - .1, z0 = b.z + .1, z1 = b.z + b.d - .1, y1 = y + b.h, o = .32, beam = LAY('planches'), sd = b.x * 13 + b.z * 7;
+    if (b.style === 'grec' || b.style === 'romain') { antique(b, y, { poly, det, box, LAY, flo }); continue; }
     if (b.stone !== false) box(x0 - .06, y, z0 - .06, x1 + .06, y + .28, z1 + .06, LAY('pierre'));
     box(x0, y, z0, x1, y1, z1, W, W);
     if (b.style === 'plat') { box(x0 - .1, y1 - .12, z0 - .1, x1 + .1, y1 + .22, z1 + .1, W, R); for (let i = .5; i < b.w - .3; i += .9) box(b.x + i, y1 - .42, z1, b.x + i + .14, y1 - .28, z1 + .22, beam); }

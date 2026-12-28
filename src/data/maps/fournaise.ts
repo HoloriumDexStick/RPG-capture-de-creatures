@@ -1,7 +1,7 @@
 import { MB, R, E, or, not, and, N, ruban, Shape } from '../../world/builder'; import { P, souple, etage, boiser, bord, pied, clairiere, combler, devale, barre, strates, niche, crevasse } from './outils';
 const CENDRE: [string, number][] = [['rocher_lave', 4], ['charbon', 2], ['rocher2', 5]];
 /**
- * Fournaise : une ville de forgerons sur le flanc du volcan, coupée en deux par une coulée de lave.
+ * Fournaise : une ville de forgerons sur le flanc du volcan, coupée en deux par une coulée de lave qui sort d'une gueule de roche, tout en haut.
  *  - on arrive tout en haut et l'on descend de terrasse en terrasse, au son des marteaux ;
  *  - rive ouest : la place, le gîte, la boutique, et en bas les hauts fourneaux ; rive est : l'artificerie et le Pas de tir ;
  *  - la lave coupe la ville d'un bord à l'autre. Le pont du haut est fermé par une grille, qui ne s'ouvre que de l'autre rive ;
@@ -10,15 +10,15 @@ const CENDRE: [string, number][] = [['rocher_lave', 4], ['charbon', 2], ['rocher
  */
 export const fournaise = () => {
   const b = new MB('fournaise', 'Fournaise', 'volcan', 80, 70, { ground: 'cendre', side: 'f_basalte', music: 'volcan', sub: 'On y parle fort, et on s’y entend mal', seed: 941, amb: 'lave' });
-  const g = (z0: number, a: number): Shape => (x, z) => z + .5 < z0 + Math.sin(x * .17 + a) * 1.6 + Math.sin(x * .43) * .6, g3 = g(39, 1), g5 = g(16.5, 3), pas = and(E(64, 13, 11, 7.6, .08), (_x, z) => z > 2); b.level(g3, 3).level(or(g5, pas), 5);
-  const coulee = ruban([[52, -2, 4], [50, 6, 4], [49, 15, 4.4], [47, 24, 4], [46, 34, 4], [48, 43, 4.4], [54, 51, 4.6], [58, 60, 6], [58, 72, 7]]), lac = E(56, 61, 8, 5, .12), lave = or(coulee, lac); b.lave(lave);
+  const g = (z0: number, a: number): Shape => (x, z) => z + .5 < z0 + Math.sin(x * .17 + a) * 1.6 + Math.sin(x * .43) * .6, g3 = g(39, 1), g5 = g(16.5, 3), pas = and(E(64, 13, 11, 7.6, .08), (_x, z) => z > 2); const gueule = E(50, 1.5, 9, 5.4, .1); b.level(g3, 3).level(or(g5, pas), 5).level(gueule, 8);
+  const coulee = ruban([[50, 4.4, 4.6], [50, 8, 4.4], [49, 15, 4.4], [47, 24, 4], [46, 34, 4], [48, 43, 4.4], [54, 51, 4.6], [58, 60, 6], [58, 72, 7]]), lac = E(56, 61, 8, 5, .12), lave = or(coulee, lac); b.lave(lave);
   const va = (p: P[], w = 2, s = 'terre') => b.path(souple(p), w, s);
   va([[37, 0], [37, 6], [31, 10], [24, 11], [20, 14]], 3); va([[37, 6], [43, 10], [42, 13]]); va([[31, 10], [18, 7], [9, 8]]);
   b.paint(E(29, 28, 10, 6, .06), 'pierre').each(and(E(29, 28, 10, 6, .06), not(lave)), i => { b.m.path[i] = 1; });
   va([[20, 18], [20, 24], [24, 27]], 3); va([[41, 18], [40, 23], [36, 27]]); va([[36, 27], [43, 28], [53, 28], [60, 27], [66, 28], [71, 25]], 3); va([[60, 27], [60, 22]]); va([[24, 31], [17, 33], [11, 31], [8, 25], [11, 19]]); va([[30, 33], [30, 37]], 3); va([[66, 28], [68, 34], [66, 38]]);
   va([[30, 41], [30, 46], [22, 50], [14, 53], [11, 60], [20, 63], [32, 62], [40, 57], [42, 49], [36, 45], [30, 46]], 3); va([[42, 49], [47, 47], [53, 45]]); va([[53, 45], [60, 45], [66, 47], [71, 52], [70, 60]]); const gue: P[] = []; b.each(and(lave, R(43, 43, 14, 2)), (_i, x, z) => { gue.push([x, z]); }); b.enigme('levier', 'fo_v1', 11, 58, { txt: 'La grande vanne de coulée. Le fourneau gronde, la lave baisse, et une croûte noire remonte au milieu du fleuve.' }).porte('fo_g', 'e_fo_v1', 'coulee', gue).enigme('levier', 'fo_v2', 53, 31, { txt: 'La herse du vieux pont remonte en grinçant. On passe tout droit, désormais.' }).porte('fo_p', 'e_fo_v2', 'grille', [[47, 27], [47, 28], [47, 29]]); va([[66, 42], [66, 47]]); va([[60, 19], [62, 14], [70, 12]]); va([[62, 14], [58, 9]]);
   b.pont(44, 27, 'eo'); b.stairs(19, 17, 'n', 3).stairs(41, 17, 'n', 2).stairs(59, 21, 'n', 3).stairs(29, 40, 'n', 3).stairs(65, 40, 'n', 2); devale(b, 11, 14); devale(b, 38, 37);
-  b.gite(12, 24, 'gite_fournaise').boutique(33, 20, 'boutique_fournaise').house({ x: 62, z: 21, w: 7, d: 5, h: 3, wall: 'basalte', roof: 't_rouge', door: 3, chimney: true }, 'artificerie', 6.5, 8.6).house({ x: 13, z: 44, w: 8, d: 5, h: 3.2, wall: 'basalte', roof: 't_ardoise', door: 3.5, chimney: true }, 'grande_forge', 7.5, 8.6).house({ x: 24, z: 4, w: 5, d: 4, h: 2.4, wall: 'basalte', roof: 't_ardoise', door: 2, chimney: true }).house({ x: 33, z: 50, w: 5, d: 4, h: 2.4, wall: 'basalte', roof: 't_rouge', door: 2, chimney: true }).house({ x: 21, z: 55, w: 5, d: 4, h: 2.8, wall: 'basalte', roof: 't_ardoise', door: 2, chimney: true });
+  b.gite(12, 24, 'gite_fournaise', 'romain').boutique(33, 20, 'boutique_fournaise', 'romain').house({ x: 62, z: 21, w: 7, d: 5, h: 3, wall: 'enduit', roof: 't_romain', door: 3, style: 'romain', chimney: true, porche: true }, 'artificerie', 6.5, 8.6).house({ x: 13, z: 44, w: 8, d: 5, h: 3.2, wall: 'enduit', roof: 't_romain', door: 3.5, style: 'romain', chimney: true, porche: true }, 'grande_forge', 7.5, 8.6).house({ x: 24, z: 4, w: 5, d: 4, h: 2.4, wall: 'enduit', roof: 't_romain', door: 2, style: 'romain', chimney: true }).house({ x: 33, z: 50, w: 5, d: 4, h: 2.4, wall: 'enduit', roof: 't_romain', door: 2, style: 'romain', chimney: true }).house({ x: 21, z: 55, w: 5, d: 4, h: 4.2, wall: 'enduit', roof: 't_romain', door: 2, style: 'romain', chimney: true });
   for (const [x, z] of [[14, 28], [35, 24], [65, 26], [16, 49], [26, 8], [35, 54], [23, 59]]) b.path([[x + .6, z + .6], [x + .6, z + 2.4]], 2);
   b.beacon('fournaise', 28, 28); b.antre(72, 43, 'galeries', 31, 50.2); va([[72, 44], [70, 48]]);
   // les hauts fourneaux, alignés le long de la rue basse, et le Pas de tir
