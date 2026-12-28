@@ -49,6 +49,19 @@ Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 
 La **Route des Pétales** est la première, et le modèle des suivantes. Aucune ligne droite : une grosse colline à trois étages, un torrent en cascades, et quatre passages vers le même point : les lacets qui montent à la source puis redescendent, le bois du nord qui contourne, le souterrain, les planches du lac. Des gradins se dévalent d'étage en étage, sans retour ; un rocher fêlé, des ronces et un îlot se gardent pour plus tard ; deux clairières se cachent sans panneau. Une quête fait visiter chaque passage. Chaque route aura sa forme à elle.
 
+### Ce qu’on retient des grandes cartes du genre
+
+Étude faite carte par carte sur Pokémon Noir 2 et Blanc 2. On garde les principes, jamais les cartes, les textes ni les dessins.
+
+- **Une route, une idée de forme** : serpent, étages, gorge que l’on passe dessus puis dessous, passerelles, île… Deux routes voisines n’ont pas la même forme, et une petite suit une grande.
+- **Voir avant de pouvoir** : depuis le chemin principal, on aperçoit un objet ou une entrée que l’on atteindra plus tard.
+- **Un barrage a un visage** : un personnage ou un événement ferme le passage, et on comprend quand il s’ouvre.
+- **Une ville, une silhouette** : on la reconnaît d’un coup d’œil, et presque chaque porte donne quelque chose.
+- **Une énigme par lieu** : montrée une fois en facile, puis combinée. Courte, sans long texte, toujours recommençable.
+- **Le raccourci qui reste** : la première traversée est longue, le retour est court.
+
+**Propositions, pas encore faites ni validées.** Les énigmes de NIMBES s’appuieraient sur les quatre heures du Cadran, avec toujours un moyen, sur place, de changer l’heure. Quatre mécanismes seraient à fabriquer avant le lot 1 : objet que l’on pousse, levier ou dalle, cadran qui change l’heure d’un lieu, lumière qui ne montre qu’autour de soi.
+
 ### Ordre de construction
 
 | Lot | Villes | Routes | Annexes | Total |
