@@ -27,6 +27,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Plan du monde validé (`docs/FEUILLE_DE_ROUTE.md`) : chaque ville, chaque route et chaque lieu annexe est une carte. Une route n'est **jamais droite** : elle zigzague, monte et redescend un vrai relief (étages de 2 niveaux), et offre plusieurs passages ; modèle : `petales.ts`. Deux routes ne se croisent que dans un lieu rond et nommé. Sur la carte du monde, aucune grande zone vide : chaque pays a ses couleurs, ses essences et ses repères.
 - Une énigme est montrée une fois en facile, puis combinée ; toujours recommençable, l’identifiant est unique dans tout le jeu, et `node tools/test.mjs énigmes` prouve qu’elle a une solution. Une alcôve a ses cloisons visibles ; un étage n’a pas de porte sur la rue.
 - Vérifier le plan vu de dessus **et** la vue du joueur.
+- À chaque livraison de cartes, **envoyer au propriétaire** l’image de chaque carte entière avec sa place sur la carte du monde, et la vue d’ensemble : `node tools/plans.mjs dossier carte…` puis `node tools/plans.mjs dossier monde carte…` (dossier hors du dépôt).
 
 ## Interface
 - Le nom de celui qui parle a sa ligne à lui, séparée du texte. Aucun texte ne chevauche ni ne sort de son cadre.
