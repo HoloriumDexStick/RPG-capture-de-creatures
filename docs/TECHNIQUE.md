@@ -49,6 +49,7 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 - **une capacité** : une ligne dans `src/data/moves.ts` ;
 - **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, une table dans `encounters.ts`, sa place dans `src/data/regions.ts` ; un village a son `gite(…)`, sa `boutique(…)` et sa Veilleuse ;
 - **une énigme** : `b.enigme(sorte, id, x, z)` et `b.porte(id, condition, aspect, cases)` sur la carte. Les règles sont dans `src/world/enigmes.ts` (sans affichage), la mise en scène dans `src/scenes/mecanismes.ts`. Une pièce résolue est notée `e_<id>`, l’heure d’un cadran `h_<domaine>` ; `domaine` relie plusieurs cartes à une même heure ;
+- **un décor qui change avec l’histoire** : `show` sur un objet ou une lumière prend la même condition qu’un habitant (phare éteint ou allumé) ; elle est relue à l’entrée dans la carte. `dort: true` : un habitant dort debout, sans se tourner ;
 - **une scène** : une fonction dans un fichier de `src/story/`, importé par `tout.ts`.
 
 `npm test` signale toute référence manquante, tout lieu inaccessible et tout combat bloqué.

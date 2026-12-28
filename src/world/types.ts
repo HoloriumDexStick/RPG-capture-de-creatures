@@ -1,15 +1,15 @@
 import type { Dir } from './dir';
 import type { Enigme } from './enigmes';
 import type { Trainer } from '../data/trainers'; import type { Enc } from '../data/encounters';
-export interface PropInst { id: string; x: number; z: number; s?: number; r?: number; flip?: boolean; tag?: string; y?: number; /** pivot autour de la verticale, en degrés */ rot?: number }
+export interface PropInst { id: string; x: number; z: number; s?: number; r?: number; flip?: boolean; tag?: string; y?: number; /** pivot autour de la verticale, en degrés */ rot?: number; /** n'existe que si la condition est vraie à l'arrivée sur la carte */ show?: string }
 export interface Building { x: number; z: number; w: number; d: number; h: number; wall: string; roof: string; door?: number; doorK?: number; style?: 'pignon' | 'plat' | 'tour'; round?: boolean; stone?: boolean; chimney?: boolean; /** enseigne commune : mêmes murs, même toit partout */ sign?: 'gite' | 'boutique' }
 export interface Warp { x: number; z: number; w: number; d: number; to: string; tx: number; tz: number; dir?: Dir; cond?: string; msg?: string; sound?: string }
-export interface NpcDef { id: string; look: string; x: number; z: number; dir?: Dir; move?: 'fixe' | 'flane'; talk?: string; trainer?: string; sight?: number; show?: string; name?: string; creature?: string; size?: number; /** personnage écrit dans l'éditeur : ce qu'il dit et ce qu'il fait */ dit?: Dit }
+export interface NpcDef { id: string; look: string; x: number; z: number; dir?: Dir; move?: 'fixe' | 'flane'; talk?: string; trainer?: string; sight?: number; show?: string; name?: string; creature?: string; size?: number; /** dort debout : des « z » montent de sa tête */ dort?: boolean; /** personnage écrit dans l'éditeur : ce qu'il dit et ce qu'il fait */ dit?: Dit }
 export interface Dit { nom: string; phrases: string[]; /** ce qu'il répète une fois son cadeau remis */ apres?: string[]; role?: 'parle' | 'soigne' | 'vend'; don?: [string, number]; vend?: string[] }
 export interface Chest { id: string; x: number; z: number; item: string; n?: number; hidden?: boolean }
 export interface Obstacle { id: string; kind: 'ronces' | 'rocher_fele' | 'feu'; x: number; z: number }
 export interface Sign { x: number; z: number; text: string; /** dans l'éditeur, le poteau de bois est rangé avec son texte */ bois?: string; rot?: number; flip?: boolean }
-export interface Light { x: number; z: number; y: number; c: number; i: number; r: number; night?: boolean; jour?: boolean }
+export interface Light { x: number; z: number; y: number; c: number; i: number; r: number; night?: boolean; jour?: boolean; show?: string }
 export interface MapData {
   id: string; name: string; sub?: string; biome: string; w: number; h: number; indoor?: boolean; dark?: number; music: string; amb?: string;
   height: Uint8Array; ground: Uint8Array; side: Uint8Array; water: Uint8Array; ramp: Uint8Array; solid: Uint8Array; zone: Uint8Array; path: Uint8Array;
@@ -24,7 +24,7 @@ export function lisiere(m: MapData, P: number): PropInst[] {
   for (const p of m.props) if ((p.r ?? 0) > .2 && BORDURE.has(p.id)) for (const x of S(p.x, m.w)) for (const z of S(p.z, m.h)) { if (x === p.x && z === p.z) continue; const i = k(x, z); if (m.water[i] || [-1.2, 0, 1.2].some(d => m.path[k(x + d, z)] === 1 || m.path[k(x, z + d)] === 1)) continue; L.push({ ...p, x, z, y: m.height[i] * LV, r: 0 }); }
   return L;
 }
-const BORDURE = new Set(['chene', 'chene2', 'automne', 'bouleau', 'cerisier', 'pin', 'pin_neige', 'saule', 'mort', 'charbon', 'palmier', 'onirique', 'buisson', 'buisson_baies', 'buisson_sec', 'rocher', 'rocher2', 'rocher_gres', 'rocher_neige', 'rocher_lave']);
+const BORDURE = new Set(['chene', 'chene2', 'automne', 'bouleau', 'cerisier', 'pin', 'pin_neige', 'saule', 'mort', 'charbon', 'palmier', 'onirique', 'buisson', 'buisson_baies', 'ajonc', 'buisson_sec', 'rocher', 'rocher2', 'rocher_gres', 'rocher_neige', 'rocher_lave']);
 /** profil d'une pente à dévaler : t = 0 au bord du haut, 1 au pied */
 export const pente = (t: number) => 1 - t * t * (3 - 2 * t);
 /** pente glissante : on la dévale depuis la case haute (x, z) vers dir, sans pouvoir remonter */

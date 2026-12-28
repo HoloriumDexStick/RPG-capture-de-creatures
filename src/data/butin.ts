@@ -17,6 +17,8 @@ const RAYONS: Record<string, string[]> = {
   sylvombre: ['eveil', 'echo', 'racine', 'ecorce', 'cape', 'coquille', ...AROMES, 'breloque_seve', 'breloque_venin', 'breloque_songe'],
   mines: ['heures', 'felure', 'abysse', 'marteau', 'montre', 'pendule', 'ancre', 'medaille', 'tisane', ...SANGLES, 'breloque_roche', 'breloque_rouage', 'breloque_ombre', 'breloque_braise'],
   port: ['abysse', 'heures', 'foulard', 'monocle', 'grelot', 'coeur_ardent', 'gourde', 'ruban', 'loupe', 'griffe_ivoire', 'plume_hate', 'double_anneau', 'reserve', 'miroir', 'veilleuse_poche', 'sou', 'breloque_onde', 'breloque_foudre', 'breloque_rafale', 'breloque_givre'],
+  saulnoy: ['eveil', 'echo', 'heures', 'encens', 'cape', 'coquille', 'racine', 'breloque_songe', 'breloque_onde', 'breloque_fauve'],
+  belleanse: ['abysse', 'heures', 'ancre', 'reserve', 'plume_hate', 'miroir', 'loupe', 'gourde', 'grelot', 'breloque_lueur', 'breloque_onde', 'breloque_rafale'],
 };
 const RANG = ['lanternes', 'soins', 'elevage', 'tenus', 'tresors', 'cles'];
 export const rayon = (lieu: string, sceaux: number, plus: string[] = []) => [...new Set([...(['ruchelle', 'parfumerie', 'lanternes', 'etoffes'].includes(lieu) ? [] : fonds(sceaux)), ...RAYONS[lieu], ...plus])].sort((a, b) => RANG.indexOf(ITEMS[a].cat) - RANG.indexOf(ITEMS[b].cat));

@@ -54,5 +54,7 @@ export const ARBRES = {
   ...E('pin_neige', 2, b => { const c = '#6a4a44'; b.tube([[0, -.05, 0], [.02, 1.4, 0], [0, 3.1, 0]], [.15, .03], c, rug(c)); }, () => etages(7, .75, 3.35, .95)),
   palmier: { essence: 'palmier', tronc: PALMIER.tronc, cartes: PALMIER.cartes },
   buisson: { essence: 'buisson', tronc: b => { for (let i = 0; i < 4; i++) { const g = i * 1.6; b.tube([[0, 0, 0], [cos(g) * .14, .28, sin(g) * .12]], [.035, .015], '#6a4a3a', { k: .02 }); } }, cartes: () => houppier([[0, .34, 0, .3], [.26, .26, .08, .22], [-.27, .27, .06, .22]], { s: .62, n: 30 }) },
+  // ajonc des landes : buisson bas couvert de fleurs jaunes
+  ajonc: { essence: 'chene2', tronc: b => { for (let i = 0; i < 26; i++) { const g = i * 2.4, r = .46 * Math.sqrt((i + .5) / 26); b.ell([Math.cos(g) * r, .2 + (.5 - r) * .85 + R(i, 3) * .12, .12 + Math.sin(g) * r * .7], .05 + R(i, 5) * .018, i % 3 ? '#ffd23e' : '#ffe98a', { k: 0 }); } }, cartes: () => houppier([[0, .3, 0, .3], [.27, .22, .05, .21], [-.27, .23, .05, .21]], { s: .56, n: 28 }) },
   buisson_baies: { essence: 'chene2', tronc: b => { for (let i = 0; i < 9; i++) b.ell([(R(i) - .5) * .75, .16 + R(i, 3) * .42, .34 + R(i, 5) * .12], .045, i % 3 ? '#e8465a' : '#ff7a70', { k: 0 }); }, cartes: () => houppier([[0, .36, 0, .32], [.26, .26, .06, .22], [-.27, .27, .06, .22]], { s: .62, n: 30 }) }
 };

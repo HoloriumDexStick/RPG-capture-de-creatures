@@ -35,7 +35,31 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.8.1 | `fa7fcdb` |
 | v0.8.2 | `120a2fc` |
 | v0.8.3 | `7988bcd` |
-| v0.9.0 | dernier commit de la branche |
+| v0.9.0 | `058e755` |
+| v0.10.0 | dernier commit de la branche |
+
+## v0.10.0 — Deuxième lot du monde : le sud, de Saulnoy à Belle-Anse
+
+**Neuf nouveaux lieux**, leurs intérieurs, leurs habitants, 29 dresseurs, deux quêtes et leurs coffres.
+
+- **Saulnoy**, ville du sel, ronde autour de ses bassins. Cinq habitants y dorment debout, en plein jour.
+- **Belle-Anse**, en gradins au-dessus de la mer, avec sa jetée et sa navette à quai.
+- **Route des Saules** (Plaine – Saulnoy), **Route des Salines** (Saulnoy – Port-Nacre), **Route des Ajoncs** (Saulnoy – Belle-Anse), **Route de la Corniche** (Port-Nacre – Belle-Anse). La Côte de Nacre se rejoint maintenant par Saulnoy, et le sud forme une boucle.
+- **Bois des Songes** : chaque chemin s’ouvre à son heure, et trois rêveurs attendent leur réveil.
+- **Hôtel des Falaises** : deux étages de cordons qui ouvrent une grille et en ferment une autre.
+- **Île du Phare vieux** : la lumière monte d’étage en étage, de miroir en miroir, jusqu’à la grande lentille.
+
+**Quêtes** : « À dormir debout » et « Le feu du Phare vieux ». Les habitants, le phare et la ville changent quand elles sont finies.
+
+**Énigmes** : vannes des salines, dont deux partagent la même chaîne.
+
+**Décors nouveaux** : moulin, tas de sel, vanne, ajoncs, navette, phare éteint et allumé, lentille, ancre, malles, tableau de clés.
+
+**Carte du monde** : six lieux de plus, l’anse et la corniche ouvertes sur la mer, les bassins de sel, le vieux phare sur son îlot.
+
+Pas encore là : la ligne de bateau vers Baie-des-Grues ; cette ville viendra avec un lot suivant, et le capitaine le dit.
+
+Vérifié : toutes les sections de tests, chaque dialogue déroulé jusqu’au bout, les deux quêtes suivies du début à la fin par un robot (combats abrégés), chaque carte regardée en jeu. Non vérifié : le son, la fluidité sur un vrai PC et la difficulté ressentie.
 
 ## v0.9.0 — Premier lot du monde : deux villes, trois routes, trois lieux annexes
 
