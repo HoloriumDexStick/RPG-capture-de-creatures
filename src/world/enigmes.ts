@@ -8,7 +8,7 @@ export type Sorte = typeof SORTES[number];
  * Un bloc qui n'est pas calé reprend sa place quand on quitte la carte.
  */
 export interface Enigme { id: string; sorte: Sorte; x: number; z: number; /** bloc, porte : dessin */ aspect?: string; /** porte : condition d'ouverture (voir `cond`) */ si?: string; /** rayon : sens de la lumière */ dir?: Dir; /** geyser : case où il dépose celui qui marche dessus */ vers?: [number, number]; /** miroir : penchant de départ, 0 = « / », 1 = « \ » */ pli?: 0 | 1; /** dalle, trou, foyer, cible : phrase dite quand il sert ; levier, cadran : phrase dite quand on s'en approche */ txt?: string }
-export const ASPECTS = { bloc: ['tronc', 'pierre', 'chariot'], porte: ['grille', 'gravats', 'racines', 'rideau', 'tenture', 'vanne'], levier: ['levier', 'sablier'] };
+export const ASPECTS = { bloc: ['tronc', 'pierre', 'chariot'], porte: ['grille', 'gravats', 'racines', 'rideau', 'tenture', 'vanne', 'coulee'], levier: ['levier', 'sablier'] };
 export const caseDe = (m: { w: number }, x: number, z: number) => Math.floor(z) * m.w + Math.floor(x);
 /** dessin d'une pièce à son état de départ, pour l'éditeur */
 export const dessinDe = (e: Enigme): string => e.sorte === 'bloc' ? 'bloc_' + (e.aspect ?? 'pierre') : e.sorte === 'porte' ? 'porte_' + (e.aspect ?? 'grille') : e.sorte === 'cadran' ? 'cadran_pied' : e.sorte === 'rayon' ? 'oculus' : e.sorte === 'levier' ? e.aspect ?? 'levier' : e.sorte === 'geyser' ? 'event' : e.sorte === 'nuee' ? 'champi_bleu' : e.sorte;

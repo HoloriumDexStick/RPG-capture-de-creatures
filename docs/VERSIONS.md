@@ -38,7 +38,29 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.9.0 | `058e755` |
 | v0.10.0 | `5d0754a` |
 | v0.11.0 | `fc745f5` |
-| v0.12.0 | dernier commit de la branche |
+| v0.12.0 | `567a2e8` |
+| v0.13.0 | dernier commit de la branche |
+
+## v0.13.0 — L’ouest résiste
+
+Les cartes de l’ouest étaient trop ouvertes : depuis l’entrée, on allait presque partout. Elles sont **refaites pour que le terrain bloque vraiment**, chemin principal compris.
+
+| Part de la carte ouverte depuis l’entrée, sans rien résoudre | Avant | Après |
+|---|---|---|
+| Route des Dunes | 89 % | 26 % |
+| Gorges rousses | 85 % | 45 % |
+| Tombeau des Sabliers (dehors) | 99 % | 54 % |
+| Galeries de braise | 97 % | 28 % |
+
+- **Route des Dunes** et **Route des Scories** sont taillées dans la roche : couloirs, corniches, culs-de-sac. La route droite se voit, et elle est coupée.
+- **La lave coupe tout**, d’un bord à l’autre : pour passer, une pierre à y pousser, un geyser, ou une vanne qui la fait baisser et laisse une croûte noire où marcher.
+- **Fournaise** : la rive est ne s’ouvre qu’après la grande vanne ; la herse du vieux pont devient ensuite un raccourci.
+- **Tombeau** : la porte ne s’ouvre qu’avec le sablier du sommet, et il faut tourner autour de la pyramide pour monter.
+- **Gorges rousses** : un seul escalier descend du plateau.
+- **Tourbillons** redessinés : de vraies colonnes de sable qui tournent.
+- Un test refuse maintenant qu’une de ces cartes redevienne ouverte.
+
+Pas encore là : les cartes plus anciennes n’ont pas encore été durcies de la même façon.
 
 ## v0.12.0 — Troisième lot du monde : l’ouest, d’Ambrelune à Fournaise
 

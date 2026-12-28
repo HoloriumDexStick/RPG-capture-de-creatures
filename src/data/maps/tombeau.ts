@@ -2,7 +2,8 @@ import { MB, R, E, or, not, and, N, Shape } from '../../world/builder'; import {
 const ROCS: [string, number][] = [['rocher_gres', 5], ['cactus', 2], ['rocher2', 2]];
 /**
  * Tombeau des Sabliers : la pyramide du roi Sahar, quatre degrés de grès au bout d'une allée d'obélisques.
- *  - on peut la gravir par l'escalier d'honneur, ou en faire le tour ; la porte est au pied ;
+ *  - la porte est au pied, bien en vue, et fermée : le sablier qui l'ouvre est tout en haut ;
+ *  - les escaliers ne se suivent pas. À chaque degré, il faut faire le tour : le sud, puis l'ouest, puis l'est, et combler une brèche en route ;
  *  - derrière, une cour effondrée que le sable garde.
  */
 export const tombeau = () => {
@@ -11,19 +12,20 @@ export const tombeau = () => {
   b.paint(and(not(deg[0]), N(.26, .12)), 'savane').paint(and(R(24, 29, 14, 22), (x, z) => Math.abs(x - 30.5) < 6.4 + Math.sin(z * .6) * .6), 'ruine');
   const va = (p: P[], w = 2, g = 'terre') => b.path(souple(p), w, g);
   va([[66, 27], [60, 28], [55, 34], [54, 42], [47, 48], [38, 50], [31, 47]], 3); b.path([[31, 47], [31, 30]], 4, 'pierre'); va([[31, 47], [22, 50], [12, 47], [8, 38], [9, 26], [8, 14], [12, 7], [24, 5.4], [38, 6], [50, 6], [55, 13], [56, 22], [60, 28]]);
-  for (const [x, z] of [[34, 28], [34, 24], [34, 20]] as P[]) b.stairs(x, z + 1, 'n', 3); b.stairs(30, 17, 'n', 2); b.path([[30, 22], [35, 21.6]], 2, 'pierre').path([[31, 17], [31, 13]], 2, 'pierre').path([[31, 18.6], [35, 19]], 2, 'pierre');
+  b.stairs(34, 29, 'n', 3).stairs(19, 15, 'e', 2).stairs(38, 14, 'o', 2).stairs(30, 17, 'n', 2); b.path([[35, 27], [18, 26.6], [17.6, 16]], 2, 'pierre').path([[22, 16], [22, 22.6], [39.6, 22.6], [40.6, 16]], 2, 'pierre').path([[36, 15], [36, 18.6], [31, 18.6], [31, 13]], 2, 'pierre');
+  b.each(R(31, 21, 1, 2), i => { b.m.height[i] = 5; b.m.solid[i] = 1; b.m.path[i] = 0; }); b.each(R(31, 24, 1, 1), i => { b.m.solid[i] = 1; b.m.path[i] = 0; }).props('rocher2', [[31, 24]]); b.enigme('trou', 'to_t1', 31, 23, { txt: 'La pierre comble la brèche. Le degré se referme sous tes pieds.' }).enigme('bloc', 'to_b1', 25, 23, { aspect: 'pierre' }).enigme('levier', 'to_a1', 29, 12, { aspect: 'sablier', txt: 'Tout en haut, un sablier attend depuis mille ans. Il coule. En bas, une grille se lève.' });
   // la porte du roi : une ouverture noire au pied du premier degré
-  { const s = b.i(29, 28); b.m.height[s] = 1; b.m.path[s] = 1; b.m.solid[s] = 0; (b.m.toits ??= []).push(s, 3); b.prop('antre', 29.5, 29, { r: 0, rot: 0 }).warp(29.1, 28.25, .8, .6, 'tombeau_salles', 23, 40.2, 'n'); }
+  { const s = b.i(29, 28); b.m.height[s] = 1; b.m.path[s] = 1; b.m.solid[s] = 0; (b.m.toits ??= []).push(s, 3); b.prop('antre', 29.5, 29, { r: 0, rot: 0 }).warp(29.1, 28.25, .8, .6, 'tombeau_salles', 23, 40.2, 'n').porte('to_d', 'e_to_a1', 'grille', [[29, 29]]); }
   clairiere(b, or(E(31, 7, 6, 2), E(8, 48, 3, 2), E(56, 10, 3, 2.4), E(58, 46, 3, 2), E(31, 40, 9, 7)));
   b.zone(1, 'desert', and(or(E(14, 42, 4, 4, .3), E(6, 30, 2, 5, .3), E(11, 10, 3, 3, .3), E(44, 45, 4, 2, .3), E(52, 28, 3, 4, .3), E(51, 17, 3, 4, .3), E(22, 7.6, 4, 1.4, .3), E(47, 38, 4, 3, .3)), not(deg[0])), ['herbe_seche']);
-  va([[50, 47], [57, 47]]); barre(b, or(R(55, 43, 1, 12), R(55, 43, 10, 1)), [[55, 46], [55, 47]], ROCS, 1);
+  va([[50, 47], [57, 47]]); barre(b, or(R(55, 43, 1, 12), R(55, 43, 10, 1)), [[55, 46], [55, 47]], ROCS, 1); barre(b, R(18, 40, 1, 16), [[18, 48], [18, 49], [18, 50]], ROCS, 1); barre(b, R(46, 15, 19, 2), [], ROCS, 1); barre(b, R(11, 21, 5, 2), [[5, 21]], ROCS, 1);
   b.border(ROCS, 3); boiser(b, ROCS, (x, z) => deg[0](x, z) || x > 22 && x < 40 && z > 28 && z < 50, { nord: 3 });
-  b.props('obelisque', [[25, 34], [36, 34], [25, 40], [36, 40], [25, 46], [36, 46]]).props('statue', [[26, 30], [38, 30]]).props('colonne', [[18, 31], [21, 31], [43, 31], [40, 31]]).props('colonne_brisee', [[15, 34], [46, 33], [40, 8], [26, 8]]).props('torche', [[27, 30], [32, 30], [29, 12], [32, 12]]).props('ossements', [[50, 40], [12, 20]]).props('brasero', [[21, 13], [40, 13]]).deco([['cairn', 60, 31], ['cairn', 10, 34], ['jarre', 23, 31], ['jarre', 39, 33], ['tente', 50, 44], ['caisse', 52, 47]]);
+  b.props('obelisque', [[25, 34], [36, 34], [25, 40], [36, 40], [25, 46], [36, 46]]).props('statue', [[26, 30], [38, 30]]).props('colonne', [[18, 31], [21, 31], [43, 31], [40, 31]]).props('colonne_brisee', [[15, 34], [46, 33], [40, 8], [26, 8]]).props('torche', [[27, 30], [32, 30], [29, 12], [32, 12]]).props('ossements', [[50, 40], [12, 20]]).props('brasero', [[21, 12], [40, 12]]).deco([['cairn', 60, 31], ['cairn', 10, 34], ['jarre', 23, 31], ['jarre', 39, 33], ['tente', 50, 44], ['caisse', 52, 47]]);
   b.scatter([['rocher2', 3], ['buisson_sec', 3]], .16, pied(b), { edge: true }).scatter([['cactus', 2], ['cactus2', 2], ['buisson_sec', 3], ['rocher_gres', 1]], .035, not(deg[0]), { gap: 1, sep: 2, on: ['sable', 'savane'] });
-  b.sign(58, 25, 'TOMBEAU DES SABLIERS\nEst : Route des Scories.\n« Sahar, roi. Mort à l’heure, contre son gré. »').sign(28, 32, 'Au voleur : le trésor du roi était du temps. Il n’en reste plus.');
+  b.sign(58, 25, 'TOMBEAU DES SABLIERS\nEst : Route des Scories.\n« Sahar, roi. Mort à l’heure, contre son gré. »').sign(28, 32, 'Au voleur : le trésor du roi était du temps. Il n’en reste plus.').sign(33, 31, 'La porte n’a pas de serrure. Elle a une heure.\nLe sablier est au sommet. Le roi aimait qu’on monte.');
   b.warp(65.2, 25, .8, 5, 'scories', 2.6, 25.5, 'e');
   b.npc({ id: 'archeo', look: 'villageoise:4', x: 49, z: 46, dir: 's', talk: 'archeologue' }).npc({ id: 'to1', look: 'nomade:3', x: 41, z: 6, dir: 'e', trainer: 'to1', sight: 4 }).npc({ id: 'to2', look: 'enfant_a:4', x: 13, z: 45, dir: 'n', trainer: 'to2', sight: 4 }).npc({ id: 'et12', look: 'eteigneur', x: 30, z: 36, dir: 's', trainer: 'et12', sight: 5, show: '!t_et12' });
-  b.block('to_t', 'tempete', [[55, 46], [55, 47]]).chest('to1', 32, 11, 'or', 3).chest('to2', 8, 50, 'argent', 5).chest('to3', 58, 48, 'infusion', 3).chest('toh1', 57, 9, 'perle', 1, true);
+  b.block('to_t', 'tempete', [[55, 46], [55, 47]]).block('to_r', 'rocher_fele', [[18, 48], [18, 49], [18, 50]]).chest('to1', 32, 11, 'or', 3).chest('to2', 8, 50, 'argent', 5).chest('to3', 58, 48, 'infusion', 3).chest('toh1', 57, 9, 'perle', 1, true);
   combler(b, 62, 28, ROCS);
   return b.spawn(62, 28).done();
 };

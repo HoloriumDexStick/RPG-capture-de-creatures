@@ -5,8 +5,6 @@ export type P = [number, number];
 export const souple = (p: P[]): P[] => { const g = (i: number) => p[Math.max(0, Math.min(p.length - 1, i))], o: P[] = []; for (let i = 0; i < p.length - 1; i++) for (let t = 0; t < 8; t++) { const w = t / 8, [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)], f = (j: 0 | 1) => .5 * (2 * b[j] + (c[j] - a[j]) * w + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * w * w + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * w * w * w); o.push([f(0), f(1)]); } return [...o, p[p.length - 1]]; };
 /** étage de colline : large et trapu, aux bords ondulés */
 export const etage = (cx: number, cz: number, rx: number, rz: number): Shape => (x, z) => { const u = Math.abs(x + .5 - cx + Math.sin(z * .33 + cx) * .9) / rx, v = Math.abs(z + .5 - cz + Math.sin(x * .27 + rz) * .8 + Math.sin(x * .61) * .4) / rz; return u ** 5 + v ** 5 < 1; };
-/** dune en croissant : un étage trapu, creusé au sud ; les deux cornes s'avancent vers le joueur */
-export const croissant = (cx: number, cz: number, rx: number, rz: number, dx = 0): Shape => { const a = etage(cx, cz, rx, rz); return (x, z) => a(x, z) && Math.hypot((x + .5 - cx - dx) / (rx * .56), (z + .5 - cz - rz * .95) / (rz * .98)) > 1; };
 /** les cases qui touchent une forme sans en faire partie */
 export const bord = (s: Shape): Shape => (x, z) => !s(x, z) && [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1]].some(([i, j]) => s(x + i, z + j));
 /** la case est au pied d'un talus */
@@ -39,6 +37,21 @@ export function strates(b: MB, L: [Shape, number][]): Shape {
   const m = b.m, sol: Shape = (x, z) => x > 0 && z >= 0 && x < b.W - 1 && L.some(([s]) => s(x, z)); for (const [s, h] of L) b.level((x, z) => sol(x, z) && s(x, z), h);
   // une paroi monte haut derrière et sur les côtés, mais reste basse devant : elle ne cache jamais le héros
   const H = (x: number, z: number) => b.in(x, z) && sol(x, z) ? m.height[b.i(x, z)] : 0; b.each((x, z) => !sol(x, z), (i, x, z) => { const n = Math.max(H(x, z - 1), H(x, z - 2), H(x, z - 3)), s = Math.max(H(x, z + 1), H(x, z + 2)); let c = 0; for (let j = -2; j <= 2; j++) for (let k = -2; k <= 2; k++) c = Math.max(c, H(x + k, z + j)); m.solid[i] = 1; m.height[i] = n ? Math.max(n + 1, s && s + 2) : c ? c + 3 : 4; m.ground[i] = b.void(); }); return sol;
+}
+/**
+ * Carte taillée dans la roche, à ciel ouvert : on ne marche que dans les couloirs et les cirques donnés, chacun à son niveau (le dernier l'emporte). Tout le reste est falaise pleine.
+ * Le rebord du sud reste bas, pour ne jamais cacher le héros ; le plateau, au-dessus, porte des rochers et des arbres.
+ */
+export function tailler(b: MB, L: [Shape, number][], toit: (x: number, z: number) => string, semis: (x: number, z: number) => [string, number][]): Shape {
+  const m = b.m, sol: Shape = (x, z) => b.in(x, z) && L.some(([s]) => s(x, z)), H0 = new Uint8Array(b.W * b.H); for (const [s, h] of L) b.level(s, h).each(s, i => { H0[i] = h; });
+  const at = (x: number, z: number) => b.in(x, z) ? H0[b.i(x, z)] : 0, haut = new Uint8Array(b.W * b.H), q: number[] = [];
+  b.each((x, z) => !H0[b.i(x, z)], (i, x, z) => { const n = Math.max(at(x, z - 1), at(x, z - 2)), s = Math.max(at(x, z + 1), at(x, z + 2)); let c = 0; for (let j = -2; j <= 2; j++) for (let k = -2; k <= 2; k++) c = Math.max(c, at(x + k, z + j)); if (n) haut[i] = Math.max(n + 1, s && s + 2); else if (c) haut[i] = c + 2; if (haut[i]) q.push(i); });
+  for (let k = 0; k < q.length; k++) { const i = q[k], x = i % b.W, z = i / b.W | 0; for (const [a, c] of [[0, -1], [1, 0], [-1, 0], [0, 1]]) { if (!b.in(x + a, z + c)) continue; const j = b.i(x + a, z + c); if (H0[j] || haut[j]) continue; haut[j] = Math.max(haut[i], Math.min(6, at(x, z - 2) + 3)); q.push(j); } }
+  // les parois se lissent entre voisines : pas d'éclats de roche isolés au milieu d'un plateau
+  m.taillee = true; for (let n = 0; n < 3; n++) { const v = haut.slice(); b.each((x, z) => !H0[b.i(x, z)], (i, x, z) => { const V: number[] = []; let sol = 0; for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) if (b.in(x + k, z + j)) { const h = v[b.i(x + k, z + j)]; if (h) V.push(h); else sol = Math.max(sol, at(x + k, z + j)); } V.sort((p, q) => p - q); haut[i] = Math.max(sol && sol + 1, V[V.length >> 1]); }); }
+  b.each((x, z) => !H0[b.i(x, z)], (i, x, z) => { m.height[i] = haut[i] || 4; m.solid[i] = 1; m.path[i] = 0; m.zone[i] = 0; b.paint((X, Z) => X === x && Z === z, toit(x, z)); });
+  b.each((x, z) => !H0[b.i(x, z)], (i, x, z) => { for (let j = -3; j <= 1; j++) for (let k = -1; k <= 1; k++) if (at(x + k, z + j)) return; const bord = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => b.in(x + a, z + c) && m.height[b.i(x + a, z + c)] < m.height[i]); if (!bord && b.r.chance(.3)) b.prop(b.r.weighted(semis(x, z).map(([id, w]) => ({ id, w }))).id, x + .5 + (b.r.next() - .5) * .5, z + .5 + (b.r.next() - .5) * .5, { s: .95 + b.r.next() * .3 }); });
+  return sol;
 }
 /** échelle de grotte : une niche dans la paroi du nord, (x, z) = la niche ; on arrive et on repart par la case juste devant */
 export function niche(b: MB, x: number, z: number, sens: 'haut' | 'bas', to: string, tx: number, tz: number) {

@@ -1,39 +1,35 @@
-import { MB, R, E, or, not, and, N, Shape } from '../../world/builder'; import { P, souple, etage, croissant, boiser, bord, pied, clairiere, combler, devale, barre } from './outils';
+import { MB, R, E, or, not, and, N, ruban, Shape } from '../../world/builder'; import { P, souple, etage, boiser, bord, pied, clairiere, combler, devale, barre, tailler } from './outils';
 const ROCS: [string, number][] = [['rocher_gres', 5], ['cactus', 2], ['rocher2', 2], ['cactus2', 1]];
 /**
- * Route des Dunes, entre la Plaine des Rosées et Ambrelune : trois grandes dunes en croissant, que la route contourne en serpentant.
- *  - l'herbe s'éclaircit d'est en ouest ; après la première dune, il n'y a plus que du sable ;
- *  - chaque dune se contourne des deux côtés, ou se franchit par la crête : on monte par une corne, on se laisse glisser dans le creux ;
- *  - au sud, une faille mène aux Gorges rousses ;
- *  - au nord-ouest, une petite oasis se voit du chemin, derrière des tourbillons que seul le Voile des sables apaise.
+ * Route des Dunes, entre la Plaine des Rosées et Ambrelune : des cirques et des défilés taillés dans le grès, sur trois niveaux.
+ *  - la route directe se voit dès l'entrée, à l'ouest, et finit contre une falaise : il faut choisir le nord ou le sud ;
+ *  - au sud, le défilé mène aux Gorges rousses et à la rive d'un lac salé, qui prend tout le fond du cirque : on ne le passe que sur le dos d'un Nimbe ;
+ *  - rive ouest, une corniche d'une case de large est rompue : une pierre roulée dans la brèche la répare ;
+ *  - au nord, la crête : un cul-de-sac en hauteur, d'où l'on dévale quatre gradins vers une plage que rien d'autre n'atteint ;
+ *  - une oasis se devine derrière des tourbillons.
  */
 export const dunes = () => {
   const b = new MB('dunes', 'Route des Dunes', 'desert', 92, 62, { ground: 'sable', side: 'f_gres', music: 'desert', sub: 'Le vent efface tout, sauf les pas des autres', seed: 811, amb: 'desert' });
-  const a = croissant(68, 36, 12, 8, 1), c = croissant(46, 24, 13, 8, -1), d = croissant(25, 41, 11, 7.4, 1), cime = etage(45, 19, 6, 2.6), nord = etage(82, 9, 8, 6);
-  b.level(or(a, c, d, nord), 3).level(cime, 5);
-  b.paint((x, z) => x > 79 + Math.sin(z * .31) * 3 + Math.sin(z * .8) * 1.2, 'herbe').paint(and((x, z) => x > 66 + Math.sin(z * .27 + 2) * 4 && x <= 79 + Math.sin(z * .31) * 3 + Math.sin(z * .8) * 1.2, N(.62, .14)), 'savane').paint(and((x, z) => x < 64 + Math.sin(z * .4) * 3, N(.2, .1, 4)), 'savane');
-  const mare = E(13, 13, 4.2, 2.6, .12); b.lake(mare, 'sable', 'sable'); b.paint(and(E(13, 13, 6.4, 4.6, .16), not(mare)), 'herbe');
-  const va = (p: P[], w = 2) => b.path(souple(p), w);
-  va([[91, 32], [85, 32], [81, 27], [74, 24], [66, 24], [60, 28], [57, 35], [51, 40], [43, 38], [37, 33], [30, 30], [21, 29], [14, 34], [7, 37], [0, 36]], 3);
-  va([[85, 32], [84, 40], [77, 49], [66, 52], [56, 49], [51, 40]]); va([[74, 24], [68, 16], [60, 10], [48, 9], [36, 10], [31, 17], [30, 30]]); va([[43, 38], [41, 47], [33, 54], [21, 54], [12, 48], [9, 41], [7, 37]]);
-  va([[56, 49], [52, 54], [51, 62]], 3); va([[21, 29], [20, 22], [16, 18]]); va([[81, 27], [86, 22], [86, 16]]); va([[85, 11], [80, 8]]);
-  va([[59, 34], [64, 31.4], [72, 32]]); va([[36, 24], [40, 20.6], [50, 21.4], [55, 23]]); va([[16, 40], [20, 37], [29, 37.6]]);
-  b.stairs(56, 33, 'e', 2).stairs(33, 23, 'e', 2).stairs(13, 39, 'e', 2).stairs(44, 22, 'n', 2).stairs(85, 15, 'n', 2);
-  devale(b, 70, 34); devale(b, 47, 22); devale(b, 27, 38);
-  clairiere(b, or(E(13, 13, 7, 5), E(80, 8, 5, 3), E(45, 18.6, 4.4, 1.8), E(68, 41, 4, 2.4), E(46, 29, 4, 2.4), E(60, 44, 3.4, 2.4), E(30, 47, 4, 2)));
-  b.zone(1, 'desert', and(or(E(72, 20, 4, 2, .3), E(52, 33, 4, 2.4, .3), E(78, 36, 3, 4, .3), E(70, 48, 5, 2, .3), E(55, 13, 6, 1.8, .3), E(35, 28, 2.4, 3, .3), E(25, 32.6, 5, 1.6, .3), E(38, 43, 3.4, 3, .3), E(18, 50.6, 5, 2, .3), E(7, 42, 2.4, 3, .3), E(64, 30, 4, 1.6, .2), E(38, 21, 3, 2, .2), E(27, 36, 4, 1.6, .2), E(46, 29.6, 4, 2, .2)), not(mare)), ['herbe_seche']).zone(2, 'mare2', mare);
-  barre(b, R(3, 20, 22, 1), [[18, 20], [19, 20], [20, 20]], ROCS, 1); barre(b, or(R(81, 19, 11, 1), R(78, 15, 2, 4)), [[85, 19], [86, 19]], ROCS, 1);
-  b.border(ROCS, 3); boiser(b, ROCS, (x, z) => mare(x, z), { nord: 3, cote: 2, sud: 2 });
-  for (const [x, z] of [[8.4, 11], [17.8, 11.4], [9, 16], [18, 15.2], [12, 9.4]] as P[]) b.prop('palmier', x, z);
-  b.prop('arche_gres', 63.4, 14.4).prop('obelisque', 45.6, 17.8).props('ossements', [[60, 45], [31, 48], [47, 30]]).props('borne', [[78, 30], [55, 44], [34, 35], [18, 32], [62, 23]]).deco([['cairn', 88, 35], ['cairn', 52, 7], ['cairn', 44, 49], ['cairn', 11, 33], ['tente', 60, 43], ['brasero', 61, 47], ['jarre', 58, 42.6], ['charrette', 82, 36], ['colonne_brisee', 40, 13], ['colonne_brisee', 66, 41], ['banc', 82, 8]]);
+  const mare = E(12, 11, 4, 2.4, .12), plages = or(E(56, 44, 4.4, 3, .1), E(37, 38, 3.2, 3.4, .1), E(52, 28, 4, 2.4, .1)), cirque = or(E(48, 37, 11.5, 8, .12), plages), prairie: Shape = (x, z) => x > 78 + Math.sin(z * .31) * 2.4 + Math.sin(z * .8);
+  const bas: Shape = or(E(84, 33, 6.4, 5, .16), R(86, 30, 6, 5), ruban([[82, 36, 5], [84, 45, 4.4], [77, 52, 5], [67, 51, 4.4], [58, 53, 5.4], [51, 55, 5]]), R(49, 54, 5, 8), E(68, 47, 4, 3, .16), ruban([[58, 53, 4], [57, 46, 4]]), ruban([[79, 32, 4.4], [72, 34, 4], [67, 33, 3.6]]), cirque, ruban([[37, 37, 4.4], [33, 39, 4.4], [29, 43, 4.6], [31, 49, 4.4]]), E(8, 38, 6.4, 5, .16), R(0, 34, 6, 5), ruban([[8, 42, 4], [11, 49, 4.4], [18, 52, 5]]));
+  const terrasse: Shape = or(ruban([[85, 28.6, 4], [85, 25, 5], [84, 20, 5], [76, 19, 4.4], [69, 21, 5], [62, 20, 6]]), ruban([[85, 20, 4], [84, 10, 3]]), E(82, 9, 6, 3.6, .16), E(29, 28, 6, 4.6, .14), ruban([[33, 32, 4.4], [31, 28, 4.4]]), R(19, 27, 6, 1), E(14, 28, 5.4, 4.4, .14), ruban([[13, 30, 4], [13, 33.6, 4]]), ruban([[34, 32, 4], [34, 35.6, 4]]), ruban([[14, 25, 5], [14, 18, 3.4]]), E(13, 11, 7, 5.4, .14)), crete: Shape = or(R(48, 6, 5, 5), ruban([[61, 17, 4], [60, 14, 5], [58, 9, 5.4], [49, 8, 5], [39, 9, 5.6], [33, 13, 5]]), E(35, 11, 6, 4.4, .14));
+  const col = (z: number, n: number) => R(48, z, 5, n);
+  tailler(b, [[bas, 1], [terrasse, 3], [col(23, 5), 1], [col(19, 4), 2], [col(15, 4), 3], [col(11, 4), 4], [crete, 5]], (x, z) => prairie(x, z) ? 'herbe' : N(.3, .12)(x, z) ? 'sable' : 'savane', (x, z) => prairie(x, z) ? [['chene', 3], ['rocher2', 2], ['buisson', 3]] : ROCS);
+  b.paint(and(or(bas, terrasse), prairie), 'herbe').paint(and(or(bas, terrasse, crete), not(prairie), N(.24, .11, 4)), 'savane').paint(E(13, 11, 6, 4.6, .16), 'herbe'); b.lake(mare, 'sable', 'sable'); const lac = and(cirque, not(plages), bas); b.lake(lac, 'sable', 'sable');
+  const va = (p: P[], w = 2) => b.path(souple(p), w); va([[91, 32], [85, 32], [79, 32], [72, 34], [68, 33]]); va([[83, 34], [84, 45], [77, 52], [67, 51], [58, 53], [51, 55], [51, 62]]); va([[58, 53], [57, 46]]); va([[85, 28], [84, 20], [76, 19], [69, 21], [62, 20]]); va([[60, 13], [58, 9], [49, 8], [36, 11]]); va([[37, 38], [33, 39], [29, 43], [31, 49]]); va([[33, 32], [30, 28]]); va([[14, 28], [13, 32]]); va([[29, 27], [14, 27.4]]); va([[29, 25], [29, 27]]); va([[12, 36], [8, 37], [0, 36]]); va([[14, 25], [14, 16]]); va([[8, 40], [11, 49], [18, 52]]);
+  b.stairs(84, 28, 'n', 2).stairs(60, 16, 'n', 2).stairs(33, 35, 'n', 2).stairs(12, 33, 'n', 2); for (const z of [10, 14, 18, 22]) b.saut(49, z, 3);
+  // la corniche rompue : la pierre dort dans le cirque, il faut l'amener dans l'axe
+  b.enigme('trou', 'du_t1', 21, 27, { txt: 'La pierre se cale dans la brèche. La corniche tient de nouveau.' }).enigme('bloc', 'du_b1', 29, 25, { aspect: 'pierre' });
+  b.zone(1, 'desert', and(or(E(84, 43, 2.6, 4, .3), E(70, 51, 5, 2, .3), E(68, 47, 3, 2, .3), E(78, 19, 5, 2, .3), E(63, 20, 3, 2.4, .3), E(48, 8, 5, 2, .3), E(29, 44, 3, 3, .3), E(27, 29, 4, 2, .3), E(13, 29, 4, 2, .3), E(11, 48, 3, 4, .3), E(6, 39, 3, 2, .3)), or(bas, terrasse, crete), not(or(lac, mare))), ['herbe_seche']).zone(2, 'mare2', or(lac, mare));
+  for (const [x, z] of [[8.4, 8.6], [17.4, 9.4], [9, 13.4], [17, 14], [34.6, 35.6], [54.6, 47.4]] as P[]) b.prop('palmier', x, z);
+  b.prop('obelisque', 38.5, 7.4).props('ossements', [[68, 45], [31, 51], [71, 32]]).props('borne', [[80, 30], [60, 51], [87, 22], [11, 36]]).deco([['cairn', 88, 35], ['cairn', 52, 7], ['cairn', 30, 41], ['tente', 66, 46], ['brasero', 69, 49], ['jarre', 64, 48], ['charrette', 82, 36], ['colonne_brisee', 33, 11], ['colonne_brisee', 26, 28.6], ['banc', 80, 8]]);
   b.scatter([['rocher2', 3], ['buisson_sec', 3], ['cactus2', 2]], .2, pied(b), { edge: true }).scatter([['cactus', 3], ['cactus2', 2], ['buisson_sec', 3]], .03, undefined, { gap: 1, sep: 2, on: ['sable', 'savane'] }).scatter([['buisson', 2], ['ajonc', 3], ['fleurs', 2]], .07, undefined, { on: ['herbe'], gap: 1 }).scatter([['herbe_seche', 1]], .1, undefined, { on: ['savane'] });
-  b.sign(88, 29, 'ROUTE DES DUNES\nEst : Plaine des Rosées. Ouest : Ambrelune, l’oasis.\nLe vent déplace les dunes. Pas les panneaux. En principe.').sign(54, 52, 'Sud : Gorges rousses.\nPar là, la terre s’ouvre.').sign(5, 33, 'Ouest : Ambrelune.\nOn y vit la nuit. Le jour, on y attend la nuit.').sign(23, 26, 'Au nord : l’oasis des Trois Palmes.\n(Quelqu’un a ajouté : « Quand le vent voudra. »)');
-  b.block('du_t', 'tempete', [[18, 20], [19, 20], [20, 20]]).block('du_r', 'ronces', [[85, 19], [86, 19]]);
+  b.sign(85, 34, 'ROUTE DES DUNES\nEst : Plaine des Rosées. Ouest : Ambrelune, l’oasis.\nLa route tout droit s’est effondrée. Passez par le nord, ou par le sud. Bon courage.').sign(75, 32, 'ROUTE COUPÉE.\nLa falaise est descendue d’un étage. Elle n’a prévenu personne.').sign(54, 52, 'Sud : Gorges rousses. Nord : le Lac Salé.\nPas de pont. Pas de barque. On nage, ou on fait demi-tour.').sign(5, 35, 'Ouest : Ambrelune.\nOn y vit la nuit. Le jour, on y attend la nuit.').sign(16, 25, 'Au nord : l’oasis des Trois Palmes.\n(Quelqu’un a ajouté : « Quand le vent voudra. »)');
+  b.block('du_t', 'tempete', [[12, 19], [13, 19], [14, 19], [15, 19], [16, 19]].filter(([x, z]) => terrasse(x, z)) as P[]).block('du_f', 'rocher_fele', [[82, 24], [83, 24], [84, 24], [85, 24], [86, 24], [87, 24]].filter(([x, z]) => terrasse(x, z)) as P[]).block('du_r', 'ronces', [[82, 15], [83, 15], [84, 15], [85, 15], [86, 15]].filter(([x, z]) => terrasse(x, z)) as P[]);
   b.warp(91.2, 30, .8, 5, 'plaine', 2.6, 32, 'e').warp(0, 34, .8, 5, 'ambrelune', 71.4, 34.5, 'o').warp(49, 61.2, 5, .8, 'rousses', 38.5, 2.6, 's');
-  b.npc({ id: 'chamelier', look: 'nomade:3', x: 59, z: 45, dir: 'e', talk: 'chamelier' }).npc({ id: 'meteo', look: 'mineur_h:2', x: 83, z: 34, dir: 'o', talk: 'mesureur_vent' });
-  b.npc({ id: 'du1', look: 'nomade:2', x: 77, z: 22, dir: 's', trainer: 'du1', sight: 4 }).npc({ id: 'du2', look: 'enfant_b:2', x: 54, z: 36, dir: 'e', trainer: 'du2', sight: 4 }).npc({ id: 'du3', look: 'fauconniere:2', x: 58, z: 8, dir: 's', trainer: 'du3', sight: 3 }).npc({ id: 'du4', look: 'montagnard:3', x: 34, z: 56, dir: 'n', trainer: 'du4', sight: 3 }).npc({ id: 'du5', look: 'garde:2', x: 26, z: 27, dir: 's', trainer: 'du5', sight: 4 });
-  b.chest('du1', 67, 39, 'argent', 5).chest('du2', 43, 17, 'eclat_sagesse', 2).chest('du3', 11, 10, 'coeur_ardent', 1).chest('du4', 78, 7, 'sangle_def', 1).chest('du5', 30, 46, 'infusion', 3).chest('du6', 15, 57, 'heures', 2).chest('duh1', 63, 12, 'perle', 1, true).chest('duh2', 80, 45, 'or', 1, true).chest('duh3', 49, 30, 'poussiere', 2, true);
-  combler(b, 88, 32, ROCS);
+  b.npc({ id: 'chamelier', look: 'nomade:3', x: 67, z: 48, dir: 's', talk: 'chamelier' }).npc({ id: 'meteo', look: 'mineur_h:2', x: 80, z: 34, dir: 'e', talk: 'mesureur_vent' });
+  b.npc({ id: 'du1', look: 'nomade:2', x: 74, z: 18, dir: 's', trainer: 'du1', sight: 4 }).npc({ id: 'du2', look: 'enfant_b:2', x: 79, z: 50, dir: 's', trainer: 'du2', sight: 4 }).npc({ id: 'du3', look: 'fauconniere:2', x: 53, z: 7, dir: 's', trainer: 'du3', sight: 3 }).npc({ id: 'du4', look: 'montagnard:3', x: 31, z: 41, dir: 's', trainer: 'du4', sight: 3 }).npc({ id: 'du5', look: 'garde:2', x: 14, z: 26, dir: 's', trainer: 'du5', sight: 4 });
+  b.chest('du1', 66, 32, 'argent', 5).chest('du2', 32, 13, 'eclat_sagesse', 2).chest('du3', 12, 7, 'coeur_ardent', 1).chest('du4', 78, 8, 'sangle_def', 1).chest('du5', 55, 28, 'infusion', 3).chest('du6', 20, 52, 'heures', 2).chest('duh1', 62, 22, 'perle', 1, true).chest('duh2', 70, 46, 'or', 1, true).chest('duh3', 32, 50, 'poussiere', 2, true);
   return b.spawn(88, 32).done();
 };
 /** étoffes et étals du souk */
@@ -78,6 +74,7 @@ export const ambrelune = () => {
 /**
  * Gorges rousses : la terre s'est ouverte, et l'on circule sur quatre hauteurs à la fois.
  *  - au nord, le plateau ; dessous, une terrasse, puis une corniche, puis le lit d'une rivière à sec ; au sud, l'autre rive ;
+ *  - un seul escalier descend du plateau, à l'ouest : la moitié est ne se gagne que par le fond, de chambre en chambre ;
  *  - deux arches naturelles enjambent le lit et le coupent en trois chambres : d'une chambre à l'autre, on remonte, on traverse, on redescend ;
  *  - l'arche de l'est est rompue : une pierre roulée dans la brèche la répare ;
  *  - tout au bout du lit, des tourbillons gardent la dernière chambre.
@@ -90,17 +87,18 @@ export const rousses = () => {
   const flaque = E(62, 34, 4, 2.3, .1); b.lake(and(flaque, lit), 'sable', 'sable');
   const va = (p: P[], w = 2) => b.path(souple(p), w);
   // le plateau et la terrasse
-  va([[38, 0], [38, 5], [31, 8], [22, 7], [14, 10], [13, 13]], 3); va([[38, 5], [47, 8], [57, 6], [66, 9], [67, 12]], 3); va([[38, 5], [39, 10]]); va([[14, 10], [8, 9], [5, 6]]);
+  va([[38, 0], [38, 5], [31, 8], [22, 7], [14, 10], [13, 13]], 3); va([[38, 5], [47, 8], [57, 6], [66, 9]], 3); va([[38, 5], [39, 10]]); va([[14, 10], [8, 9], [5, 6]]);
   va([[13, 16], [20, 18], [30, 17]]); va([[13, 16], [8, 18]]); va([[67, 16], [60, 17], [54, 17]]); va([[67, 16], [75, 17]]);
   // la corniche, l'arche de l'ouest, la rive du sud
   va([[30, 23], [25, 25], [16, 25], [10, 25]]); va([[30, 23], [36, 22], [40, 25]]); va([[25, 25], [25.5, 36], [26, 47]]); va([[26, 47], [18, 50], [10, 49]], 3); va([[26, 47], [34, 51], [42, 50], [44, 56], [38, 59], [28, 57], [18, 59]], 2); va([[53, 47], [62, 50], [71, 49], [78, 52]]);
-  va([[52.6, 47], [52.6, 25]]); va([[53, 25], [60, 25], [66, 25], [71, 26]]);
+  va([[52.6, 47], [52.6, 25]]); va([[56, 24], [56, 17]]); va([[53, 25], [60, 25], [66, 25], [71, 26]]);
   // les trois chambres, et la dernière
   va([[9, 30], [11, 34], [17, 36], [20, 33]]); va([[40, 26], [40, 32], [34, 34], [32, 37]]); va([[40, 32], [46, 35], [48, 35]]); va([[70, 30], [68, 35], [60, 38], [57, 36]]); va([[68, 35], [73, 35], [78, 34]]);
-  b.stairs(12, 14, 'n', 3).stairs(66, 14, 'n', 3).stairs(29, 21, 'n', 2).stairs(9, 28, 'n', 2).stairs(39, 28, 'n', 2).stairs(70, 28, 'n', 2).stairs(49, 34, 'e', 2); devale(b, 60, 19); devale(b, 17, 23);
+  b.stairs(12, 14, 'n', 3).stairs(55, 22, 'n', 2).stairs(29, 21, 'n', 2).stairs(9, 28, 'n', 2).stairs(39, 28, 'n', 2).stairs(70, 28, 'n', 2).stairs(49, 34, 'e', 2); devale(b, 60, 19); devale(b, 17, 23);
   // au pied de la rive sud, les éboulis remplissent le lit : on ne marche jamais caché derrière la roche
   const ombre: Shape = (x, z) => H[b.i(x, z)] === 1 && !b.m.ramp[b.i(x, z)] && [1, 2].some(j => z + j < b.H && H[b.i(x, z + j)] > 1), col: Shape = (x, z) => H[b.i(x, z)] === 1 && x > 71 && x < 75 && z !== 35 && z !== 34, est: Shape = (x, z) => z > 43 && x > 45 && x < 50, breche: Shape = (x, z) => z === 41 && x > 50 && x < 55 && x !== 52;
   for (const s of [ombre, col, est, breche]) b.each(s, i => { b.m.path[i] = 0; }).mass(s, [['rocher_gres', 3], ['rocher2', 3]], .8);
+  b.enigme('levier', 'ro_l1', 7, 35, { txt: 'Un contrepoids descend le long de la paroi. À l’est, dans la chambre du milieu, une grille remonte.' }).porte('ro_g', 'e_ro_l1', 'grille', [[48, 34], [48, 35]]);
   b.enigme('trou', 'ro_t1', 52, 41, { txt: 'La pierre se coince dans la brèche. L’arche tient de nouveau d’une rive à l’autre.' }).enigme('bloc', 'ro_b1', 52, 37, { aspect: 'pierre' });
   clairiere(b, or(E(7, 17.6, 3, 2), E(74, 17, 3, 2), E(5, 6, 2.6, 2), E(78, 33, 4, 4), E(20, 33, 3, 2), E(18, 58.6, 3, 2), E(78, 52, 3, 2)));
   b.zone(1, 'rousses', and(or(E(27, 5, 5, 2, .3), E(56, 9, 5, 1.8, .3), E(18, 15.6, 4, 1.6, .2), E(33, 26, 3.4, 1.6, .2), E(12, 37, 5, 2.4, .3), E(36, 38, 4, 2, .3), E(45, 31, 3, 2, .3), E(66, 38, 4, 2, .3), E(62, 27, 5, 1.4, .2), E(14, 53, 5, 2, .3), E(33, 55, 4, 1.6, .3), E(66, 53, 5, 2, .3), E(79, 38, 3, 2, .2)), not(flaque)), ['herbe_seche']).zone(2, 'mare2', and(flaque, lit));
@@ -109,8 +107,8 @@ export const rousses = () => {
   b.prop('arche_gres', 20, 4.6, { s: 1.1 }).prop('arche_gres', 62, 48, { s: .9 }).props('ossements', [[14, 32], [66, 31], [36, 31], [80, 31]]).props('borne', [[33, 4], [43, 9], [22, 22], [30, 50]]).deco([['cairn', 34, 10], ['cairn', 10, 14], ['cairn', 64, 7], ['cairn', 22, 49], ['cairn', 74, 24], ['tente', 38, 56], ['brasero', 35, 53], ['caisse', 40, 57], ['lampe_mine', 17, 27], ['lampe_mine', 56, 26], ['colonne_brisee', 77, 36]]);
   for (const [x, z] of [[57.6, 32.4], [66.6, 33], [79.6, 36.6], [76, 32]] as P[]) b.prop('palmier', x, z, { s: .95 });
   b.scatter([['rocher2', 3], ['buisson_sec', 3], ['cactus2', 2]], .24, pied(b), { edge: true }).scatter([['cactus', 3], ['buisson_sec', 4], ['cactus2', 2], ['rocher_gres', 1]], .04, undefined, { gap: 1, sep: 2 }).scatter([['herbe_seche', 1]], .07, undefined, { on: ['savane', 'terre'] });
-  b.sign(41, 4, 'GORGES ROUSSES\nQuatre hauteurs, deux arches, une rivière partie sans laisser d’adresse.\nPour descendre : à droite ou à gauche. Pas tout droit.').sign(56, 46, 'Arche rompue. Le pont ne tient qu’à une pierre.').sign(70, 37, 'La dernière chambre. Le vent y tourne depuis toujours.');
-  b.block('ro_t', 'tempete', [[72, 34], [72, 35]]).block('ro_f', 'feu', [[9, 8], [9, 9]]);
+  b.sign(41, 4, 'GORGES ROUSSES\nQuatre hauteurs, deux arches, une rivière partie sans laisser d’adresse.\nPour descendre : par l’ouest. Pour l’est : par le fond.').sign(56, 46, 'Arche rompue. Le pont ne tient qu’à une pierre.').sign(70, 37, 'La dernière chambre. Le vent y tourne depuis toujours.');
+  b.block('ro_t', 'tempete', [[72, 34], [72, 35]]).block('ro_r', 'rocher_fele', [[24, 27], [25, 27], [26, 27], [27, 27]]).block('ro_f', 'feu', [[9, 8], [9, 9]]);
   b.warp(36, 0, 5, .8, 'dunes', 51.5, 59.4, 'n');
   b.npc({ id: 'geologue', look: 'mineur_h:3', x: 36, z: 55, dir: 's', talk: 'geologue' }).npc({ id: 'ro1', look: 'montagnard:2', x: 24, z: 9, dir: 's', trainer: 'ro1', sight: 3 }).npc({ id: 'ro2', look: 'mineur:2', x: 22, z: 27, dir: 'e', trainer: 'ro2', sight: 3 }).npc({ id: 'ro3', look: 'nomade:3', x: 42, z: 34, dir: 'o', trainer: 'ro3', sight: 4 }).npc({ id: 'ro4', look: 'fauconniere:4', x: 64, z: 24, dir: 's', trainer: 'ro4', sight: 3 });
   b.chest('gor1', 6, 18, 'marteau', 1).chest('gor2', 19, 32, 'argent', 5).chest('gor3', 32, 36, 'eclat_sagesse', 2).chest('gor4', 76, 17, 'infusion', 3).chest('gor5', 79, 32, 'breloque_roche', 1).chest('gor6', 80, 52, 'or', 3).chest('gor7', 17, 60, 'heures', 2).chest('gor8', 4, 5, 'medaille', 1).chest('gorh1', 58, 37, 'perle', 1, true).chest('gorh2', 71, 47, 'plume_or', 1, true);
