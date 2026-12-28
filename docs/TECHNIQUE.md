@@ -52,6 +52,11 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 - **un geyser** : `b.enigme('geyser', id, x, z, { vers: [X, Z], si: 'e_vanne' })` soulève le héros jusqu’à `vers` ; il ne souffle que si `si` est vrai. Un sablier est un levier d’aspect `sablier` ;
 - **la lave** : `b.lave(forme)`, un lac qui brille et qu’on ne traverse pas, même à dos de Nimbe ;
 - **une croûte sur la lave** : `b.porte(id, condition, 'coulee', cases)` sur des cases de lave ; ouverte, elle devient un passage. Un `trou` posé dans la lave se comble avec un bloc ;
+- **un étang qui gèle** : `b.enigme('gel', id, x, z, { si: 'h:nuit' })`, posé sur l’eau, prend tout le plan d’eau ; `b.ecueils(cases)` y pose les rochers qui arrêtent la glissade ;
+- **un courant** : `b.enigme('courant', id, x, z, { dir, vers: [X, Z] })` couvre le rectangle d’eau entre les deux points ; les rochers y arrêtent le nageur ;
+- **une croûte tiède** : des `b.enigme('tiede', id + n, x, z)` côte à côte, à parcourir d’un seul trait ; réussie, elle note `e_<première plaque>`. Le test `énigmes` cherche la solution de la glace, du courant et de la croûte, et refuse un piège sans issue ;
+- **un dresseur qui bouge** : `move: 'guet'` (il tourne la tête) ou `move: 'ronde'` avec `ronde: [[x, z], …]` en ligne droite et à plat ;
+- **une cascade à geler** : `b.cascade(id, x, z, forme_du_haut)` ; **une nappe de brume** : `b.block(id, 'brume', cases)`. Le Sceau de chaque obstacle est dans `BARRAGES` (`src/world/types.ts`) ;
 - **une route taillée dans la roche** : `tailler(b, [[forme, niveau]…], toit, semis)` ; tout ce qui n’est pas dans une forme devient falaise. `node tools/test.mjs progression` limite la part ouverte dès l’entrée ;
 - **un bois plein** : `sylve(b, clairières, arbres, bas)` ferme tout ce qui n’est ni sentier (élargi d’une case), ni escalier, ni herbes hautes, ni clairière ; les premiers rangs au sud d’un chemin et au pied d’un talus restent bas. `haie(b, forme)` pose un mur de haie taillée. À appeler après les chemins, les maisons et la bordure ;
 - **un étage de grotte** : `strates(b, [[forme, niveau]…])` pose les terrasses (la dernière l’emporte) et leurs parois ; `niche` creuse une échelle vers une autre carte, `crevasse` un trou où l’on tombe (`chute` sur le passage). Deux terrasses doivent se toucher pour qu’un escalier les relie ;

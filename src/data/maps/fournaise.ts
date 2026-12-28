@@ -51,14 +51,17 @@ export const galeries = () => {
   b.path([[31, 52], [31, 40], [14, 40], [9, 36], [9, 28], [14, 23], [12, 15], [13, 11], [49, 11]], 2, 'pierre').path([[31, 40], [48, 40]], 2, 'pierre').path([[54, 18], [54, 27], [46, 28]], 2, 'pierre').path([[18, 23], [24, 20], [34, 20]], 2, 'pierre');
   b.stairs(8, 37, 'n', 2).stairs(11, 20, 'n', 2).stairs(54, 20, 'n', 2);
   b.paint(langue, 'cendre').each(R(21, 41, 1, 1), i => { b.m.water[i] = b.m.solid[i] = 1; b.m.path[i] = 0; }).paint(R(21, 41, 1, 1), 'lave'); b.enigme('trou', 'ga_t1', 21, 41, { txt: 'La pierre s’enfonce, siffle, et tient bon.' }).enigme('bloc', 'ga_b1', 26, 40, { aspect: 'pierre' }); b.path([[26, 41], [23, 41]], 1, 'pierre');
+  // la croûte tiède : elle ne porte qu'un pas ; foulée d'une seule traite, elle se soude et la coulée figée ouvre l'îlot
+  const ile = or(R(33, 25, 2, 1), R(32, 26, 4, 1), R(32, 27, 5, 1), R(32, 28, 4, 1), R(33, 29, 2, 1)); b.each(ile, i => { b.m.water[i] = b.m.solid[i] = 0; b.m.path[i] = 2; }).paint(ile, 'cendre');
+  ([[24, 25], [25, 25], [25, 26], [25, 27], [25, 28], [25, 29], [26, 25], [26, 27], [26, 28], [26, 29], [27, 25], [27, 27], [27, 28], [28, 25], [28, 26], [28, 27], [28, 28], [29, 25], [29, 26], [29, 27], [29, 28]] as P[]).forEach(([x, z], i) => b.enigme('tiede', 'ga_c' + i, x, z)); b.porte('ga_ile', 'e_ga_c0', 'coulee', [[30, 27], [31, 27]]);
   b.enigme('levier', 'ga_v1', 20, 11, { txt: 'Un clapet d’évent, soudé par le froid. Il cède. Plus bas, la vapeur se remet à siffler.' }).enigme('geyser', 'ga_g1', 47, 39, { vers: [47, 28], si: 'e_ga_v1' });
   niche(b, 11, 6, 'bas', 'galeries_fond', 10.5, 9.4); niche(b, 51, 6, 'bas', 'galeries_fond', 53.5, 9.4); crevasse(b, 33, 10, 'galeries_fond', 31.5, 13.5);
   b.each(R(7, 6, 1, 11), i => { b.m.solid[i] = 1; b.m.height[i] = 6; b.m.ground[i] = b.void(); }).each(R(7, 10, 1, 2), i => { b.m.solid[i] = 0; b.m.height[i] = 5; b.m.ground[i] = b.m.ground[b.i(13, 10)]; }).block('ga_r', 'rocher_fele', [[7, 10], [7, 11]]).chest('ga5', 3, 10, 'loupe', 1);
   b.props('lampe_mine', [[27, 42], [35, 42], [17, 40], [12, 30], [15, 21], [25, 9], [35, 9], [51, 24], [44, 40]]).props('rocher_lave', [[24, 44], [8, 42], [57, 41], [6, 26], [57, 28], [22, 22], [6, 11], [56, 12]]).props('caisse', [[36, 47], [36, 46], [21, 43], [58, 25]]).props('tonneau', [[27, 47], [45, 43]]).props('charrette', [[50, 37]]).props('fusees', [[35, 50]]);
   b.zone(1, 'volcan', and(sol, not(or(lac, R(26, 43, 12, 11), E(11, 8, 3, 3), E(51, 8, 3, 3))))).scatter([['rocher_lave', 2], ['rocher2', 4], ['stalagmite', 2]], .07, and(sol, not(lac)), { gap: 1, sep: 1 });
-  b.warp(28, 51.2, 7, .8, 'fournaise', 72.5, 44.4, 's').sign(35, 41, 'Ouest : évent du haut. Est : ascenseur à vapeur (en panne).');
-  b.npc({ id: 'ga1', look: 'mineur:3', x: 16, z: 38, dir: 's', trainer: 'ga1', sight: 3 }).npc({ id: 'ga2', look: 'mineur_h:2', x: 28, z: 19, dir: 's', trainer: 'ga2', sight: 2 }).npc({ id: 'et15', look: 'eteigneur', x: 16, z: 11, dir: 'e', trainer: 'et15', sight: 3, show: '!t_et15' });
-  b.chest('ga1', 7, 43, 'argent', 5).chest('ga2', 57, 44, 'infusion', 3).chest('ga3', 40, 23, 'eclat_sagesse', 3).chest('ga4', 58, 27, 'heures', 3).chest('gah1', 5, 30, 'poussiere', 3, true);
+  b.warp(28, 51.2, 7, .8, 'fournaise', 72.5, 44.4, 's').sign(35, 41, 'Ouest : évent du haut. Est : ascenseur à vapeur (en panne).').sign(20, 26, 'CROÛTE TIÈDE\nUn pas par plaque. Pas deux.\nToutes d’une traite, et elle tiendra pour de bon.');
+  b.npc({ id: 'ga1', look: 'mineur:3', x: 16, z: 38, dir: 's', trainer: 'ga1', sight: 3, move: 'guet' }).npc({ id: 'ga2', look: 'mineur_h:2', x: 28, z: 19, dir: 's', trainer: 'ga2', sight: 2 }).npc({ id: 'et15', look: 'eteigneur', x: 16, z: 11, dir: 'e', trainer: 'et15', sight: 3, show: '!t_et15' });
+  b.chest('ga1', 7, 43, 'argent', 5).chest('ga2', 57, 44, 'infusion', 3).chest('ga3', 40, 23, 'eclat_sagesse', 3).chest('ga4', 58, 27, 'heures', 3).chest('ga6', 34, 26, 'coeur_ardent', 1).chest('gah1', 5, 30, 'poussiere', 3, true);
   return b.spawn(31, 50).done();
 };
 /**

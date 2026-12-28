@@ -4,10 +4,16 @@ import type { Trainer } from '../data/trainers'; import type { Enc } from '../da
 export interface PropInst { id: string; x: number; z: number; s?: number; r?: number; flip?: boolean; tag?: string; y?: number; /** pivot autour de la verticale, en degrés */ rot?: number; /** n'existe que si la condition est vraie à l'arrivée sur la carte */ show?: string }
 export interface Building { x: number; z: number; w: number; d: number; h: number; wall: string; roof: string; door?: number; doorK?: number; style?: 'pignon' | 'plat' | 'tour' | 'grec' | 'romain'; /** style antique : portique à colonnes, coupole */ porche?: boolean; dome?: boolean; round?: boolean; stone?: boolean; chimney?: boolean; /** enseigne commune : mêmes murs, même toit partout */ sign?: 'gite' | 'boutique' }
 export interface Warp { x: number; z: number; w: number; d: number; to: string; tx: number; tz: number; dir?: Dir; cond?: string; msg?: string; sound?: string; /** crevasse : on tombe à l'étage du dessous, sans retour par là */ chute?: boolean }
-export interface NpcDef { id: string; look: string; x: number; z: number; dir?: Dir; move?: 'fixe' | 'flane'; talk?: string; trainer?: string; sight?: number; show?: string; name?: string; creature?: string; size?: number; /** dort debout : des « z » montent de sa tête */ dort?: boolean; /** personnage écrit dans l'éditeur : ce qu'il dit et ce qu'il fait */ dit?: Dit }
+export interface NpcDef { id: string; look: string; x: number; z: number; dir?: Dir; /** ronde : fait les cent pas entre les points de `ronde` ; guet : reste sur place et tourne la tête */ move?: 'fixe' | 'flane' | 'ronde' | 'guet'; ronde?: [number, number][]; talk?: string; trainer?: string; sight?: number; show?: string; name?: string; creature?: string; size?: number; /** dort debout : des « z » montent de sa tête */ dort?: boolean; /** personnage écrit dans l'éditeur : ce qu'il dit et ce qu'il fait */ dit?: Dit }
 export interface Dit { nom: string; phrases: string[]; /** ce qu'il répète une fois son cadeau remis */ apres?: string[]; role?: 'parle' | 'soigne' | 'vend'; don?: [string, number]; vend?: string[] }
 export interface Chest { id: string; x: number; z: number; item: string; n?: number; hidden?: boolean }
-export interface Obstacle { id: string; kind: 'ronces' | 'rocher_fele' | 'feu' | 'tempete'; x: number; z: number }
+export type Barrage = 'ronces' | 'rocher_fele' | 'feu' | 'tempete' | 'brume' | 'cascade';
+/** ce qui barre la route : le Sceau qui l'ouvre, son nom, le geste proposé */
+export const BARRAGES: Record<Barrage, { sceau: string; nom: string; du: string; geste: string; decor: string }> = {
+  ronces: { sceau: 'seve', nom: 'Ronces', du: 'de la Sève', geste: 'Trancher', decor: 'ronces' }, rocher_fele: { sceau: 'roche', nom: 'Rocher fêlé', du: 'de la Roche', geste: 'Briser', decor: 'rocher_fele' }, tempete: { sceau: 'sable', nom: 'Tourbillon', du: 'du Sable', geste: 'Calmer', decor: 'tourbillon' },
+  brume: { sceau: 'brume', nom: 'Nappe de brume', du: 'de la Brume', geste: 'Dissiper', decor: 'nappe_brume' }, feu: { sceau: 'braise', nom: 'Feu', du: 'de la Braise', geste: 'Éteindre', decor: 'brasero' }, cascade: { sceau: 'givre', nom: 'Cascade', du: 'du Givre', geste: 'Geler', decor: 'cascade_vive' },
+};
+export interface Obstacle { id: string; kind: Barrage; x: number; z: number }
 export interface Sign { x: number; z: number; text: string; /** dans l'éditeur, le poteau de bois est rangé avec son texte */ bois?: string; rot?: number; flip?: boolean }
 export interface Light { x: number; z: number; y: number; c: number; i: number; r: number; night?: boolean; jour?: boolean; show?: string }
 export interface MapData {

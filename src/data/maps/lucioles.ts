@@ -20,7 +20,7 @@ export const lucioles = () => {
   b.scatter([['fougere', 6], ['petits_champi', 5], ['fleurs_b', 1]], .24).scatter([['souche', 3], ['champignon', 3], ['rocher2', 2]], .03, undefined, { gap: 1 }).scatter([['roseaux', 1]], .4, bord(mare)).scatter([['nenuphar', 1]], .2, mare, { water: true });
   b.sign(28, 51, 'BOIS AUX LUCIOLES\nLes lucioles suivent ceux qui marchent doucement (Maj).\nElles fuient ceux qui courent.').sign(28, 26, 'Au nord, le Cœur. Trois souches, trois lumières.');
   b.warp(28.6, 55.2, 5, .8, 'verger', 35.5, 2.4, 's');
-  b.npc({ id: 'veilleur_lu', look: 'ancien:2', x: 27, z: 47, dir: 'e', talk: 'veilleur_lucioles' }).npc({ id: 'enfant_lu', look: 'enfant_a:2', x: 53, z: 50, dir: 'n', talk: 'enfant_lucioles', show: '!lu_enfant' }).npc({ id: 'lu1', look: 'sorciere:2', x: 13, z: 33, dir: 'e', trainer: 'lu1', sight: 3 }).npc({ id: 'lu2', look: 'garde:3', x: 54, z: 35, dir: 'n', trainer: 'lu2', sight: 3 });
+  b.npc({ id: 'veilleur_lu', look: 'ancien:2', x: 27, z: 47, dir: 'e', talk: 'veilleur_lucioles' }).npc({ id: 'enfant_lu', look: 'enfant_a:2', x: 53, z: 50, dir: 'n', talk: 'enfant_lucioles', show: '!lu_enfant' }).npc({ id: 'lu1', look: 'sorciere:2', x: 13, z: 33, dir: 'e', trainer: 'lu1', sight: 3, move: 'guet' }).npc({ id: 'lu2', look: 'garde:3', x: 54, z: 35, dir: 'n', trainer: 'lu2', sight: 3 });
   b.chest('lu1', 27, 9, 'echo', 3).chest('lu2', 33, 9, 'eclat_sagesse', 2).chest('lu3', 8, 50, 'verre', 4).chest('lu4', 6, 20, 'infusion', 2).chest('luh1', 42, 26, 'poussiere', 1, true).chest('luh2', 24, 26, 'miel', 1, true);
   b.trigger(28, 12, 5, 2, 'coeur_lucioles', { cond: '!lu_coeur' });
   combler(b, 31, 52, [['pin', 3], ['chene2', 3]]);

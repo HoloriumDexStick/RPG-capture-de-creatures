@@ -41,7 +41,24 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.12.0 | `567a2e8` |
 | v0.13.0 | `711701c` |
 | v0.13.1 | `ea8842f` |
-| v0.14.0 | dernier commit de la branche |
+| v0.14.0 | `2049de7` |
+| v0.15.0 | dernier commit de la branche |
+
+## v0.15.0 — Le terrain devient une énigme
+
+Quatre mécanismes nouveaux, chacun dans un seul lieu, et deux barrages qui attendent leur Sceau.
+
+- **La glace de nuit** (Bois des Songes) : l’étang gèle la nuit, et seulement la nuit. On y glisse tout droit jusqu’au premier rocher ; il faut trouver le bon enchaînement pour atteindre l’alcôve du nord et ses deux coffres.
+- **Le courant** (Route de la Gorge) : la rivière emporte le nageur. Les rochers l’arrêtent : c’est de là qu’on rejoint l’anse cachée.
+- **La croûte tiède** (Galeries de braise) : une plaque de lave refroidie porte une fois, pas deux. Tout parcourir d’un trait soude la croûte et ouvre l’îlot. Un faux pas ramène au bord, sans rien perdre.
+- **Les dresseurs qui bougent** : deux font leur ronde dans les Mines ; sept autres tournent la tête et guettent. On voit leur champ de vue au sol.
+- **Nappe de brume** (Sylvombre, Saules, Ajoncs) : seul le Sceau de la Brume la dissipe.
+- **Cascade** (Plaine, Crêtes, Salines) : le Sceau du Givre la fige en marches de glace, et l’on monte.
+- **Deux routes de plus resserrées** : la Gorge et les Ruches ne sont plus des prés, avec chacune un dresseur qui barre le passage.
+- **Le héros ne s’accroche plus aux angles** : poussé contre un coin alors que la case d’en face est libre, il se recentre seul.
+- Les quatre mécanismes et les deux barrages sont aussi dans l’éditeur.
+
+Pas encore là : les Sceaux de la Brume et du Givre ne se gagnent pas encore dans l’histoire, leurs six trésors attendent donc ; le sud-est.
 
 ## v0.14.0 — Fini les cartes ouvertes comme des prés
 

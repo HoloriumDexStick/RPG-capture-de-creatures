@@ -85,6 +85,7 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 | **2 (fait, v0.10.0)** | Saulnoy, Belle-Anse | 4 routes du sud | Bois des Songes, Hôtel des Falaises, Phare vieux | 9 |
 | **3 (fait, v0.12.0, durci en v0.13.0)** | Ambrelune, Fournaise | 2 routes de l'ouest | Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise | 8 |
 | **Cartes anciennes resserrées (fait, v0.14.0)** | — | Vergers, Gué, Plaine, Pétales, Saules, Salines, Corniche, Ajoncs | Sylvombre, Crêtes, Côte de Nacre, Marées, Passage des Racines, Cascade | — |
+| **Mécanismes nouveaux (fait, v0.15.0)** | — | Gorge et Ruches resserrées ; courant, brume, cascades | glace du Bois des Songes, croûte des Galeries, rondes des Mines | — |
 | **4** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
 | **5** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
@@ -105,6 +106,6 @@ Relevé fait en regardant côte à côte tous les décors, toutes les maisons et
 
 ## Ensuite
 
-- **Remonter une cascade** : idée retenue, pas construite. Le Sceau du Givre gèlerait la chute en marches ; les cascades déjà posées cacheraient alors un étage de plus.
+- **Remonter une cascade** : fait en v0.15.0, trois cascades attendent le Sceau du Givre.
 - **v1.0.0** : histoire complète, les cinq légendaires, l'après-histoire.
 - Demandent un accord préalable : programme Windows autonome, sons et musiques produits par ElevenLabs.

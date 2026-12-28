@@ -28,6 +28,8 @@ export const plaine = () => {
   va([[50, 53], [56, 55], [60, 55]]); va([[61, 54], [61, 49], [63, 46]]); va([[60, 55.4], [68, 58.4], [76, 57]]);
   b.pont(38, 23, 'ns').pont(22, 32, 'eo').pont(60, 25, 'ns'); b.stairs(21, 19, 'n', 2).stairs(61, 22, 'n', 2).stairs(60, 53, 'n', 2).stairs(15, 13, 'n', 2).stairs(68, 14, 'n', 2).stairs(60, 7, 's', 2);
   b.saut(54, 13, 2, 'o'); b.border([['chene', 4], ['chene2', 3], ['bouleau', 2]], 3);
+  // la cascade de la grand-route : elle ne se monte que prise par le gel
+  const perchoir = and(E(20, 24, 5.4, 3), (_x, z) => z > 20 && z < 27); b.cascade('pl_c', 19, 29, perchoir).lake(E(20, 24, 2, 1.6), 'galets', 'pierre').lake(E(20, 31, 2.8, 1.2), 'galets', 'pierre'); va([[15.6, 32.6], [16.6, 30.4], [18, 29.6]], 1);
   // deux bois au milieu des routes ; celui du nord cache une clairière, que l'on gagne par une trouée au sud-est
   const BOIS: [string, number][] = [['chene', 4], ['chene2', 3], ['bouleau', 2]], trouee = or(E(43.5, 15.6, 2, 1.6, .05), R(44, 17, 1, 5)); b.each(trouee, i => { b.m.path[i] ||= 2; });
   // talus : des collines vers les chemins
@@ -42,9 +44,9 @@ export const plaine = () => {
   b.prop('ancien', 69, 6.6).prop('barque', 27.6, 46.4).prop('ossements', 77, 58);
   // bivouac du voyageur, à l'abri près du pont du Gué
   b.prop('tente', 31, 36.4).prop('brasero', 33.4, 37).prop('buches', 29, 36.2).prop('caisse', 32.9, 35.6, { s: .8 });
-  b.props('lanterne', [[37, 6], [42, 30]]).props('borne', [[26, 10], [50, 12], [30, 44]]).props('souche_lampe', [[35, 22], [42, 54], [10, 30]]).props('torche', [[20, 31], [54, 47]]).props('lampion', [[74, 35]]).props('cerisier', [[52, 33], [27, 15], [56, 33], [29, 50], [64, 37]]).props('saule', [[30, 30], [28, 39], [51, 30], [16, 38], [26, 53], [66, 25]]).props('souche', [[25, 14], [57, 42]]).props('banc', [[43, 32.6], [69, 35]]);
+  b.props('lanterne', [[37, 6], [42, 30]]).props('borne', [[26, 10], [50, 12], [30, 44]]).props('souche_lampe', [[35, 22], [42, 54], [10, 30]]).props('torche', [[12, 31], [54, 47]]).props('lampion', [[74, 35]]).props('cerisier', [[52, 33], [27, 15], [56, 33], [29, 50], [64, 37]]).props('saule', [[30, 30], [28, 39], [51, 30], [16, 38], [26, 53], [66, 25]]).props('souche', [[25, 14], [57, 42]]).props('banc', [[43, 32.6], [69, 35]]);
   b.deco([['epouvantail', 49, 9], ['charrette', 45, 6], ['cairn', 14, 20], ['cairn', 66, 19], ['cairn', 12, 12], ['nichoir', 36, 32], ['nichoir', 56, 38], ['nichoir', 33, 60], ['carillon', 34, 34], ['cairn', 74, 40]]);
-  sylve(b, or(trouee, R(43, 3, 10, 9), E(10, 43, 5, 4), E(31, 36, 5, 2.6), R(42, 29, 10, 9), E(69, 7, 3, 2), E(68, 34.6, 5, 2), E(27, 47, 2, 2)), BOIS);
+  sylve(b, or(trouee, perchoir, R(43, 3, 10, 9), E(10, 43, 5, 4), E(31, 36, 5, 2.6), R(42, 29, 10, 9), E(69, 7, 3, 2), E(68, 34.6, 5, 2), E(27, 47, 2, 2)), BOIS);
   b.each(R(33, 61, 14, 1), (i, x) => { if (x < 38 || x > 41) { if (!b.m.solid[i]) b.prop('rocher2', x + .5, 61.5); b.m.solid[i] = 1; b.m.path[i] = 0; } }); // la barrière du sud tient d'un bois à l'autre
   // berges : rochers dans le courant, roseaux, nénuphars seulement en eau calme
   const pres = (s: any) => (x: number, z: number) => { for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) if (s(x + i, z + j)) return true; return false; };
@@ -60,7 +62,7 @@ export const plaine = () => {
   b.block('pl_o', 'rocher_fele', [[4, 31], [4, 32], [4, 33], [4, 30]]).block('pl_s', 'rocher_fele', [[39, 61], [40, 61], [41, 61], [38, 61]]);
   b.warp(38, 0, 5, .8, 'gue', 36.5, 43.4, 'n').warp(4, 0, 4.6, .8, 'gue', 6, 43.4, 'n').warp(0, 30, .8, 5, 'dunes', 89.4, 32, 'o').warp(58, 0, 5, .8, 'ruchers', 14, 61.4, 'n').warp(38, 65.2, 5, .8, 'saules', 64.5, 2.4, 's');
   b.npc({ id: 'pl1', look: 'enfant_a:3', x: 29, z: 12, dir: 'e', trainer: 'pl1', sight: 4 }).npc({ id: 'pl2', look: 'villageoise:3', x: 17, z: 31, dir: 's', trainer: 'pl2', sight: 4 }).npc({ id: 'pl3', look: 'fermier:2', x: 57, z: 33, dir: 's', trainer: 'pl3', sight: 7 }).npc({ id: 'pl4', look: 'pecheur:2', x: 65, z: 34, dir: 's', trainer: 'pl4', sight: 4 }).npc({ id: 'pl5', look: 'enfant_b:3', x: 4, z: 15, dir: 'e', trainer: 'pl5', sight: 4 }).npc({ id: 'pl6', look: 'villageoise:2', x: 54, z: 43, dir: 'o', trainer: 'pl6', sight: 4 }).npc({ id: 'campeur', look: 'nomade', x: 32, z: 37, talk: 'campeur', show: '!q:nadir>=3' }).npc({ id: 'panier_pt', look: 'enfant_a', x: 10, z: 43, talk: 'panier', show: 'jamais' });
-  b.block('pl_b', 'rocher_fele', [[68, 14], [69, 14]]).block('pl_r', 'ronces', [[60, 53], [61, 53]]).chest('pla1', 14, 6, 'argent', 2).chest('pla2', 72, 11, 'griffe_ivoire', 1).chest('pla3', 63, 45, 'grelot_clair').chest('pla4', 7, 47, 'verre', 5).chest('pla5', 43, 15, 'plume_eleve', 1).chest('pla6', 47, 60, 'baie', 4).chest('plah1', 77, 56, 'perle', 1, true).chest('plah2', 48, 7, 'poussiere', 1, true).chest('plah3', 10, 38, 'eclat_sagesse', 1, true);
+  b.block('pl_b', 'rocher_fele', [[68, 14], [69, 14]]).block('pl_r', 'ronces', [[60, 53], [61, 53]]).chest('pla1', 14, 6, 'argent', 2).chest('pla2', 72, 11, 'griffe_ivoire', 1).chest('pla3', 63, 45, 'grelot_clair').chest('pla4', 7, 47, 'verre', 5).chest('pla5', 43, 15, 'plume_eleve', 1).chest('pla6', 47, 60, 'baie', 4).chest('pla7', 16, 24, 'eclat_sagesse', 5).chest('plah1', 77, 56, 'perle', 1, true).chest('plah2', 48, 7, 'poussiere', 1, true).chest('plah3', 10, 38, 'eclat_sagesse', 1, true);
   b.trigger(8, 41, 4, 4, 'panier', { cond: 'q:panier==1' });
   return b.spawn(40, 3).done();
 };
