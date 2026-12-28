@@ -6,7 +6,7 @@ export const verger = () => {
   b.stairs(41, 18, 'n', 2).stairs(51, 47, 'e', 2).stairs(46, 11, 'n', 2);
   b.house({ x: 24, z: 20, w: 6, d: 4, h: 2.4, wall: 'colombage', roof: 't_chaume', door: 2.5, chimney: true }, 'ferme_ruchelle', 5.5, 7.6);
   b.border([['chene', 3], ['chene2', 3], ['cerisier', 2]], 3);
-  b.antre(21, 7, 'cascade', 27.5, 31.2); b.saut(60, 16, 2);
+  b.antre(21, 7, 'cascade', 27.5, 33.2); b.saut(60, 16, 2);
   // labyrinthe de haies, planté par le grand-père de Ruchelle : un trésor au milieu, deux tours possibles
   ['####.##########', '#....#........#', '#.####.######.#', '#.#....#....#.#', '#.#.####.##.#.#', '#.#......#..#.#', '#.######.#.##.#', '#......#.#....#', '######.#.######', '#........######', '###############'].forEach((l, j) => [...l].forEach((c, i) => { const x = 59 + i, z = 33 + j, k = b.i(x, z); if (b.m.path[k] === 1) return; b.m.path[k] = 2; b.m.height[k] = 1; if (c === '.') b.m.path[k] = 1; else { b.m.solid[k] = 1; b.prop('haie', x + .5, z + .5, { r: .3 }); } }));
   // rangs de cerisiers
@@ -20,7 +20,7 @@ export const verger = () => {
   b.prop('cadran_sol', 42.5, 30.5).sign(10, 33, 'Ouest : Clairval. Est : Rosépine.\nMiel de Ruchelle à la ferme !').sign(65, 31, 'LABYRINTHE DE HAIES. Entrée libre. Sortie… si vous la trouvez.').sign(32, 53, 'Sud : Route des Ruches, puis la Plaine des Rosées.').sign(67, 26, 'Est : Rosépine. Ouest : Clairval.\nNord, par la colline : le Bois aux Lucioles.');
   b.warp(27, 57.2, 5, .8, 'ruchers', 11.5, 2.4, 's').warp(0, 29, .8, 5, 'clairval', 55.6, 24.5, 'o').warp(77.2, 27, .8, 5, 'rosepine', 2.4, 33.5, 'e').warp(33, 0, 5, .9, 'lucioles', 31.1, 53.4, 'n');
   b.npc({ id: 'ruchelle', look: 'apicultrice', x: 30, z: 24, talk: 'apicultrice' }).npc({ id: 've1', look: 'enfant_b:4', x: 20, z: 31, dir: 'n', trainer: 've1', sight: 4 }).npc({ id: 've2', look: 'fermier:3', x: 51, z: 31, dir: 's', trainer: 've2', sight: 4 }).npc({ id: 'et1', look: 'eteigneur', x: 40, z: 9, dir: 's', trainer: 'et1', sight: 3, show: '!t_et1 & q:ruches>=1' }).npc({ id: 'et2', look: 'eteigneur', x: 46, z: 8, dir: 's', trainer: 'et2', sight: 3, show: '!t_et2 & q:ruches>=1' }).npc({ id: 've3', look: 'enfant_a:2', x: 56, z: 11, dir: 's', trainer: 've3', sight: 4 });
-  b.chest('ver1', 56, 5, 'miel', 2).chest('ver4', 64, 36, 'eclat_sagesse').chest('ver2', 65, 50, 'gourde', 1).chest('ver3', 24, 52, 'infusion', 2).chest('verh1', 48, 5, 'plume_or', 1, true).chest('verh2', 8, 47, 'baie', 5, true);
+  b.block('ver_r', 'rocher_fele', [[50, 47], [50, 48]]).block('ver_n', 'ronces', [[46, 10], [47, 10]]).chest('ver1', 56, 5, 'miel', 2).chest('ver4', 64, 36, 'eclat_sagesse').chest('ver2', 65, 50, 'gourde', 1).chest('ver3', 24, 52, 'infusion', 2).chest('verh1', 48, 5, 'plume_or', 1).chest('verh2', 8, 47, 'baie', 5, true);
   return b.spawn(3, 30).done();
 };
 void R;

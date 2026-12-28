@@ -1,4 +1,4 @@
-import { MB, R, E, or, not, and, N, Shape } from '../../world/builder';
+import { MB, R, E, or, not, and, N, Shape } from '../../world/builder'; import { strates, devale } from './outils';
 /** Côte de Nacre : deux étages de falaises, la crique du naufrage à l'ouest, Port-Nacre et ses pontons à l'est, le cap du phare, puis le récif.
  *  - de la Plaine, la route se sépare : sentier des dunes (ouest) ou descente directe vers le port (est) ; deux talus ramènent en bas ;
  *  - les pontons forment une boucle ; au bout, l'arène d'Oriane ;
@@ -39,17 +39,17 @@ export const lagune = () => {
   b.trigger(45, 5, 7, 3, 'arrivee_lagune', { cond: 'q:maree==0' });
   return b.spawn(48, 3).done();
 };
-/** Grotte des Marées : bassins immobiles, deux galeries, la conque vide au fond. */
+/** Grotte des Marées : bassins immobiles, deux galeries qui montent en terrasses, la conque vide tout en haut ; le bassin de l'est garde son îlot pour qui sait voguer. */
 export const maree = () => {
   const b = new MB('maree', 'Grotte des Marées', 'grotte', 44, 40, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'L’eau y a oublié de redescendre', seed: 541, base: 4, dark: .62, indoor: true, amb: 'grotte' });
-  const salle = E(22, 8, 9, 5.4, .16), sol = or(R(13, 28, 7, 12), E(16, 27, 8, 4.4, .25), R(6, 12, 5, 15), E(8, 14, 5, 5, .25), R(8, 9, 9, 4), R(22, 24, 12, 4), E(34, 22, 6, 7, .25), R(31, 9, 5, 12), R(27, 8, 8, 4), salle), lac = or(E(15, 26, 3, 1.6, .2), E(35, 22, 3, 3.4, .2), E(7.4, 14, 2, 2.4, .2));
-  b.each(not(sol), i => { b.m.solid[i] = 1; b.m.height[i] = 4; b.m.ground[i] = b.void(); }).level(sol, 1).level(and(sol, or(salle, R(16, 3, 14, 11))), 2);
-  b.lake(and(lac, sol), 'galets', 'pierre'); b.path([[16, 38], [16, 30], [9, 25], [9, 15], [12, 10], [22, 9]], 2, 'pierre').path([[17, 30], [24, 26], [31, 25], [32, 14], [31, 10], [22, 9]], 2, 'pierre'); b.stairs(16, 10, 'e', 2).stairs(30, 9, 'o', 2);
-  b.props('torche', [[13, 33], [20, 31], [7, 21], [30, 15], [18, 5], [27, 5]]).props('corail', [[11, 28], [21, 26], [38, 24], [11, 18], [25, 12]]).props('coquillage', [[14, 31], [18, 33], [28, 25], [9, 19], [20, 11]]).props('cristaux', [[37, 17], [5, 11], [15, 6], [29, 12]]).prop('conque', 22.5, 6);
-  b.zone(1, 'abysse', and(sol, not(or(salle, lac, R(13, 32, 7, 8))))); b.scatter([['stalagmite', 4], ['rocher2', 3]], .07, and(sol, not(salle)), { gap: 1, sep: 1 }).scatter([['champi_bleu', 1], ['petits_champi', 3]], .05, and(sol, not(salle)), { gap: 1 });
+  const salle = or(E(22, 8, 9, 5.4, .16), R(18, 11, 9, 3)), balcon = R(17, 14, 11, 7), lac = or(E(15, 26, 3, 1.6, .2), R(37, 18, 2, 11), E(35, 23, 2, 2.4, .2), E(7.4, 14, 2, 2.4, .2)), bas = or(R(13, 28, 7, 12), E(16, 27, 8, 4.4, .25), R(6, 23, 6, 5), R(17, 21, 11, 6), R(22, 24, 12, 4), E(34, 23, 5, 5.6, .2), R(31, 18, 5, 5), R(36, 20, 6, 6));
+  const sol = strates(b, [[bas, 1], [or(R(6, 12, 5, 11), E(8, 14, 5, 5, .2), R(8, 9, 7, 4), R(31, 9, 5, 9), R(29, 8, 7, 4), balcon), 3], [salle, 5]]);
+  b.lake(and(lac, sol), 'galets', 'pierre'); b.path([[16, 38], [16, 30], [9, 26], [9, 15], [12, 10], [22, 9]], 2, 'pierre').path([[17, 30], [24, 26], [31, 25], [33, 14], [32, 10], [22, 9]], 2, 'pierre'); b.stairs(8, 23, 'n', 2).stairs(32, 18, 'n', 2).stairs(13, 10, 'e', 2).stairs(31, 9, 'o', 2); devale(b, 21, 12); devale(b, 19, 20);
+  b.props('torche', [[13, 33], [20, 31], [7, 21], [34, 12], [18, 5], [27, 5]]).props('corail', [[11, 28], [27, 27], [41, 24], [11, 18], [26, 15]]).props('coquillage', [[14, 31], [18, 33], [28, 25], [9, 19], [20, 11]]).props('cristaux', [[34, 28], [5, 11], [15, 6], [18, 17]]).prop('conque', 22.5, 6);
+  b.zone(1, 'abysse', and(sol, not(or(salle, lac, balcon, R(13, 32, 7, 8))))); b.scatter([['stalagmite', 4], ['rocher2', 3]], .07, and(sol, not(salle)), { gap: 1, sep: 1 }).scatter([['champi_bleu', 1], ['petits_champi', 3]], .05, and(sol, not(salle)), { gap: 1 });
   b.warp(13, 39.2, 7, .8, 'lagune', 30.5, 42.6, 's');
-  b.npc({ id: 'et7', look: 'eteigneur', x: 9, z: 17, dir: 's', trainer: 'et7', sight: 4, show: '!t_et7' }).npc({ id: 'et8', look: 'eteigneur', x: 32, z: 16, dir: 's', trainer: 'et8', sight: 4, show: '!t_et8' }).npc({ id: 'et9', look: 'eteigneur', x: 22, z: 9, dir: 's', trainer: 'et9', talk: 'perle_maree', show: '!t_et9' });
-  b.chest('ma1', 38, 20, 'astrale', 1).chest('ma2', 5, 17, 'braisette', 2).chest('mah1', 27, 6, 'poussiere', 3, true);
+  b.npc({ id: 'et7', look: 'eteigneur', x: 9, z: 17, dir: 's', trainer: 'et7', sight: 4, show: '!t_et7' }).npc({ id: 'et8', look: 'eteigneur', x: 33, z: 14, dir: 's', trainer: 'et8', sight: 4, show: '!t_et8' }).npc({ id: 'et9', look: 'eteigneur', x: 22, z: 9, dir: 's', trainer: 'et9', talk: 'perle_maree', show: '!t_et9' });
+  b.chest('ma1', 41, 22, 'astrale', 1).chest('ma3', 26, 16, 'perle', 2).chest('ma2', 5, 17, 'braisette', 2).chest('mah1', 27, 6, 'poussiere', 3, true);
   b.trigger(20, 7, 5, 2, 'perle_maree', { cond: 't_et9 & q:maree<3' });
   return b.spawn(16, 35).done();
 };

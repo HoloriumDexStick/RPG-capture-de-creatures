@@ -42,7 +42,7 @@ Vesprelle · Minuitaure · Chronimbe
 | 1 | **Mousselin** | Plante | rare | timide | 50 / 48 / 48 / 56 / 52 / 56 | 3 | Sylvandre (niveau 16) | undefined, Sylvombre, Cœur de Sylvombre |
 | 2 | **Sylvandre** | Plante | rare | gardien | 66 / 62 / 62 / 76 / 68 / 71 | 4 | Cervorêt (niveau 34) | Par évolution |
 | 3 | **Cervorêt** | Plante / Lumière | épique | gardien | 86 / 78 / 82 / 102 / 88 / 84 | 5 | — | Par évolution |
-| 4 | **Tisonnet** | Feu | rare | curieux | 52 / 58 / 56 / 48 / 46 / 50 | 3 | Forgolin (niveau 16) | Grotte des Échos |
+| 4 | **Tisonnet** | Feu | rare | curieux | 52 / 58 / 56 / 48 / 46 / 50 | 3 | Forgolin (niveau 16) | Grotte des Échos, undefined |
 | 5 | **Forgolin** | Feu | rare | joueur | 68 / 78 / 74 / 58 / 60 / 66 | 4 | Pangoforge (niveau 34) | Par évolution |
 | 6 | **Pangoforge** | Feu / Rouage | épique | gardien | 88 / 104 / 104 / 68 / 76 / 80 | 6 | — | Par évolution |
 | 7 | **Lotlune** | Eau | rare | joueur | 54 / 44 / 48 / 58 / 54 / 52 | 3 | Nagelune (niveau 16) | Étangs, undefined, undefined |
@@ -68,7 +68,7 @@ Vesprelle · Minuitaure · Chronimbe
 | 27 | **Cadranuit** | Rêve / Rouage | rare | gardien | 84 / 58 / 78 / 104 / 90 / 66 | 4 | — | Grand Cadran *(à venir)* — crépuscule, nuit |
 | 28 | **Coquiluit** | Lumière / Eau | commun | paisible | 46 / 30 / 64 / 48 / 50 / 22 | 3 | Limaphare (niveau 22) | Étangs, undefined, Passage des Racines, undefined, Sylvombre, Cœur de Sylvombre, Grotte des Échos, undefined, undefined, undefined, Côte de Nacre |
 | 29 | **Limaphare** | Lumière / Eau | rare | gardien | 88 / 50 / 104 / 88 / 86 / 30 | 6 | — | Récif de Nacre |
-| 30 | **Marcaillou** | Roche | commun | joueur | 50 / 54 / 58 / 28 / 38 / 44 | 3 | Sangliroc (niveau 22)<br>Sanglacial (avec Cœur de givre) | Plaine des Rosées, undefined, Plateau des Pétales, Passage des Racines, undefined, Grotte des Échos, Mines de Hautécaille, Crêtes d’Ardoise, Sommet des Crêtes, undefined, undefined |
+| 30 | **Marcaillou** | Roche | commun | joueur | 50 / 54 / 58 / 28 / 38 / 44 | 3 | Sangliroc (niveau 22)<br>Sanglacial (avec Cœur de givre) | Plaine des Rosées, undefined, Plateau des Pétales, Passage des Racines, undefined, Grotte des Échos, undefined, Mines de Hautécaille, Crêtes d’Ardoise, Sommet des Crêtes, undefined, undefined |
 | 31 | **Sangliroc** | Roche | peu commun | agressif | 92 / 104 / 98 / 44 / 62 / 58 | 5 | — | Mines de Hautécaille, Crêtes d’Ardoise, Sommet des Crêtes |
 | 32 | **Sanglacial** | Glace / Roche | rare | agressif | 88 / 96 / 92 / 66 / 76 / 64 | 5 | — | Névé d’Aubegivre *(à venir)* |
 | 33 | **Abeillon** | Vol / Poison | commun | agressif | 40 / 54 / 40 / 42 / 38 / 66 | 2 | Ruchelle (niveau 21) | Plaine des Rosées, Vergers de Rosépine, Route des Pétales, Plateau des Pétales, undefined — aube, zénith |
@@ -77,11 +77,11 @@ Vesprelle · Minuitaure · Chronimbe
 | 36 | **Fumatou** | Feu / Obscur | rare | rôdeur | 72 / 78 / 62 / 94 / 70 / 104 | 3 | — | Mont Fournaise *(à venir)* |
 | 37 | **Cabrioche** | Roche / Vol | commun | joueur | 50 / 56 / 52 / 32 / 42 / 58 | 3 | Spiroc (niveau 26) | Plateau des Pétales, undefined, Crêtes d’Ardoise, Sommet des Crêtes, undefined, undefined |
 | 38 | **Spiroc** | Roche / Vol | rare | gardien | 82 / 102 / 88 / 52 / 66 / 86 | 5 | — | Sommet des Crêtes |
-| 39 | **Chuchauve** | Obscur / Vol | commun | fuyard | 42 / 46 / 38 / 48 / 42 / 64 | 2 | Murmurion (niveau 23) | undefined, Passage des Racines, undefined, Grotte des Échos, Mines de Hautécaille, undefined, undefined, Grotte des Abysses |
-| 40 | **Murmurion** | Obscur / Vol | peu commun | rôdeur | 74 / 74 / 64 / 92 / 72 / 102 | 3 | — | undefined, Mines de Hautécaille, Grotte des Abysses |
-| 41 | **Taupignon** | Rouage / Roche | commun | curieux | 48 / 56 / 60 / 30 / 40 / 38 | 3 | Foretaupe (niveau 25) | Passage des Racines, Grotte des Échos, Mines de Hautécaille |
+| 39 | **Chuchauve** | Obscur / Vol | commun | fuyard | 42 / 46 / 38 / 48 / 42 / 64 | 2 | Murmurion (niveau 23) | undefined, Passage des Racines, undefined, Grotte des Échos, undefined, Mines de Hautécaille, undefined, undefined, Grotte des Abysses |
+| 40 | **Murmurion** | Obscur / Vol | peu commun | rôdeur | 74 / 74 / 64 / 92 / 72 / 102 | 3 | — | undefined, undefined, Mines de Hautécaille, Grotte des Abysses |
+| 41 | **Taupignon** | Rouage / Roche | commun | curieux | 48 / 56 / 60 / 30 / 40 / 38 | 3 | Foretaupe (niveau 25) | Passage des Racines, Grotte des Échos, undefined, Mines de Hautécaille |
 | 42 | **Foretaupe** | Rouage / Roche | rare | agressif | 84 / 110 / 96 / 48 / 60 / 62 | 5 | — | Mines de Hautécaille |
-| 43 | **Quartzille** | Lumière / Roche | peu commun | timide | 44 / 38 / 58 / 56 / 56 / 46 | 3 | Prismosaure (avec Prisme pur) | undefined, Grotte des Échos, Mines de Hautécaille |
+| 43 | **Quartzille** | Lumière / Roche | peu commun | timide | 44 / 38 / 58 / 56 / 56 / 46 | 3 | Prismosaure (avec Prisme pur) | undefined, Grotte des Échos, undefined, Mines de Hautécaille |
 | 44 | **Prismosaure** | Lumière / Roche | épique | gardien | 80 / 66 / 98 / 108 / 94 / 56 | 6 | — | Par évolution |
 | 45 | **Scaraboule** | Roche | commun | paisible | 46 / 58 / 62 / 34 / 44 / 38 | 3 | Scarasol (niveau 27, à midi (zénith)) | Désert d’Ambrelune *(à venir)*, Temple enseveli *(à venir)* — aube, zénith |
 | 46 | **Scarasol** | Roche / Feu | rare | gardien | 80 / 98 / 102 / 74 / 76 / 52 | 6 | — | Temple enseveli *(à venir)*, Mont Fournaise *(à venir)* — aube, zénith |
@@ -126,7 +126,7 @@ Vesprelle · Minuitaure · Chronimbe
 | 85 | **Furéclair** | Foudre | peu commun | joueur | 42 / 54 / 38 / 54 / 42 / 72 | 2 | Tonnermine (niveau 27) | Crêtes d’Ardoise, Sommet des Crêtes — crépuscule |
 | 86 | **Tonnermine** | Foudre | rare | agressif | 72 / 88 / 62 / 96 / 70 / 118 | 3 | — | Sommet des Crêtes — crépuscule |
 | 87 | **Cervolant** | Foudre / Vol | rare | joueur | 66 / 58 / 54 / 96 / 72 / 102 | 3 | — | Crêtes d’Ardoise, Sommet des Crêtes, undefined, undefined |
-| 88 | **Gravelin** | Roche / Rouage | commun | gardien | 50 / 52 / 70 / 34 / 46 / 26 | 4 | Mégalourd (niveau 32) | Mines de Hautécaille, Temple enseveli *(à venir)*, Grand Cadran *(à venir)* |
+| 88 | **Gravelin** | Roche / Rouage | commun | gardien | 50 / 52 / 70 / 34 / 46 / 26 | 4 | Mégalourd (niveau 32) | undefined, Mines de Hautécaille, Temple enseveli *(à venir)*, Grand Cadran *(à venir)* |
 | 89 | **Mégalourd** | Roche / Rouage | épique | gardien | 100 / 114 / 128 / 62 / 76 / 28 | 6 | — | Grand Cadran *(à venir)* |
 | 90 | **Tictaquin** | Rouage | peu commun | joueur | 44 / 46 / 54 / 48 / 48 / 56 | 3 | Horlogarde (12 Nimbes brisés) | Temple enseveli *(à venir)*, Grand Cadran *(à venir)* |
 | 91 | **Horlogarde** | Rouage / Lumière | épique | gardien | 82 / 94 / 100 / 90 / 84 / 68 | 6 | — | Grand Cadran *(à venir)* |

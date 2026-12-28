@@ -1,4 +1,4 @@
-import { MB, R, E, or, not, and, N, Shape } from '../../world/builder';
+import { MB, R, E, or, not, and, N, Shape } from '../../world/builder'; import { strates, niche } from './outils';
 /** Crêtes d'Ardoise : quatre étages de falaises, le village de Hautécaille et la route du col. */
 export const cretes = () => {
   const b = new MB('cretes', 'Crêtes d’Ardoise', 'montagne', 92, 74, { ground: 'savane', side: 'f_roche', music: 'montagne', sub: 'Le vent y range les nuages', seed: 401, amb: 'vent' });
@@ -25,22 +25,43 @@ export const cretes = () => {
   b.npc({ id: 'anc_roche', look: 'ancienne:2', x: 22, z: 41, talk: 'anc_roche', move: 'flane' }).npc({ id: 'mineuse', look: 'mineur', x: 22, z: 23, dir: 's', talk: 'mineuse' }).npc({ id: 'gosse', look: 'enfant_a:2', x: 36, z: 43, talk: 'gosse' }).npc({ id: 'forgeronne', look: 'forgeronne', x: 33, z: 40, talk: 'forgeronne' }).npc({ id: 'pecheur2', look: 'pecheur:2', x: 64, z: 46, dir: 'e', talk: 'pecheur2' });
   b.npc({ id: 'cr1', look: 'montagnard', x: 26, z: 59, dir: 'o', trainer: 'cr1', sight: 4 }).npc({ id: 'cr2', look: 'enfant_b:3', x: 50, z: 42, dir: 'n', trainer: 'cr2', sight: 3 }).npc({ id: 'cr3', look: 'montagnard:2', x: 62, z: 26, dir: 'o', trainer: 'cr3', sight: 4 }).npc({ id: 'cr4', look: 'mineur_h:2', x: 34, z: 23, dir: 'n', trainer: 'cr4', sight: 3 }).npc({ id: 'cr5', look: 'fauconniere', x: 73, z: 23, dir: 'n', trainer: 'cr5', sight: 4 }).npc({ id: 'cr6', look: 'ancien:3', x: 38, z: 8, dir: 'e', trainer: 'cr6', sight: 4 });
   b.npc({ id: 'cerf_volant', look: '', creature: 'Cervolant', x: 53, z: 60, talk: 'cerf_volant', show: 'q:cerfvolant==1' });
-  b.chest('cr1', 52, 58, 'foulard', 1).chest('cr2', 8, 24, 'elixir', 1).chest('cr3', 84, 60, 'astrale', 1).chest('cr4', 22, 5, 'plume_or', 1).chest('cr5', 66, 3, 'prisme_pur', 1).chest('crg1', 74, 31, 'medaille', 1).chest('crh1', 86, 40, 'perle', 1, true).chest('crh2', 5, 47, 'poussiere', 2, true);
+  b.chest('cr1', 52, 58, 'foulard', 1).chest('cr2', 8, 24, 'elixir', 1).chest('cr3', 84, 60, 'astrale', 1).chest('cr4', 22, 5, 'plume_or', 1).chest('cr5', 66, 3, 'prisme_pur', 1).chest('crg1', 74, 31, 'medaille', 1).chest('cr6', 86, 24, 'sangle_vit', 1).chest('crh1', 86, 40, 'perle', 1, true).chest('crh2', 5, 47, 'poussiere', 2, true);
   b.trigger(20, 60, 8, 4, 'arrivee_cretes', { cond: 'q:cadran==6' });
   b.trigger(19, 20.6, 4, 2, 'noctar1', { cond: 'i:sceau_roche & !noctar1' });
   return b.spawn(23, 65).done();
 };
-/** Mines de Hautécaille : galeries étayées, wagonnets immobiles, la salle de Bastan. */
+/**
+ * Mines de Hautécaille : deux étages. La galerie de l'ouest monte jusqu'à une grille ; celle de l'est descend au fond, d'où l'on remonte devant la salle de Bastan.
+ * Le levier du fond lève la grille : le retour est court.
+ */
 export const mines = () => {
   const b = new MB('mines', 'Mines de Hautécaille', 'grotte', 60, 58, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'La montagne compte les coups', seed: 433, base: 4, dark: .8, indoor: true, amb: 'grotte' });
-  const sol = or(R(25, 44, 7, 14), E(28, 42, 9, 5, .25), R(10, 39, 14, 5), E(10, 38, 6, 7, .25), R(8, 24, 5, 12), E(12, 22, 8, 5, .25), R(18, 19, 14, 4), R(34, 39, 14, 5), E(49, 38, 7, 7, .25), R(47, 22, 5, 12), E(47, 21, 8, 5, .25), R(30, 19, 12, 4), R(27, 12, 6, 9), R(18, 2, 24, 12)), salle = R(19, 3, 22, 10);
-  b.each(not(sol), i => { b.m.solid[i] = 1; b.m.height[i] = 4; b.m.ground[i] = b.void(); }).level(sol, 1); b.paint(salle, 'ruine').level(R(24, 3, 12, 5), 2);
-  b.path([[28, 55], [28, 42], [10, 41], [10, 24], [12, 21], [30, 21]], 2, 'pierre').path([[28, 42], [49, 41], [49, 24], [46, 21], [30, 21], [30, 9]], 2, 'pierre'); b.stairs(29, 8, 'n', 2);
-  b.props('lampe_mine', [[25, 47], [31, 41], [14, 42], [7, 30], [17, 19], [40, 41], [51, 30], [41, 19], [27, 14], [33, 14]]).props('caisse', [[31, 45], [32, 39], [6, 38], [7, 41], [53, 41], [52, 36], [44, 24]]).props('tonneau', [[24, 40], [5, 36], [54, 39], [19, 20]]).props('engrenage', [[21, 5], [38, 5], [15, 19], [52, 20]]).props('brasero', [[23, 9], [36, 9]]).props('colonne', [[20, 8], [39, 8], [20, 11], [39, 11]]).props('cristaux', [[4, 33], [44, 35], [16, 25], [42, 17]]).props('cristaux_r', [[55, 34], [6, 19]]).prop('statue', 30, 4.4, { s: 1.2 });
+  const salle = R(19, 3, 22, 10), sol = strates(b, [[or(R(25, 44, 7, 14), E(28, 42, 9, 5, .25), R(10, 39, 14, 5), E(10, 38, 6, 7, .2), R(8, 29, 5, 7), R(34, 39, 14, 5), E(49, 39, 7, 6, .2), R(47, 35, 6, 3)), 1], [or(R(8, 24, 5, 6), E(12, 22, 8, 5, .2), R(18, 20, 14, 4), E(47, 22, 8, 5, .2), R(45, 19, 6, 4), R(30, 20, 12, 4), R(27, 15, 6, 6)), 3], [or(R(18, 2, 24, 12), R(27, 13, 6, 3)), 5]]);
+  b.paint(salle, 'ruine').level(R(24, 3, 12, 5), 6);
+  b.path([[28, 55], [28, 42], [10, 41], [10, 24], [12, 22], [30, 22]], 2, 'pierre').path([[28, 42], [49, 41], [49, 37]], 2, 'pierre').path([[48, 21], [46, 22], [30, 22], [30, 9]], 2, 'pierre'); b.stairs(9, 30, 'n', 2).stairs(29, 17, 'n', 2).stairs(29, 8, 'n', 2);
+  b.porte('mi_grille', 'e_mi_levier', 'grille', [[21, 21], [21, 22]]).each(R(21, 18, 1, 7), (i, _x, z) => { if (z < 21 || z > 22) { b.m.solid[i] = 1; b.m.height[i] = 6; b.m.ground[i] = b.void(); } });
+  niche(b, 49, 34, 'bas', 'mines_fond', 8.5, 7.4); niche(b, 48, 18, 'bas', 'mines_fond', 41.5, 7.4);
+  b.props('lampe_mine', [[25, 47], [31, 41], [14, 42], [8, 33], [17, 20], [40, 41], [52, 38], [41, 20], [27, 19], [33, 14]]).props('caisse', [[31, 45], [32, 39], [6, 38], [7, 41], [53, 41], [54, 39], [44, 25]]).props('tonneau', [[24, 40], [5, 36], [54, 42], [19, 20]]).props('engrenage', [[21, 5], [38, 5], [15, 19], [52, 21]]).props('brasero', [[23, 9], [36, 9]]).props('colonne', [[20, 8], [39, 8], [20, 11], [39, 11]]).props('cristaux', [[14, 36], [44, 43], [16, 25], [42, 23]]).props('cristaux_r', [[55, 40], [6, 21]]).prop('statue', 30, 4.4, { s: 1.2 });
   b.zone(1, 'mines', and(sol, not(or(salle, R(25, 46, 7, 12)))));
   b.scatter([['stalagmite', 4], ['rocher', 2], ['rocher2', 4]], .08, and(sol, not(salle)), { gap: 1, sep: 1 }).scatter([['petits_champi', 3], ['sac', 1]], .04, and(sol, not(salle)), { gap: 1 });
-  b.warp(25, 55.2, 7, .8, 'cretes', 20.5, 21.3, 's', { sound: 'porte' });
-  b.npc({ id: 'bastan', look: 'g_roche', x: 29, z: 5, talk: 'bastan' }).npc({ id: 'mi1', look: 'mineur:2', x: 20, z: 40, dir: 's', trainer: 'mi1', sight: 3 }).npc({ id: 'mi2', look: 'mineur_h:3', x: 48, z: 32, dir: 's', trainer: 'mi2', sight: 4 }).npc({ id: 'et5', look: 'eteigneur', x: 22, z: 19, dir: 's', trainer: 'et5', sight: 3, show: '!t_et5' }).npc({ id: 'et6', look: 'eteigneur', x: 38, z: 19, dir: 's', trainer: 'et6', sight: 3, show: '!t_et6' }).npc({ id: 'perdu', look: 'enfant_a:3', x: 6, z: 35, talk: 'perdu', show: 'q:mineur==1' });
-  b.chest('mi1', 53, 34, 'marteau', 1).chest('mi2', 15, 23, 'sangle_def', 1).chest('mi3', 39, 6, 'coeur_givre', 1).chest('mih1', 12, 34, 'poussiere', 2, true);
+  b.warp(25, 55.2, 7, .8, 'cretes', 20.5, 21.3, 's', { sound: 'porte' }).sign(33, 43, 'Galeries de Hautécaille. Ouest : grille, levier au fond. Est : descente au fond.');
+  b.npc({ id: 'bastan', look: 'g_roche', x: 29, z: 5, talk: 'bastan' }).npc({ id: 'mi1', look: 'mineur:2', x: 20, z: 40, dir: 's', trainer: 'mi1', sight: 3 }).npc({ id: 'mi2', look: 'mineur_h:3', x: 44, z: 40, dir: 's', trainer: 'mi2', sight: 4 }).npc({ id: 'et5', look: 'eteigneur', x: 26, z: 20, dir: 's', trainer: 'et5', sight: 3, show: '!t_et5' }).npc({ id: 'et6', look: 'eteigneur', x: 38, z: 20, dir: 's', trainer: 'et6', sight: 3, show: '!t_et6' }).npc({ id: 'perdu', look: 'enfant_a:3', x: 6, z: 36, talk: 'perdu', show: 'q:mineur==1' });
+  b.chest('mi1', 54, 37, 'marteau', 1).chest('mi2', 15, 23, 'sangle_def', 1).chest('mi3', 39, 6, 'coeur_givre', 1).chest('mih1', 12, 36, 'poussiere', 2, true);
   return b.spawn(28, 53).done();
+};
+/** Le fond de la mine : on descend en terrasses, on remonte de l'autre côté ; une pierre bouche la faille du haut, mais seulement depuis l'est. */
+export const mines_fond = () => {
+  const b = new MB('mines_fond', 'Fond de la mine', 'grotte', 52, 42, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'Plus personne ne creuse ici', seed: 439, base: 4, dark: .84, indoor: true, amb: 'grotte' });
+  const haut = or(E(9, 9, 6.4, 4.4, .2), R(6, 7, 6, 7), R(13, 8, 24, 4), E(41, 10, 7, 4.6, .2), R(39, 7, 6, 4)), milieu = or(E(10, 20, 7, 5, .2), R(7, 14, 6, 5), R(8, 20, 6, 5), E(41, 21, 7, 5, .2), R(39, 14, 6, 6), R(24, 17, 10, 4)), bas = or(E(25, 30, 14, 7, .2), R(9, 25, 6, 6), R(12, 27, 8, 5), R(38, 26, 6, 6), R(32, 28, 9, 5), E(42, 35, 6, 4, .1), E(8, 35, 5, 3.4, .1), R(8, 29, 5, 6));
+  const sol = strates(b, [[bas, 1], [milieu, 3], [haut, 5]]);
+  b.path([[8, 9], [9, 13], [10, 20], [11, 28], [25, 30], [40, 30], [41, 21], [41, 9]], 2, 'pierre').path([[14, 10], [40, 10]], 2, 'pierre');
+  b.stairs(8, 14, 'n', 2).stairs(10, 25, 'n', 2).stairs(40, 26, 'n', 2).stairs(41, 15, 'n', 2);
+  b.each(R(22, 7, 1, 6), i => { b.m.solid[i] = 1; b.m.height[i] = 2; b.m.ground[i] = b.void(); }); { const i = b.i(22, 10); b.m.solid[i] = 0; b.m.height[i] = 5; b.m.ground[i] = b.m.ground[b.i(23, 10)]; }
+  b.enigme('trou', 'mf_t1', 22, 10, { txt: 'La pierre comble la faille. Le haut de la mine est de nouveau d’un seul tenant.' }).enigme('bloc', 'mf_b1', 27, 10, { aspect: 'pierre' }).enigme('levier', 'mi_levier', 25, 25);
+  b.block('mf_o', 'rocher_fele', [[9, 32], [10, 32]]).each(R(5, 32, 11, 1), (i, x) => { if (x < 9 || x > 10) { b.m.solid[i] = 1; b.m.height[i] = 2; b.m.ground[i] = b.void(); } }).block('mf_f', 'feu', [[41, 32], [42, 32]]).each(R(36, 32, 13, 1), (i, x) => { if (x < 41 || x > 42) { b.m.solid[i] = 1; b.m.height[i] = 2; b.m.ground[i] = b.void(); } });
+  niche(b, 8, 6, 'haut', 'mines', 49.5, 35.4); niche(b, 41, 6, 'haut', 'mines', 48.5, 19.4);
+  b.props('lampe_mine', [[12, 11], [13, 21], [18, 29], [33, 29], [38, 20], [36, 11]]).props('caisse', [[5, 20], [20, 33], [31, 34], [46, 21]]).props('tonneau', [[6, 22], [19, 34], [47, 10]]).props('engrenage', [[28, 26], [45, 23]]).props('cristaux', [[14, 33], [36, 34], [4, 9], [47, 12]]).props('cristaux_r', [[5, 36], [46, 36], [30, 18]]);
+  b.zone(1, 'mines', and(sol, not(R(5, 6, 8, 5)))).scatter([['stalagmite', 4], ['rocher', 2], ['rocher2', 4]], .09, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 3], ['sac', 1]], .05, sol, { gap: 1 });
+  b.npc({ id: 'mi3', look: 'mineur_h:2', x: 21, z: 28, dir: 's', trainer: 'mi3', sight: 4 }).chest('mf1', 7, 36, 'plume_or', 2).chest('mf2', 43, 36, 'prisme_pur', 1).chest('mf3', 17, 9, 'eclat_sagesse', 2);
+  return b.spawn(8, 9).done();
 };

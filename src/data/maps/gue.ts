@@ -24,7 +24,7 @@ export const gue = () => {
   b.sign(33, 5, 'ROUTE DU VIEUX GUÉ\nNord : Clairval. Sud : Plaine des Rosées.\nLe gué, lui, a été emporté par la crue.').sign(11, 28, 'Planches posées par Lise. Une à la fois.').sign(39, 43, 'Sud : Plaine des Rosées. Nord : Clairval, par le pont.');
   b.warp(33.6, 0, 5, .9, 'clairval', 29.5, 47.4, 'n').warp(5.6, 0, 5, .9, 'clairval', 7, 47.4, 'n').warp(34, 45, 5, 1, 'plaine', 40.5, 2.2, 's').warp(3.6, 45, 5, 1, 'plaine', 6, 2.4, 's');
   b.npc({ id: 'passeur', look: 'pecheur:4', x: 41, z: 31, dir: 'n', talk: 'passeur_gue' }).npc({ id: 'gu1', look: 'enfant_b:2', x: 24, z: 13, dir: 'n', trainer: 'gu1', sight: 4 }).npc({ id: 'gu2', look: 'villageoise:4', x: 18, z: 34, dir: 'n', trainer: 'gu2', sight: 3 });
-  b.chest('gu1', 45, 27, 'argent', 3).chest('gu2', 52, 8, 'verre', 2).chest('gu3', 3, 30, 'nectar', 1).chest('guh1', 52, 34, 'miel', 1, true).chest('guh2', 13, 14, 'baie', 2, true);
+  b.block('gu_r', 'rocher_fele', [[37, 12], [37, 13]]).chest('gu1', 45, 27, 'argent', 3).chest('gu2', 52, 8, 'pendule', 1).chest('gu3', 3, 30, 'nectar', 1).chest('guh1', 52, 34, 'miel', 1, true).chest('guh2', 13, 14, 'baie', 2, true);
   combler(b, 36, 3, [['chene', 3], ['bouleau', 2]]);
   return b.spawn(36, 3).done();
 };

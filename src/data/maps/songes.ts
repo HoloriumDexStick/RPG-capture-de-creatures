@@ -27,7 +27,7 @@ export const bois_songes = () => {
   b.warp(63.2, 28, .8, 5, 'saules', 2.4, 40.5, 'e');
   b.npc({ id: 'reve_fosco', look: 'fermier:3', x: 8, z: 32, dir: 'e', talk: 'reve_fosco', show: '!so_fosco' }).npc({ id: 'reve_lin', look: 'enfant_a:2', x: 31, z: 51, dir: 'n', talk: 'reve_lin', show: '!so_lin' }).npc({ id: 'reve_sel', look: 'ancien:3', x: 9, z: 52, dir: 'e', talk: 'reve_sel', show: '!so_sel' }).npc({ id: 'promeneuse_so', look: 'ancienne', x: 56, z: 33, dir: 'n', talk: 'promeneuse_songes' });
   b.npc({ id: 'bs1', look: 'sorciere', x: 48, z: 15, dir: 's', trainer: 'bs1', sight: 3 }).npc({ id: 'bs2', look: 'nomade:2', x: 51, z: 40, dir: 'n', trainer: 'bs2', sight: 3 }).npc({ id: 'somnours', look: '', creature: 'Somnours', size: 1.3, x: 31, z: 9, dir: 's', talk: 'somnours', show: '!somnours_vu' });
-  b.chest('bs1', 57, 12, 'poussiere', 2).chest('bs2', 52, 45, 'eclat_sagesse', 2).chest('bs3', 5, 30, 'echo', 3).chest('bs4', 36, 10, 'or', 2).chest('bs5', 11, 49, 'eveil', 3).chest('bs6', 27, 48, 'heures', 2).chest('bsh1', 60, 45, 'perle', 1, true).chest('bsh2', 42, 23, 'miel', 2, true);
+  b.block('bs_f', 'feu', [[51, 52], [52, 52]]).chest('bs1', 57, 12, 'poussiere', 2).chest('bs2', 52, 45, 'sangle_res', 1).chest('bs3', 5, 30, 'echo', 3).chest('bs4', 36, 10, 'or', 2).chest('bs5', 11, 49, 'eveil', 3).chest('bs6', 27, 48, 'heures', 2).chest('bsh1', 60, 45, 'perle', 1, true).chest('bsh2', 42, 23, 'miel', 2, true);
   b.trigger(29, 24, 5, 1.4, 'barrage_songes', { cond: 'q:songes<3' });
   combler(b, 58, 30.6, bois);
   // au cœur des fourrés, les cimes se touchent déjà : un arbre sur deux suffit, et la carte reste légère à afficher

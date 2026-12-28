@@ -7,7 +7,7 @@ import { MB, R, E, or, not, and, Shape } from '../../world/builder'; import { P,
 export const corniche = () => {
   const b = new MB('corniche', 'Route de la Corniche', 'lagune', 84, 50, { ground: 'herbe', side: 'f_gres', music: 'lagune', sub: 'Ne pas regarder en bas', seed: 671, amb: 'mer' });
   const l7 = (x: number) => 11 + Math.sin(x * .17) * 1.2 + Math.sin(x * .5) * .5, l5 = (x: number) => 21 + Math.sin(x * .21 + 1) * 1.2, l3 = (x: number) => 28.4 + Math.sin(x * .26 + 2) * 1.3 + Math.sin(x * .7) * .4, l1 = (x: number) => 38.6 + Math.sin(x * .2) * 1.8 + Math.sin(x * .55) * .6;
-  const cap = etage(66, 23, 10, 7.4), eboulis: Shape = (x, z) => Math.abs(x + .5 - 42 + Math.sin(z * .5) * 1.4) < 4.6 && z >= l7(x), mer: Shape = (x, z) => z > l1(x);
+  const cap = etage(66, 23, 10, 7.4), eboulis: Shape = (x, z) => Math.abs(x + .5 - 42 + Math.sin(z * .5) * 1.4) < 4.6 && z >= l7(x), ile = E(66, 45, 2.8, 1.6, .2), mer: Shape = (x, z) => z > l1(x) && !ile(x, z);
   b.each(R(0, 0, 84, 50), (i, x, z) => { b.m.height[i] = z < l7(x) ? 7 : z < l5(x) ? 5 : z < l3(x) ? 3 : 1; }).level(cap, 5).level(eboulis, 1);
   b.paint((x, z) => z > l3(x) + 1.4, 'sable').paint(eboulis, 'sable'); b.paint(cap, 'herbe'); b.lake(mer, 'sable');
   const va = (p: P[], w = 2) => b.path(souple(p), w);
@@ -21,7 +21,7 @@ export const corniche = () => {
   b.zone(1, 'corniche', and(or(E(8, 19, 4, 1, .2), E(29, 20, 4, 1.2, .2), E(20, 10, 4, 1.4, .2), E(37, 5, 4, 1.6, .2), E(30, 27.4, 4, 1, .2), E(10, 27, 4, 1.2, .2), E(66, 6, 5, 1.6, .2), E(77, 22, 1.6, 2, .2), E(57, 26, 2, 1.4, .2), E(75, 17.6, 2, 1.2, .2)), not(mer)), ['herbe', 'herbe_seche']).zone(2, 'plage', or(mer, E(26, 36, 4, 1.4, .2), E(64, 37, 5, 1.4, .2)));
   b.border([['pin', 6], ['ajonc', 3], ['palmier', 1]], 3); boiser(b, [['pin', 5], ['ajonc', 5]], (x, z) => mer(x, z) || z > l3(x) || eboulis(x, z), { nord: 1, cote: 1, sud: 1 });
   b.props('rocher', [[39.4, 14.6], [44.4, 15.4], [38.8, 21], [45, 22]], { s: 1.1 }).props('rocher2', [[41, 15], [43.4, 17.4], [39.6, 24.4], [44.6, 27], [40, 29.6], [44, 30.4]]);
-  b.props('lampion', [[4, 14.8], [21, 18.6], [60, 21], [73.4, 22.4], [81, 6.6]]).props('torche', [[18, 35], [47, 36], [72, 33.6]]).props('cairn', [[34, 13.8], [27, 4]]).props('borne', [[36, 18.4], [55, 7], [8, 31]]).props('flotteurs', [[30, 41], [58, 42], [74, 41]]).prop('barque', 11, 37, { rot: 0 });
+  b.props('lampion', [[4, 14.8], [21, 18.6], [60, 21], [73.4, 22.4], [81, 6.6]]).props('torche', [[18, 35], [47, 36], [72, 33.6]]).props('cairn', [[34, 13.8], [27, 4]]).props('borne', [[36, 18.4], [55, 7], [8, 31]]).props('flotteurs', [[30, 41], [58, 42], [75, 41]]).prop('barque', 11, 37, { rot: 0 });
   b.deco([['banc', 63.4, 21], ['banc', 69.8, 21], ['jardiniere', 64.4, 20.2], ['jardiniere', 68.8, 20.2], ['malles', 71.4, 20.4], ['casier', 66, 32.4], ['filet', 24, 31.6], ['conque', 5, 34], ['charrette', 28, 14.4], ['nichoir', 9, 12], ['carillon', 73, 26], ['banc', 18, 27]]);
   b.scatter([['rocher2', 3], ['ajonc', 6], ['rocher', 1]], .34, pied(b), { edge: true }).scatter([['coquillage', 3], ['herbe_seche', 1]], .1, undefined, { on: ['sable'], gap: 1 }).scatter([['palmier', 1]], .03, undefined, { on: ['sable'], gap: 1, sep: 4 }).scatter([['fleurs', 6], ['fleurs_r', 3], ['herbe_seche', 4]], .2, undefined, { on: ['herbe'] }).scatter([['ajonc', 5], ['pin', 2]], .06, undefined, { gap: 1, on: ['herbe'], sep: 1 }).scatter([['rocher2', 1]], .06, bord(mer), { edge: true, gap: 1 });
   b.recifs();
@@ -29,7 +29,7 @@ export const corniche = () => {
   b.warp(0, 14.4, .8, 5, 'lagune', 105.6, 30.5, 'o').warp(83.2, 6, .8, 5, 'belleanse', 2.4, 47.5, 'e');
   b.npc({ id: 'cantonnier', look: 'mineur', x: 33, z: 18, dir: 'e', talk: 'cantonnier' }).npc({ id: 'cliente', look: 'marchande:7', x: 72, z: 23, dir: 's', talk: 'cliente_hotel' }).npc({ id: 'baigneur', look: 'pecheur', x: 56, z: 36.6, dir: 's', talk: 'baigneur' });
   b.npc({ id: 'co1', look: 'garde:2', x: 17, z: 18.6, dir: 'n', trainer: 'co1', sight: 3 }).npc({ id: 'co2', look: 'villageoise:3', x: 29, z: 23.4, dir: 's', trainer: 'co2', sight: 3 }).npc({ id: 'co3', look: 'pecheur:3', x: 27, z: 35.4, dir: 'n', trainer: 'co3', sight: 3 }).npc({ id: 'co4', look: 'fauconniere:3', x: 34, z: 8, dir: 'n', trainer: 'co4', sight: 3 }).npc({ id: 'co5', look: 'enfant_a:2', x: 68, z: 32.6, dir: 's', trainer: 'co5', sight: 3 });
-  b.chest('co1', 4, 26, 'argent', 5).chest('co2', 25, 4, 'eclat_sagesse', 3).chest('co3', 48, 24, 'elixir', 1).chest('co4', 58, 5, 'or', 3).chest('co5', 4, 33, 'abysse', 3).chest('co6', 79, 26, 'plume_or', 1).chest('coh1', 42, 18, 'perle', 2, true).chest('coh2', 74, 25, 'poussiere', 3, true).chest('coh3', 78, 36, 'nectar', 2, true);
+  b.chest('co1', 4, 26, 'argent', 5).chest('co2', 25, 4, 'eclat_sagesse', 3).chest('co3', 48, 24, 'elixir', 1).chest('co4', 58, 5, 'or', 3).chest('co5', 4, 33, 'abysse', 3).chest('co6', 79, 26, 'plume_or', 1).chest('co7', 66, 44, 'double_anneau', 1).chest('coh1', 42, 18, 'perle', 2, true).chest('coh2', 74, 25, 'poussiere', 3, true).chest('coh3', 78, 36, 'nectar', 2, true);
   combler(b, 3, 16.6, [['pin', 3], ['ajonc', 3]]);
   return b.spawn(3, 16.6).done();
 };

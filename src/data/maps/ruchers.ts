@@ -31,7 +31,7 @@ export const ruchers = () => {
   b.sign(17, 60, 'ROUTE DES RUCHES\nSud : Plaine des Rosées. Nord : Rosépine, tout en haut.').sign(19, 28, 'ROND DU VIEUX CHÊNE\nNord : Vergers. Est : les terrasses. Sud : la Plaine.').sign(39, 28, 'Rigole. Passage coupé.\nLe tronc est… de l’autre côté.').sign(55, 6, 'Nord : Rosépine. Marcher doucement : elles dorment.');
   b.warp(11.6, 63, 5, 1, 'plaine', 60.5, 2.4, 's').warp(9, 0, 5, .9, 'verger', 29.5, 55.6, 'n').warp(49.6, 0, 5, .9, 'rosepine', 36, 59.4, 'n');
   b.npc({ id: 'ru0', look: 'apicultrice:2', x: 53, z: 26, dir: 's', talk: 'gardeur_ruches' }).npc({ id: 'ru1', look: 'fermier:2', x: 30, z: 53, dir: 's', trainer: 'ru1', sight: 4 }).npc({ id: 'ru2', look: 'enfant_a:3', x: 63, z: 41, dir: 'o', trainer: 'ru2', sight: 4 }).npc({ id: 'ru3', look: 'villageoise:2', x: 28, z: 42, dir: 'e', trainer: 'ru3', sight: 4 }).npc({ id: 'ru4', look: 'garde:3', x: 60, z: 25, dir: 'o', trainer: 'ru4', sight: 4 });
-  b.chest('ru1', 38, 14, 'eclat_sagesse', 1).chest('ru2', 36, 24, 'infusion', 1).chest('ru3', 50, 58, 'verre', 3).chest('ru4', 63, 14, 'miel', 2).chest('ru5', 4, 24, 'argent', 2).chest('ruh1', 62, 57, 'baie', 4, true).chest('ruh2', 25, 38, 'poussiere', 1, true).chest('ruh3', 21, 17, 'nectar', 1, true);
+  b.block('ru_r', 'rocher_fele', [[43, 8], [43, 9]]).chest('ru1', 38, 14, 'monocle', 1).chest('ru2', 36, 24, 'infusion', 1).chest('ru3', 50, 58, 'verre', 3).chest('ru4', 63, 14, 'miel', 2).chest('ru5', 4, 24, 'argent', 2).chest('ruh1', 62, 57, 'baie', 4, true).chest('ruh2', 25, 38, 'poussiere', 1, true).chest('ruh3', 21, 17, 'nectar', 1, true);
   combler(b, 14, 60, [['cerisier', 3], ['chene', 2]]);
   return b.spawn(14, 60).done();
 };

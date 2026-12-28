@@ -36,7 +36,24 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.8.2 | `120a2fc` |
 | v0.8.3 | `7988bcd` |
 | v0.9.0 | `058e755` |
-| v0.10.0 | dernier commit de la branche |
+| v0.10.0 | `5d0754a` |
+| v0.11.0 | dernier commit de la branche |
+
+## v0.11.0 — Grottes à étages et vrais culs-de-sac
+
+**Les grottes montent et descendent**, comme une route Victoire. Terrasses, escaliers, échelles d’un étage à l’autre, crevasses où l’on tombe, et des recoins qu’on n’atteint que depuis un autre étage.
+
+- **Grotte des Échos** : trois étages (deux nouvelles cartes), une grille dont le levier est de l’autre côté, un bloc à pousser dans une faille, deux crevasses, une poche secrète.
+- **Mines** : un fond de mine tout neuf (nouvelle carte), son bloc, son levier et deux salles fermées.
+- **Grotte de la cascade**, **Grotte des Marées** et **Passage des Racines** : refaits en terrasses, avec des sauts à sens unique pour revenir.
+
+**Un obstacle ferme enfin quelque chose.** Ronces, rochers fêlés, feux et eau barrent de vrais culs-de-sac qu’on voit depuis le chemin, sans aucun détour, avec un objet plus rare derrière. Nouveaux passages fermés à Clairval, au Gué, sur la Plaine, au Verger, aux Ruchers, aux Saules, aux Ajoncs, à la Corniche (un îlot) et au Bois des Songes ; celui de Sylvombre, qu’on pouvait contourner, est réparé ; celui des Pétales, qui ne servait à rien, est retiré.
+
+- Certains demandent le **Sceau de Braise**, qui viendra avec le lot 3 : ces trésors-là restent fermés pour l’instant.
+- Une paroi de grotte reste basse devant le héros et ne le cache plus.
+- Une partie enregistrée dans un endroit devenu fermé repart d’un sol accessible.
+
+Pas encore là : remonter une cascade.
 
 ## v0.10.0 — Deuxième lot du monde : le sud, de Saulnoy à Belle-Anse
 

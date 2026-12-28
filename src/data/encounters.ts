@@ -16,6 +16,7 @@ export const TABLES: Record<string, Enc[]> = {
   foret: T([8, 13], 'Champidou:28 Chenillume:18 Cocolampe:8 Hiboulette:22 Louvio:14 Coquiluit:12 Plumiau:10 Têtarseau:8 Mousselin:1'),
   coeur: T([12, 16], 'Champidou:20 Cocolampe:18 Louvio:18 Hiboulette:18 Coquiluit:14 Chenillume:16 Mousselin:1 Mycélion:2 Lunombelle:4 Solombelle:4 Nénufée:5 Masquerin:1'),
   grotte: T([12, 17], 'Chuchauve:34 Marcaillou:26 Taupignon:18 Quartzille:9 Coquiluit:10 Tisonnet:1'),
+  profondeurs: T([14, 18], 'Marcaillou:24 Taupignon:22 Quartzille:20 Chuchauve:16 Murmurion:8 Gravelin:6 Tisonnet:3'),
   mines: T([17, 22], 'Taupignon:28 Chuchauve:22 Marcaillou:16 Quartzille:12 Sangliroc:6 Murmurion:6 Foretaupe:2 Gravelin:6'),
   crete: T([15, 21], 'Cabrioche:30 Marcaillou:20 Plumiau:12 Girouaile:16 Furéclair:14 Cervolant:5 Sangliroc:5 Vouivreau:2'),
   sommet: T([28, 34], 'Cabrioche:24 Furéclair:20 Plumiau:14 Marcaillou:12 Spiroc:22 Zéphalcon:12 Tonnermine:12 Cervolant:14 Sangliroc:14 Vouivreau:8 Vouivrage:2'),

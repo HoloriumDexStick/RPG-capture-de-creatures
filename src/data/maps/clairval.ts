@@ -25,7 +25,7 @@ export const clairval = () => {
   b.sign(32, 34, 'CLAIRVAL — « Ici, l’heure est toujours belle. »\nSud : Route du Vieux Gué, puis la Plaine des Rosées.').sign(48, 22, 'Est : Vergers de Rosépine. Prenez un Nimbe avec vous !');
   b.sign(10, 41, 'Sentier des hautes herbes : un autre chemin vers la Route du Vieux Gué.').warp(4.6, 49, 4.4, 1, 'gue', 8, 2.4, 's').warp(27, 49, 5, 1, 'gue', 36, 2.4, 's').warp(57, 23, 1, 4, 'verger', 2.2, 30.5, 'e');
   b.npc({ id: 'ancien', look: 'ancien', x: 27, z: 22, talk: 'ancien' }).npc({ id: 'gamin', look: 'enfant_a', x: 32, z: 30, move: 'flane', talk: 'gamin' }).npc({ id: 'fermier', look: 'fermier', x: 39, z: 36, dir: 'e', talk: 'fermier' }).npc({ id: 'pecheur', look: 'pecheur', x: 19, z: 32, dir: 'o', talk: 'pecheur' }).npc({ id: 'fillette', look: 'enfant_b', x: 44, z: 34, talk: 'fillette' }).npc({ id: 'cherche', look: 'villageoise', x: 20, z: 27, talk: 'cherche', move: 'flane' });
-  b.chest('clv1', 38, 6, 'argent', 2).chest('clv2', 9, 41, 'nectar', 1, false).chest('clvh', 47, 40, 'poussiere', 1, true);
+  b.block('clv_r', 'ronces', [[40, 40]]).chest('clv1', 38, 6, 'argent', 2).chest('clv2', 9, 41, 'nectar', 1, false).chest('clvh', 47, 40, 'sangle_pv', 1);
   b.trigger(26, 44, 7, 1, 'sortie_sans_nimbe', { cond: '!starter' }).trigger(4, 45, 6, 1, 'sortie_sans_nimbe', { cond: '!starter' }).trigger(52, 22, 1, 6, 'sortie_sans_nimbe', { cond: '!starter' });
   return b.spawn(19, 23).done();
 };

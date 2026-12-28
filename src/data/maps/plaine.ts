@@ -21,7 +21,7 @@ export const plaine = () => {
   // deux bois au milieu des routes ; celui du nord cache une clairière, que l'on gagne par une trouée au sud-est
   const trouee = or(E(43.5, 16, 2.8, 2, .05), R(45, 17, 1, 5)); b.each(trouee, i => { b.m.path[i] ||= 2; }); b.mass(and(or(E(43.5, 16, 7, 5.4, .16), E(42, 47, 6, 7.4, .16)), not(trouee)), [['chene', 4], ['chene2', 3], ['bouleau', 2]]);
   // talus : des collines vers les chemins
-  b.saut(11, 18, 2).saut(64, 21, 2); b.antre(79, 19, 'cascade', 15.5, 31.2);
+  b.saut(11, 18, 2).saut(64, 21, 2); b.antre(79, 19, 'cascade', 15.5, 33.2);
   // herbes hautes : habitats des Nimbes
   b.zone(1, 'plaine', and(or(E(30, 8, 6, 5, .3), E(53, 19, 5, 4, .3), E(52, 45, 7, 4.4, .3), E(49, 60, 6, 3.4, .3), E(10, 24, 7, 4, .3), E(8, 57, 6, 5, .3), E(75, 47, 5.6, 8, .3), E(31, 43, 6, 5, .3), E(31, 56, 5, 5, .3), E(18, 8, 7, 4, .2), E(65, 10, 6, 4, .3)), not(eau)), ['herbe', 'herbe2']);
   b.zone(2, 'mare', eau);
@@ -48,7 +48,7 @@ export const plaine = () => {
   b.block('pl_o', 'rocher_fele', [[4, 31], [4, 32], [4, 33], [4, 30]]).block('pl_s', 'rocher_fele', [[39, 61], [40, 61], [41, 61], [38, 61]]);
   b.warp(38, 0, 5, .8, 'gue', 36.5, 43.4, 'n').warp(4, 0, 4.6, .8, 'gue', 6, 43.4, 'n').warp(58, 0, 5, .8, 'ruchers', 14, 61.4, 'n').warp(38, 65.2, 5, .8, 'saules', 64.5, 2.4, 's');
   b.npc({ id: 'pl1', look: 'enfant_a:3', x: 29, z: 12, dir: 'e', trainer: 'pl1', sight: 4 }).npc({ id: 'pl2', look: 'villageoise:3', x: 17, z: 31, dir: 's', trainer: 'pl2', sight: 4 }).npc({ id: 'pl3', look: 'fermier:2', x: 55, z: 35, dir: 's', trainer: 'pl3', sight: 4 }).npc({ id: 'pl4', look: 'pecheur:2', x: 65, z: 34, dir: 's', trainer: 'pl4', sight: 4 }).npc({ id: 'pl5', look: 'enfant_b:3', x: 4, z: 15, dir: 'e', trainer: 'pl5', sight: 4 }).npc({ id: 'pl6', look: 'villageoise:2', x: 54, z: 43, dir: 'o', trainer: 'pl6', sight: 4 }).npc({ id: 'campeur', look: 'nomade', x: 32, z: 37, talk: 'campeur' }).npc({ id: 'panier_pt', look: 'enfant_a', x: 10, z: 43, talk: 'panier', show: 'jamais' });
-  b.chest('pla1', 14, 6, 'argent', 2).chest('pla2', 72, 11, 'griffe_ivoire', 1).chest('pla3', 63, 45, 'miel').chest('pla4', 7, 47, 'verre', 5).chest('pla5', 43, 15, 'plume_eleve', 1).chest('pla6', 47, 60, 'baie', 4).chest('plah1', 77, 56, 'perle', 1, true).chest('plah2', 48, 7, 'poussiere', 1, true).chest('plah3', 10, 38, 'eclat_sagesse', 1, true);
+  b.block('pl_b', 'rocher_fele', [[68, 14], [69, 14]]).block('pl_r', 'ronces', [[60, 53], [61, 53]]).chest('pla1', 14, 6, 'argent', 2).chest('pla2', 72, 11, 'griffe_ivoire', 1).chest('pla3', 63, 45, 'grelot_clair').chest('pla4', 7, 47, 'verre', 5).chest('pla5', 43, 15, 'plume_eleve', 1).chest('pla6', 47, 60, 'baie', 4).chest('plah1', 77, 56, 'perle', 1, true).chest('plah2', 48, 7, 'poussiere', 1, true).chest('plah3', 10, 38, 'eclat_sagesse', 1, true);
   b.trigger(8, 41, 4, 4, 'panier', { cond: 'q:panier==1' });
   return b.spawn(40, 3).done();
 };

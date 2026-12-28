@@ -89,5 +89,6 @@ Relevé fait en regardant côte à côte tous les décors, toutes les maisons et
 
 ## Ensuite
 
+- **Remonter une cascade** : idée retenue, pas construite. Le Sceau du Givre gèlerait la chute en marches ; les cascades déjà posées cacheraient alors un étage de plus.
 - **v1.0.0** : histoire complète, les cinq légendaires, l'après-histoire.
 - Demandent un accord préalable : programme Windows autonome, sons et musiques produits par ElevenLabs.

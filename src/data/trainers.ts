@@ -64,6 +64,8 @@ T('sa2', 'Naël', 'rival', 'Girouaile:15 Loirgueil:15 @:16', 700, 'Une Lame de f
 // Grotte des Échos
 T('gr1', 'Gontran, mineur', 'mineur_h', 'Taupignon:14 Marcaillou:15', 440, 'Écho ? Écho ? Ah non, c’est quelqu’un.', 'Quelqu’un… elqu’un… un…', 'Les cristaux de Quartzille chantent la nuit. En do.');
 T('gr2', 'Pim, chercheur d’échos', 'enfant_a:2', 'Chuchauve:14 Chuchauve:14 Quartzille:14', 460, 'J’ai crié mon prénom hier. Il n’est toujours pas revenu.', 'Oh ! Le voilà ! « Pim ! »', 'De l’autre côté du lac, il y a un îlot. Il faudrait quelque chose qui nage, et qui veuille bien de nous sur son dos…');
+T('gr3', 'Ondine, cordiste', 'mineur', 'Chuchauve:16 Quartzille:17', 520, 'On ne regarde jamais en bas. Moi, je ne fais que ça.', 'J’ai lâché la corde !', 'Certaines crevasses mènent quelque part. Vise bien avant de tomber.');
+T('gr4', 'Aubin, dessinateur de grottes', 'archiviste', 'Taupignon:15 Marcaillou:16 Coquiluit:16', 540, 'Ne bouge plus ! Tu es pile dans mon plan.', 'Il va falloir que je redessine tout.', 'Trois étages, et je n’en ai encore dessiné que deux et demi.');
 T('et4', 'Éteigneuse Suie', 'eteigneur', 'Loirgueil:16 Murmurion:17', 600, 'Fin du chemin. Noctar veut le silence dans les Crêtes.', 'Tu fais beaucoup trop de lumière…', 'Va. Le froid là-haut fera le reste.', { music: 'rival' });
 // Crêtes d'Ardoise
 T('cr1', 'Maxence, grimpeur', 'montagnard', 'Cabrioche:16 Marcaillou:16', 520, 'On grimpe avec les jambes, on se bat avec le souffle.', 'À bout de souffle…', 'Cabrioche saute plus haut que son ombre. Littéralement. J’ai mesuré.');
@@ -74,6 +76,7 @@ T('cr5', 'Isaure, fauconnière', 'fauconniere', 'Girouaile:19 Girouaile:19 Cabri
 T('cr6', 'Sire Granit, ermite', 'ancien:3', 'Spiroc:30 Sangliroc:30 Zéphalcon:31', 1800, 'Personne ne vient jamais ici. J’avais préparé un discours. Je l’ai oublié.', 'Ah ! Ça me revient… Non. Reparti.', 'Le coffre, derrière moi ? Il est à toi. Je ne lis pas les coffres.', { ai: 2 });
 T('mi1', 'Bertille, piqueuse', 'mineur:2', 'Marcaillou:18 Quartzille:19', 620, 'Attention à la tête. Et à la mienne.', 'Coup de grisou !', 'La lumière d’une lanterne attire les Quartzille et fait fuir les Chuchauve.');
 T('mi2', 'Odon, étayeur', 'mineur_h:3', 'Gravelin:19 Taupignon:20', 640, 'Ce que je soutiens ne s’écroule jamais. Moi non plus.', 'Bon. Une fois.', 'Tout au nord, la salle sonne creux. C’est là qu’il vit, Bastan.');
+T('mi3', 'Lubin, wagonnier', 'mineur_h:2', 'Marcaillou:20 Foretaupe:21', 660, 'Tout ce qui descend remonte. Sauf ma pause.', 'Déraillé !', 'Le levier ouvre la grille du haut. Après, le retour est court.');
 T('et5', 'Éteigneur Charbon', 'eteigneur', 'Suiechat:19 Louvio:20', 700, 'Noir dehors, noir dedans. C’est chez nous, ici.', 'Trop… de… lumière.', '…', { music: 'rival' });
 T('et6', 'Éteigneuse Braise-Morte', 'eteigneur', 'Murmurion:20 Follette:20', 720, 'Le Gardien refuse d’ouvrir. Toi, tu vas nous aider.', 'Noctar viendra en personne. Tu verras.', '…', { music: 'rival' });
 T('g_roche', 'Bastan, Gardien de la Roche', 'g_roche', 'Gravelin:20 Quartzille:20 Taupignon:21 Sangliroc:22', 2600, 'Frappe. On parlera après.', 'Hm.', 'La Roche s’exalte à midi. Reste à l’ombre.', { music: 'gardien', ai: 2, needle: true, biome: 'grotte' });

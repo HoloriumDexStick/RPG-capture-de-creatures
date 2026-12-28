@@ -1,4 +1,4 @@
-import { MB, R, E, or, not, and, ruban, Shape } from '../../world/builder'; import { P, souple, etage } from './outils';
+import { MB, R, E, or, not, and, ruban, Shape } from '../../world/builder'; import { P, souple, etage, strates, devale } from './outils';
 /**
  * Route des Pétales, entre Rosépine et Grand-Midi : une grosse colline à trois étages, qu'un torrent descend en cascades. Rien n'y va droit.
  *  - les lacets : ils montent la colline d'un bord à l'autre, passent deux ponts, la source du sommet, puis redescendent par l'est ;
@@ -34,7 +34,7 @@ export const petales = () => {
   b.stairs(26, 57, 'n', 2).stairs(62, 46, 'n', 2).stairs(40, 34, 'n', 2).stairs(60, 30, 'o', 2).stairs(69, 32, 'o', 2).stairs(77, 46, 'o', 2).stairs(14, 36, 'e', 2).stairs(19, 73, 'o', 2);
   for (const [x, z] of gradins) b.saut(x, z, 2).saut(x, z + 5, 2);
   b.antre(33, 59, 'terrier', 9.5, 24.2).antre(64, 59, 'terrier', 36.5, 24.2);
-  b.block('pe_n', 'rocher_fele', [[13, 36], [13, 37]]).block('pe_s', 'ronces', [[20, 73], [20, 74]]);
+  b.block('pe_s', 'ronces', [[20, 73], [20, 74]]);
   b.zone(1, 'petales', and(or(E(10, 36, 5, 5, .3), E(9, 52, 5, 4, .3), E(82, 53, 5, 5, .3), E(84, 65, 5, 4, .3), E(30, 55, 5, 2.6, .2), E(63, 52, 5, 2.4, .2), E(74, 65, 4, 3, .3)), not(eau)), ['herbe', 'herbe2']);
   b.zone(2, 'plateau', and(or(E(38, 39.5, 5, 2.6, .3), E(58, 41, 4, 2.8, .3), E(44, 19.5, 9, 1.8, .3), E(20, 33, 3, 6, .3), E(73, 38, 3, 5, .3), E(66, 20, 6, 2, .3), E(54, 30, 3, 2.4, .3)), not(eau)), ['herbe', 'herbe2']);
   b.zone(3, 'mare', and(eau, R(0, 60, 92, 24))).zone(4, 'petales', and(or(E(17, 11, 5, 4, .3), E(33, 7, 6, 3, .3), E(51, 9, 5, 3.4, .3), E(70, 9, 6, 3.4, .3), E(82, 24, 4, 5, .3), E(25, 70, 4, 2.6, .3)), not(eau)), ['herbe', 'fleurs_r']);
@@ -59,20 +59,20 @@ export const petales = () => {
   b.warp(0, 22, .8, 5, 'rosepine', 69.4, 34.5, 'o').warp(91.2, 69, .8, 5, 'grandmidi', 2.4, 50.5, 'e');
   b.npc({ id: 'herboriste', look: 'villageoise:2', x: 9, z: 22, talk: 'herboriste' }).npc({ id: 'pecheur_pe', look: 'pecheur', x: 28, z: 70, dir: 'e', talk: 'pecheur_petales' }).npc({ id: 'promeneur_pe', look: 'nomade', x: 80, z: 65, talk: 'promeneur_petales' });
   b.npc({ id: 'rp1', look: 'fermier:3', x: 39, z: 51, dir: 's', trainer: 'rp1', sight: 3 }).npc({ id: 'rp2', look: 'enfant_b:4', x: 79, z: 24, dir: 'e', trainer: 'rp2', sight: 4 }).npc({ id: 'rp3', look: 'enfant_a:2', x: 38, z: 44, dir: 'n', trainer: 'rp3', sight: 3 }).npc({ id: 'rp4', look: 'pecheur:3', x: 49, z: 70, dir: 's', trainer: 'rp4', sight: 3 }).npc({ id: 'rp5', look: 'villageoise:3', x: 81, z: 59, dir: 'e', trainer: 'rp5', sight: 4 });
-  b.chest('pet1', 48, 21, 'verre', 4).chest('pet2', 73, 50, 'infusion', 2).chest('pet3', 45, 31, 'eclat_sagesse', 1).chest('pet4', 27, 29, 'plume_or', 1).chest('pet5', 9, 74, 'gourde', 1).chest('pet6', 63, 75, 'perle', 1).chest('pet7', 32, 80, 'argent', 3).chest('pet8', 88, 40, 'eveil', 1).chest('peth1', 29, 44, 'baie', 3, true).chest('peth2', 75, 14, 'miel', 1, true).chest('peth3', 58, 61, 'poussiere', 1, true);
+  b.chest('pet1', 48, 21, 'verre', 4).chest('pet2', 73, 50, 'infusion', 2).chest('pet3', 45, 31, 'eclat_sagesse', 1).chest('pet4', 27, 29, 'plume_or', 1).chest('pet5', 9, 74, 'gourde', 1).chest('pet6', 63, 75, 'coquille', 1).chest('pet7', 32, 80, 'argent', 3).chest('pet8', 88, 40, 'eveil', 1).chest('peth1', 29, 44, 'baie', 3, true).chest('peth2', 75, 14, 'miel', 1, true).chest('peth3', 58, 61, 'poussiere', 1, true);
   b.trigger(46, 24, 4, 3, 'fleur_crete', { cond: 'q:petales==1 & !fl_crete' }).trigger(50, 71, 3, 3, 'fleur_ile', { cond: 'q:petales==1 & !fl_ile' });
   return b.spawn(3, 24).done();
 };
-/** Passage des Racines : les galeries courent sous le plateau, d'une gueule à l'autre ; au fond, la salle où les racines du verger se rejoignent. */
+/** Passage des Racines : les galeries courent sous le plateau, d'une gueule à l'autre ; la salle des racines est à l'étage, par l'est, et l'on en redescend d'un bond. Le recoin de l'ouest est pris dans les ronces. */
 export const terrier = () => {
   const b = new MB('terrier', 'Passage des Racines', 'grotte', 46, 27, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'Au-dessus, quelqu’un marche', seed: 227, base: 4, dark: .56, indoor: true, amb: 'grotte' });
-  const mare = E(22, 18.6, 3.6, 1.8, .2), haut = or(E(24, 7, 9, 3.6, .18), R(23, 8, 4, 4)), sol = or(R(7, 18, 5, 9), R(34, 18, 5, 9), E(9.5, 16, 6, 4.6, .2), E(36.5, 15, 6, 5, .2), E(23, 15.6, 9, 4.6, .2), R(12, 14, 22, 3), haut, R(31, 6, 7, 5), E(38, 8, 4.4, 3.4, .2), E(7, 7, 4, 3, .2), R(6, 8, 3, 6));
-  b.each((x, z) => !sol(x, z), i => { b.m.solid[i] = 1; }).level(sol, 1); b.level(haut, 2); b.each(not(sol), i => { b.m.height[i] = 4; b.m.ground[i] = b.void(); });
-  b.lake(and(mare, sol), 'galets', 'pierre').path([[9, 26], [9, 16], [16, 14.6], [30, 14.6], [36, 16], [36, 26]], 2, 'pierre').path([[7, 14], [7, 8]], 2, 'pierre').path([[24, 14], [24, 7], [30, 7]], 2, 'pierre').path([[37, 14], [37, 8]], 2, 'pierre'); b.stairs(24, 11, 'n', 2);
-  for (const [x, z, s] of [[13, 19, .9], [5, 15, 1], [31, 18.4, 1.1], [41, 13, 1], [17, 6, 1.1], [28, 19, .8]] as [number, number, number][]) b.prop('cristaux', x + .5, z + .5, { s });
+  const mare = E(20, 18.6, 3.6, 1.8, .2), haut = or(E(24, 6.5, 9, 3.6, .16), R(20, 7, 12, 4)), ouest = or(E(7, 8, 4.4, 3.4, .1), R(6, 9, 4, 4)), est = or(E(38, 8, 4.4, 3.6, .16), R(35, 8, 5, 4), R(31, 6, 7, 4));
+  const sol = strates(b, [[or(R(7, 18, 5, 9), R(34, 18, 5, 9), E(10, 19.4, 6, 3.3, .1), R(7, 13, 2, 5), E(36.5, 16, 6, 4.6, .2), R(36, 12, 4, 4), E(23, 16, 9, 4.6, .2), R(17, 11, 17, 6), R(12, 16, 22, 3)), 1], [or(haut, ouest, est), 3]]);
+  b.lake(and(mare, sol), 'galets', 'pierre').path([[9, 26], [9, 18], [16, 16.6], [30, 16], [36, 17], [36, 26]], 2, 'pierre').path([[8, 17], [8, 9]], 2, 'pierre').path([[21, 7], [34, 8], [38, 9], [38, 16]], 2, 'pierre'); b.stairs(7, 13, 'n', 2).stairs(37, 12, 'n', 2); devale(b, 27, 9); b.block('ter_o', 'ronces', [[7, 15], [8, 15]]);
+  for (const [x, z, s] of [[14, 20, .9], [5, 19, 1], [31, 18.4, 1.1], [41, 15, 1], [17, 6, 1.1], [28, 19, .8]] as [number, number, number][]) b.prop('cristaux', x + .5, z + .5, { s });
   b.props('torche', [[6, 21], [39, 21]]).prop('fleurs_r', 20.5, 5.6, { s: 1.7 }).light(20.5, 5.8, 1, 0xff9ad0, 6, 4);
   b.zone(1, 'racines', and(sol, not(or(mare, R(6, 21, 7, 6), R(33, 21, 7, 6))))).scatter([['stalagmite', 3], ['rocher2', 3], ['souche', 2]], .07, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 5], ['champi_bleu', 2], ['fougere', 2]], .1, sol, { gap: 1 });
-  b.npc({ id: 'rp6', look: 'mineur_h', x: 27, z: 13, dir: 's', trainer: 'rp6', sight: 3 }).chest('ter1', 7, 6, 'verre', 3).chest('ter2', 39, 7, 'argent', 2).chest('ter3', 29, 6, 'poussiere', 1);
+  b.npc({ id: 'rp6', look: 'mineur_h', x: 32, z: 14, dir: 's', trainer: 'rp6', sight: 3 }).chest('ter1', 7, 6, 'veilleuse_poche', 1).chest('ter4', 5, 8, 'or', 2).chest('ter2', 39, 7, 'argent', 2).chest('ter3', 29, 6, 'poussiere', 1);
   b.trigger(19, 5, 3, 3, 'fleur_racines', { cond: 'q:petales==1 & !fl_racines' });
   b.warp(7, 26.2, 5, .8, 'petales', 33.5, 60.2, 's').warp(34, 26.2, 5, .8, 'petales', 64.5, 60.2, 's');
   return b.spawn(9, 24).done();

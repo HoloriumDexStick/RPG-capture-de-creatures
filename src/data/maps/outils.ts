@@ -29,3 +29,18 @@ export function combler(b: MB, x: number, z: number, L: [string, number][]) {
 export const alcove = (b: MB, x: number, id?: string, si?: string, aspect = 'rideau') => { for (const X of [x - 1, x + 1]) if (X > 0 && X < b.W - 1) b.m.solid[b.i(X, 3)] = 1; b.m.path[b.i(x, 3)] = b.m.path[b.i(x, 4)] = 1; for (const X of [x - .22, x + 1.22]) b.prop('cloison', X, 3.7, { r: 0, rot: 0 }); return id ? b.porte(id, si!, aspect, [[x, 4]]) : b; };
 /** escalier d'intérieur au mur du fond, vers un autre étage */
 export const escalier = (b: MB, x: number, sens: 'haut' | 'bas', to: string, tx: number, tz: number) => { alcove(b, x); return b.prop('escalier_' + sens, x + .5, 3.72, { r: 0, rot: 0 }).warp(x + .1, 3.2, .8, .7, to, tx, tz, 'n', { sound: 'porte' }); };
+/** grotte à plusieurs étages : chaque forme est une terrasse à son niveau (la dernière l'emporte) ; la paroi suit le niveau du sol voisin */
+export function strates(b: MB, L: [Shape, number][]): Shape {
+  const m = b.m, sol: Shape = (x, z) => x > 0 && z >= 0 && x < b.W - 1 && L.some(([s]) => s(x, z)); for (const [s, h] of L) b.level((x, z) => sol(x, z) && s(x, z), h);
+  // une paroi monte haut derrière et sur les côtés, mais reste basse devant : elle ne cache jamais le héros
+  const H = (x: number, z: number) => b.in(x, z) && sol(x, z) ? m.height[b.i(x, z)] : 0; b.each((x, z) => !sol(x, z), (i, x, z) => { const n = Math.max(H(x, z - 1), H(x, z - 2), H(x, z - 3)), s = Math.max(H(x, z + 1), H(x, z + 2)); let c = 0; for (let j = -2; j <= 2; j++) for (let k = -2; k <= 2; k++) c = Math.max(c, H(x + k, z + j)); m.solid[i] = 1; m.height[i] = n ? Math.max(n + 1, s && s + 2) : c ? c + 3 : 4; m.ground[i] = b.void(); }); return sol;
+}
+/** échelle de grotte : une niche dans la paroi du nord, (x, z) = la niche ; on arrive et on repart par la case juste devant */
+export function niche(b: MB, x: number, z: number, sens: 'haut' | 'bas', to: string, tx: number, tz: number) {
+  const m = b.m, h = m.height[b.i(x, z + 1)]; b.each((X, Z) => X >= x - 2 && X <= x + 2 && Z >= z - 4 && Z <= z, i => { m.solid[i] = 1; m.height[i] = h + 3; m.ground[i] = b.void(); m.water[i] = 0; }); b.each((X, Z) => X >= x - 1 && X <= x + 1 && Z > z && Z < z + 4 && m.height[b.i(X, Z)] === h, i => { m.path[i] = 1; });
+  const k = b.i(x, z); m.solid[k] = 0; m.height[k] = h; m.path[k] = 1; m.ground[k] = m.ground[b.i(x, z + 1)]; return b.prop('escalier_' + sens, x + .5, z + .72, { r: 0, rot: 0 }).props('torche', [[x - 1, z + 1]]).warp(x + .1, z + .2, .8, .7, to, tx, tz, 'n', { sound: 'porte' });
+}
+/** crevasse de deux cases sur deux : on y tombe à l'étage du dessous, sans retour */
+export function crevasse(b: MB, x: number, z: number, to: string, tx: number, tz: number) {
+  const m = b.m, h = m.height[b.i(x, z)]; b.each((X, Z) => X >= x && X < x + 2 && Z >= z && Z < z + 2, i => { m.height[i] = Math.max(0, h - 3); m.ground[i] = b.void(); m.path[i] = 0; m.zone[i] = 0; m.solid[i] = 0; }); return b.warp(x - .45, z - .45, 2.9, 2.9, to, tx, tz, 's', { chute: true });
+}
