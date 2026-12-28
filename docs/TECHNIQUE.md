@@ -48,6 +48,7 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 - **une variante de figurant** : une ligne dans `src/render/variantes.ts` (`VARIANTES` : couleur moyenne de chaque pièce), employée par `look: '<nom>:2'` et calculée à la première apparition. Les pièces sont peintes dans `dessins/pieces/` ; protocole dans [`PERSONNAGES.md`](PERSONNAGES.md) ;
 - **une capacité** : une ligne dans `src/data/moves.ts` ;
 - **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, une table dans `encounters.ts`, sa place dans `src/data/regions.ts` ; un village a son `gite(…)`, sa `boutique(…)` et sa Veilleuse ;
+- **une énigme** : `b.enigme(sorte, id, x, z)` et `b.porte(id, condition, aspect, cases)` sur la carte. Les règles sont dans `src/world/enigmes.ts` (sans affichage), la mise en scène dans `src/scenes/mecanismes.ts`. Une pièce résolue est notée `e_<id>`, l’heure d’un cadran `h_<domaine>` ; `domaine` relie plusieurs cartes à une même heure ;
 - **une scène** : une fonction dans un fichier de `src/story/`, importé par `tout.ts`.
 
 `npm test` signale toute référence manquante, tout lieu inaccessible et tout combat bloqué.

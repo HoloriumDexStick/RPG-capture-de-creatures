@@ -12,10 +12,7 @@ const K: Key[] = [
   { h: 18.8, sun: '#ff9a5a', si: 2.7, sky: '#b08ccc', gr: '#6a4660', hi: 1.4, fog: '#e89a80', tint: [1.1, .96, .95], sat: 1.1, el: .4, az: -1.0 },
   { h: 20.6, sun: '#a884d8', si: 1.4, sky: '#7a70c4', gr: '#403464', hi: 1.3, fog: '#54407a', tint: [.98, .92, 1.08], sat: 1, el: .5, az: -.9 },
   { h: 22, sun: '#7f9cf0', si: 1.05, sky: '#5a6cc4', gr: '#2c2a5c', hi: 1.25, fog: '#18204a', tint: [.86, .92, 1.14], sat: .92, el: .9, az: -.5 }];
-export type Phase = 'aube' | 'zenith' | 'crepuscule' | 'nuit';
-export const PHASES: Phase[] = ['aube', 'zenith', 'crepuscule', 'nuit'];
-export const phaseAt = (h: number): Phase => h >= 5 && h < 9 ? 'aube' : h >= 9 && h < 17 ? 'zenith' : h >= 17 && h < 21 ? 'crepuscule' : 'nuit';
-export const PHASE_HOUR: Record<Phase, number> = { aube: 6.4, zenith: 12.5, crepuscule: 18.9, nuit: 23.5 };
+export * from '../core/heure';
 const BIO: Record<string, { fog?: string; fk?: number; near?: number; far?: number; tint?: [number, number, number]; cloud?: number }> = { foret: { tint: [.98, 1.03, .98], cloud: .38 }, marais: { fog: '#8aa080', fk: .6, near: 14, far: 44, tint: [.97, 1.03, .92] }, volcan: { fog: '#7a3a34', fk: .6, near: 16, far: 50, tint: [1.08, .96, .92], cloud: .4 }, neige: { fog: '#dcecfa', fk: .4, near: 16, far: 56, tint: [.97, 1, 1.06] }, desert: { fog: '#f0d4a0', fk: .5, tint: [1.05, 1.01, .93], cloud: .1 }, reve: { fog: '#9a78e0', fk: .7, near: 14, far: 48, tint: [1.02, .95, 1.1] }, montagne: { tint: [.99, 1, 1.03] } };
 const c1 = new THREE.Color(), c2 = new THREE.Color();
 export class Env {
@@ -27,6 +24,7 @@ export class Env {
     let el = L(a.el, b.el), az = L(a.az, b.az); const night = Math.max(0, Math.min(1, hour < 12 ? (6.4 - hour) / 1.6 : (hour - 18.2) / 2)); NIGHT.value = night; U.uGlow.value = .75 + night * .9; U.uCloud.value = (BIO[biome]?.cloud ?? .26) * (1 - night * .6);
     const B = BIO[biome]; this.fog.near = (B?.near ?? 22) + 11; this.fog.far = (B?.far ?? 68) + 12; if (B) { if (B.fog) this.fog.color.lerp(c1.set(B.fog).multiplyScalar(1 - night * .72), B.fk ?? .5); if (B.tint) this.tint.multiply(new THREE.Vector3(...B.tint)); }
     if (o.indoor) { U.uCloud.value = 0; if (o.dark) { this.sun.intensity = .5 * (1 - o.dark * .75); this.sun.color.set('#8a90e0'); this.hemi.color.set('#6a70c0'); this.hemi.groundColor.set('#2a2448'); this.hemi.intensity = 1.25 * (1 - o.dark * .62); this.fog.color.set('#0c0a1e'); this.fog.near = 24; this.fog.far = 40; this.tint.set(.96, .97, 1.08); this.sat = 1; el = 1.1; az = .2; U.uGlow.value = 1.6; NIGHT.value = 1; } else { this.sun.intensity = 1.3 + (1 - night) * .7; this.hemi.intensity = 1.35; this.hemi.color.set('#ffe8cc'); this.hemi.groundColor.set('#7a5a50'); this.sun.color.set('#ffd8a4'); this.fog.color.set('#150f22'); this.fog.near = 40; this.fog.far = 80; this.tint.set(1.05, 1, .95); el = 1; az = -.5; } }
+    if (!o.indoor && o.dark) { /* sous-bois noir : on ne voit que ce que l'on éclaire */ const k = 1 - o.dark; this.sun.intensity *= .25 + .5 * k; this.hemi.intensity *= .3 + .6 * k; this.fog.color.lerp(c1.set('#0a1024'), .7 * o.dark); this.fog.near = 26; this.fog.far = 48; U.uCloud.value = 0; U.uGlow.value = 1.7; NIGHT.value = 1; }
     const d = 32; this.sun.position.set(focus.x + Math.sin(az) * Math.cos(el) * d, focus.y + Math.sin(el) * d, focus.z + Math.cos(az) * Math.cos(el) * d); this.sun.target.position.copy(focus); { const f = Math.min(.55, this.sun.intensity * .15); U.uSoleil.value.set(Math.sin(az), this.sun.color.r * f, this.sun.color.g * f, this.sun.color.b * f); } this.dark = night;
   }
 }

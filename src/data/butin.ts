@@ -5,16 +5,21 @@ import { Rng } from '../core/rng';
 const SOIN_STATUT = ['baume', 'antidote', 'clochette', 'huile', 'collyre', 'serpette'], FRUITS = ['pv', 'atk', 'def', 'mag', 'res', 'vit'].map(k => 'fruit_' + k), SANGLES = ['pv', 'atk', 'def', 'mag', 'res', 'vit'].map(k => 'sangle_' + k), AROMES = ['atk', 'def', 'mag', 'res', 'vit', 'neutre'].map(k => 'arome_' + k);
 /** fonds commun à toutes les boutiques, qui s'étoffe avec les Sceaux */
 export function fonds(sceaux: number) { const L = ['verre', 'baie', 'nectar', 'infusion', ...SOIN_STATUT, 'encens']; if (sceaux >= 1) L.push('argent', 'braisette', 'encens2'); if (sceaux >= 2) L.push('ambroisie'); if (sceaux >= 3) L.push('or', 'elixir', 'encens3'); if (sceaux >= 4) L.push('elixir_royal', 'brasier'); return L; }
-/** ce que chaque boutique est seule à vendre */
+/** ce que chaque boutique ajoute au fonds commun */
 const RAYONS: Record<string, string[]> = {
   clairval: ['eveil', 'miel', 'plume_eleve', 'fiole_cou', 'grelot_clair', 'breloque_fauve', 'breloque_lueur'],
   ruchelle: ['miel', 'baie', 'nectar', ...FRUITS],
+  rosepine: ['eveil', 'miel', 'plume_eleve', 'fiole_cou', 'ecorce', 'breloque_seve', 'breloque_rafale'],
+  parfumerie: [...AROMES],
+  midi: ['eveil', 'echo', 'encens2', 'gourde', 'grelot_clair', 'cape', 'breloque_fauve', 'breloque_lueur', 'breloque_rouage'],
+  lanternes: ['verre', 'argent', 'eveil', 'echo', 'heures'],
+  etoffes: ['cape', 'ruban', 'foulard', 'monocle', 'sangle_vit', 'sangle_pv'],
   sylvombre: ['eveil', 'echo', 'racine', 'ecorce', 'cape', 'coquille', ...AROMES, 'breloque_seve', 'breloque_venin', 'breloque_songe'],
   mines: ['heures', 'felure', 'abysse', 'marteau', 'montre', 'pendule', 'ancre', 'medaille', 'tisane', ...SANGLES, 'breloque_roche', 'breloque_rouage', 'breloque_ombre', 'breloque_braise'],
   port: ['abysse', 'heures', 'foulard', 'monocle', 'grelot', 'coeur_ardent', 'gourde', 'ruban', 'loupe', 'griffe_ivoire', 'plume_hate', 'double_anneau', 'reserve', 'miroir', 'veilleuse_poche', 'sou', 'breloque_onde', 'breloque_foudre', 'breloque_rafale', 'breloque_givre'],
 };
 const RANG = ['lanternes', 'soins', 'elevage', 'tenus', 'tresors', 'cles'];
-export const rayon = (lieu: string, sceaux: number, plus: string[] = []) => [...new Set([...(lieu === 'ruchelle' ? [] : fonds(sceaux)), ...RAYONS[lieu], ...plus])].sort((a, b) => RANG.indexOf(ITEMS[a].cat) - RANG.indexOf(ITEMS[b].cat));
+export const rayon = (lieu: string, sceaux: number, plus: string[] = []) => [...new Set([...(['ruchelle', 'parfumerie', 'lanternes', 'etoffes'].includes(lieu) ? [] : fonds(sceaux)), ...RAYONS[lieu], ...plus])].sort((a, b) => RANG.indexOf(ITEMS[a].cat) - RANG.indexOf(ITEMS[b].cat));
 const BIOME: Record<string, string[]> = { plaine: ['breloque_fauve', 'breloque_seve', 'breloque_rafale'], foret: ['breloque_seve', 'breloque_songe', 'breloque_venin'], lagune: ['breloque_onde', 'breloque_foudre'], montagne: ['breloque_roche', 'breloque_givre', 'breloque_rouage'], grotte: ['breloque_ombre', 'breloque_roche', 'breloque_lueur'] };
 /** une trouvaille au sol, selon le pays */
 export function trouvaille(biome: string, r: Rng): [string, number] {

@@ -2,7 +2,7 @@
 import { apprete } from '../render/prisme';
 import * as THREE from 'three';
 import { GScene, app, anim, ease, out3, project, screenFlash, setScene, wipeIn, wipeOut } from '../core/app';
-import { S, CFG, has, take, seen } from '../core/state'; import { music, currentMusic, sound, cry, ambience } from '../core/audio';
+import { S, CFG, has, take, seen, heureIci } from '../core/state'; import { music, currentMusic, sound, cry, ambience } from '../core/audio';
 import { Battle, Ev, Side, Action, Result, Snap, ECL_MAX } from '../battle/engine'; import { chance } from '../battle/capture';
 import { Creature, pvMax, nomDe, spOf, xpFor, STATN, evolution, LVMAX } from '../creatures/creature';
 import { MOVES, STATUS } from '../data/moves'; import { TYPES, TYPE_IDS, efficacite } from '../data/types'; import { ITEMS } from '../data/items'; import { BY } from '../data/species';
@@ -40,7 +40,7 @@ export async function runBattle(q: BattleReq): Promise<{ r: Result; caught: Crea
 }
 async function combat(q: BattleReq): Promise<{ r: Result; caught: Creature | null }> {
   const back = app.cur!, oldMusic = currentMusic(); S.g.stats.combats++; const night = q.dark; music(q.music ?? (q.foe ? 'rival' : 'combat')); sound('rencontre'); await Promise.all([wipeOut(1, 700), screenFlash('#ffffff', .6, 300)]);
-  const sc = new BScene(q); await sc.build(); const B = new Battle({ team: S.g.team, foes: q.foes, wild: q.wild, phase: phaseAt(S.g.hour), dark: !!night, first: q.first, known: sp => (S.g.dex[sp]?.pris ?? 0) > 0, foeName: q.foe?.nom, ai: q.foe?.ai, noflee: q.noflee, hasNeedle: has('aiguille'), foeNeedle: q.foe?.needle }); sc.phase = B.phase; ambience('');
+  const sc = new BScene(q); await sc.build(); const B = new Battle({ team: S.g.team, foes: q.foes, wild: q.wild, phase: phaseAt(heureIci()), dark: !!night, first: q.first, known: sp => (S.g.dex[sp]?.pris ?? 0) > 0, foeName: q.foe?.nom, ai: q.foe?.ai, noflee: q.noflee, hasNeedle: has('aiguille'), foeNeedle: q.foe?.needle }); sc.phase = B.phase; ambience('');
   const ui = new BUI(B, sc, q); const me = await sc.put(0, B.b[0].c), foe = await sc.put(1, B.b[1].c); (me as any).name = B.b[0].c.sp; (foe as any).name = B.b[1].c.sp; me.mesh.visible = me.shadow.visible = false; if (q.foe) foe.mesh.visible = foe.shadow.visible = false; sc.zoom = 1; sc.zt.copy(sc.mid(1)); setScene(sc); ui.show(B.snap()); setTimeout(() => st(ui.el, { transition: 'opacity .25s', opacity: '' }), 260); await wipeIn(0, 420);
   if (q.foe) { if (q.foe.intro) await say(q.foe.nom, q.foe.intro, q.foe.look); await ui.appear(1, B.b[1].c); } else { cry(B.b[1].c.sp); ui.msg(`Un ${nomDe(B.b[1].c)} sauvage !` + (B.b[1].c.prisme ? ' Sa robe est prismatique !' : '')); if (B.b[1].c.prisme) sound('prisme'), sc.fx.rise(sc.mid(1), ['#ff9ad0', '#9affd0', '#9ad0ff', '#fff09a'], 60); await ui.hold(650); } seen(B.b[1].c.sp); ui.cap(); await sc.cine(null, 420); await ui.appear(0, B.b[0].c); if (q.first === 0) { ui.msg('Tu le prends par surprise ! Son Nimbe est entamé.'); await ui.hold(900); } if (q.first === 1) { ui.msg('Il t’a pris à revers !'); await ui.hold(900); }
   while (!B.over) { if (B.needSwitch()) { const i = await pickCreature('Qui prend le relais ?', c => c.pv > 0, true); await ui.play(B.replace(i!)); continue; } const a = await ui.command(); if (a === 'needle+' || a === 'needle-') { await ui.play(B.turnNeedle(a === 'needle+' ? 1 : -1)); continue; } if (a.k === 'catch' || a.k === 'item') take(a.id); await ui.play(B.turn(a)); }

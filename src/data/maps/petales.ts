@@ -1,17 +1,12 @@
-import { MB, R, E, or, not, and, ruban, Shape } from '../../world/builder';
+import { MB, R, E, or, not, and, ruban, Shape } from '../../world/builder'; import { P, souple, etage } from './outils';
 /**
- * Route des Pétales, entre les Vergers et Sylvombre : une grosse colline à trois étages, qu'un torrent descend en cascades. Rien n'y va droit.
+ * Route des Pétales, entre Rosépine et Grand-Midi : une grosse colline à trois étages, qu'un torrent descend en cascades. Rien n'y va droit.
  *  - les lacets : ils montent la colline d'un bord à l'autre, passent deux ponts, la source du sommet, puis redescendent par l'est ;
  *  - le bois du nord : il contourne la colline par le bas, en serpentant dans les hautes herbes ;
  *  - les planches du lac, au sud, en zigzag jusqu'à l'île ;
  *  - le Passage des Racines, sous la colline, d'une gueule à l'autre.
  * Les talus se dévalent d'étage en étage. À rouvrir plus tard : l'escalier de l'ouest (rocher fêlé), le clos aux ronces, l'îlot du lac.
  */
-type P = [number, number];
-/** un sentier souple : les points donnés sont arrondis, jamais reliés par des traits droits */
-const souple = (p: P[]): P[] => { const g = (i: number) => p[Math.max(0, Math.min(p.length - 1, i))], o: P[] = []; for (let i = 0; i < p.length - 1; i++) for (let t = 0; t < 8; t++) { const w = t / 8, [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)], f = (j: 0 | 1) => .5 * (2 * b[j] + (c[j] - a[j]) * w + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * w * w + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * w * w * w); o.push([f(0), f(1)]); } return [...o, p[p.length - 1]]; };
-/** étage de colline : large et trapu, aux bords ondulés */
-const etage = (cx: number, cz: number, rx: number, rz: number): Shape => (x, z) => { const u = Math.abs(x + .5 - cx + Math.sin(z * .33 + cx) * .9) / rx, v = Math.abs(z + .5 - cz + Math.sin(x * .27 + rz) * .8 + Math.sin(x * .61) * .4) / rz; return u ** 5 + v ** 5 < 1; };
 export const petales = () => {
   const b = new MB('petales', 'Route des Pétales', 'plaine', 92, 84, { ground: 'herbe', side: 'f_terre', music: 'plaine', sub: 'La colline aux mille détours', seed: 163, amb: 'oiseaux' });
   const e2 = etage(46, 37, 31, 21), e3 = etage(47, 34.5, 21.5, 12), e4 = etage(48, 29.5, 11.5, 5), clos = E(12, 73, 7, 5.4, .12);
@@ -60,8 +55,8 @@ export const petales = () => {
   b.scatter([['roseaux', 1]], .36, and(bord(eau), R(0, 60, 92, 24)), { on: ['herbe', 'sable'] }).scatter([['rocher2', 4], ['rocher', 1]], .13, bord(eau), { edge: true, gap: 1 }).scatter([['nenuphar', 1]], .13, and(lac, eau), { water: true });
   const pied = (x: number, z: number) => z > 0 && b.m.height[b.i(x, z - 1)] > b.m.height[b.i(x, z)]; b.scatter([['rocher2', 3], ['buisson', 3], ['fougere', 4]], .34, pied, { edge: true });
   b.scatter([['fleurs_r', 6], ['fleurs', 3], ['fleurs_b', 2], ['herbe2', 3]], .17, undefined, { on: ['herbe'] }).scatter([['cerisier', 3], ['chene', 1], ['bouleau', 2]], .03, e2, { gap: 1, sep: 3 }).scatter([['buisson', 3], ['buisson_baies', 3], ['souche', 1]], .022, undefined, { gap: 1, on: ['herbe'] });
-  b.sign(5, 26, 'ROUTE DES PÉTALES\nOuest : Vergers de Rosépine. Est : Sylvombre.\nPar où l’on veut, mais jamais tout droit.').sign(14, 18, 'Nord : le bois. Plus long, à l’ombre, herbes hautes.').sign(23, 59, 'Escalier : les lacets et la source.\nSud : les planches du lac. À droite : le Passage des Racines.').sign(60, 50, 'Encore un étage ! La source est tout en haut.').sign(88, 69, 'Est : Sylvombre. Ouest : la colline, le lac, le bois.');
-  b.warp(0, 22, .8, 5, 'verger', 75.6, 29.5, 'o').warp(91.2, 69, .8, 5, 'foret', 2.4, 42.5, 'e');
+  b.sign(5, 26, 'ROUTE DES PÉTALES\nOuest : Rosépine. Est : Grand-Midi.\nPar où l’on veut, mais jamais tout droit.').sign(14, 18, 'Nord : le bois. Plus long, à l’ombre, herbes hautes.').sign(23, 59, 'Escalier : les lacets et la source.\nSud : les planches du lac. À droite : le Passage des Racines.').sign(60, 50, 'Encore un étage ! La source est tout en haut.').sign(88, 69, 'Est : Grand-Midi. Ouest : la colline, le lac, le bois.');
+  b.warp(0, 22, .8, 5, 'rosepine', 69.4, 34.5, 'o').warp(91.2, 69, .8, 5, 'grandmidi', 2.4, 50.5, 'e');
   b.npc({ id: 'herboriste', look: 'villageoise:2', x: 9, z: 22, talk: 'herboriste' }).npc({ id: 'pecheur_pe', look: 'pecheur', x: 28, z: 70, dir: 'e', talk: 'pecheur_petales' }).npc({ id: 'promeneur_pe', look: 'nomade', x: 80, z: 65, talk: 'promeneur_petales' });
   b.npc({ id: 'rp1', look: 'fermier:3', x: 39, z: 51, dir: 's', trainer: 'rp1', sight: 3 }).npc({ id: 'rp2', look: 'enfant_b:4', x: 79, z: 24, dir: 'e', trainer: 'rp2', sight: 4 }).npc({ id: 'rp3', look: 'enfant_a:2', x: 38, z: 44, dir: 'n', trainer: 'rp3', sight: 3 }).npc({ id: 'rp4', look: 'pecheur:3', x: 49, z: 70, dir: 's', trainer: 'rp4', sight: 3 }).npc({ id: 'rp5', look: 'villageoise:3', x: 81, z: 59, dir: 'e', trainer: 'rp5', sight: 4 });
   b.chest('pet1', 48, 21, 'verre', 4).chest('pet2', 73, 50, 'infusion', 2).chest('pet3', 45, 31, 'eclat_sagesse', 1).chest('pet4', 27, 29, 'plume_or', 1).chest('pet5', 9, 74, 'gourde', 1).chest('pet6', 63, 75, 'perle', 1).chest('pet7', 32, 80, 'argent', 3).chest('pet8', 88, 40, 'eveil', 1).chest('peth1', 29, 44, 'baie', 3, true).chest('peth2', 75, 14, 'miel', 1, true).chest('peth3', 58, 61, 'poussiere', 1, true);

@@ -34,7 +34,26 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.8.0 | `c335272` |
 | v0.8.1 | `fa7fcdb` |
 | v0.8.2 | `120a2fc` |
-| v0.8.3 | dernier commit de la branche |
+| v0.8.3 | `7988bcd` |
+| v0.9.0 | dernier commit de la branche |
+
+## v0.9.0 — Premier lot du monde : deux villes, trois routes, trois lieux annexes
+
+**Huit nouveaux lieux**, avec 19 pièces et étages, leurs habitants, leurs dresseurs, cinq quêtes et leurs coffres.
+
+- **Rosépine**, bâtie autour d’un rosier géant : gîte, boutique, parfumerie, roseraie, et une terrasse où l’on conduit la première lumière de miroir en miroir.
+- **Grand-Midi**, la ville aux quatre quartiers arrêtés chacun à son heure. Un portier garde la sortie du sud : quatre horlogers, un seul dit vrai.
+- **Route du Vieux Gué** (Clairval – Plaine), **Route des Ruches** (Plaine – Rosépine), **Route de la Gorge** (Grand-Midi – Sylvombre). Sur les deux dernières, un tronc ou un rocher poussé ouvre un raccourci qui reste.
+- **Bois aux Lucioles** (nuit permanente, trois nuées à raccompagner), **Grands Magasins** (quatre étages, un cadran qui change l’heure de la maison), **Manoir des Soupirs** (hall, étage, bibliothèque et cave).
+- Les Vergers de Rosépine deviennent une route : leur Veilleuse est maintenant à Rosépine. Une ancienne partie continue sans rien perdre.
+
+**Énigmes** : objet à pousser, trou, dalle, levier, porte, cadran, miroir et rayon, lucioles. Toujours recommençables. Toutes se posent aussi dans l’éditeur de cartes.
+
+**Décors nouveaux** : rosier géant, massif et arche de roses, fontaine, horloge de rue, mannequin, escaliers d’intérieur, ascenseur, cloison, tenture, passage, pupitre. Un grand immeuble a ses étages de fenêtres, ses bandeaux et sa marquise.
+
+**Corrigé** : un étage n’a plus de seuil de porte donnant sur le vide ; un barrage ne se franchit plus juste après un chargement.
+
+Vérifié : nouvelle section de tests « énigmes » (chaque bloc trouve sa place, chaque porte a sa clé, la lumière peut atteindre la fleur, l’énigme des horlogers n’a qu’une réponse, le portier ne se contourne pas), chaque carte et chaque intérieur regardé en jeu. Non vérifié : le son, et la fluidité sur un vrai PC.
 
 ## v0.8.3 — Oreilles et fronts : villageoise et fauconnière
 

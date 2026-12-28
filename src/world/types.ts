@@ -1,4 +1,5 @@
 import type { Dir } from './dir';
+import type { Enigme } from './enigmes';
 import type { Trainer } from '../data/trainers'; import type { Enc } from '../data/encounters';
 export interface PropInst { id: string; x: number; z: number; s?: number; r?: number; flip?: boolean; tag?: string; y?: number; /** pivot autour de la verticale, en degrés */ rot?: number }
 export interface Building { x: number; z: number; w: number; d: number; h: number; wall: string; roof: string; door?: number; doorK?: number; style?: 'pignon' | 'plat' | 'tour'; round?: boolean; stone?: boolean; chimney?: boolean; /** enseigne commune : mêmes murs, même toit partout */ sign?: 'gite' | 'boutique' }
@@ -13,6 +14,7 @@ export interface MapData {
   id: string; name: string; sub?: string; biome: string; w: number; h: number; indoor?: boolean; dark?: number; music: string; amb?: string;
   height: Uint8Array; ground: Uint8Array; side: Uint8Array; water: Uint8Array; ramp: Uint8Array; solid: Uint8Array; zone: Uint8Array; path: Uint8Array;
   props: PropInst[]; buildings: Building[]; warps: Warp[]; npcs: NpcDef[]; chests: Chest[]; obstacles: Obstacle[]; signs: Sign[]; lights: Light[]; beacons: { x: number; z: number; id: string }[];
+  /** objets à pousser, dalles, leviers, portes, cadrans, miroirs, lucioles */ enigmes?: Enigme[]; /** heure propre au lieu */ heure?: number; /** nom du cadran qui règle l'heure de plusieurs cartes à la fois */ domaine?: string; /** quartiers qui vivent chacun à leur heure */ heures?: { x: number; z: number; r: number; h: number }[]; /** nuit épaisse en plein air, 0..1 : on ne voit que ce que l'on éclaire */ ombre?: number;
   /** dresseurs et rencontres propres à une carte de l'éditeur */ dresseurs?: Record<string, Trainer>; tables?: Record<string, Enc[]>;
   spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; sauts?: Saut[]; /** cases couvertes par une pente à dévaler : 1..4 = descend vers N,E,S,O */ toits?: number[]; glisse?: Uint8Array; pont?: Uint8Array; flow?: Float32Array;
 }

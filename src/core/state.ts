@@ -4,6 +4,7 @@ import { BY } from '../data/species';
 import { ITEMS } from '../data/items';
 import { saine, own, nb, txt } from '../creatures/sain';
 import type { Dir } from '../world/dir';
+import { ici, phaseAt } from './heure';
 export interface Save { v: number; nom: string; look: string; map: string; x: number; z: number; dir: Dir; hour: number; day: number; team: Creature[]; box: Creature[]; bag: Record<string, number>; or: number; flags: Record<string, any>; dex: Record<string, { /** robe montrée dans le Luminaire */ robe?: number; vu: number; pris: number; /** robe prismatique déjà accueillie */ prisme?: number }>; quests: Record<string, number>; suivi?: string; time: number; beacon: { map: string; x: number; z: number }; vus: Record<string, 1>; date?: number; stats: { combats: number; captures: number; pas: number; bris: number }; /** pas restants sous la protection d'un encens */ encens?: number; /** trouvailles déjà ramassées ce jour-là */ trouv?: { j: number; l: string[] } }
 export const TEAM = 6;
 export const fresh = (nom = 'Alba', look = 'heros_b'): Save => ({ v: 1, nom, look, map: 'maison', x: 6, z: 5, dir: 's', hour: 7.2, day: 1, team: [], box: [], bag: {}, or: 300, flags: {}, dex: {}, quests: {}, time: 0, beacon: { map: 'maison', x: 6, z: 5 }, vus: {}, stats: { combats: 0, captures: 0, pas: 0, bris: 0 } });
@@ -12,8 +13,10 @@ export const has = (i: string, n = 1) => (S.g.bag[i] ?? 0) >= n;
 export const give = (i: string, n = 1) => { S.g.bag[i] = (S.g.bag[i] ?? 0) + n; };
 export const take = (i: string, n = 1) => { S.g.bag[i] = Math.max(0, (S.g.bag[i] ?? 0) - n); if (!S.g.bag[i]) delete S.g.bag[i]; };
 export const flag = (f: string) => S.g.flags[f];
-/** condition textuelle : "a & !b" ou "q:quete>=2" */
-export function cond(c?: string): boolean { if (!c) return true; return c.split('&').every(p => { p = p.trim(); const n = p[0] === '!'; if (n) p = p.slice(1); let v: boolean; const m = p.match(/^q:(\w+)([><=]+)(\d+)$/); if (m) { const a = S.g.quests[m[1]] ?? 0, b = +m[3]; v = m[2] === '>=' ? a >= b : m[2] === '<' ? a < b : m[2] === '==' ? a === b : a > b; } else if (p.startsWith('i:')) v = has(p.slice(2)); else v = !!S.g.flags[p]; return n ? !v : v; }); }
+/** l'heure qu'il est là où l'on se trouve */
+export const heureIci = () => ici.heure ?? S.g.hour;
+/** condition textuelle : "a & !b", "q:quete>=2", "i:objet" ou "h:nuit" (moment du jour, ici) */
+export function cond(c?: string): boolean { if (!c) return true; return c.split('&').every(p => { p = p.trim(); const n = p[0] === '!'; if (n) p = p.slice(1); let v: boolean; const m = p.match(/^q:(\w+)([><=]+)(\d+)$/); if (m) { const a = S.g.quests[m[1]] ?? 0, b = +m[3]; v = m[2] === '>=' ? a >= b : m[2] === '<' ? a < b : m[2] === '==' ? a === b : a > b; } else if (p.startsWith('i:')) v = has(p.slice(2)); else if (p.startsWith('h:')) v = phaseAt(heureIci()) === p.slice(2); else v = !!S.g.flags[p]; return n ? !v : v; }); }
 export const seen = (sp: string) => { (S.g.dex[sp] ??= { vu: 0, pris: 0 }).vu++; };
 /** ajoute à l'équipe ou au Phare ; renvoie true si dans l'équipe */
 /** chaque Nimbe garde son rang de capture (les anciennes parties sont numérotées à l'ouverture) */

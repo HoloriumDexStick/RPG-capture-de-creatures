@@ -4,11 +4,16 @@ export interface Region { id: string; nom: string; x: number; y: number; r: numb
 /** un pixel de la carte du monde = 2 cases de jeu : chaque lieu y reste petit, le reste du continent garde de la place pour la suite */
 export const ECHELLE = 2;
 export const REGIONS: Region[] = [
-  { id: 'clairval', nom: 'Clairval', x: 222, y: 110, r: 46, niv: '', liens: [['plaine'], ['verger']] },
-  { id: 'plaine', nom: 'Plaine des Rosées', x: 222, y: 178, r: 58, niv: '3-6', liens: [['lagune'], ['desert'], ['verger', [250, 152], [286, 152]]] },
-  { id: 'verger', nom: 'Vergers de Rosépine', x: 316, y: 113, r: 54, niv: '6-9', liens: [['petales']] },
-  { id: 'petales', nom: 'Route des Pétales', x: 358, y: 122, r: 40, niv: '8-11', route: true, liens: [['foret', [386, 142], [400, 156], [414, 182]]] },
-  { id: 'foret', nom: 'Sylvombre', x: 440, y: 196, r: 56, niv: '8-16', liens: [['grotte'], ['marais', [440, 222]]] },
+  { id: 'clairval', nom: 'Clairval', x: 222, y: 110, r: 46, niv: '', liens: [['gue'], ['verger']] },
+  { id: 'gue', nom: 'Route du Vieux Gué', x: 222, y: 143, r: 30, niv: '3-5', route: true, liens: [['plaine']] },
+  { id: 'plaine', nom: 'Plaine des Rosées', x: 222, y: 178, r: 58, niv: '3-6', liens: [['lagune'], ['desert'], ['ruchers', [238, 154], [262, 152], [272, 166]]] },
+  { id: 'ruchers', nom: 'Route des Ruches', x: 294, y: 146, r: 34, niv: '6-9', route: true, liens: [['verger', [272, 128]], ['rosepine', [310, 130]]] },
+  { id: 'verger', nom: 'Vergers de Rosépine', x: 266, y: 112, r: 40, niv: '6-9', route: true, liens: [['rosepine']] },
+  { id: 'rosepine', nom: 'Rosépine', x: 318, y: 110, r: 40, niv: '', liens: [['petales']] },
+  { id: 'petales', nom: 'Route des Pétales', x: 362, y: 124, r: 40, niv: '8-11', route: true, liens: [['grandmidi', [388, 146], [383, 156]]] },
+  { id: 'grandmidi', nom: 'Grand-Midi', x: 407, y: 158, r: 42, niv: '', liens: [['gorge']] },
+  { id: 'gorge', nom: 'Route de la Gorge', x: 423, y: 200, r: 34, niv: '9-15', route: true, liens: [['foret']] },
+  { id: 'foret', nom: 'Sylvombre', x: 477, y: 204, r: 56, niv: '8-16', liens: [['grotte', [486, 170], [474, 152]], ['marais', [466, 236], [442, 246]]] },
   { id: 'grotte', nom: 'Grotte des Échos', x: 462, y: 142, r: 32, niv: '12-17', liens: [['cretes', [464, 112]]] },
   { id: 'cretes', nom: 'Crêtes d’Ardoise', x: 462, y: 84, r: 58, niv: '15-22', liens: [['neige', [492, 110], [560, 112]]] },
   { id: 'desert', nom: 'Désert d’Ambrelune', x: 80, y: 176, r: 62, niv: '20-29', liens: [['volcan']] },

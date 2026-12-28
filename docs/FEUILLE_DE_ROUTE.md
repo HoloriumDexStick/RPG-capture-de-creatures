@@ -60,13 +60,13 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 - **Une énigme par lieu** : montrée une fois en facile, puis combinée. Courte, sans long texte, toujours recommençable.
 - **Le raccourci qui reste** : la première traversée est longue, le retour est court.
 
-**Propositions, pas encore faites ni validées.** Les énigmes de NIMBES s’appuieraient sur les quatre heures du Cadran, avec toujours un moyen, sur place, de changer l’heure. Quatre mécanismes seraient à fabriquer avant le lot 1 : objet que l’on pousse, levier ou dalle, cadran qui change l’heure d’un lieu, lumière qui ne montre qu’autour de soi.
+**Fait en v0.9.0.** Les énigmes de NIMBES s’appuient sur les quatre heures du Cadran, avec toujours un moyen, sur place, de changer l’heure. Quatre mécanismes existent, dans le jeu et dans l’éditeur : objet que l’on pousse, levier ou dalle, cadran qui change l’heure d’un lieu, lumière qui ne montre qu’autour de soi (et les miroirs qui la conduisent).
 
 ### Ordre de construction
 
 | Lot | Villes | Routes | Annexes | Total |
 |---|---|---|---|---|
-| **1** | Rosépine, Grand-Midi | Clairval–Plaine, Plaine–Rosépine, Grand-Midi–Sylvombre | Bois aux Lucioles, Grands Magasins, Manoir des Soupirs | 8 |
+| **1 (fait, v0.9.0)** | Rosépine, Grand-Midi | Clairval–Plaine, Plaine–Rosépine, Grand-Midi–Sylvombre | Bois aux Lucioles, Grands Magasins, Manoir des Soupirs | 8 |
 | **2** | Saulnoy, Belle-Anse | 4 routes du sud | Bois des Songes, Hôtel des Falaises, Phare vieux | 9 |
 | **3** | Ambrelune, Fournaise | 2 routes de l'ouest | Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise | 8 |
 | **4** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
