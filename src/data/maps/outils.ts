@@ -14,6 +14,23 @@ export function boiser(b: MB, L: [string, number][], garde: Shape = () => false,
   const { nord = 4, cote = 2, sud = 2 } = o, H = b.m.height, loin: Shape = (x, z) => { const h = H[b.i(x, z)]; for (let j = -nord; j <= sud; j++) for (let i = -cote; i <= cote; i++) if (b.in(x + i, z + j)) { const k = b.i(x + i, z + j); if (b.m.path[k] || b.m.ramp[k] || H[k] !== h) return false; } return true; };
   const S = new Set<number>(); b.each((x, z) => loin(x, z) && !b.m.water[b.i(x, z)] && !b.m.zone[b.i(x, z)] && !b.m.solid[b.i(x, z)] && !garde(x, z), i => { S.add(i); }); return b.mass((x, z) => S.has(b.i(x, z)), L);
 }
+/**
+ * Bois plein : on ne marche que sur les sentiers (élargis d'une case), les escaliers, les herbes hautes et les clairières données. Tout le reste est une masse d'arbres, sans aucun trou.
+ * Au sud d'un chemin, au pied d'une falaise et au bord de l'eau, les premiers rangs restent bas (davantage si le bois domine le chemin) : on voit toujours le héros, et le relief. À poser après les chemins, les herbes et les maisons, avant les semis.
+ */
+export function sylve(b: MB, sol: Shape, L: [string, number][], bas: [string, number][] = [['buisson', 4], ['fougere', 3], ['buisson_baies', 1]]) {
+  const m = b.m, eau = (x: number, z: number) => b.in(x, z) && m.water[b.i(x, z)] > 0, pas = (x: number, z: number) => b.in(x, z) && (m.path[b.i(x, z)] === 1 || m.ramp[b.i(x, z)] > 0), bati = new Uint8Array(b.W * b.H), S = new Uint8Array(b.W * b.H);
+  for (const h of m.buildings) b.each((x, z) => x >= h.x - 1 && x <= h.x + h.w && z >= h.z - 2 && z <= h.z + h.d, i => { bati[i] = 1; });
+  // la lisière déjà plantée recule elle aussi : jamais un grand arbre juste devant un chemin
+  const rangs = L.some(([id]) => ['pin', 'palmier', 'sapin'].includes(id)) ? 3 : 2, ouverte = (x: number, z: number) => b.in(x, z) && !m.solid[b.i(x, z)] && !m.water[b.i(x, z)] && (pas(x, z) || pas(x - 1, z) || pas(x + 1, z)), pres = (x: number, z: number, ok: Shape) => [1, 2, 3, 4, 5, 6].some(j => b.in(x, z - j) && j <= rangs + Math.ceil((m.height[b.i(x, z)] - m.height[b.i(x, z - j)]) * 1.2) && ok(x, z - j)), devant = (x: number, z: number) => pres(x, z, ouverte), grands = new Set(L.map(([id]) => id));
+  m.props = m.props.filter(p => { const x = Math.floor(p.x), z = Math.floor(p.z); if (!grands.has(p.id) || !b.in(x, z) || !m.solid[b.i(x, z)] || !devant(x, z)) return true; m.solid[b.i(x, z)] = 0; return false; });
+  const pose = m.props.filter(p => (p.r ?? 0) > .2), pris: Shape = (x, z) => pose.some(p => Math.abs(p.x - x - .5) < 1.1 && Math.abs(p.z - z - .5) < 1.1);
+  const libre: Shape = (x, z) => { const i = b.i(x, z); if (m.path[i] || m.ramp[i] || m.water[i] || m.zone[i] || sol(x, z)) return true; for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) if (pas(x + k, z + j)) return true; return false; };
+  b.each((x, z) => !libre(x, z) && !m.solid[b.i(x, z)], i => { S[i] = 1; });
+  b.each((x, z) => S[b.i(x, z)] > 0, (i, x, z) => { m.solid[i] = 1; m.zone[i] = 0; if (bati[i] || pris(x, z)) return; const vu = pres(x, z, (a, c) => !S[b.i(a, c)] && !m.solid[b.i(a, c)]) || [1, 2].some(j => b.in(x, z - j) && m.height[b.i(x, z - j)] > m.height[i]) || eau(x + 1, z) || eau(x - 1, z) || eau(x, z - 1) || eau(x, z + 1); if (vu ? !b.r.chance(.95) : (x + z * 2) % 2 && !b.r.chance(.2)) return; const T = vu ? bas : L, e = vu ? .85 : .5; b.prop(b.r.weighted(T.map(([id, w]) => ({ id, w }))).id, x + .5 + (b.r.next() - .5) * e, z + .5 + (b.r.next() - .5) * e, { s: (vu ? .9 : .95) + b.r.next() * .25 }); }); return b;
+}
+/** haie taillée : un mur de buis, case par case, comme dans le labyrinthe */
+export const haie = (b: MB, s: Shape) => b.each((x, z) => s(x, z) && !b.m.ramp[b.i(x, z)] && !b.m.solid[b.i(x, z)], (i, x, z) => { b.m.path[i] = 2; b.m.solid[i] = 1; b.m.zone[i] = 0; b.prop('haie', x + .5, z + .5, { r: .3 }); });
 /** clairière : un coin que ni la lisière ni le bois ne referment (à poser avant eux) */
 export const clairiere = (b: MB, s: Shape) => b.each(s, i => { b.m.path[i] ||= 2; b.m.solid[i] = 0; });
 /** pente à dévaler le long d'un talus de deux niveaux : un gradin est posé au pied, on descend en deux bonds */

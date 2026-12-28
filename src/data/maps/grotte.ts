@@ -11,7 +11,7 @@ export const cascade = () => {
   eclats(b, [[11, 25, 1], [20, 25, 1.2], [6, 20, .9], [21, 16, .8], [30, 8, 1.3], [12, 23, 1.1], [18, 6, .8]]).props('torche', [[12, 30], [25, 30], [10, 5]]);
   b.zone(1, 'cascade', and(sol, not(or(lac, R(12, 30, 7, 6), R(25, 28, 5, 8), R(13, 4, 5, 7))))).scatter([['stalagmite', 4], ['rocher2', 2]], .08, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 4], ['champi_bleu', 1]], .08, sol, { gap: 1 });
   b.warp(12, 35.2, 7, .8, 'plaine', 79.6, 20.2, 's').warp(25, 35.2, 5, .8, 'verger', 21.5, 8.2, 's');
-  b.sign(17, 29, 'Quelqu’un a gravé : « L’eau cache, la lumière montre. À l’est, l’air sent la pomme. »').block('cas_o', 'rocher_fele', [[5, 18], [6, 18]]).each(R(3, 17, 7, 2), (i, x) => { if (x < 5 || x > 6) { b.m.solid[i] = 1; b.m.height[i] = 2; b.m.ground[i] = b.void(); } });
+  b.chest('cas5', 9, 25, 'infusion', 1); b.sign(17, 29, 'Quelqu’un a gravé : « L’eau cache, la lumière montre. À l’est, l’air sent la pomme. »').block('cas_o', 'rocher_fele', [[5, 18], [6, 18]]).each(R(3, 17, 7, 2), (i, x) => { if (x < 5 || x > 6) { b.m.solid[i] = 1; b.m.height[i] = 2; b.m.ground[i] = b.void(); } });
   b.chest('cas1', 4, 11, 'ruban', 1).chest('cas2', 30, 10, 'perle', 1, true).chest('cas3', 28, 7, 'plume_or', 1).chest('cas4', 18, 9, 'eclat_sagesse', 3);
   return b.spawn(15, 33).done();
 };

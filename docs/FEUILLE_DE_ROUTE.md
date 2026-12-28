@@ -84,6 +84,7 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 | **1 (fait, v0.9.0)** | Rosépine, Grand-Midi | Clairval–Plaine, Plaine–Rosépine, Grand-Midi–Sylvombre | Bois aux Lucioles, Grands Magasins, Manoir des Soupirs | 8 |
 | **2 (fait, v0.10.0)** | Saulnoy, Belle-Anse | 4 routes du sud | Bois des Songes, Hôtel des Falaises, Phare vieux | 9 |
 | **3 (fait, v0.12.0, durci en v0.13.0)** | Ambrelune, Fournaise | 2 routes de l'ouest | Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise | 8 |
+| **Cartes anciennes resserrées (fait, v0.14.0)** | — | Vergers, Gué, Plaine, Pétales, Saules, Salines, Corniche, Ajoncs | Sylvombre, Crêtes, Côte de Nacre, Marées, Passage des Racines, Cascade | — |
 | **4** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
 | **5** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |

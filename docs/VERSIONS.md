@@ -40,7 +40,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.11.0 | `fc745f5` |
 | v0.12.0 | `567a2e8` |
 | v0.13.0 | `711701c` |
-| v0.13.1 | dernier commit de la branche |
+| v0.13.1 | `ea8842f` |
+| v0.14.0 | dernier commit de la branche |
+
+## v0.14.0 — Fini les cartes ouvertes comme des prés
+
+Treize cartes anciennes sont redessinées : Vergers, Vieux Gué, Plaine des Rosées, Pétales, Sylvombre, Crêtes d’Ardoise, Saules, Salines, Côte de Nacre, Corniche, Ajoncs, Grotte des Marées, Passage des Racines. La Grotte de la Cascade gagne un coffre.
+
+- **Le bois est plein** : on marche sur les sentiers et dans les clairières, plus entre les arbres. Le relief dépasse du bois, et aucun arbre ne cache le héros sur un chemin.
+- **Un raccourci qui se gagne** : grille des Vergers, tronc du Vieux Gué et des Saules, vanne des Salines, barrière du lac des Pétales, éboulis du Passage des Racines, de la Corniche et de la Côte de Nacre. Le premier passage fait le grand tour ; le retour est court.
+- **Des détours imposés** : la colline de la Plaine se descend d’un bond mais ne se remonte pas ; le chemin creux des Ajoncs est éboulé au nord ; le bois des Pétales passe par le dos de la colline.
+- **Au moins un dresseur qu’on ne peut pas éviter** sur presque chaque route : il barre le seul passage.
+- **L’histoire dit où aller** : après Hautécaille, le journal, Bastan, Nadir et les panneaux envoient d’abord chez Oriane. La Route des Dunes demande de savoir voguer.
+
+Pas encore là : gel des flaques la nuit, courant, lave tiède, dresseurs en ronde, nappe de brume et cascade gelée ; le sud-est.
 
 ## v0.13.1 — La lave a une source, l’ouest a son architecture
 
