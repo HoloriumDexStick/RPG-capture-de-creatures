@@ -13,7 +13,7 @@ export const foret = () => {
   b.bridge(43, 42, 6, 4).bridge(28, 66, 18, 2); b.stairs(21, 28, 'n', 2).stairs(65, 24, 'n', 3).stairs(63, 46, 's', 2).stairs(56, 16, 'e', 2).stairs(74, 17, 'n', 2);
   b.paint(E(24, 17, 6, 4.4, .2), 'herbe').paint(E(12, 41, 5, 4, .3), 'herbe').paint(E(70, 43, 6, 4, .3), 'herbe');
   // clairière de l'Ancien
-  b.prop('ancien', 24.5, 12.6, { s: 1.35 }); for (let k = 0; k < 11; k++) { const a = Math.PI * (.02 + k / 10 * .96), x = 24.5 + Math.cos(a) * 7.4, z = 15 + Math.sin(a) * 5.4; if (Math.abs(x - 23) > 1.6 || z < 18) b.prop('champi_bleu', x, z, { s: .85 + (k % 3) * .14 }); }
+  b.prop('ancien', 24.5, 12.6, { s: 1.35 }); for (let k = 0; k < 7; k++) { const a = Math.PI * (.04 + k / 6 * .92), x = 24.5 + Math.cos(a) * 7.4, z = 15 + Math.sin(a) * 5.4; if (Math.abs(x - 23) > 1.6 || z < 18) b.prop('champi_bleu', x, z, { s: .8 + (k * 2 % 3) * .16 }); }
   b.props('borne', [[20, 17], [28, 17]]).props('menhir', [[17, 12], [31, 12]], { s: 1.1 });
   // sentier des champignons bleus : il mène à Ysaure
   for (const [x, z] of [[27.8, 43.4], [23.6, 40.4], [26, 36.6], [23.4, 33.6], [20.4, 30.6], [24.8, 25.4], [21.2, 22]]) b.prop('champi_bleu', x, z, { s: .7 });

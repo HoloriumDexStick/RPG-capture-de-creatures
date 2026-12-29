@@ -45,7 +45,16 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.15.0 | `32cd5cd` |
 | v0.16.0 | `036b4b8` |
 | v0.17.0 | `3a882bf` |
-| v0.18.0 | dernier commit de la branche |
+| v0.18.0 | `7b2e120` |
+| v0.18.1 | dernier commit de la branche |
+
+## v0.18.1 — Champignons et forêt enchantée
+
+- **Champignons redessinés** : plus de gros chapeaux lisses rouges et bleus à pois alignés. Des bouquets de tailles inégales, couleur rouille, avec écailles, lamelles, collerette et mousse au pied ; des champignons-lune fins et bleutés dont le dessous luit ; de petits champignons assortis dans l’herbe. Le cercle de Sylvombre en compte moins, mieux espacés.
+- **Bois des Songes** : une forêt enchantée. Sept géants aux troncs torsadés, dont l’arbre-monde au cœur du bois, avec un creux qui luit et des rideaux de glycine ; des glycines, des arbres-lune bleutés, des buissons mauves. Plus un seul chêne vert, et les sentiers sont lilas au lieu d’orange. La taille d’un arbre dépend de ce qu’il cacherait : les grands se dressent derrière les clairières, les petits devant.
+- Les combats dans ce bois se passent dans le même décor (c’était une forêt verte). Le bois est violet sur la carte du monde.
+- **Corrigé** : depuis la v0.9.0, chaque arbre affichait ses feuilles décalées, avec un morceau de l’espèce voisine. Toutes les cimes du jeu sont plus nettes.
+- Éditeur : les nouveaux arbres, le buisson et le sentier des songes y sont.
 
 ## v0.18.0 — La Passe des Courants
 

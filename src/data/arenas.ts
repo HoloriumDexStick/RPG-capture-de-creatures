@@ -13,7 +13,7 @@ const D: Record<string, A> = {
   thermes: { g: 'galets', alt: 'sable', side: 'f_gres', back: [['rocher_gres', 3], ['pin', 2]], low: [['herbe_seche', 3]], mid: [['rocher2', 2]], lake: true },
   neige: { g: 'neige', alt: 'glace', side: 'f_glace', back: [['pin_neige', 5], ['rocher_neige', 1]], low: [['herbe_neige', 4]], mid: [['rocher_neige', 1], ['cristaux', 1]] },
   ruines: { g: 'ruine', alt: 'laiton', side: 'f_mur', back: [['colonne', 4], ['colonne_brisee', 2], ['engrenage', 2]], low: [['herbe', 2]], mid: [['colonne_brisee', 1], ['engrenage', 1]] },
-  reve: { g: 'reve', alt: 'glace', side: 'f_reve', back: [['onirique', 5], ['cristaux_r', 2]], low: [['herbe_reve', 7], ['fleurs_b', 1]], mid: [['cristaux_r', 1], ['champi_bleu', 1]] },
+  reve: { g: 'reve', alt: 'sente_reve', side: 'f_reve', back: [['onirique', 4], ['glycine', 3], ['arbre_lune', 1]], low: [['herbe_reve', 6], ['buisson_reve', 2], ['fleurs_b', 1]], mid: [['champi_bleu', 2], ['buisson_reve', 1]] },
 };
 const cache = new Map<string, MapData>();
 export const arena = (biome: string) => {

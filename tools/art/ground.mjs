@@ -53,6 +53,7 @@ export const GROUND = {
   f_brique: tiles('#a49cac', '#5c5470', 16, 261, { brick: 1, w: 2, l: '#b4acb8', d: '#928aa0', moss: 1 }),
   f_mur: wallp('#f0dcb4', '#8a5a3c'),
   f_grotte: cliff('#5c5676', '#3a3454', '#6c6686', 271),
+  sente_reve: soil('#a795c6', '#b9a8d4', '#9583b8', 131, '#c9b8e2', 16)
 };
 export const BUILD = {
   colombage: wallp('#f2e4c4', '#7a4c36', { x: 1 }), planches: boards('#a8744a', '#b8845a', '#80543a', 301, 8, 1), pierre: tiles('#aca6b0', '#6c667c', 8, 311, { brick: 1, w: 2, l: '#bab4bc', d: '#9a94a4' }), adobe: new T().all((x, y) => { const v = fbm(x, y, 321); return ['#e2b684', v > .62 ? 5 : v < .38 ? 3 : 4]; }), chaux: new T().all((x, y) => { const v = fbm(x, y, 331); return ['#f2ece4', v > .6 ? 5 : v < .36 ? 3 : 4]; }), lambris: new T().all((x, y) => { const u = x % 16, v = y % 32; return u < 2 ? ['#7a4c36', u ? 3 : 5] : v < 3 || v > 28 ? ['#8a5a3e', v === 2 || v === 31 ? 2 : 4] : u === 3 || v === 4 ? ['#9c6844', 2] : u === 15 || v === 28 ? ['#b07c50', 5] : ['#a8744c', sin(u * 1.9 + sin(v * .5 + (x >> 4) * 2)) > .8 ? 3 : 4]; }), basalte: tiles('#6a5a64', '#3a2e3c', 8, 341, { brick: 1, w: 2, l: '#7a6a70', d: '#5a4c58' }),

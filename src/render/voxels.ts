@@ -43,7 +43,7 @@ const UP = [0, Math.cos(39 * Math.PI / 180), -Math.sin(39 * Math.PI / 180)];
 const FACE = `{ mat3 m_=mat3(instanceMatrix); transformed=aK.xyz+transpose(m_)*(position-aK.xyz)/length(m_[0]); }\n`;
 const SWAY = FACE + `vec3 b0_=(instanceMatrix*vec4(0.,0.,0.,1.)).xyz; vec3 c_=aK.xyz; float t_=uTime*1.25+b0_.x*.5+b0_.z*.4; float h_=c_.y*c_.y*.011*uWind; vec3 off_=vec3(sin(t_)*h_+sin(t_*2.3+c_.x*2.7+c_.y*3.1)*.028*uWind, sin(t_*1.9+c_.x*3.)*.018*uWind, 0.);`;
 export async function voxelMaterials() {
-  if (mats) return mats; const map = await texture(PACK.feuilles), v = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+  if (mats) return mats; const map = await texture(PACK.feuilles); essences = (map.image as { height: number }).height / 48 - PALMES; const v = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   v.onBeforeCompile = sh => { bind(sh); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; attribute float aO; varying vec4 vCol; varying vec3 vB; varying vec4 vC; varying float vA; varying float vH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCol=aC; vA=aO; vH=position.y;\n#ifdef USE_INSTANCING\nvB=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;\n#else\nvB=(modelMatrix*vec4(0.,0.,0.,1.)).xyz;\n#endif').replace('#include <project_vertex>', '#include <project_vertex>\nvC=gl_Position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vCol; varying vec3 vB; varying vec4 vC; varying float vA; varying float vH;\n' + HEAD).replace('#include <map_fragment>', 'vec3 al=pow(vCol.rgb,vec3(2.2)); diffuseColor.rgb*=al*mix(vec3(.62,.55,.78)*vA,vec3(1.),vA)*cloudShade(vB);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=al*step(.5,vCol.a)*uGlow;').replace('#include <normal_fragment_begin>', FLAT); };
   const vs = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), base = v.onBeforeCompile; vs.customProgramCacheKey = () => 'souple';
@@ -56,13 +56,15 @@ export async function voxelMaterials() {
   return mats = { v, vs, f, fd };
 }
 const cards = new Map<string, THREE.BufferGeometry>();
-/** bouquet : place, taille, normale, clarté, dessin */
+/** rangées de 48 px : une par essence (comptées sur l'image, jamais à la main), puis celles des palmes */
+const PALMES = 22.5; let essences = 0;
+/** bouquet : place, taille, normale, clarté, dessin, et l'essence si elle diffère de celle de l'arbre */
 export type Carte = number[];
 function cardGeo(id: string) { let g = cards.get(id); if (!g) { const v = PACK.vox[id]; cards.set(id, g = cartes(v.c!, v.e!)); } return g; }
 /** des bouquets d'une même essence (rangée `e` de l'image des feuillages) en un seul maillage */
 export function cartes(L: Carte[], e: number) {
-  const n = L.length, rows = 33.5, P = new Float32Array(n * 12), N = new Float32Array(n * 12), T = new Float32Array(n * 8), K = new Float32Array(n * 16), I: number[] = [];
-  [...L].sort((a, b) => b[2] * .78 + b[1] * .63 - a[2] * .78 - a[1] * .63).forEach(([x, y, z, s, a, b, c, l, k], i) => { const h = s / 2, H = k >= 100 ? h * 1.25 : h; [[-h, -H], [h, -H], [h, H], [-h, H]].forEach(([p, q], j) => { const o = i * 4 + j; P.set([x + p, y + q * UP[1], z + q * UP[2]], o * 3); const nx = a + p * .55, ny = b + q * .5, m = Math.hypot(nx, ny, c) || 1; N.set([nx / m, ny / m, c / m], o * 3); const E = .02, d = j === 1 || j === 2 ? 1 - E : E, w = j < 2 ? 1 - E : E, G = k - 100; /* 11 rangées de bouquets, puis les palmes (96 x 120 px), deux par rangée */ T.set(G >= 0 ? [(G % 2 + d) / 2, 1 - (11 + ((G >> 1) + w) * 2.5) / rows] : [(k + d) / 4, 1 - (e + w) / rows], o * 2); K.set([x, y, z, l], o * 4); }); I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); });
+  const n = L.length, rows = essences + PALMES, P = new Float32Array(n * 12), N = new Float32Array(n * 12), T = new Float32Array(n * 8), K = new Float32Array(n * 16), I: number[] = [];
+  [...L].sort((a, b) => b[2] * .78 + b[1] * .63 - a[2] * .78 - a[1] * .63).forEach(([x, y, z, s, a, b, c, l, k, e2 = e], i) => { const h = s / 2, H = k >= 100 ? h * 1.25 : h; [[-h, -H], [h, -H], [h, H], [-h, H]].forEach(([p, q], j) => { const o = i * 4 + j; P.set([x + p, y + q * UP[1], z + q * UP[2]], o * 3); const nx = a + p * .55, ny = b + q * .5, m = Math.hypot(nx, ny, c) || 1; N.set([nx / m, ny / m, c / m], o * 3); const E = .02, d = j === 1 || j === 2 ? 1 - E : E, w = j < 2 ? 1 - E : E, G = k - 100; /* les bouquets, puis les palmes (96 x 120 px), deux par rangée */ T.set(G >= 0 ? [(G % 2 + d) / 2, 1 - (essences + ((G >> 1) + w) * 2.5) / rows] : [(k + d) / 4, 1 - (e2 + w) / rows], o * 2); K.set([x, y, z, l], o * 4); }); I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(T, 2)); g.setAttribute('aK', new THREE.BufferAttribute(K, 4)); g.setIndex(I); g.computeBoundingSphere(); return g;
 }
 /** regroupe les décors identiques d'un même secteur en un seul lot */
