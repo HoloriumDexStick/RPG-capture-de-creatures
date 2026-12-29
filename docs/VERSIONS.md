@@ -48,7 +48,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.18.0 | `7b2e120` |
 | v0.18.1 | `bacb36c` |
 | v0.18.2 | `01e044d` |
-| v0.18.3 | dernier commit de la branche |
+| v0.18.3 | `2f2c696` |
+| v0.18.4 | dernier commit de la branche |
+
+## v0.18.4 — L’Arbre qui rêve, écorce nue
+
+- **Le lierre est retiré** du tronc : l’écorce en relief se suffit à elle-même.
+- La mousse n’est plus qu’un voile bleuté sur le dessus des racines, sans plaques vertes.
+- Les fibres de l’arche suivent sa courbe au lieu de la rayer.
 
 ## v0.18.3 — L’écorce de l’Arbre qui rêve
 
