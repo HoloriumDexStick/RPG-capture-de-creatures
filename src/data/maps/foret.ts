@@ -3,7 +3,7 @@ const BOIS: [string, number][] = [['pin', 5], ['chene2', 3], ['chene', 2]];
 /** Sylvombre : une forêt profonde, un ruisseau, et la clairière de l'Ancien. */
 export const foret = () => {
   const b = new MB('foret', 'Sylvombre', 'foret', 88, 78, { ground: 'foret', side: 'f_terre', music: 'foret', sub: 'Le chemin tourne quand on ne regarde pas', seed: 211, amb: 'foret' });
-  const coeur = E(24, 17, 17, 11, .2), riv = or(R(50, 25, 4, 14), R(46, 37, 7, 4), R(43, 40, 5, 12), R(38, 50, 8, 5), E(37, 60, 11, 8, .3), R(33, 64, 9, 14), E(54, 24, 6, 4, .3));
+  const coeur = E(24, 17, 17, 11, .2), riv = or(E(51.6, 31, 2.8, 8.4, .16), E(49.4, 38.4, 4.6, 3.2, .16), E(45.4, 45, 3.2, 8, .16), E(41.6, 52.6, 5.4, 3.8, .16), E(37, 60, 11, 7.4, .16), R(33, 64, 9, 14), E(54, 24, 6, 4, .16));
   b.level(or(coeur, R(58, 0, 14, 12)), 2).level(E(70, 14, 15, 9, .25), 2).level(E(74, 11, 8, 5, .25), 3).level(E(69, 54, 13, 10, .3), 2); b.lake(riv, 'galets', 'terre');
   const va = (p: P[], w = 2) => b.path(souple(p), w);
   va([[0, 42], [14, 42], [24, 45], [34, 42], [48, 44]], 3); va([[48, 44], [55, 43], [58, 38], [55.6, 32], [58, 27.6], [62, 31], [66, 34], [66, 24]], 3); va([[66, 24], [61, 20], [66, 15], [64, 9], [64, 0]], 3); // la grand-route, en lacets dans la futaie

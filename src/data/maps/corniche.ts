@@ -5,7 +5,7 @@ import { MB, R, E, or, not, and, Shape } from '../../world/builder'; import { P,
  * ou par le chemin de crête, tout en haut, d'où l'on se laisse glisser de l'autre côté, sans retour. Sur le promontoire : l'Hôtel des Falaises.
  */
 export const corniche = () => {
-  const b = new MB('corniche', 'Route de la Corniche', 'lagune', 84, 50, { ground: 'herbe', side: 'f_gres', music: 'lagune', sub: 'Ne pas regarder en bas', seed: 671, amb: 'mer' });
+  const b = new MB('corniche', 'Route de la Corniche', 'lagune', 84, 58, { ground: 'herbe', side: 'f_gres', music: 'lagune', sub: 'Ne pas regarder en bas', seed: 671, amb: 'mer' });
   const l7 = (x: number) => 11 + Math.sin(x * .17) * 1.2 + Math.sin(x * .5) * .5, l5 = (x: number) => 21 + Math.sin(x * .21 + 1) * 1.2, l3 = (x: number) => 28.4 + Math.sin(x * .26 + 2) * 1.3 + Math.sin(x * .7) * .4, l1 = (x: number) => 38.6 + Math.sin(x * .2) * 1.8 + Math.sin(x * .55) * .6;
   const cap = etage(66, 23, 10, 7.4), eboulis: Shape = (x, z) => Math.abs(x + .5 - 42 + Math.sin(z * .5) * 1.4) < 4.6 && z >= l7(x), ile = E(66, 45, 2.8, 1.6, .2), mer: Shape = (x, z) => z > l1(x) && !ile(x, z);
   b.each(R(0, 0, 84, 50), (i, x, z) => { b.m.height[i] = z < l7(x) ? 7 : z < l5(x) ? 5 : z < l3(x) ? 3 : 1; }).level(cap, 5).level(eboulis, 1);
@@ -26,7 +26,7 @@ export const corniche = () => {
   b.props('lampion', [[4, 14.8], [21, 18.6], [60, 21], [73.4, 22.4], [81, 6.6]]).props('torche', [[18, 35], [47, 36], [72, 33.6]]).props('cairn', [[34, 13.8], [27, 4]]).props('borne', [[36, 18.4], [55, 7], [8, 31]]).props('flotteurs', [[30, 41], [58, 42], [75, 41]]).prop('barque', 11, 37, { rot: 0 });
   b.deco([['banc', 63.4, 21], ['banc', 69.8, 21], ['jardiniere', 64.4, 20.2], ['jardiniere', 68.8, 20.2], ['malles', 71.4, 20.4], ['casier', 66, 32.4], ['filet', 24, 31.6], ['conque', 5, 34], ['charrette', 28, 14.4], ['nichoir', 9, 12], ['carillon', 73, 26], ['banc', 18, 27]]);
   b.scatter([['rocher2', 3], ['ajonc', 6], ['rocher', 1]], .34, pied(b), { edge: true }).scatter([['coquillage', 3], ['herbe_seche', 1]], .1, undefined, { on: ['sable'], gap: 1 }).scatter([['palmier', 1]], .03, undefined, { on: ['sable'], gap: 1, sep: 4 }).scatter([['fleurs', 6], ['fleurs_r', 3], ['herbe_seche', 4]], .2, undefined, { on: ['herbe'] }).scatter([['rocher2', 1]], .06, bord(mer), { edge: true, gap: 1 });
-  b.recifs();
+  b.recifs(5);
   b.sign(5, 14, 'ROUTE DE LA CORNICHE\nOuest : Port-Nacre. Est : Belle-Anse.\nLa grande corniche est tombée. Descendre à la plage, ou monter à la crête.').sign(35, 18.4, 'ÉBOULEMENT\nIci, il y avait une route. Elle est en bas.').sign(61, 23, 'HÔTEL DES FALAISES\nTrente chambres, une seule vue. Complet depuis onze ans.').sign(79, 11, 'Est : Belle-Anse, sa jetée, son bateau à l’arrêt.').sign(50, 32, 'Au nord, par l’escalier : l’hôtel, puis Belle-Anse.');
   b.warp(0, 14.4, .8, 5, 'lagune', 105.6, 30.5, 'o').warp(83.2, 6, .8, 5, 'belleanse', 2.4, 47.5, 'e');
   b.npc({ id: 'cantonnier', look: 'mineur', x: 33, z: 18, dir: 'e', talk: 'cantonnier' }).npc({ id: 'cliente', look: 'marchande:7', x: 72, z: 23, dir: 's', talk: 'cliente_hotel' }).npc({ id: 'baigneur', look: 'pecheur', x: 56, z: 36.6, dir: 's', talk: 'baigneur' });

@@ -67,7 +67,7 @@ Vesprelle · Minuitaure · Chronimbe
 | 26 | **Hiboulette** | Rêve | commun | dormeur | 50 / 32 / 46 / 58 / 56 / 42 | 2 | Cadranuit (niveau 25) | Plaine des Rosées, Vergers de Rosépine, Route des Pétales, Plateau des Pétales, Bois des Lucioles, Gouffre, anneau des fougères, Route de la Gorge, manoir de la Gorge, Sylvombre, Cœur de Sylvombre, Route des Saules, Bois des Songes, Jardin des Songes *(à venir)* — crépuscule, nuit |
 | 27 | **Cadranuit** | Rêve / Rouage | rare | gardien | 84 / 58 / 78 / 104 / 90 / 66 | 4 | — | Fond du Gouffre, Grand Cadran *(à venir)* — crépuscule, nuit |
 | 28 | **Coquiluit** | Lumière / Eau | commun | paisible | 46 / 30 / 64 / 48 / 50 / 22 | 3 | Limaphare (niveau 22) | Étangs, Grotte de la cascade, Passage des Racines, Bois des Lucioles, Gouffre, anneau noyé, Sylvombre, Cœur de Sylvombre, Grotte des Échos, étangs du sud et de l’ouest, Route des Salines, Île du Phare vieux, Côte de Nacre, Thermes de Cendre |
-| 29 | **Limaphare** | Lumière / Eau | rare | gardien | 88 / 50 / 104 / 88 / 86 / 30 | 6 | — | Récif de Nacre, Thermes de Cendre |
+| 29 | **Limaphare** | Lumière / Eau | rare | gardien | 88 / 50 / 104 / 88 / 86 / 30 | 6 | — | Récif de Nacre, Passe des Courants, Thermes de Cendre |
 | 30 | **Marcaillou** | Roche | commun | joueur | 50 / 54 / 58 / 28 / 38 / 44 | 3 | Sangliroc (niveau 22)<br>Sanglacial (avec Cœur de givre) | Plaine des Rosées, Grotte de la cascade, Plateau des Pétales, Passage des Racines, Gouffre, anneau des fougères, Route de la Gorge, Grotte des Échos, fond de la Grotte des Échos, Mines de Hautécaille, Crêtes d’Ardoise, Sommet des Crêtes, Gorges rousses, Route des Ajoncs, Route de la Corniche |
 | 31 | **Sangliroc** | Roche | peu commun | agressif | 92 / 104 / 98 / 44 / 62 / 58 | 5 | — | Mines de Hautécaille, Crêtes d’Ardoise, Sommet des Crêtes, Gorges rousses |
 | 32 | **Sanglacial** | Glace / Roche | rare | agressif | 88 / 96 / 92 / 66 / 76 / 64 | 5 | — | Névé d’Aubegivre *(à venir)* |
@@ -92,16 +92,16 @@ Vesprelle · Minuitaure · Chronimbe
 | 51 | **Sabrelin** | Poison | commun | agressif | 44 / 58 / 42 / 46 / 42 / 62 | 2 | Cobrazier (niveau 27) | Route des Dunes, Gorges rousses, Tombeau des Sabliers, Route des Scories |
 | 52 | **Cobrazier** | Poison / Feu | rare | agressif | 78 / 88 / 70 / 98 / 74 / 80 | 4 | — | Route des Dunes, Tombeau des Sabliers, Route des Scories |
 | 53 | **Pincoffre** | Eau / Rouage | commun | timide | 46 / 58 / 66 / 30 / 46 / 34 | 3 | Crabastion (niveau 26) | Route des Salines, Route de la Corniche, Île du Phare vieux, Côte de Nacre, Récif de Nacre, Baie-des-Grues |
-| 54 | **Crabastion** | Eau / Rouage | rare | gardien | 82 / 100 / 116 / 48 / 78 / 40 | 6 | — | Récif de Nacre |
-| 55 | **Médusine** | Eau / Foudre | commun | paisible | 48 / 32 / 42 / 58 / 58 / 50 | 2 | Médorage (niveau 28) | Gouffre, anneau noyé, étangs du sud et de l’ouest, Côte de Nacre, Récif de Nacre, Grotte des Abysses — crépuscule, nuit |
-| 56 | **Médorage** | Foudre / Eau | rare | agressif | 84 / 50 / 72 / 110 / 96 / 74 | 4 | — | Récif de Nacre — crépuscule, nuit |
-| 57 | **Hippocorail** | Eau | peu commun | fuyard | 48 / 50 / 52 / 48 / 50 / 56 | 3 | Poulalgue (niveau 24) | Côte de Nacre, Récif de Nacre |
-| 58 | **Poulalgue** | Eau / Plante | peu commun | joueur | 64 / 68 / 64 / 62 / 64 / 74 | 4 | Chevalgue (niveau 36) | Récif de Nacre |
-| 59 | **Chevalgue** | Eau / Plante | rare | gardien | 82 / 90 / 78 / 78 / 80 / 92 | 4 | — | Récif de Nacre |
+| 54 | **Crabastion** | Eau / Rouage | rare | gardien | 82 / 100 / 116 / 48 / 78 / 40 | 6 | — | Récif de Nacre, Passe des Courants |
+| 55 | **Médusine** | Eau / Foudre | commun | paisible | 48 / 32 / 42 / 58 / 58 / 50 | 2 | Médorage (niveau 28) | Gouffre, anneau noyé, étangs du sud et de l’ouest, Côte de Nacre, Récif de Nacre, Grotte des Abysses, Passe des Courants — crépuscule, nuit |
+| 56 | **Médorage** | Foudre / Eau | rare | agressif | 84 / 50 / 72 / 110 / 96 / 74 | 4 | — | Récif de Nacre, Passe des Courants — crépuscule, nuit |
+| 57 | **Hippocorail** | Eau | peu commun | fuyard | 48 / 50 / 52 / 48 / 50 / 56 | 3 | Poulalgue (niveau 24) | Côte de Nacre, Récif de Nacre, Passe des Courants |
+| 58 | **Poulalgue** | Eau / Plante | peu commun | joueur | 64 / 68 / 64 / 62 / 64 / 74 | 4 | Chevalgue (niveau 36) | Récif de Nacre, Passe des Courants |
+| 59 | **Chevalgue** | Eau / Plante | rare | gardien | 82 / 90 / 78 / 78 / 80 / 92 | 4 | — | Récif de Nacre, Passe des Courants |
 | 60 | **Lanterlotte** | Obscur / Eau | peu commun | rôdeur | 50 / 56 / 46 / 54 / 46 / 48 | 3 | Lanterreur (niveau 29) | Gouffre, anneau noyé, Île du Phare vieux, Grotte des Abysses |
 | 61 | **Lanterreur** | Obscur / Eau | rare | rôdeur | 74 / 80 / 62 / 72 / 58 / 54 | 4 | Abyssaire (niveau 40) | Grotte des Abysses |
 | 62 | **Abyssaire** | Obscur / Eau | épique | agressif | 98 / 104 / 80 / 90 / 72 / 58 | 4 | — | Grotte des Abysses |
-| 63 | **Tortîlot** | Eau / Plante | peu commun | paisible | 54 / 40 / 66 / 44 / 56 / 24 | 4 | Archipelte (niveau 30) | Route des Salines, Île du Phare vieux, Côte de Nacre, Récif de Nacre |
+| 63 | **Tortîlot** | Eau / Plante | peu commun | paisible | 54 / 40 / 66 / 44 / 56 / 24 | 4 | Archipelte (niveau 30) | Route des Salines, Île du Phare vieux, Côte de Nacre, Récif de Nacre, Passe des Courants |
 | 64 | **Archipelte** | Eau / Plante | épique | paisible | 118 / 72 / 114 / 76 / 92 / 28 | 6 | — | Par évolution |
 | 65 | **Nageombre** | Eau / Obscur | rare | gardien | 94 / 64 / 76 / 82 / 86 / 74 | 4 | — | Offerte par Oriane |
 | 66 | **Roselane** | Plante / Vol | peu commun | timide | 72 / 68 / 60 / 84 / 76 / 88 | 3 | — | Gouffre, anneau des racines, Route des Saules, Route des Ajoncs, Baie-des-Grues, Route des Digues *(à venir)*, Marais de Fangeline *(à venir)* — aube, zénith |
@@ -130,7 +130,7 @@ Vesprelle · Minuitaure · Chronimbe
 | 89 | **Mégalourd** | Roche / Rouage | épique | gardien | 100 / 114 / 128 / 62 / 76 / 28 | 6 | — | Cœur de braise, Grand Cadran *(à venir)* |
 | 90 | **Tictaquin** | Rouage | peu commun | joueur | 44 / 46 / 54 / 48 / 48 / 56 | 3 | Horlogarde (12 Nimbes brisés) | Gouffre, anneau luisant, Fond du Gouffre, Tombeau des Sabliers, Grand Cadran *(à venir)* |
 | 91 | **Horlogarde** | Rouage / Lumière | épique | gardien | 82 / 94 / 100 / 90 / 84 / 68 | 6 | — | Grand Cadran *(à venir)* |
-| 92 | **Encrelet** | Obscur / Eau | peu commun | timide | 46 / 42 / 44 / 60 / 50 / 58 | 2 | Calligrieuvre (niveau 30) | Gouffre, anneau luisant, Fond du Gouffre, Grotte des Abysses, Grand Cadran *(à venir)*, Jardin des Songes *(à venir)* |
+| 92 | **Encrelet** | Obscur / Eau | peu commun | timide | 46 / 42 / 44 / 60 / 50 / 58 | 2 | Calligrieuvre (niveau 30) | Gouffre, anneau luisant, Fond du Gouffre, Grotte des Abysses, Passe des Courants, Grand Cadran *(à venir)*, Jardin des Songes *(à venir)* |
 | 93 | **Calligrieuvre** | Obscur / Rêve | épique | gardien | 80 / 58 / 72 / 114 / 92 / 74 | 4 | — | Grotte des Abysses, Grand Cadran *(à venir)* |
 | 94 | **Somnours** | Rêve | peu commun | dormeur | 66 / 44 / 52 / 54 / 56 / 26 | 3 | Nébulours (niveau 32, à la nuit) | Fond du Gouffre, Bois des Songes, Jardin des Songes *(à venir)* |
 | 95 | **Nébulours** | Rêve / Obscur | épique | paisible | 116 / 92 / 84 / 104 / 88 / 48 | 5 | — | Jardin des Songes *(à venir)* |

@@ -4,6 +4,13 @@ const F = () => S.g.flags;
 /** un brin de roseau bleu : trois en tout, un par quai */
 async function roseau(g: Game, k: number) { if (F()['rb_' + k]) return; F()['rb_' + k] = 1; g.sound('objet_rare'); const n = [1, 2, 3].filter(i => F()['rb_' + i]).length, p = g.w.p; await g.fade(() => g.w.load('baie', p.x, p.z, p.dir)); await g.say(null, `Tu cueilles un brin de roseau bleu. (${n} sur 3)`); if (n === 3) await g.quest('grues', 2); }
 def({
+  // ---- La Passe des Courants
+  async vue_passe(g) { F().vu_passe = 1; await g.say(null, 'De l’eau, à perte de vue. Par endroits elle file, toute blanche. Ailleurs elle dort. On peut aller où l’on veut.'); },
+  async oeil_passe(g) { F().vu_oeil = 1; await g.say(null, 'L’eau s’arrête. Pas une ride. Même Nageombre a cessé de battre des ailes.'); },
+  async radeliere(g, n) {
+    const t = (...L: string[]) => g.talk(n!, 'Dame Enora, radelière', ...L); if (F().t_pa4 && !F().enora_don) { F().enora_don = 1; await t('Tu as vu l’Œil ? Et tu en es sorti ! Raconte. Non, attends, je m’assois. Raconte.', 'Tiens. Je gardais ça pour la personne qui me dirait de quelle couleur est l’eau, là-bas.'); return g.give('perle', 3); }
+    if (F().enora_don) return t('Pas de couleur du tout. Je m’en doutais. J’aurais dû parier.'); await t('J’habite ici. Mon adresse change avec la marée, mais le courrier s’habitue.', 'Tout droit au milieu, ce sont les Remous. On y entre par le sud, entre les deux bouées. Le courant t’emporte jusqu’au bassin suivant, et là, tu choisis de nouveau.', 'On se trompe, on tourne, on recommence. Mais personne n’y est resté : tout finit par ressortir au sud.'); },
+  naufrage: async (g, n) => { await g.talk(n!, 'Capitaine Morvan', 'Mon bateau n’a pas coulé. Il se repose.', F().t_pa4 ? 'Tu es allé à l’Œil ? J’ai mis onze ans à le chercher, et je l’ai trouvé avec la coque.' : 'Je cherchais l’Œil, au milieu des Remous. Un conseil : les bassins calmes sont des carrefours. Compte les sorties avant d’en choisir une.'); },
   // ---- Baie-des-Grues
   async arrivee_baie(g) { F().vu_baie = 1; await g.look(38.5, 33, 1300); await g.say(null, 'Un port en fer à cheval. Au milieu de l’eau, tout en haut d’un vieux mât, une grue blanche te regarde arriver.'); await g.look(68, 36.5, 1100); await g.say(null, 'Sur la passerelle de l’est, quelqu’un monte la garde devant deux gros nids.'); await g.look(null); await g.quest('grues', 1); },
   async aigrette(g, n) {

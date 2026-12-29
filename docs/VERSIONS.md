@@ -44,7 +44,22 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.14.0 | `2049de7` |
 | v0.15.0 | `32cd5cd` |
 | v0.16.0 | `036b4b8` |
-| v0.17.0 | dernier commit de la branche |
+| v0.17.0 | `3a882bf` |
+| v0.18.0 | dernier commit de la branche |
+
+## v0.18.0 — La Passe des Courants
+
+La mer devient un vrai terrain, et tout ce qui existait a été repassé en revue.
+
+- **Une grande carte de mer**, entre l’Île du Phare, Belle-Anse et Baie-des-Grues, ouverte une fois le phare rallumé. On y nage où l’on veut : des îlots, un radeau habité, un navire échoué, un îlot fermé par la brume.
+- **Au milieu, les Remous** : un labyrinthe de courants. L’eau emporte jusqu’au bassin suivant, où l’on choisit de nouveau. Au centre, l’île de l’Œil, sa gardienne et deux coffres rares. On n’y reste jamais pris : tout finit par ressortir au sud.
+- **Deux grands courants** longent la carte et servent de raccourcis, l’un vers l’est, l’autre vers l’ouest.
+- Quatre dresseurs, neuf coffres, deux habitants.
+- **Les mers existantes s’agrandissent** : la Côte de Nacre et la Corniche gagnent du large. Belle-Anse, l’Île du Phare et la Baie s’ouvrent sur la Passe. Une barrière de récifs irrégulière marque la limite, à la place d’un mur invisible ou d’une rangée de cailloux.
+- **Les courants se lisent** : l’écume était cachée sous la surface de l’eau. Elle passe au-dessus, avec des vaguelettes en V qui montrent où l’on part.
+- **Les salles de Gardien sont dans l’axe** : la porte du Seuil de Minuit, son allée, son escalier, ses colonnes et ses statues ; les Mines, la Grotte des Marées, Ambrelune, Fournaise et l’entrée du Tombeau des Sabliers. Un test le vérifie désormais.
+- **Deux dresseurs en double corrigés** : à Rosépine et à Sylvombre, on tombait sur une équipe de fin de jeu, parce que deux dresseurs portaient le même identifiant.
+- La rivière de Sylvombre n’a plus d’angles droits, et les rochers du désert ne poussent plus en colonnes.
 
 ## v0.17.0 — Baie-des-Grues
 

@@ -21,7 +21,7 @@ Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 |---|---|---|---|
 | Villes | 20 | 11 (Clairval, Rosépine, Grand-Midi, Sylvombre, Hautécaille, Saulnoy, Belle-Anse, Port-Nacre, Ambrelune, Fournaise, Baie-des-Grues) | 9 |
 | Carrefours | 2 | 1 (Plaine des Rosées) | 1 |
-| Routes | 23 | 11 (Vieux Gué, Ruches, Vergers, Pétales, Gorge, Saules, Salines, Ajoncs, Corniche, Dunes, Scories) | 12 |
+| Routes | 24 | 12 (Passe des Courants, Vieux Gué, Ruches, Vergers, Pétales, Gorge, Saules, Salines, Ajoncs, Corniche, Dunes, Scories) | 12 |
 | Lieux annexes | 22 | 16 (Gouffre, Seuil de Minuit, Cascade, Échos, Mines, Marées, Lucioles, Grands Magasins, Manoir, Songes, Hôtel, Phare vieux, Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise) | 6 |
 | Fin de l'histoire | 1 | 0 | 1 |
 | **Grandes cartes** | **68** | **39** | **29** |

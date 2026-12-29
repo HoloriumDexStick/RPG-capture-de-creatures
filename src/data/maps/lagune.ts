@@ -4,7 +4,7 @@ import { MB, R, E, or, not, and, N, Shape } from '../../world/builder'; import {
  *  - les pontons forment une boucle ; au bout, l'arène d'Oriane ;
  *  - trois îles et le récif ne s'atteignent qu'en marchant sur l'eau. */
 export const lagune = () => {
-  const b = new MB('lagune', 'Côte de Nacre', 'lagune', 108, 88, { ground: 'sable', side: 'f_gres', music: 'lagune', sub: 'La mer y garde ce qu’on lui confie', seed: 523, amb: 'mer' });
+  const b = new MB('lagune', 'Côte de Nacre', 'lagune', 108, 100, { ground: 'sable', side: 'f_gres', music: 'lagune', sub: 'La mer y garde ce qu’on lui confie', seed: 523, amb: 'mer' });
   const haut: Shape = (x, z) => z < 17 + Math.sin(x * .17) * 2.4, moyen: Shape = (x, z) => z < 35 + Math.sin(x * .13 + 2) * 2.2 - (x < 34 ? 6 : 0), cap = E(96, 50, 7, 6, .16);
   b.level(moyen, 2).level(haut, 3).level(cap, 2);
   b.paint(moyen, 'herbe').paint(and(moyen, N(.34, .1)), 'savane').paint(and(moyen, N(.16, .16, 9)), 'sable').paint(E(96, 50, 6, 5, .16), 'savane');
@@ -26,7 +26,7 @@ export const lagune = () => {
   // plage
   b.prop('barque', 66, 52.4).prop('barque', 77.6, 53.2).prop('barque', 24.4, 46.2, { s: 1.3 }).props('caisse', [[27, 45], [28, 43]]).prop('tonneau', 21.4, 44.6).prop('colonne_brisee', 17, 43.4).props('parasol', [[45, 51], [53, 52], [57, 54], [41, 55]]).prop('tente', 41, 40).prop('brasero', 43.6, 41.4).prop('phare', 97.5, 48.4);
   b.antre(30, 41, 'maree', 16.5, 37.2).antre(20, 38, 'galeries_fond', 54.5, 55.4); b.path([[13, 34], [17, 39.4], [21, 39.4], [26, 42], [30, 42]], 2, 'sable').sign(17, 40, 'GALERIES DE BRAISE\nElles remontent jusqu’à Fournaise. Un feu barre le passage.');
-  b.border([['palmier', 5], ['pin', 1], ['rocher', 1]], 3); b.recifs();
+  b.border([['palmier', 5], ['pin', 1], ['rocher', 1]], 3); b.recifs(6);
   const ports = or(E(73, 29, 15, 9, 0), R(58, 48, 30, 28)), eau: Shape = (x, z) => !!b.m.water[b.i(x, z)] && !b.m.solid[b.i(x, z)];
   b.zone(1, 'plage', and(or(E(31, 8.6, 5, 2, .3), E(64, 9.6, 4, 2, .3), E(15, 24, 3, 2.4, .3), E(46, 27, 5, 2.4, .3), E(88, 57, 5, 2.4, .2), E(50, 41, 7, 3, .3), E(14, 42, 5, 3, .3), E(100, 34, 4, 7, .3)), not(ports)), ['herbe_seche', 'herbe']).zone(2, 'recif', and(eau, not(R(58, 48, 30, 28)))).zone(1, 'plage', and(eau, R(8, 44, 28, 14))).zone(2, 'recif', and(or(ile1, ile3), not(eau)), ['herbe_seche']);
   // un éboulement ferme l'escalier des dunes : on y va par le port, et on le dégage d'en bas
@@ -51,8 +51,8 @@ export const maree = () => {
   // un éperon de roche serre chaque galerie devant sa vanne
   const epi = or(R(12, 8, 1, 2), R(12, 12, 3, 2), R(31, 7, 1, 2), R(31, 11, 1, 1), R(29, 11, 2, 2), R(29, 7, 2, 2));
   const sol = strates(b, [[bas, 1], [or(R(6, 12, 5, 11), E(8, 14, 5, 5, .2), R(8, 9, 7, 4), R(31, 9, 5, 9), R(29, 8, 7, 4), balcon), 3], [salle, 5]].map(([s, h]) => [and(s as Shape, not(epi)), h] as [Shape, number]));
-  b.lake(and(lac, sol), 'galets', 'pierre'); b.path([[16, 38], [16, 30], [9, 26], [9, 15], [12, 10], [22, 9]], 2, 'pierre').path([[17, 30], [24, 26], [31, 25], [33, 14], [32, 10], [22, 9]], 2, 'pierre'); b.stairs(8, 23, 'n', 2).stairs(32, 18, 'n', 2).stairs(13, 10, 'e', 2).stairs(31, 9, 'o', 2); devale(b, 21, 12); devale(b, 19, 20);
-  b.props('torche', [[13, 33], [20, 31], [7, 21], [34, 12], [18, 5], [27, 5]]).props('corail', [[11, 28], [27, 27], [41, 24], [11, 18], [26, 15]]).props('coquillage', [[14, 31], [18, 33], [28, 25], [9, 19], [20, 11]]).props('cristaux', [[34, 28], [5, 11], [15, 6], [18, 17]]).prop('conque', 22.5, 6);
+  b.lake(and(lac, sol), 'galets', 'pierre'); b.path([[16, 38], [16, 30], [9, 26], [9, 15], [12, 10], [22, 9]], 2, 'pierre').path([[17, 30], [24, 26], [31, 25], [33, 14], [32, 10], [22, 9]], 2, 'pierre'); b.stairs(8, 23, 'n', 2).stairs(32, 18, 'n', 2).stairs(13, 10, 'e', 2).stairs(31, 9, 'o', 2); devale(b, 21, 12, 3); devale(b, 19, 20);
+  b.props('torche', [[13, 33], [20, 31], [7, 21], [34, 12], [18, 5], [26, 5]]).props('corail', [[11, 28], [27, 27], [41, 24], [11, 18], [26, 15]]).props('coquillage', [[14, 31], [18, 33], [28, 25], [9, 19], [20, 11]]).props('cristaux', [[34, 28], [5, 11], [15, 6], [18, 17]]).prop('conque', 22.5, 6);
   b.zone(1, 'abysse', and(sol, not(or(salle, lac, balcon, R(13, 32, 7, 8))))); b.scatter([['stalagmite', 4], ['rocher2', 3]], .07, and(sol, not(salle)), { gap: 1, sep: 1 }).scatter([['champi_bleu', 1], ['petits_champi', 3]], .05, and(sol, not(salle)), { gap: 1 });
   b.porte('mr_v1', 'e_mr_l1 & e_mr_l2', 'vanne', [[12, 10], [12, 11]]).porte('mr_v2', 'e_mr_l1 & e_mr_l2', 'vanne', [[31, 9], [31, 10]]).enigme('levier', 'mr_l1', 4, 12, { txt: 'Une vieille vanne de cuivre. Une chaîne file vers l’est, une autre vers la salle haute.' }).enigme('levier', 'mr_l2', 34, 11, { txt: 'La sœur jumelle de la vanne de l’ouest. La salle haute ne s’ouvre que si les deux sont levées.' });
   b.warp(13, 39.2, 7, .8, 'lagune', 30.5, 42.6, 's');

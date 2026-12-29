@@ -1,5 +1,5 @@
 // Gestes communs aux cartes : sentiers souples, collines, sous-bois, rives.
-import { MB, Shape, reach } from '../../world/builder';
+import { MB, Shape, reach } from '../../world/builder'; import type { Dir } from '../../world/dir';
 export type P = [number, number];
 /** un sentier souple : les points donnés sont arrondis, jamais reliés par des traits droits */
 export const souple = (p: P[]): P[] => { const g = (i: number) => p[Math.max(0, Math.min(p.length - 1, i))], o: P[] = []; for (let i = 0; i < p.length - 1; i++) for (let t = 0; t < 8; t++) { const w = t / 8, [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)], f = (j: 0 | 1) => .5 * (2 * b[j] + (c[j] - a[j]) * w + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * w * w + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * w * w * w); o.push([f(0), f(1)]); } return [...o, p[p.length - 1]]; };
@@ -34,8 +34,8 @@ export const haie = (b: MB, s: Shape) => b.each((x, z) => s(x, z) && !b.m.ramp[b
 /** clairière : un coin que ni la lisière ni le bois ne referment (à poser avant eux) */
 export const clairiere = (b: MB, s: Shape) => b.each(s, i => { b.m.path[i] ||= 2; b.m.solid[i] = 0; });
 /** pente à dévaler le long d'un talus de deux niveaux : un gradin est posé au pied, on descend en deux bonds */
-export function devale(b: MB, x: number, z: number) {
-  const H = b.m.height, haut = (z: number) => H[b.i(x, z)]; while (haut(z + 1) === haut(z)) z++; const bas = haut(z + 1); b.each((X, Z) => Z > z && ((X + .5 - x - 1) / 4.1) ** 2 + ((Z + .5 - z - 3) / 2.7) ** 2 < 1, i => { if (H[i] === bas) H[i] = bas + 1; }); return b.saut(x, z, 2).saut(x, z + 5, 2);
+export function devale(b: MB, x: number, z: number, w = 2) {
+  const H = b.m.height, haut = (z: number) => H[b.i(x, z)]; while (haut(z + 1) === haut(z)) z++; const bas = haut(z + 1); b.each((X, Z) => Z > z && ((X + .5 - x - w / 2) / (3.1 + w / 2)) ** 2 + ((Z + .5 - z - 3) / 2.7) ** 2 < 1, i => { if (H[i] === bas) H[i] = bas + 1; }); return b.saut(x, z, w).saut(x, z + 5, w);
 }
 /** dernier passage : un bout de terrain que personne ne peut atteindre est rendu au bois, plutôt que de laisser croire qu'on y va */
 export function combler(b: MB, x: number, z: number, L: [string, number][], ...autres: [number, number][]) {
@@ -78,4 +78,15 @@ export function niche(b: MB, x: number, z: number, sens: 'haut' | 'bas', to: str
 /** crevasse de deux cases sur deux : on y tombe à l'étage du dessous, sans retour */
 export function crevasse(b: MB, x: number, z: number, to: string, tx: number, tz: number) {
   const m = b.m, h = m.height[b.i(x, z)]; b.each((X, Z) => X >= x && X < x + 2 && Z >= z && Z < z + 2, i => { m.height[i] = Math.max(0, h - 3); m.ground[i] = b.void(); m.path[i] = 0; m.zone[i] = 0; m.solid[i] = 0; }); return b.warp(x - .45, z - .45, 2.9, 2.9, to, tx, tz, 's', { chute: true });
+}
+/**
+ * Remous : des bassins calmes [x, z, rayon] reliés par des courants à sens unique [de, vers]. Tout le reste de la zone est récif.
+ * Un courant part droit, se décale au milieu du trajet si les deux bassins ne sont pas en face, et dépose dans le bassin suivant. `lit` : cases d'eau gardées calmes (îlot du centre, abords).
+ */
+export function remous(b: MB, id: string, zone: Shape, N: [number, number, number][], V: [number, number][], lit: Shape = () => false) {
+  const m = b.m, bassin: Shape = (x, z) => lit(x, z) || N.some(([a, c, r]) => ((x + .5 - a) / r) ** 2 + ((z + .5 - c) / (r * .92)) ** 2 < 1), D = new Map<number, Dir>(), pose = (x0: number, z0: number, x1: number, z1: number, d: Dir) => { for (let z = Math.min(z0, z1) - 1; z <= Math.max(z0, z1) + 1; z++) for (let x = Math.min(x0, x1) - 1; x <= Math.max(x0, x1) + 1; x++) if (b.in(x, z)) D.set(b.i(x, z), d); };
+  for (const [i, j] of V) { const [xa, za] = N[i].map(Math.floor), [xb, zb] = N[j].map(Math.floor), h = Math.abs(xb - xa) > Math.abs(zb - za), dx: Dir = xb > xa ? 'e' : 'o', dz: Dir = zb > za ? 's' : 'n', mx = (xa + xb) >> 1, mz = (za + zb) >> 1; if (h) { pose(xa, za, mx, za, dx); if (za !== zb) pose(mx, za, mx, zb, dz); pose(mx + (za !== zb ? Math.sign(xb - xa) * 2 : 0), zb, xb, zb, dx); } else { pose(xa, za, xa, mz, dz); if (xa !== xb) pose(xa, mz, xb, mz, dx); pose(xb, mz + (xa !== xb ? Math.sign(zb - za) * 2 : 0), xb, zb, dz); } }
+  b.each((x, z) => zone(x, z) && !!m.water[b.i(x, z)], (i, x, z) => { if (bassin(x, z)) D.delete(i); else if (!D.has(i)) m.solid[i] = 1; });
+  // les cases de même sens sont réunies en rectangles : autant de courants
+  let n = 0; const vu = new Set<number>(), est = (x: number, z: number, d: Dir) => b.in(x, z) && !vu.has(b.i(x, z)) && D.get(b.i(x, z)) === d; b.each((x, z) => D.has(b.i(x, z)), (i, x, z) => { if (vu.has(i)) return; const d = D.get(i)!; let w = 1, h = 1; while (est(x + w, z, d)) w++; while (Array.from({ length: w }, (_, k) => est(x + k, z + h, d)).every(Boolean)) h++; for (let a = 0; a < w; a++) for (let c = 0; c < h; c++) vu.add(b.i(x + a, z + c)); b.enigme('courant', `${id}_${n++}`, x, z, { dir: d, vers: [x + w - 1, z + h - 1] }); }); return b;
 }
