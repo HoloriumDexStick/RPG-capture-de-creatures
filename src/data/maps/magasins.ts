@@ -4,7 +4,7 @@ import { MB, room } from '../../world/builder'; import { alcove, escalier } from
  * Un rayon n'ouvre qu'à son heure, un escalier aussi : on choisit l'heure pour monter, puis une autre pour fouiller.
  */
 const mur = (b: MB, id: string, x: number, y = 1.5) => b.prop(id, x, 3.04, { y: 1 + y, r: 0 });
-const salle = (n: number, nom: string, sub: string, exit: [string, number, number]) => { const b = room('magasin' + n, nom, 14, 9, { exit, ex: 7, wall: 'f_brique', music: 'village', sub }); b.m.domaine = 'magasin'; return b; };
+const salle = (n: number, nom: string, sub: string, exit: [string, number, number]) => { const b = room('magasin' + n, nom, 14, 9, { exit, ex: 7, pays: 'midi', music: 'village', sub }); b.m.domaine = 'magasin'; return b; };
 /** étage sans porte sur la rue : la sortie du bas est murée */
 const etage = (n: number, nom: string, sub: string) => { const b = salle(n, nom, sub, ['grandmidi', 47, 35.9]); b.m.warps.length = 0; b.m.solid[b.i(7, 12)] = 1; b.m.ground[b.i(7, 12)] = b.m.void!; b.m.height[b.i(7, 12)] = 0; return b; };
 const cadran = (b: MB, x: number, id: string) => b.prop('ascenseur', x + .5, 3.35, { r: 0, rot: 0 }).enigme('cadran', id, x + 2, 4, { txt: 'Le cadran de l’ascenseur. Il ne monte plus personne, mais il règle encore l’heure de toute la maison.' });

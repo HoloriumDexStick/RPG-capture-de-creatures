@@ -1,4 +1,5 @@
 // Mini-langage de construction de cartes (déterministe : même code => même monde).
+import { PAYS, TYPE, genre } from './pays';
 import { MapData, PropInst, Building, NpcDef, Barrage, groundY } from './types';
 import { Rng, noise2 } from '../core/rng';
 import { G } from '../core/assets';
@@ -25,9 +26,10 @@ export const LIT: Record<string, [number, number, number, number]> = { phare: [0
 /** lumières d'extérieur qui ne s'allument qu'à la tombée du jour */
 const NUIT = new Set(['lanterne', 'borne', 'torche', 'lampion', 'flotteurs', 'souche_lampe', 'horloge_rue', 'moulin', 'voile_souk']);
 /** lumière qui accompagne un décor posé en (x, z) */
-export function lueur(id: string, x: number, z: number, indoor?: boolean) { const l = LIT[id]; return l && { x, z: z + (id === 'fenetre' ? 1.5 : id === 'cheminee' ? .75 : .35), y: l[3], c: l[0], i: l[1], r: l[2], night: NUIT.has(id) && !indoor }; }
+export function lueur(d: string, x: number, z: number, indoor?: boolean) { const id = LIT[d] ? d : genre(d), l = LIT[id]; return l && { x, z: z + (id === 'fenetre' ? 1.5 : id === 'cheminee' ? .75 : .35), y: l[3], c: l[0], i: l[1], r: l[2], night: NUIT.has(id) && !indoor }; }
 /** la lampe d'un réverbère penche au bout de son bras */
 export const bras = (p: PropInst, l: { x: number; z: number }) => { l.x = p.x + Math.cos(p.rot! / 57.3) * .45; l.z = p.z - Math.sin(p.rot! / 57.3) * .45 + .1; };
+for (const [v, k] of Object.entries(TYPE)) if (k) { RAD[v] ??= RAD[k] ?? 0; if (LONGS[k]) LONGS[v] ??= LONGS[k]; } Object.assign(RAD, { lit_grec: .6, table_ronde: .62, table_grec: .6, poele: .5, faience: .55, etabli: .8 });
 export class MB {
   m: MapData; r: Rng; W: number; H: number;
   constructor(id: string, name: string, biome: string, w: number, h: number, o: { ground: string; side: string; seed?: number; base?: number; music: string; sub?: string; indoor?: boolean; dark?: number; amb?: string }) {
@@ -176,10 +178,11 @@ export class MB {
   degage() { const m = this.m, clr = new Set<string>(); m.npcs.forEach(n => clr.add(Math.floor(n.x) + ',' + Math.floor(n.z))); m.chests.forEach(n => clr.add(Math.floor(n.x) + ',' + Math.floor(n.z))); m.props = m.props.filter(p => !((p.r ?? 0) > 0 && p.id !== 'panneau' && clr.has(Math.floor(p.x) + ',' + Math.floor(p.z)))); return m; }
 }
 /** pièce d'intérieur : murs découpés, sortie au sud. L'origine utile commence en (1,3). */
-export function room(id: string, name: string, w: number, d: number, o: { floor?: string; wall?: string; music?: string; sub?: string; biome?: string; exit: [string, number, number]; dark?: number; ex?: number; amb?: string }) {
-  const b = new MB(id, name, o.biome ?? 'interieur', w + 2, d + 5, { ground: o.floor ?? 'plancher', side: o.wall ?? 'f_mur', music: o.music ?? 'village', sub: o.sub, indoor: true, dark: o.dark, amb: o.amb ?? '' }), v = G('f_basalte'), ex = o.ex ?? Math.floor(w / 2) + 1; b.m.void = v;
+export function room(id: string, name: string, w: number, d: number, o: { /** style du pays : murs, sol et meubles */ pays?: string; /** coins pleins : la pièce n'est plus un simple rectangle */ pans?: [number, number, number, number][]; floor?: string; wall?: string; music?: string; sub?: string; biome?: string; exit: [string, number, number]; dark?: number; ex?: number; amb?: string }) {
+  const b = new MB(id, name, o.biome ?? 'interieur', w + 2, d + 5, { ground: o.floor ?? PAYS[o.pays ?? '']?.sol ?? 'plancher', side: o.wall ?? 'f_mur', music: o.music ?? 'village', sub: o.sub, indoor: true, dark: o.dark, amb: o.amb ?? '' }), v = G('f_basalte'), ex = o.ex ?? Math.floor(w / 2) + 1; b.m.void = v;
   b.each((x, z) => x < 1 || x > w || z < 3 || z >= d + 3, (i, x, z) => { b.m.solid[i] = 1; b.m.ground[i] = v; b.m.height[i] = z >= d + 3 ? 0 : 4; }); b.each(R(ex, d + 3, 1, 1), i => { b.m.solid[i] = 0; b.m.height[i] = 1; b.m.ground[i] = G('tapis'); });
-  b.warp(ex + .05, d + 3.45, .9, .6, o.exit[0], o.exit[1], o.exit[2], 's', { sound: 'porte' }); return b.spawn(ex, d + 2);
+  b.warp(ex + .05, d + 3.45, .9, .6, o.exit[0], o.exit[1], o.exit[2], 's', { sound: 'porte' }); if (o.pans) { b.m.pans = o.pans; for (const [x, z, l, p] of o.pans) b.each(R(x, z, l, p), i => { b.m.solid[i] = 1; b.m.ground[i] = v; b.m.height[i] = 4; }); }
+  if (o.pays) { b.m.pays = o.pays; const M = PAYS[o.pays].meubles, pose = b.prop.bind(b); b.prop = (k, x, z, q = {}) => pose(M[k] ?? k, x, z, q); } return b.spawn(ex, d + 2);
 }
 const DIRS: Record<string, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], o: [-1, 0] };
 const dansPont = (p: { x: number; z: number; w: number; d: number }, x: number, z: number) => x >= p.x && x < p.x + p.w && z >= p.z && z < p.z + p.d;

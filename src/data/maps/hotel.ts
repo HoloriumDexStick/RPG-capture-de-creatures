@@ -6,7 +6,7 @@ import { MB, R, room } from '../../world/builder'; import { alcove, escalier } f
  *  - le second : trois cordons, dont un qui n'aime pas les deux autres. Au bout, la chambre du gardien du phare.
  */
 const mur = (b: MB, id: string, x: number, y = 1.5) => b.prop(id, x, 3.04, { y: 1 + y, r: 0 });
-const piece = (id: string, nom: string, sub: string, w: number, d: number, sortie = false) => { const ex = Math.min(8, w - 1), b = room(id, nom, w, d, { exit: ['corniche', 66.5, 19.9], ex, wall: 'f_brique', floor: 'plancher', music: 'lagune', sub, amb: 'mer' }); if (!sortie) { const i = b.i(ex, d + 3); b.m.warps.length = 0; b.m.solid[i] = 1; b.m.ground[i] = b.m.void!; b.m.height[i] = 0; } return b; };
+const piece = (id: string, nom: string, sub: string, w: number, d: number, sortie = false) => { const ex = Math.min(8, w - 1), b = room(id, nom, w, d, { exit: ['corniche', 66.5, 19.9], ex, pays: 'soir', music: 'lagune', sub, amb: 'mer' }); if (!sortie) { const i = b.i(ex, d + 3); b.m.warps.length = 0; b.m.solid[i] = 1; b.m.ground[i] = b.m.void!; b.m.height[i] = 0; } return b; };
 export const hotel_falaises = () => {
   const b = piece('hotel_falaises', 'Hôtel des Falaises', 'Complet depuis onze ans', 17, 9, true); b.prop('tapis_long', 8.5, 9.6, { r: 0 }).prop('tapis_long', 8.5, 6.8, { r: 0 }).prop('comptoir', 2.52, 5.3).prop('comptoir_r', 3.72, 4.32, { r: 0, rot: 0 }).prop('malles', 1.9, 10.4).prop('malles', 15.6, 10.4).prop('table', 13.4, 8).prop('chaise_e', 12.2, 8).prop('chaise_o', 14.6, 8).prop('plante', 1.6, 7.8).prop('plante', 16.8, 7).prop('horloge', 8.5, 3.35).prop('lampe', 11.4, 3.7).prop('armoire', 5.4, 3.5); for (const z of [3, 4]) b.m.solid[b.i(3, z)] = 1;
   mur(b, 'tableau_cles', 2.2, 1.5); mur(b, 'tableau', 6.7, 1.5); mur(b, 'fenetre', 10.4, 1.4);
@@ -29,6 +29,6 @@ export const hotel_etage2 = () => {
   return b.npc({ id: 'ho2', look: 'ancienne:2', x: 11, z: 7, dir: 'o', trainer: 'ho2', sight: 4 }).done();
 };
 export const hotel_chambre = () => {
-  const b = room('hotel_chambre', 'Chambre 24', 10, 5, { exit: ['hotel_etage2', 17.5, 5.4], ex: 5, wall: 'f_brique', music: 'lagune', sub: 'La fenêtre donne sur le phare', amb: 'mer' }); b.prop('tapis_long', 5.5, 6.4, { r: 0 }).prop('lit', 1.9, 4.4).prop('telescope', 8.6, 4.2).prop('bureau', 9.4, 6.6).prop('etagere', 4, 3.45).prop('malles', 1.9, 7.2).prop('ancre', 7, 3.8).prop('lampe', 10.4, 4); mur(b, 'fenetre', 8.4, 1.4); mur(b, 'carte_ciel', 5.8, 1.4);
+  const b = room('hotel_chambre', 'Chambre 24', 10, 5, { exit: ['hotel_etage2', 17.5, 5.4], ex: 5, pays: 'port', music: 'lagune', sub: 'La fenêtre donne sur le phare', amb: 'mer' }); b.prop('tapis_long', 5.5, 6.4, { r: 0 }).prop('lit', 1.9, 4.4).prop('telescope', 8.6, 4.2).prop('bureau', 9.4, 6.6).prop('etagere', 4, 3.45).prop('malles', 1.9, 7.2).prop('ancre', 7, 3.8).prop('lampe', 10.4, 4); mur(b, 'fenetre', 8.4, 1.4); mur(b, 'carte_ciel', 5.8, 1.4);
   return b.npc({ id: 'eloi', look: 'ancien:4', x: 6, z: 4, dir: 's', talk: 'eloi' }).chest('hot5', 3, 7, 'abysse', 5).done();
 };

@@ -18,7 +18,7 @@ export const saulnoy = () => {
   va([[12, 34], [9, 38], [11, 44], [17, 47.4], [24, 47]]); va([[6, 32], [8, 28], [12, 26.6], [20, 27]]); va([[48, 30], [53, 26], [57, 22], [62, 24], [64, 30], [62, 38], [56, 41], [48, 38]]); va([[59, 37], [59, 32]]); va([[54, 48.4], [55, 53], [60, 54]]); va([[17, 47.4], [16, 53], [22, 55], [28, 54]]);
   b.stairs(32, 14, 'n', 2).stairs(49, 14, 'n', 2).stairs(58, 38, 'n', 2);
   b.house({ x: 24, z: 5, w: 8, d: 5, h: 3.2, wall: 'planches', roof: 't_ardoise', door: 3.5, style: 'pignon' }, 'salorge', 6.5, 8.6);
-  b.gite(12, 21, 'gite_saulnoy').boutique(50, 19, 'boutique_saulnoy').house({ x: 13, z: 40, w: 6, d: 4, h: 2.4, wall: 'pierre', roof: 't_chaume', door: 2.5, chimney: true }, 'maison_dormeurs', 5.5, 7.6).house({ x: 43, z: 4, w: 5, d: 4, h: 2.3, wall: 'chaux', roof: 't_ardoise', door: 2, chimney: true });
+  b.gite(12, 21, 'gite_saulnoy').boutique(50, 19, 'boutique_saulnoy').house({ x: 13, z: 40, w: 6, d: 4, h: 2.4, wall: 'pierre', roof: 't_chaume', door: 2.5, chimney: true }, 'maison_dormeurs', 5.5, 7.6).house({ x: 43, z: 4, w: 5, d: 4, h: 2.3, wall: 'chaux', roof: 't_ardoise', door: 2, chimney: true }, 'juge_amities', 4.5, 8.6);
   for (const [x, z] of [[27, 10], [14, 25], [52, 23], [15, 44], [45, 8]]) b.path([[x + .6, z + .6], [x + .6, z + 2.6]], 2);
   b.beacon('saulnoy', 34, 30.4);
   const tas = [[26.5, 24.2], [41.5, 24.2], [26.5, 37.8], [41.5, 37.8]] as P[]; for (const [x, z] of tas) if (!b.m.water[b.i(Math.floor(x), Math.floor(z))]) b.prop('tas_sel', x, z, { s: .85 });
