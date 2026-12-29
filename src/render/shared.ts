@@ -4,7 +4,11 @@ export const U = {
   /** soleil vu par les panneaux : x = côté d'où vient la lumière (-1 gauche … 1 droite), yzw = couleur du liseré */
   uSoleil: { value: new THREE.Vector4(-.5, .3, .28, .2) },
   uTime: { value: 0 }, uPlayer: { value: new THREE.Vector3() }, uGlow: { value: 1.6 }, uCloud: { value: .25 }, uWind: { value: 1 }, uAspect: { value: 1.77 },
+  /** abîme : sous l'altitude x, la brume s'épaissit de y par unité de profondeur (0 : partout ailleurs que dans un gouffre) */
+  uAbime: { value: new THREE.Vector2(0, 0) },
 };
+// la brume de three.js apprend la profondeur : ce qui est loin sous le héros se perd dans le noir
+{ const C = THREE.ShaderChunk as Record<string, string>; C.fog_pars_vertex = '#ifdef USE_FOG\n varying float vFogDepth; uniform vec2 uAbime;\n#endif'; C.fog_vertex = '#ifdef USE_FOG\n vFogDepth = -mvPosition.z; if (uAbime.y > 0.) vFogDepth += uAbime.y * max(0., uAbime.x - cameraPosition.y - dot(viewMatrix[1].xyz, mvPosition.xyz));\n#endif'; }
 export const NOISE = /* glsl */`
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vno(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}

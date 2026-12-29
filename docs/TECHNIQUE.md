@@ -49,6 +49,8 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 - **une capacité** : une ligne dans `src/data/moves.ts` ;
 - **une région** : un fichier dans `src/data/maps/`, déclaré dans `index.ts`, une table dans `encounters.ts`, sa place dans `src/data/regions.ts` ; un village a son `gite(…)`, sa `boutique(…)` et sa Veilleuse ;
 - **une énigme** : `b.enigme(sorte, id, x, z)` et `b.porte(id, condition, aspect, cases)` sur la carte. Les règles sont dans `src/world/enigmes.ts` (sans affichage), la mise en scène dans `src/scenes/mecanismes.ts`. Une pièce résolue est notée `e_<id>`, l’heure d’un cadran `h_<domaine>` ; `domaine` relie plusieurs cartes à une même heure ;
+- **une pièce** : `room(id, nom, w, d, { pays, pans })`. `pays` choisit murs, sols et meubles (`src/world/pays.ts`, dessins dans `tools/art/interieurs.mjs`) ; on pose toujours le meuble commun (`lit`, `table`…), il prend l’allure du pays. `pans` creuse ou avance les murs ;
+- **un lieu profond** : `m.profond = { haut, bas, noir }` assombrit la lumière avec l’altitude et noie dans la brume ce qui est sous le héros. Un geyser d’aspect `souffle` est une bouche d’air : silencieux si `si` est faux, il peut aussi faire descendre ;
 - **un geyser** : `b.enigme('geyser', id, x, z, { vers: [X, Z], si: 'e_vanne' })` soulève le héros jusqu’à `vers` ; il ne souffle que si `si` est vrai. Un sablier est un levier d’aspect `sablier` ;
 - **la lave** : `b.lave(forme)`, un lac qui brille et qu’on ne traverse pas, même à dos de Nimbe ;
 - **une croûte sur la lave** : `b.porte(id, condition, 'coulee', cases)` sur des cases de lave ; ouverte, elle devient un passage. Un `trou` posé dans la lave se comble avec un bloc ;

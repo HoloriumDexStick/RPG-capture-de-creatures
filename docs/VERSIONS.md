@@ -42,7 +42,28 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.13.0 | `711701c` |
 | v0.13.1 | `ea8842f` |
 | v0.14.0 | `2049de7` |
-| v0.15.0 | dernier commit de la branche |
+| v0.15.0 | `32cd5cd` |
+| v0.16.0 | dernier commit de la branche |
+
+## v0.16.0 — Des maisons différentes, et le Gouffre
+
+**Les intérieurs.** Chaque pays a maintenant ses murs, ses sols et ses meubles : colombage et carreaux au village, rondins en forêt, pierre et planches bleues au bord de la mer, damier et papier doré à Grand-Midi, chaux et frises grecques à Ambrelune, mosaïque et bassin romains aux Thermes, brique noire à Fournaise, bois sombre au manoir. Les pièces n’ont plus toutes la même forme : renfoncements, alcôves, pans coupés.
+
+**Onze maisons s’ouvrent.** Elles n’étaient que des façades. Dans chacune, quelqu’un et une raison d’entrer :
+- Saulnoy : un juge qui mesure l’amitié de tes Nimbes ;
+- Belle-Anse : une cartographe qui dit combien de coffres il reste, région par région, et un vieux marin ;
+- Ambrelune : un bain de sable qui remet l’Ardeur à zéro, un astronome qui parle des quatre Heures, une potière et ses trois amphores ;
+- Thermes : une maison romaine et son bassin, un étuviste ;
+- Fournaise : un échange de Nimbe, une maison de bruits, une vigie qui dit quels Nimbes rôdent en ce moment.
+
+**Le Gouffre, au nord de Clairval.** Cinq anneaux de terre descendent autour d’un puits ; l’entrée d’une grotte attend au milieu, tout au fond.
+- On le découvre dès le début, et on y descend **un étage de plus à chaque Sceau** : ronces, éboulis, eau, tourbillon de sable.
+- La lumière baisse à mesure que l’on descend, et le fond se perd dans le noir vu d’en haut.
+- **Il respire** : le jour ses bouches soulèvent, la nuit elles aspirent. Chacune se débouche d’abord par en bas, et devient un raccourci. Un cadran, en haut et en bas, choisit l’heure.
+- Une faune différente à chaque étage, cinq dresseurs, onze coffres, dont deux derrière le feu et la brume.
+- Au fond, le Seuil de Minuit et une porte qui ne s’éveille que la nuit. **Elle ne s’ouvre pas encore.**
+
+Le plan des lieux des cinq légendaires est écrit dans la feuille de route ; seul le Seuil est construit.
 
 ## v0.15.0 — Le terrain devient une énigme
 

@@ -5,6 +5,7 @@ export interface Region { id: string; nom: string; x: number; y: number; r: numb
 export const ECHELLE = 2;
 export const REGIONS: Region[] = [
   { id: 'clairval', nom: 'Clairval', x: 222, y: 110, r: 46, niv: '', liens: [['gue'], ['verger']] },
+  { id: 'gouffre', nom: 'Le Gouffre', x: 217, y: 62, r: 34, niv: '5-36', liens: [['clairval']] },
   { id: 'gue', nom: 'Route du Vieux Gué', x: 222, y: 143, r: 30, niv: '3-5', route: true, liens: [['plaine']] },
   { id: 'plaine', nom: 'Plaine des Rosées', x: 222, y: 178, r: 58, niv: '3-6', liens: [['saules', [216, 197]], ['dunes'], ['ruchers', [238, 154], [262, 152], [272, 166]]] },
   { id: 'ruchers', nom: 'Route des Ruches', x: 294, y: 146, r: 34, niv: '6-9', route: true, liens: [['verger', [272, 128]], ['rosepine', [310, 130]]] },

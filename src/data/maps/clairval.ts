@@ -7,6 +7,7 @@ export const clairval = () => {
   b.lake(E(13, 33, 6.5, 4.6, .3), 'galets', 'sable').lake(R(0, 31, 9, 3));
   b.path([[29, 49], [29, 30], [29, 22]], 3).path([[29, 25], [43, 25], [57, 25]], 3).path([[29, 24], [18, 24], [14, 21]], 2).path([[29, 31], [40, 34], [45, 34]], 2).path([[29, 22], [29, 17]], 3).path([[29, 17], [31, 14], [31, 9]], 2).path([[22, 24], [22, 29], [20, 32], [20, 39], [14, 42], [8, 43], [7, 49]], 2).path([[47, 24], [50, 18], [49, 11], [44, 10]], 2).path([[27, 34], [27, 40], [20, 41]], 2).path([[45, 34], [53, 34], [53, 25]], 2);
   b.paint(E(29, 26, 6.4, 5, .12), 'paves').each(E(29, 26, 6.4, 5, .12), i => { b.m.path[i] = 1; });
+  b.path([[14, 21], [10, 15], [9.6, 8], [8, 0]], 2);
   b.stairs(48, 9, 'o', 2).stairs(28, 19, 'n', 3).stairs(30, 13, 'n', 2);
   b.house({ x: 27, z: 5, w: 8, d: 4, h: 3.6, wall: 'pierre', roof: 't_violet', door: 3.5, doorK: 1 }, 'observatoire', 7.5, 9.6);
   b.house({ x: 17, z: 18, w: 5, d: 4, h: 2.3, wall: 'colombage', roof: 't_rouge', door: 2, chimney: true }, 'maison', 6.5, 8.6);
@@ -23,9 +24,9 @@ export const clairval = () => {
   b.border(TREES, 3).saut(39, 11, 2).scatter([['chene', 3], ['bouleau', 2], ['chene2', 2]], .05, or(R(0, 34, 58, 16), R(0, 0, 18, 24), R(42, 0, 16, 22)), { gap: 1, sep: 2 });
   b.scatter([['fleurs', 4], ['fleurs_b', 2], ['fleurs_r', 1], ['herbe2', 5]], .13, undefined, { on: ['herbe'] }).scatter([['buisson', 3], ['buisson_baies', 1], ['rocher2', 1]], .018, undefined, { on: ['herbe'], gap: 1 }).scatter([['roseaux', 3]], .3, and(E(13, 33, 8.5, 6.4), not(E(13, 33, 5, 3))), { water: false }).scatter([['nenuphar', 1]], .14, E(13, 33, 5, 3.4), { water: true });
   b.sign(32, 34, 'CLAIRVAL — « Ici, l’heure est toujours belle. »\nSud : Route du Vieux Gué, puis la Plaine des Rosées.').sign(48, 22, 'Est : Vergers de Rosépine. Prenez un Nimbe avec vous !');
-  b.sign(10, 41, 'Sentier des hautes herbes : un autre chemin vers la Route du Vieux Gué.').warp(4.6, 49, 4.4, 1, 'gue', 8, 2.4, 's').warp(27, 49, 5, 1, 'gue', 36, 2.4, 's').warp(57, 23, 1, 4, 'verger', 2.2, 30.5, 'e');
+  b.sign(10, 41, 'Sentier des hautes herbes : un autre chemin vers la Route du Vieux Gué.').warp(4.6, 49, 4.4, 1, 'gue', 8, 2.4, 's').sign(12, 18, 'Nord : le Gouffre.\nOn regarde. On ne se penche pas.').warp(6, 0, 5.4, .8, 'gouffre', 43.5, 97.4, 'n').warp(27, 49, 5, 1, 'gue', 36, 2.4, 's').warp(57, 23, 1, 4, 'verger', 2.2, 30.5, 'e');
   b.npc({ id: 'ancien', look: 'ancien', x: 27, z: 22, talk: 'ancien' }).npc({ id: 'gamin', look: 'enfant_a', x: 32, z: 30, move: 'flane', talk: 'gamin' }).npc({ id: 'fermier', look: 'fermier', x: 39, z: 36, dir: 'e', talk: 'fermier' }).npc({ id: 'pecheur', look: 'pecheur', x: 19, z: 32, dir: 'o', talk: 'pecheur' }).npc({ id: 'fillette', look: 'enfant_b', x: 44, z: 34, talk: 'fillette' }).npc({ id: 'cherche', look: 'villageoise', x: 20, z: 27, talk: 'cherche', move: 'flane' });
   b.block('clv_r', 'ronces', [[40, 40]]).chest('clv1', 38, 6, 'argent', 2).chest('clv2', 9, 41, 'nectar', 1, false).chest('clvh', 47, 40, 'sangle_pv', 1);
-  b.trigger(26, 44, 7, 1, 'sortie_sans_nimbe', { cond: '!starter' }).trigger(4, 45, 6, 1, 'sortie_sans_nimbe', { cond: '!starter' }).trigger(52, 22, 1, 6, 'sortie_sans_nimbe', { cond: '!starter' });
+  b.trigger(26, 44, 7, 1, 'sortie_sans_nimbe', { cond: '!starter' }).trigger(4, 45, 6, 1, 'sortie_sans_nimbe', { cond: '!starter' }).trigger(5, 5, 8, 1, 'sortie_sans_nimbe', { cond: '!starter' }).trigger(52, 22, 1, 6, 'sortie_sans_nimbe', { cond: '!starter' });
   return b.spawn(19, 23).done();
 };

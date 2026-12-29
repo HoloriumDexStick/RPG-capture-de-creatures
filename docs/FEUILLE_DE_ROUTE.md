@@ -86,9 +86,24 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 | **3 (fait, v0.12.0, durci en v0.13.0)** | Ambrelune, Fournaise | 2 routes de l'ouest | Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise | 8 |
 | **Cartes anciennes resserrées (fait, v0.14.0)** | — | Vergers, Gué, Plaine, Pétales, Saules, Salines, Corniche, Ajoncs | Sylvombre, Crêtes, Côte de Nacre, Marées, Passage des Racines, Cascade | — |
 | **Mécanismes nouveaux (fait, v0.15.0)** | — | Gorge et Ruches resserrées ; courant, brume, cascades | glace du Bois des Songes, croûte des Galeries, rondes des Mines | — |
+| **Intérieurs par pays, Gouffre (fait, v0.16.0)** | 11 maisons ouvertes | — | Gouffre et Seuil de Minuit | 2 |
 | **4** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
 | **5** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
+
+## Les lieux des légendaires
+
+Règle commune : **le chemin compte autant que la rencontre**. On aperçoit le lieu bien avant de l’atteindre ; la musique, les dresseurs et les Nimbes sauvages disparaissent peu à peu ; le mécanisme du lieu est l’heure de son légendaire ; il apparaît d’abord au loin, puis de près ; la dernière salle est vide, immense et silencieuse. On peut revenir si le combat est perdu.
+
+| Légendaire | Lieu | L’approche | Le mécanisme | Le face-à-face |
+|---|---|---|---|---|
+| **Aubelyre**, l’aube | le **Verger de Verre**, falaises de l’est, au-delà d’Aubegivre (lot 5) | un verger entier pris dans la glace, au bord du vide ; le soleil se lève sur la mer | à l’aube, un rang de fleurs dégèle devant soi, puis regèle derrière : on monte avec la lumière, sans traîner | le dernier arbre fleurit d’un coup ; Aubelyre était la branche la plus haute |
+| **Zénithar**, le zénith | la **Salle sans Ombre**, cœur du volcan, sous Fournaise (après le lot 4) | un escalier d’obélisques au-dessus de la lave ; les ombres raccourcissent à chaque palier | un pont de lumière n’existe qu’à midi ; avant, il faut tourner des miroirs pour amener le soleil au fond | plus aucune ombre au sol, sauf une, immense, au milieu : la sienne |
+| **Vesprelle**, le crépuscule | les **Piliers du Couchant**, au large du sud-ouest, à la nage depuis la Côte (lot 6) | des colonnes noires sortent d’une mer d’orage, éclairées par la foudre | l’éclair relie deux piliers : on traverse entre deux coups, en comptant | au sommet, l’orage se tait, et ce que l’on prenait pour un nuage se pose |
+| **Minuitaure**, minuit | le **Labyrinthe des Jours passés**, sous le Gouffre (Gouffre et Seuil faits, labyrinthe avec le lot 5) | cinq anneaux, le Seuil, les douze pierres qui s’allument | chaque salle est un lieu déjà visité, vide et à l’envers ; ses pas à lui répondent aux nôtres, et l’on avance quand il s’éloigne | une copie de la place de Clairval, à minuit ; il attend près du puits |
+| **Chronimbe**, toutes les heures | le **Cœur du Grand Cadran**, au nord-ouest, sous les nuages (fin de l’histoire) | les nuages s’ouvrent ; on marche sur des rouages grands comme des villages | les quatre mécanismes précédents, un par quartier du cadran | les quatre Heures s’arrêtent autour de lui, et l’aiguille s’immobilise |
+
+**Déjà posé dans le jeu** : l’astronome d’Ambrelune et le vieux marin de Belle-Anse en parlent à demi-mot ; le Gouffre se voit dès Clairval ; au Seuil de Minuit, les douze pierres s’allument la nuit, mais la porte reste close.
 
 ## Harmoniser ce qui existe
 
@@ -96,7 +111,6 @@ Relevé fait en regardant côte à côte tous les décors, toutes les maisons et
 
 | Sujet | Constat | Proposition |
 |---|---|---|
-| Intérieurs | même tapis rouge, même lit bleu et même table dans presque toutes les maisons | trois ou quatre tapis, lits et tables, choisis selon le métier et la région |
 | Champignons géants | chapeau lisse, pied simple | lamelles, collerette, mousse au pied |
 | Cristaux, stalagmites, ossements | formes simples à côté des rochers | facettes, socle de roche, éclats |
 | Ruche, panier, marmite | anciens modèles | reprise au niveau des caisses et des tonneaux |
