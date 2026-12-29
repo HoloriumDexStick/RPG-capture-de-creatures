@@ -49,7 +49,13 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.18.1 | `bacb36c` |
 | v0.18.2 | `01e044d` |
 | v0.18.3 | `2f2c696` |
-| v0.18.4 | dernier commit de la branche |
+| v0.18.4 | `79f93c2` |
+| v0.18.5 | dernier commit de la branche |
+
+## v0.18.5 — Les lianes de l’Arbre qui rêve
+
+- **Un vrai feuillage grimpe sur le tronc** : des feuilles à trois lobes dessinées au pixel, vert d’eau, semées d’étoiles d’or.
+- Les lianes suivent le relief de l’écorce, en touffes inégales reliées par des tiges, et retombent devant la voûte lumineuse.
 
 ## v0.18.4 — L’Arbre qui rêve, écorce nue
 
