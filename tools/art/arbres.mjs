@@ -7,7 +7,9 @@ export const FEUILLES = {
   chene: { f: 'feuille', c: ['#2f7048', '#458f4a', '#66ad4e', '#93cc5c'] }, chene2: { f: 'feuille', c: ['#29664a', '#3b844c', '#579f4e', '#82bf5a'] }, ancien: { f: 'feuille', c: ['#24584a', '#37794e', '#4f9852', '#7dba5c'] },
   bouleau: { f: 'feuille', c: ['#5a8a44', '#7dab48', '#a4c854', '#cfe47a'], t: 2 }, automne: { f: 'feuille', c: ['#9a4038', '#c8603a', '#e58e40', '#f7c55e'] }, cerisier: { f: 'fleur', c: ['#b4648e', '#dc86ae', '#f4aecb', '#ffdde9'] },
   saule: { f: 'pendant', c: ['#48784a', '#669650', '#8bb45c', '#b7d47a'] }, onirique: { f: 'feuille', c: ['#4c3f98', '#7058c0', '#9a7ce2', '#cfb0fc'] }, pin: { f: 'aiguille', c: ['#1f5048', '#2c6c52', '#3f8a5a', '#66a866'] }, pin_neige: { f: 'aiguille', c: ['#2c6470', '#4a8f98', '#b4d8ea', '#f6fbff'] }, buisson: { f: 'feuille', c: ['#2f7048', '#4a944a', '#6db450', '#9ad262'], t: 2 }, rosier: { f: 'feuille', c: ['#24584a', '#347a4c', '#55a050', '#8ccc60'], t: 3 },
-  glycine: { f: 'grappe', c: ['#7a52b0', '#a878d6', '#d6a2ee', '#fbdcff'] }, arbre_lune: { f: 'feuille', c: ['#34589c', '#4a86c0', '#74bcdc', '#c4f6f4'], t: 2 }, buisson_reve: { f: 'feuille', c: ['#3e3c84', '#5458b0', '#7a86d2', '#b4c4fa'], t: 2 }
+  glycine: { f: 'grappe', c: ['#7a52b0', '#a878d6', '#d6a2ee', '#fbdcff'] }, arbre_lune: { f: 'feuille', c: ['#34589c', '#4a86c0', '#74bcdc', '#c4f6f4'], t: 2 }, buisson_reve: { f: 'feuille', c: ['#3e3c84', '#5458b0', '#7a86d2', '#b4c4fa'], t: 2 },
+  // l'Arbre qui rêve, et lui seul : l'or du matin en haut, le corail du soir dessous
+  songe_or: { f: 'feuille', c: ['#cc7a38', '#eeaa42', '#ffd868', '#fffaca'] }, songe_corail: { f: 'feuille', c: ['#a44a80', '#d86c8a', '#f69a8e', '#ffd4aa'] }, songe_grappe: { f: 'grappe', c: ['#c8783c', '#f0b050', '#fcdc84', '#fffce4'] }
 };
 /** quatre bouquets de CEL px par essence ; la lumière vient d'en haut à gauche, comme sur tous les sprites */
 export function feuillage() {
@@ -64,8 +66,43 @@ function geant(b) {
   for (const [x, y, z, r] of [[-.98, 1.5, .5, .26], [-1.08, 1.86, .36, .19], [.95, 2.2, .5, .24], [1.02, 1.2, .52, .2], [-.74, 2.9, .5, .17]]) { b.ell([x, y, z], [r, r * .34, r * .8], '#4a5fa8', { k: 0, pat: l => l.y < -.25 ? { c: '#3a9a9c', em: 1 } : hypot(l.x, l.z) > .82 ? '#7fb4d8' : null }); }
   lianes(b, [[-2.9, 5.2, .5, 1.5], [-1.9, 5.4, .8, 1], [2, 5.4, .8, 1.3], [3, 5.2, .5, 1.1], [1.2, 5.3, 1.1, .7], [-1.1, 5.3, 1.1, .6]]);
 }
+/**
+ * L'Arbre qui rêve : le seul de son espèce, dix-huit mètres de haut. Un bois de nacre où monte une lumière turquoise, une voûte ouverte dans le pied, des racines grosses comme des chemins,
+ * un escalier de champignons-lune qui tourne autour du fût, et une charpente qui porte une couronne d'or et de corail.
+ */
+const BOIS_REVE = [[-11.2, 11.4, .5, .3], [11.4, 11.6, .5, .3], [-9.2, 13.4, .2, .4], [9.4, 13.6, .2, .4], [-5, 14.8, -.2, .4], [5.2, 15, -.2, .4], [.3, 15.6, -.2, .4], [-4.2, 11.8, 2.6, .3], [4.4, 11.9, 2.6, .3]];
+function reve(b) {
+  const c = '#e9e2ec', C = [c, '#d6cae2', '#f2ecee', '#dcd0e6', '#ebdedd'], pli = (X, Z) => Math.atan2(Z, X), m = { k: .34, pat: l => {
+    const g = pli(l.X, l.Z), h = hypot(l.X, l.Z), v = h > 3.6 ? sin(l.Z * 9 + l.Y * 7 + sin(l.X * 1.9) * 1.6) : sin(g * 19 - l.Y * 2.6 + sin(l.Y * 1.3 + g * 4) * 1.5), w = sin(g * 5 - l.Y * 1.1 + sin(l.Y * 1.5) * .5);
+    if (l.Y > .5 && l.Y < 13 && h < 3.4 + max(0, l.Y - 8) * .9 && w > .991) return { c: l.Y % 1.9 < .22 ? '#c8fff0' : '#3fc4c0', em: 1 };
+    if (l.Y < .5 + .35 * sin(l.X * 3.1 + l.Z * 2) && v > -.1) return { c: '#4f9a94', d: v > .5 ? -1 : 0 };
+    return w > .975 || v > .86 ? { d: -1 } : v < -.96 ? { d: 1 } : null; } };
+  // le fût : deux jambes devant, un mur de brins derrière ; tout se noue à quatre mètres, se resserre, puis s'ouvre
+  const brin = (g, i, x0, z0, r0) => { const P = [[x0, -.1, z0]]; for (let q = 1; q <= 6; q++) { const t = q / 6, a = g + t * 1.5, e = 2.5 - 1.25 * sin(min(1, t * 1.2) * PI * .6) + (t > .75 ? (t - .75) * 3.4 : 0), k = min(1, t * 2.2); P.push([x0 * (1 - k) + (cos(a) * e + sin(t * 3.2) * .5) * k, t * 9.4, z0 * (1 - k) + sin(a) * e * .72 * k]); } b.tube(P, t => r0 * (1 - t * .42), C[i % 5], m); };
+  brin(.45, 0, 2.5, 1.5, 1.02); brin(2.7, 1, -2.5, 1.5, 1.05); for (let i = 0; i < 6; i++) { const g = PI + .1 + i / 5 * (PI - .2); brin(g, i + 2, cos(g) * 2.6, sin(g) * 1.9, .98 + R(i, 60) * .2); }
+  b.cap([.1, 4.7, .1], [.5, 9.6, 0], 1.45, 1.2, c, m); b.tube([[-2, 3.1, 1.35], [-.7, 4.15, 1.6], [.8, 4.1, 1.6], [2, 3, 1.35]], [.62, .62], C[2], m);
+  // charpente
+  BOIS_REVE.forEach(([x, y, z, r], i) => { b.tube([[x * .06 + .4, 7.6, z * .1], [x * .24 + .3, 9.4 + (y - 9.4) * .24, z * .4], [x * .62, 9.4 + (y - 9.4) * .5 + sin(i * 2) * .3, z * .8], [x, y, z]], t => 1.02 - t * (1.02 - r) * min(1.0, .55 + t * .45), C[i % 5], m); for (const s of [-1, 1]) b.tube([[x * .66, 9.4 + (y - 9.4) * .56, z * .8], [x * .78 + s * .7, y * .99 + .3, z + s * .3], [x * .86 + s * 1.5, y + 1.1, z + s * .5]], [.36, .1], C[(i + 2) % 5], m); });
+  // racines : elles courent, plongent, et quelques-unes font des arches
+  for (let i = 0; i < 13; i++) { const g = -.42 + i / 12 * (PI + .84), s = sin(g); if (s > .93) continue; const G = g, l = 4.3 + R(i, 41) * 2.3, z = .74, a = R(i, 42) > .55 ? .75 : 0; b.tube([[cos(G) * 2.1, 2.2, s * 1.6], [cos(G + .1) * l * .55, .95, s * l * .5 * z], [cos(G - .06) * l * .8, .3 + a, s * l * .78 * z], [cos(G + .04) * l * 1.02, .05 + a * .5, s * l * z], [cos(G) * l * 1.2, -.18, s * l * 1.16 * z]], t => .72 - t * .56, C[i % 5], m); }
+  // le creux : une lueur d'or au fond de la voûte, d'où l'arbre rêve
+  b.ell([0, 1.5, -.5], [1.7, 2.6, .7], '#4a2c52', { k: 0, ln: 0 }); for (const [r, h, z, q] of [[1.5, 3, -.15, '#6a3a58'], [1.3, 2.75, -.02, '#8c4a54'], [1.1, 2.4, .1, '#b06650'], [.86, 1.95, .22, '#cf8c54'], [.6, 1.4, .33, '#e8b468']]) b.ell([0, .2, z], [r, h, .3], q, { em: 1, k: 0 });
+  // des songes flottent devant la voûte
+  for (let i = 0; i < 9; i++) b.ell([(R(i, 70) - .5) * 2.1, .7 + R(i, 71) * 1.5, .9 + R(i, 72) * .8], .05 + R(i, 73) * .05, i % 3 ? '#ffe6a0' : '#9af0e0', { em: 1, k: 0 });
+  // escalier de champignons-lune
+  for (let i = 0; i < 19; i++) { const t = i / 18, a = .15 + t * 7.6, y = 1.9 + t * 7.6, u = y / 9.4, e = 2.5 - 1.25 * sin(min(1, u * 1.2) * PI * .6) + (u > .75 ? (u - .75) * 3.4 : 0) + .82; if (sin(a) < -.35 || y < 4.4 && abs(cos(a)) < .55) continue; const r = .86 - t * .3, X = cos(a) * e + sin(u * 3.2) * .5, Z = sin(a) * e * .74; b.ell([X, y, Z], [r, r * .26, r * .85], '#5a86c4', { k: 0, pat: l => l.y < -.2 ? { c: '#58e0d0', em: 1 } : hypot(l.x, l.z) > .84 ? '#a8d8f0' : null }); if (i % 2) b.ell([X * 1.04 + .3, y - .32, Z + .08], [r * .5, r * .16, r * .45], '#6c9ad0', { k: 0, pat: l => l.y < -.2 ? { c: '#58e0d0', em: 1 } : null }); }
+  // lanternes de sève au bout de longs fils
+  [[-9.6, 11.2, 1.2, 2.6], [-7.4, 12, 1.6, 3.7], [-5.4, 11.2, 2.6, 2.4], [-3.2, 11.2, 2.9, 3.1], [3.4, 11.3, 2.9, 2.7], [5.6, 11.4, 2.6, 3.8], [7.8, 12.2, 1.6, 2.7], [10, 11.4, 1.2, 3.3]].forEach(([x, y, z, l], i) => { b.tube([[x, y, z], [x + .1, y - l * .5, z + .05], [x, y - l, z]], [.035, .025], '#d8b878', { k: 0 }); b.ell([x, y - l - .16, z], [.15, .22, .15], i % 2 ? '#ffd878' : '#6ce8d8', { em: 1, k: 0 }); b.ell([x + .03, y - l * .45, z], .06, '#fff0b0', { em: 1, k: 0 }); });
+}
+/** couronne : des nuages de feuilles séparés, dorés dessus, corail dessous, frangés de grappes claires */
+function couronne() {
+  const e = n => Object.keys(FEUILLES).indexOf(n), M = [[0, 17, 0, 2.7], [-3.6, 16.6, 0, 2.2], [3.8, 16.9, 0, 2.3], [-1.9, 18.6, -.2, 1.9], [2, 18.8, -.2, 1.9], [-6.6, 14.9, .1, 2.2], [6.9, 15.2, .1, 2.2], [-9.3, 13.6, .3, 2], [9.5, 13.9, .3, 2], [-11.8, 11.9, .5, 1.5], [12, 12.1, .5, 1.5], [-4.4, 12.7, 2.7, 1.6], [4.6, 12.8, 2.7, 1.6], [0, 14.6, 2.4, 1.7], [-7.6, 12.4, 1.6, 1.3], [7.9, 12.6, 1.6, 1.3], [-2.3, 13.7, 2, 1.1], [2.4, 13.9, 2, 1.2], [-6.1, 13.8, 1.5, 1.2], [6.3, 14, 1.5, 1.1], [-10.4, 12.6, 1, 1.1], [10.6, 13, 1, 1.1], [-5.2, 16.2, .8, 1.2], [5.5, 16.4, .8, 1.1], [-1.4, 15.7, 1.7, 1.2], [1.7, 15.9, 1.6, 1.1]].map(([x, y, z, r]) => [x * 1.1, y > 13.5 ? 13.5 + (y - 13.5) * .62 : y, z, r]), out = [];
+  for (const [k, q] of M.entries()) houppier([q], { n: 9, s: .95 }).forEach((p, i) => { const h = (p[1] - q[1]) / q[3], or = h > -.18 + (R(i, k + 21) - .5) * .5; p[5] = min(1, .66 + .3 * max(0, h) + .14 * R(i, k + 5)); out.push([...p, e(or ? 'songe_or' : 'songe_corail')]); });
+  M.forEach(([x, y, z, r], k) => { if (y > 14.75) return; const n = round(r * 6); for (let i = 0; i < n; i++) { const g = i / n * PI, X = x + cos(g) * r * .92, Z = z + sin(g) * r * .7, Y = y - r * (.62 + .2 * R(i, k)); out.push([X, Y - .5, Z, 1.5 + R(i, k + 7) * .7, [cos(g) * .6, .4, .7], .8 + .2 * R(i, 6), i % 4, e('songe_grappe')]); if (R(i, k + 2) > .5) out.push([X, Y - 1.5, Z + .05, 1.1 + R(i, k + 8) * .5, [cos(g) * .6, .3, .7], .75 + .2 * R(i, 8), (i + 1) % 4, e('songe_grappe')]); } });
+  return out;
+}
 const etages = (n, y0, y1, r0, o = {}) => { const out = []; for (let t = 0; t < n; t++) { const k = t / (n - 1), y = y0 + (y1 - y0) * k ** .92, r = r0 * (1 - k) ** .85 + .1, m = max(4, round(4 + r * 9)); for (let i = 0; i < m; i++) { const g = i / m * TAU + t * .9; if (sin(g) < -.72) continue; const f = r * (.8 + R(i, t) * .3); out.push([cos(g) * f, y - r * .2 + R(t, i) * .07, sin(g) * f, .5 + r * .42, [cos(g) * .8, .55, sin(g) * .8], .5 + .4 * k + .12 * max(0, sin(g)), floor(R(i, t + 5) * 4)]); } out.push([0, y + .12, .06, .42 + r * .5, [0, .9, .3], .62 + .38 * k, t % 4]); } return out; };
-const E = (id, w, tr, f) => ({ [id]: { essence: { glycine: 'onirique', geant_songe: 'onirique' }[id] ?? id, tronc: tr, cartes: f } });
+const E = (id, w, tr, f) => ({ [id]: { essence: { glycine: 'onirique', geant_songe: 'onirique', arbre_reve: 'songe_or' }[id] ?? id, tronc: tr, cartes: f } });
 export const ARBRES = {
   ...E('chene', 3, b => tronc(b, '#7a5440', 2.0, .17, { br: [[.75, 2.35, .1, .62], [-.8, 2.25, .15, .55], [.1, 2.7, -.3, .8], [-.2, 2.1, .6, .6]] }), () => houppier([[0, 2.75, 0, .82], [.82, 2.35, .12, .58], [-.86, 2.3, .16, .6], [.36, 3.2, -.05, .55], [-.42, 3.12, .02, .56], [.12, 2.22, .58, .5], [-.4, 2.05, .4, .38]])),
   ...E('chene2', 3, b => tronc(b, '#6a4a3c', 1.75, .2, { w: -.18, br: [[.9, 2.1, .1, .5], [-.7, 2.3, .1, .65], [.2, 2.6, -.2, .8]] }), () => houppier([[.1, 2.5, 0, .8], [1, 2.2, .1, .55], [-.75, 2.35, .14, .62], [.5, 2.95, 0, .52], [-.2, 3.05, 0, .55], [.3, 1.98, .55, .48], [-.5, 1.9, .42, .36], [1.2, 1.85, .2, .3]])),
@@ -76,6 +113,7 @@ export const ARBRES = {
   ...E('onirique', 4, b => { torsade(b, '#544a86', 2.7, .3, 3, .9); lianes(b, [[-1.1, 2.75, .5, .7], [.95, 2.7, .6, .9], [.15, 2.55, .95, .6]]); }, () => houppier([[0, 3.5, 0, 1], [1.15, 3.1, .1, .72], [-1.2, 3.15, .1, .74], [.5, 4.2, 0, .72], [-.55, 4.1, 0, .66], [.2, 2.75, .7, .52], [-.75, 2.65, .6, .44], [1.75, 2.75, .15, .4], [-1.8, 2.8, .15, .4]], { n: 15 })),
   ...E('glycine', 5, b => { torsade(b, '#6a5478', 2.9, .34, 3, 1.5); }, () => [...houppier([[0, 4.2, 0, .95], [1.25, 3.85, .05, .75], [-1.3, 3.8, .05, .78], [.6, 4.7, 0, .6], [-.6, 4.7, 0, .6], [1.95, 3.45, .1, .5], [-2, 3.4, .1, .5]], { n: 11, s: .9 }), ...grappes(1, 2.3, 3.75, 44)]),
   ...E('arbre_lune', 3, b => { torsade(b, '#cfd0ea', 4.2, .17, 2, .5); lianes(b, [[-.7, 3.1, .4, .5], [.75, 3.6, .4, .6], [.1, 4.2, .6, .5]], '#4fa4c0'); }, () => houppier([[.75, 3.35, .1, .5], [-.8, 3, .1, .5], [0, 4.2, 0, .72], [.55, 4.75, 0, .46], [-.55, 4.65, 0, .46], [.05, 5.3, 0, .42]], { s: .82, n: 20 })),
+  ...E('arbre_reve', 27, reve, couronne),
   ...E('geant_songe', 10, geant, () => [...houppier([[0, 7.4, 0, 1.6], [2.1, 6.8, .1, 1.25], [-2.2, 6.7, .1, 1.3], [1.1, 8.4, 0, 1.15], [-1.2, 8.3, 0, 1.15], [0, 9, 0, .85], [3.5, 6.1, .15, .85], [-3.6, 6, .15, .85], [.9, 6.2, 1.1, .85], [-1.1, 6.1, 1.1, .85], [2.7, 7.7, 0, .75], [-2.8, 7.6, 0, .75]], { n: 11, s: 1.15 }), ...grappes(1.7, 4, 5.95, 62)]),
   // au cœur des fourrés, seule la cime se voit : même couronne, fût uni et léger
   onirique_cime: { essence: 'onirique', tronc: b => b.cap([0, 0, 0], [0, 3, 0], .3, .2, '#544a86', { k: 0 }), cartes: () => houppier([[0, 3.5, 0, 1], [1.15, 3.1, .1, .72], [-1.2, 3.15, .1, .74], [.5, 4.2, 0, .72], [-.55, 4.1, 0, .66], [.2, 2.75, .7, .52], [-.75, 2.65, .6, .44], [1.75, 2.75, .15, .4], [-1.8, 2.8, .15, .4]], { n: 15 }) },

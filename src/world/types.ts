@@ -27,7 +27,7 @@ export interface MapData {
 /** lisière : au-delà du bord, les arbres et les rochers du pourtour se répètent en miroir, sauf dans l'axe des routes */
 export function lisiere(m: MapData, P: number): PropInst[] {
   const S = (v: number, n: number) => [v, ...(v < P ? [-v] : []), ...(v > n - P ? [2 * n - v] : [])], L: PropInst[] = [], k = (x: number, z: number) => Math.max(0, Math.min(m.h - 1, Math.floor(z))) * m.w + Math.max(0, Math.min(m.w - 1, Math.floor(x)));
-  for (const p of m.props) if ((p.r ?? 0) > .2 && BORDURE.has(p.id)) for (const x of S(p.x, m.w)) for (const z of S(p.z, m.h)) { if (x === p.x && z === p.z) continue; const i = k(x, z); if (m.water[i] || [-1.2, 0, 1.2].some(d => m.path[k(x + d, z)] === 1 || m.path[k(x, z + d)] === 1)) continue; L.push({ ...p, x, z, y: m.height[i] * LV, r: 0 }); }
+  for (const p of m.props) if ((p.r ?? 0) > .2 && BORDURE.has(p.id)) for (const x of S(p.x, m.w)) for (const z of S(p.z, m.h)) { if (x === p.x && z === p.z) continue; const i = k(x, z); if (m.water[i] || [-1.2, 0, 1.2].some(d => m.path[k(x + d, z)] === 1 || m.path[k(x, z + d)] === 1)) continue; L.push({ ...p, id: p.id === 'geant_songe' ? 'onirique_cime' : p.id, x, z, y: m.height[i] * LV, r: 0 }); }
   return L;
 }
 const BORDURE = new Set(['chene', 'chene2', 'automne', 'bouleau', 'cerisier', 'pin', 'pin_neige', 'saule', 'mort', 'charbon', 'palmier', 'onirique', 'glycine', 'arbre_lune', 'geant_songe', 'onirique_cime', 'lune_cime', 'buisson_reve', 'buisson', 'buisson_baies', 'ajonc', 'buisson_sec', 'rocher', 'rocher2', 'rocher_gres', 'rocher_neige', 'rocher_lave']);

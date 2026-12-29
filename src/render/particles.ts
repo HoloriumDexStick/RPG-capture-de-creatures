@@ -13,6 +13,12 @@ export class Particles {
 }
 const C = (h: string) => new THREE.Color(h), rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const LEAF = ['#8fd060', '#c4e070', '#5fae52'].map(C), SNOW = C('#ffffff'), SAND = C('#f6e0ac'), ASH = C('#8a7a80'), EMB = C('#ff8a3a'), EMB2 = C('#c8302a'), FF = C('#e8ff7a'), PET = ['#ffc8dc', '#f6a8c8'].map(C), DR = ['#ffe8ff', '#c8a8ff', '#8ae8ff'].map(C), SPO = C('#b8e07a'), DUST = C('#a8a0d0'), GOLD = C('#ffe6a0');
+const ORS = ['#fff0a8', '#ffd060', '#ffb0a0', '#a8f4e6'].map(C);
+/** les feuilles que l'Arbre qui rêve perd sans arrêt : elles tournoient sur toute la clairière, et des lueurs remontent du sol */
+export function petales(ps: Particles, a: { x: number; z: number }, y: number, dt: number) {
+  for (let n = 15 * dt; n > 0; n--) if (Math.random() < n) ps.add({ x: a.x + rnd(-12, 12), y: y + rnd(9, 14), z: a.z + rnd(1, 7), vx: rnd(-.3, .5), vy: rnd(-1.3, -.8), vz: rnd(0, .35), sway: rnd(.6, 1.3), life: rnd(9, 13), floor: y + .04, size: rnd(.12, .21), c: ORS[Math.random() * 3 | 0], glow: .45 });
+  for (let n = 7 * dt; n > 0; n--) if (Math.random() < n) ps.add({ x: a.x + rnd(-9, 9), y: y + .1, z: a.z + rnd(2, 9), vx: 0, vy: rnd(.5, 1.1), vz: 0, sway: .4, life: rnd(5, 9), size: rnd(.08, .14), c: ORS[3], glow: 1.4 });
+}
 /** Ambiance propre au biome autour du point p. */
 export function ambient(ps: Particles, biome: string, p: THREE.Vector3, night: number, dt: number, dens = 1) {
   const e = (rate: number, f: () => P) => { let n = rate * dens * dt; while (n > 0) { if (Math.random() < n) ps.add(f()); n--; } }, X = () => p.x + rnd(-13, 13), Z = () => p.z + rnd(-10, 7), y = p.y;

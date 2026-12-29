@@ -22,8 +22,8 @@ export function voxelize(S, o = {}) {
     let c = q.col, em = q.em, tn = 4; if (q.pat) { const r2 = q.pat(local(q, X, Y, Z), [gx, gy, gz]); if (r2) { if (typeof r2 === 'string') c = r2; else { c = r2.c ?? c; if (r2.em) em = 1; tn += r2.d ?? 0; } } }
     if (!em) { if (lap > (o.edge ?? 1.05) && gy > .1 && q.ln) tn++; else if (lap < -.7) tn--; } else tn = max(4, tn); tn = max(0, min(6, tn));
     /* petite végétation : lumière douce, presque toute venue du ciel, sinon des volumes si fins paraissent noirs */ if (o.doux) { tn = max(4, tn); ao = max(.72, ao); gx *= .45; gz *= .45; gy = gy * .4 + .8; } const R = ramp(c)[tn], key = (R[0] << 16 | R[1] << 8 | R[2]) * 2 + em; let k = pi.get(key); if (k === undefined) { k = pal.length; pi.set(key, k); pal.push([...R, em ? 255 : 0]); }
-    const s = abs(gx) + abs(gy) + abs(gz); let a = gx / s, b = gz / s; if (gy < 0) [a, b] = [(1 - abs(b)) * (a < 0 ? -1 : 1), (1 - abs(a)) * (b < 0 ? -1 : 1)]; const Q = v => round((v * .5 + .5) * 30);
-    r = { k, a: Q(a), b: Q(b), ao: round(ao * 15) }; r.key = ((k * 32 + r.a) * 32 + r.b) * 16 + r.ao; info.set(id, r); return r;
+    const s = abs(gx) + abs(gy) + abs(gz); let a = gx / s, b = gz / s; if (gy < 0) [a, b] = [(1 - abs(b)) * (a < 0 ? -1 : 1), (1 - abs(a)) * (b < 0 ? -1 : 1)]; const fa = o.facettes ?? 30, Q = v => round(round((v * .5 + .5) * fa) * 30 / fa);
+    r = { k, a: Q(a), b: Q(b), ao: fa < 30 ? min(15, round(ao * 5) * 3) : round(ao * 15) }; r.key = ((k * 32 + r.a) * 32 + r.b) * 16 + r.ao; info.set(id, r); return r;
   };
   const out = [];
   // f : 0 dessus, 1 devant, 2 droite, 3 gauche, 4 dos (objets que l'on peut tourner : option dos). (i,j) parcourent la face, k la normale.

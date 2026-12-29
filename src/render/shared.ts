@@ -3,7 +3,7 @@ import * as THREE from 'three';
 export const U = {
   /** soleil vu par les panneaux : x = côté d'où vient la lumière (-1 gauche … 1 droite), yzw = couleur du liseré */
   uSoleil: { value: new THREE.Vector4(-.5, .3, .28, .2) },
-  uTime: { value: 0 }, uPlayer: { value: new THREE.Vector3() }, uGlow: { value: 1.6 }, uCloud: { value: .25 }, uWind: { value: 1 }, uAspect: { value: 1.77 },
+  uTime: { value: 0 }, uPlayer: { value: new THREE.Vector3() }, uGlow: { value: 1.6 }, uCloud: { value: .25 }, uWind: { value: 1 }, /** hauteur des personnages quand la vue se relève : ils gardent la même stature à l'image */ uAplomb: { value: 1 }, uAspect: { value: 1.77 },
   /** abîme : sous l'altitude x, la brume s'épaissit de y par unité de profondeur (0 : partout ailleurs que dans un gouffre) */
   uAbime: { value: new THREE.Vector2(0, 0) },
 };

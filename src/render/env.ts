@@ -18,6 +18,8 @@ const c1 = new THREE.Color(), c2 = new THREE.Color();
 export class Env {
   sun = new THREE.DirectionalLight('#fff', 3); hemi = new THREE.HemisphereLight('#fff', '#888', 1.5); fog = new THREE.Fog('#bcd', 20, 70); tint = new THREE.Vector3(1, 1, 1); sat = 1; dark = 0;
   constructor(public scene: THREE.Scene, sh = 2048, range = 17) { const s = this.sun; s.castShadow = true; s.shadow.mapSize.set(sh, sh); const c = s.shadow.camera; c.left = -range; c.right = range; c.top = range; c.bottom = -range; c.near = 1; c.far = 70; s.shadow.bias = -.0006; s.shadow.normalBias = .035; s.shadow.radius = 2; scene.add(s, s.target, this.hemi); scene.fog = this.fog; }
+  /** demi-largeur couverte par les ombres portées */
+  portee(r: number) { const c = this.sun.shadow.camera; if (Math.abs(c.right - r) < .05) return; c.left = c.bottom = -r; c.right = c.top = r; c.far = 70 + (r - 18) * 2; c.updateProjectionMatrix(); }
   set(hour: number, biome: string, focus: THREE.Vector3, o: { indoor?: boolean; dark?: number; fond?: number } = {}) {
     let i = K.findIndex(k => k.h > hour); const a = K[i <= 0 ? K.length - 1 : i - 1], b = K[i < 0 ? 0 : i], ah = a.h, bh = b.h <= ah ? b.h + 24 : b.h, t = Math.max(0, Math.min(1, ((hour < ah ? hour + 24 : hour) - ah) / (bh - ah))), L = (x: number, y: number) => x + (y - x) * t, C = (o2: THREE.Color, x: string, y: string) => o2.copy(c1.set(x)).lerp(c2.set(y), t);
     C(this.sun.color, a.sun, b.sun); this.sun.intensity = L(a.si, b.si); C(this.hemi.color, a.sky, b.sky); C(this.hemi.groundColor, a.gr, b.gr); this.hemi.intensity = L(a.hi, b.hi); C(this.fog.color, a.fog, b.fog); this.tint.set(L(a.tint[0], b.tint[0]), L(a.tint[1], b.tint[1]), L(a.tint[2], b.tint[2])); this.sat = L(a.sat, b.sat);

@@ -41,7 +41,7 @@ const FLAT = 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;';
 const UP = [0, Math.cos(39 * Math.PI / 180), -Math.sin(39 * Math.PI / 180)];
 /** les bouquets de feuilles restent tournés vers la caméra même quand l'arbre pivote */
 const FACE = `{ mat3 m_=mat3(instanceMatrix); transformed=aK.xyz+transpose(m_)*(position-aK.xyz)/length(m_[0]); }\n`;
-const SWAY = FACE + `vec3 b0_=(instanceMatrix*vec4(0.,0.,0.,1.)).xyz; vec3 c_=aK.xyz; float t_=uTime*1.25+b0_.x*.5+b0_.z*.4; float h_=c_.y*c_.y*.011*uWind; vec3 off_=vec3(sin(t_)*h_+sin(t_*2.3+c_.x*2.7+c_.y*3.1)*.028*uWind, sin(t_*1.9+c_.x*3.)*.018*uWind, 0.);`;
+const SWAY = FACE + `vec3 b0_=(instanceMatrix*vec4(0.,0.,0.,1.)).xyz; vec3 c_=aK.xyz; float t_=uTime*1.25+b0_.x*.5+b0_.z*.4; float y_=min(c_.y,5.5), h_=y_*y_*.011*uWind; vec3 off_=vec3(sin(t_)*h_+sin(t_*2.3+c_.x*2.7+c_.y*3.1)*.028*uWind, sin(t_*1.9+c_.x*3.)*.018*uWind, 0.);`;
 export async function voxelMaterials() {
   if (mats) return mats; const map = await texture(PACK.feuilles); essences = (map.image as { height: number }).height / 48 - PALMES; const v = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   v.onBeforeCompile = sh => { bind(sh); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aC; attribute float aO; varying vec4 vCol; varying vec3 vB; varying vec4 vC; varying float vA; varying float vH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCol=aC; vA=aO; vH=position.y;\n#ifdef USE_INSTANCING\nvB=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;\n#else\nvB=(modelMatrix*vec4(0.,0.,0.,1.)).xyz;\n#endif').replace('#include <project_vertex>', '#include <project_vertex>\nvC=gl_Position;');

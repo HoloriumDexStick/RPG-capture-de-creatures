@@ -46,7 +46,16 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.16.0 | `036b4b8` |
 | v0.17.0 | `3a882bf` |
 | v0.18.0 | `7b2e120` |
-| v0.18.1 | dernier commit de la branche |
+| v0.18.1 | `bacb36c` |
+| v0.18.2 | dernier commit de la branche |
+
+## v0.18.2 — L’Arbre qui rêve
+
+- **Au cœur du Bois des Songes, un arbre unique au monde** : dix-huit mètres de haut et près de trente de large, deux fois les géants d’à côté. Bois clair de nacre parcouru de lumière turquoise, voûte lumineuse sous les racines où dort le Somnours, champignons-lune en escalier autour du tronc, lanternes de sève, et une couronne d’or et de corail que l’on ne voit nulle part ailleurs.
+- **La vue s’ouvre** quand on entre dans sa clairière : la caméra recule et se relève pour montrer l’arbre entier, puis revient quand on repart. Les personnages gardent leur stature.
+- Des feuilles d’or tombent sans arrêt sur la clairière, agrandie ; quelques mots accompagnent la première arrivée. L’arbre se voit sur la carte du monde.
+- **Le bois est plus léger à afficher** d’environ un quart, à dessin égal. Les cimes des grands arbres ne se balancent plus loin de leurs branches.
+- Éditeur : l’arbre s’y trouve, et la vue s’ouvre aussi sur une carte personnelle.
 
 ## v0.18.1 — Champignons et forêt enchantée
 
