@@ -18,6 +18,7 @@ const RAYONS: Record<string, string[]> = {
   mines: ['heures', 'felure', 'abysse', 'marteau', 'montre', 'pendule', 'ancre', 'medaille', 'tisane', ...SANGLES, 'breloque_roche', 'breloque_rouage', 'breloque_ombre', 'breloque_braise'],
   port: ['abysse', 'heures', 'foulard', 'monocle', 'grelot', 'coeur_ardent', 'gourde', 'ruban', 'loupe', 'griffe_ivoire', 'plume_hate', 'double_anneau', 'reserve', 'miroir', 'veilleuse_poche', 'sou', 'breloque_onde', 'breloque_foudre', 'breloque_rafale', 'breloque_givre'],
   saulnoy: ['eveil', 'echo', 'heures', 'encens', 'cape', 'coquille', 'racine', 'breloque_songe', 'breloque_onde', 'breloque_fauve'],
+  baie: ['abysse', 'eveil', 'echo', 'gourde', 'reserve', 'ruban', 'cape', 'plume_hate', 'ecorce', 'sou', 'breloque_onde', 'breloque_rafale', 'breloque_venin'],
   belleanse: ['abysse', 'heures', 'ancre', 'reserve', 'plume_hate', 'miroir', 'loupe', 'gourde', 'grelot', 'breloque_lueur', 'breloque_onde', 'breloque_rafale'],
   ambrelune: ['heures', 'eveil', 'felure', 'loupe', 'gourde', 'racine', 'foulard', 'cape', 'montre', 'sou', 'miroir', ...AROMES, 'breloque_roche', 'breloque_venin', 'breloque_songe'],
   fournaise: ['heures', 'felure', 'marteau', 'coeur_ardent', 'griffe_ivoire', 'double_anneau', 'medaille', 'monocle', 'tisane', ...SANGLES, 'breloque_braise', 'breloque_rouage', 'breloque_roche'],

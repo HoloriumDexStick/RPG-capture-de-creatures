@@ -5,11 +5,12 @@ export type Sorte = typeof SORTES[number];
 /**
  * L'état tient dans les drapeaux de la partie, sous le nom « e_<id> » :
  * bloc = nom du trou ou de la dalle où il s'est calé (définitif) ; trou, dalle, cible, foyer = 1 une fois servi ; levier = 0 ou 1 ; miroir = 0 ou 1 (penchant) ; nuee = foyer où elle s'est posée.
+ * barge = porte flottante : les cases où elle accoste (même `si`) portent un pont au niveau `haut` ; ailleurs il n'y a que l'eau, en contrebas. Un seul bateau par carte, qui glisse d'un quai à l'autre.
  * gel = tout l'étang où il est posé prend en glace quand `si` est vrai ; courant = le rectangle qui va de sa case à `vers` emporte le nageur vers `dir` (sens inverse quand `si` est vrai) ; tiede = croûte de lave : elle ne porte qu'un passage, et la première de la carte vaut 1 une fois toutes les plaques foulées d'une seule traite.
  * Un bloc qui n'est pas calé reprend sa place quand on quitte la carte.
  */
-export interface Enigme { id: string; sorte: Sorte; x: number; z: number; /** bloc, porte : dessin */ aspect?: string; /** porte : condition d'ouverture (voir `cond`) */ si?: string; /** rayon : sens de la lumière */ dir?: Dir; /** geyser : case où il dépose celui qui marche dessus ; courant : coin opposé du rectangle */ vers?: [number, number]; /** miroir : penchant de départ, 0 = « / », 1 = « \ » */ pli?: 0 | 1; /** dalle, trou, foyer, cible : phrase dite quand il sert ; levier, cadran : phrase dite quand on s'en approche */ txt?: string }
-export const ASPECTS = { bloc: ['tronc', 'pierre', 'chariot'], porte: ['grille', 'gravats', 'racines', 'rideau', 'tenture', 'vanne', 'coulee'], levier: ['levier', 'sablier'], geyser: ['event', 'souffle'] };
+export interface Enigme { id: string; sorte: Sorte; x: number; z: number; /** bloc, porte : dessin */ aspect?: string; /** porte : condition d'ouverture (voir `cond`) */ si?: string; /** rayon : sens de la lumière */ dir?: Dir; /** geyser : case où il dépose celui qui marche dessus ; courant : coin opposé du rectangle */ vers?: [number, number]; /** barge : niveau du pont, plus haut que l'eau */ haut?: number; /** miroir : penchant de départ, 0 = « / », 1 = « \ » */ pli?: 0 | 1; /** dalle, trou, foyer, cible : phrase dite quand il sert ; levier, cadran : phrase dite quand on s'en approche */ txt?: string }
+export const ASPECTS = { bloc: ['tronc', 'pierre', 'chariot'], porte: ['grille', 'gravats', 'racines', 'rideau', 'tenture', 'vanne', 'coulee', 'barge', 'nid'], levier: ['levier', 'sablier', 'treuil'], geyser: ['event', 'souffle'] };
 export const caseDe = (m: { w: number }, x: number, z: number) => Math.floor(z) * m.w + Math.floor(x);
 /** dessin d'une pièce à son état de départ, pour l'éditeur */
 export const dessinDe = (e: Enigme): string => e.sorte === 'bloc' ? 'bloc_' + (e.aspect ?? 'pierre') : e.sorte === 'porte' ? 'porte_' + (e.aspect ?? 'grille') : e.sorte === 'cadran' ? 'cadran_pied' : e.sorte === 'rayon' ? 'oculus' : e.sorte === 'levier' ? e.aspect ?? 'levier' : e.sorte === 'geyser' ? e.aspect === 'souffle' ? 'souffle' : 'event' : e.sorte === 'nuee' ? 'champi_bleu' : e.sorte === 'gel' ? 'cristaux' : e.sorte === 'courant' ? 'fleche_eau' : e.sorte === 'tiede' ? 'croute' : e.sorte;
@@ -53,4 +54,4 @@ export function insolubles(m: MapData, libre: Uint8Array): Enigme[] {
   for (let bouge = true; bouge && buts.length;) { bouge = false; for (const b of blocs) if (!f['e_' + b.id]) { const c = tente(b); if (c) { f['e_' + b.id] = c.id; f['e_' + c.id] = 1; buts = buts.filter(e => e !== c); bouge = true; } } } return buts;
 }
 /** la carte vivante d'une partie : une copie où les blocs calés, les trous comblés et les portes ont leur place */
-export function vivante(m: MapData): MapData { return { ...m, solid: new Uint8Array(m.solid), water: new Uint8Array(m.water), lights: [...m.lights] }; }
+export function vivante(m: MapData): MapData { return { ...m, height: new Uint8Array(m.height), solid: new Uint8Array(m.solid), water: new Uint8Array(m.water), lights: [...m.lights] }; }

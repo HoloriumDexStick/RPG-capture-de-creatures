@@ -38,6 +38,8 @@ export const TABLES: Record<string, Enc[]> = {
   plage: T([19, 25], 'Pincoffre:28 Coquiluit:18 Tortîlot:10 Têtarseau:8 Hippocorail:14 Médusine:18 Plumiau:10', { Hippocorail: { eau: true }, Médusine: { eau: true, h: N }, Tortîlot: {} }),
   recif: T([24, 30], 'Hippocorail:26 Médusine:22 Pincoffre:18 Tortîlot:14 Poulalgue:6 Chevalgue:2 Limaphare:5 Crabastion:4 Médorage:3', Object.fromEntries('Hippocorail Médusine Tortîlot Poulalgue Chevalgue Médorage'.split(' ').map(k => [k, { eau: true }]))),
   abysse: T([27, 33], 'Lanterlotte:32 Chuchauve:12 Médusine:14 Encrelet:18 Lanterreur:7 Abyssaire:2 Murmurion:8 Calligrieuvre:1', { Médusine: { h: undefined } }),
+  baie: T([25, 28], 'Plumiau:18 Loirgueil:14 Cabrioche:14 Libellame:16 Roselane:12 Pincoffre:14 Louvio:10 Cervolant:4'),
+  digues: T([26, 29], 'Libellame:20 Roselane:18 Vasouille:16 Têtarseau:14 Champidou:10 Follette:10 Nénufée:8 Loirgueil:8 Alligorge:3', { Têtarseau: { eau: true } }),
   marais: T([25, 31], 'Vasouille:26 Follette:20 Roselane:14 Libellame:10 Nénufée:10 Champidou:10 Mycélion:5 Crapuisard:6 Alligorge:3 Feufollaire:3'),
   scories: T([28, 31], 'Suiechat:22 Scaraboule:16 Fourmilave:14 Chacirage:10 Veaulcan:14 Sabrelin:12 Fumatou:6 Scarasol:5 Cobrazier:5 Saguerrier:3'),
   thermes: T([28, 32], 'Têtarseau:20 Coquiluit:16 Vasouille:14 Flambrose:12 Chacirage:12 Cabrioche:12 Libellame:10 Limaphare:4 Alligorge:3', { Têtarseau: { eau: true }, Coquiluit: {} }),

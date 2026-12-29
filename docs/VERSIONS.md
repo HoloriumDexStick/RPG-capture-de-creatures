@@ -43,7 +43,23 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.13.1 | `ea8842f` |
 | v0.14.0 | `2049de7` |
 | v0.15.0 | `32cd5cd` |
-| v0.16.0 | dernier commit de la branche |
+| v0.16.0 | `036b4b8` |
+| v0.17.0 | dernier commit de la branche |
+
+## v0.17.0 — Baie-des-Grues
+
+La première ville du sud-est. On y va **en bateau depuis Belle-Anse**, une fois le Sceau de l’Onde gagné ; le même bateau ramène.
+
+- **Un port en fer à cheval** : deux quais, un îlot au milieu avec un mât où nichent des grues, une terrasse en haut. Aucune rue ne fait le tour.
+- **Une barge pour tout le port.** Elle glisse vraiment d’un quai à l’autre et sert de pont : à l’ouest, à l’est ou au nord de l’îlot. Deux treuils la commandent, et on ne l’a jamais partout à la fois. Un verrou ouvre ensuite un raccourci vers la terrasse.
+- **La passerelle de l’est est fermée** : une grue y a pondu. Mère Aigrette cherche trois roseaux bleus pour lui faire un autre nid (nouvelle quête).
+- Cinq maisons où l’on entre : le gîte, la boutique, la halle aux casiers, la maison aux plumes et l’atelier des treuils.
+- Quatre dresseurs, onze coffres dehors ; deux recoins fermés par le feu et la cascade, un îlot que l’on n’atteint qu’à la nage.
+- Neuf nouveaux décors, aussi dans l’éditeur, sauf les pièces techniques (treuil, nid tombé).
+
+Vérifications ajoutées : tous les réglages de la barge sont rejoués (on n’est jamais coincé, chaque coffre s’atteint), et aucun coffre ne peut plus être posé hors d’une pièce.
+
+**Pas encore là** : au nord, le carrefour des Trois-Chemins ; à l’est, la Route des Digues et Fangeline. Un message le dit sur place.
 
 ## v0.16.0 — Des maisons différentes, et le Gouffre
 

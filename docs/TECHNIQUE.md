@@ -55,6 +55,7 @@ Une rivière se déclare par sa source et ses méandres (`river`), un pont par s
 - **la lave** : `b.lave(forme)`, un lac qui brille et qu’on ne traverse pas, même à dos de Nimbe ;
 - **une croûte sur la lave** : `b.porte(id, condition, 'coulee', cases)` sur des cases de lave ; ouverte, elle devient un passage. Un `trou` posé dans la lave se comble avec un bloc ;
 - **un étang qui gèle** : `b.enigme('gel', id, x, z, { si: 'h:nuit' })`, posé sur l’eau, prend tout le plan d’eau ; `b.ecueils(cases)` y pose les rochers qui arrêtent la glissade ;
+- **une barge** : `b.barge(id, condition, x, z, l, p, hauteur)` pose un accostage sur l’eau ; la barge vient au seul accostage dont la condition est vraie, et sert de pont. À poser après les zones. Les leviers d’aspect `treuil` la commandent ; le test `énigmes` rejoue tous les réglages ;
 - **un courant** : `b.enigme('courant', id, x, z, { dir, vers: [X, Z] })` couvre le rectangle d’eau entre les deux points ; les rochers y arrêtent le nageur ;
 - **une croûte tiède** : des `b.enigme('tiede', id + n, x, z)` côte à côte, à parcourir d’un seul trait ; réussie, elle note `e_<première plaque>`. Le test `énigmes` cherche la solution de la glace, du courant et de la croûte, et refuse un piège sans issue ;
 - **un dresseur qui bouge** : `move: 'guet'` (il tourne la tête) ou `move: 'ronde'` avec `ronde: [[x, z], …]` en ligne droite et à plat ;

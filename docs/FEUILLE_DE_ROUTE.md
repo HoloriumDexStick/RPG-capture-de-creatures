@@ -19,13 +19,13 @@ Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 
 | | Prévues | Jouables | À faire |
 |---|---|---|---|
-| Villes | 20 | 10 (Clairval, Rosépine, Grand-Midi, Sylvombre, Hautécaille, Saulnoy, Belle-Anse, Port-Nacre, Ambrelune, Fournaise) | 10 |
+| Villes | 20 | 11 (Clairval, Rosépine, Grand-Midi, Sylvombre, Hautécaille, Saulnoy, Belle-Anse, Port-Nacre, Ambrelune, Fournaise, Baie-des-Grues) | 9 |
 | Carrefours | 2 | 1 (Plaine des Rosées) | 1 |
 | Routes | 23 | 11 (Vieux Gué, Ruches, Vergers, Pétales, Gorge, Saules, Salines, Ajoncs, Corniche, Dunes, Scories) | 12 |
-| Lieux annexes | 20 | 14 (Cascade, Échos, Mines, Marées, Lucioles, Grands Magasins, Manoir, Songes, Hôtel, Phare vieux, Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise) | 6 |
+| Lieux annexes | 22 | 16 (Gouffre, Seuil de Minuit, Cascade, Échos, Mines, Marées, Lucioles, Grands Magasins, Manoir, Songes, Hôtel, Phare vieux, Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise) | 6 |
 | Fin de l'histoire | 1 | 0 | 1 |
-| **Grandes cartes** | **66** | **36** | **30** |
-| Intérieurs | environ 100 | 56 | environ 44 |
+| **Grandes cartes** | **68** | **39** | **29** |
+| Intérieurs | plus de 100 | 79 pièces et salles | selon les villes |
 
 - S'ajoute le Passage des Racines, un souterrain qui appartient à la Route des Pétales : une route peut avoir le sien.
 - Sylvombre, Hautécaille et Port-Nacre partagent aujourd'hui leur carte avec la nature qui les entoure (forêt, crêtes, côte).
@@ -87,7 +87,7 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 | **Cartes anciennes resserrées (fait, v0.14.0)** | — | Vergers, Gué, Plaine, Pétales, Saules, Salines, Corniche, Ajoncs | Sylvombre, Crêtes, Côte de Nacre, Marées, Passage des Racines, Cascade | — |
 | **Mécanismes nouveaux (fait, v0.15.0)** | — | Gorge et Ruches resserrées ; courant, brume, cascades | glace du Bois des Songes, croûte des Galeries, rondes des Mines | — |
 | **Intérieurs par pays, Gouffre (fait, v0.16.0)** | 11 maisons ouvertes | — | Gouffre et Seuil de Minuit | 2 |
-| **4** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
+| **4 (en cours : Baie-des-Grues faite, v0.17.0)** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
 | **5** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
 
