@@ -29,7 +29,7 @@ export const saules = () => {
   b.pont(35, 9, 'ns').pont(22, 21, 'ns').pont(32, 38, 'ns');
   b.bridge(48, 9, 2, 3).bridge(48, 11, 4, 2).bridge(50, 11, 2, 5); b.path([[51, 16], [49.5, 18]], 2);
   b.bridge(44, 21, 2, 3).bridge(44, 23, 5, 2).bridge(48, 25, 1, 3); b.path([[48, 28], [48, 31]], 3); va([[48, 30], [45, 30]]); b.enigme('trou', 'sl_t', 48, 26, { txt: 'Le tronc se cale entre les deux bouts. La passerelle tient de nouveau !' }).enigme('bloc', 'sl_b', 48, 30, { aspect: 'tronc' });
-  b.bridge(55, 43, 2, 4); b.path([[56, 44], [57, 47]], 2); va([[57, 48], [61, 50.6]]);
+  b.path([[56, 44], [57, 47]], 2); va([[57, 48], [61, 50.6]]);
   b.stairs(24, 9, 'n', 2).stairs(18, 59, 'e', 2).stairs(33, 60, 'n', 2).stairs(48, 52, 'o', 2).stairs(56, 46, 's', 2);
   devale(b, 25, 64); devale(b, 44, 64); devale(b, 62, 53); va([[15, 61], [15, 68], [21, 71], [34, 71], [45, 71], [51, 69]]); va([[60, 68.6], [64, 65], [64, 61]]); b.pont(52, 67, 'eo');
   clairiere(b, or(E(64, 62, 3.4, 3), E(68, 24, 2.4, 2), E(26, 5, 5, 2), E(14, 62, 3, 2), ile, E(62, 50, 3.4, 2.2)));

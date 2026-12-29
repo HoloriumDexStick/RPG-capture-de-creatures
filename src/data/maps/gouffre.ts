@@ -68,7 +68,7 @@ export const gouffre = () => {
 /** Le Seuil de Minuit : une seule nef, un lac noir de chaque côté, et au bout une porte plus haute que tout. */
 export const seuil = () => {
   const b = new MB('seuil', 'Le Seuil de Minuit', 'grotte', 43, 54, { ground: 'ruine', side: 'f_basalte', music: 'ruines', sub: 'Quelque chose respire derrière la porte', indoor: true, dark: .5, seed: 1213, amb: 'grotte' }), m = b.m; m.domaine = 'gouffre'; b.void();
-  /* tout se règle sur l'axe de la porte, x = 21,5 */ const nef = R(17, 14, 9, 36), salle = E(21, 13, 13, 8.6, .02), lac = and(or(E(9.6, 32, 6.4, 13, .1), E(32.4, 32, 6.4, 13, .1)), not(R(16, 0, 11, 54))), sol = or(nef, salle, lac, R(6, 28, 12, 4), R(25, 28, 12, 4)); let mur = 0;
+  /* tout se règle sur l'axe de la porte, x = 21,5 */ const nef = R(17, 14, 9, 36), salle = E(21, 13, 13, 8.6, .02), lac = and(or(E(9.6, 32, 6.4, 13, .1), E(32.4, 32, 6.4, 13, .1)), not(or(R(16, 0, 11, 54), R(38, 0, 5, 54)))), sol = or(nef, salle, lac, R(6, 28, 12, 4), R(25, 28, 12, 4)); let mur = 0;
   b.each((x, z) => !sol(x, z) || x < 2 || z < 4 || x > 40 || z > 50, (i, x, z) => { const d = [1, 2, 3].some(j => z - j >= 0 && sol(x, z - j)); m.solid[i] = 1; m.height[i] = d ? 2 : 6; m.ground[i] = m.void!; mur++; }); b.lake(and(lac, not(or(R(6, 28, 12, 4), R(25, 28, 12, 4)))), 'ruine');
   b.level(and(salle, (x, z) => z < 13), 2); b.each(R(20, 47, 3, 4), i => { m.solid[i] = 0; m.height[i] = 1; m.path[i] = 1; }); const allee: Shape = R(20, 6, 3, 44); b.stairs(20, 13, 'n', 3).paint(allee, 'dalles').each(allee, i => { if (!m.ramp[i]) m.path[i] = 1; });
   for (const z of [18, 23, 28, 33, 38, 43]) b.props('colonne', [[17, z], [25, z]], { s: 1.25 }); for (const [x, z] of [[13, 9], [29, 9], [11, 13], [31, 13]] as P[]) b.prop('statue', x + .5, z + .5, { s: 1.15 });
@@ -76,6 +76,6 @@ export const seuil = () => {
   b.props('borne', [[18, 47], [24, 47], [18, 36], [24, 36], [18, 25], [24, 25], [17, 10], [25, 10]]).props('cristaux', [[8, 29], [34, 29]]).props('stalagmite', [[7, 31], [35, 31]]);
   for (const z of [22, 32, 42]) for (const x of [9.5, 33.5]) b.light(x, z, 1.4, 0x4a78e8, 7, 8); b.light(21.5, 8, 4, 0x6a9cff, 11, 10);
   b.warp(20, 50.2, 3, .8, 'gouffre', 43.5, 51.6, 's').trigger(19, 6, 5, 2, 'porte_minuit').sign(16, 12, 'Quatre statues, quatre visages : une feuille, un soleil, une plume, une corne. La dernière est la seule que la poussière n’a pas touchée.');
-  b.chest('seu1', 7, 30, 'grelot_clair', 1).chest('seu2', 35, 30, 'elixir_royal', 1); void mur;
+  b.chest('seu1', 7, 30, 'grelot_clair', 1).chest('seu2', 35, 30, 'elixir_royal', 1); void mur; b.each(R(16, 53, 11, 1), i => { m.height[i] = 2; }); /* le seuil descend jusqu'au jour, sans marche noire */
   return b.spawn(20, 48).done();
 };

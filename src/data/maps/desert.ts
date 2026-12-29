@@ -29,7 +29,7 @@ export const dunes = () => {
   b.warp(91.2, 30, .8, 5, 'plaine', 2.6, 32, 'e').warp(0, 34, .8, 5, 'ambrelune', 71.4, 34.5, 'o').warp(49, 61.2, 5, .8, 'rousses', 38.5, 2.6, 's');
   b.npc({ id: 'chamelier', look: 'nomade:3', x: 67, z: 48, dir: 's', talk: 'chamelier' }).npc({ id: 'meteo', look: 'mineur_h:2', x: 80, z: 34, dir: 'e', talk: 'mesureur_vent' });
   b.npc({ id: 'du1', look: 'nomade:2', x: 74, z: 18, dir: 's', trainer: 'du1', sight: 4 }).npc({ id: 'du2', look: 'enfant_b:2', x: 79, z: 50, dir: 's', trainer: 'du2', sight: 4 }).npc({ id: 'du3', look: 'fauconniere:2', x: 53, z: 7, dir: 's', trainer: 'du3', sight: 3 }).npc({ id: 'du4', look: 'montagnard:3', x: 31, z: 41, dir: 's', trainer: 'du4', sight: 3 }).npc({ id: 'du5', look: 'garde:2', x: 14, z: 26, dir: 's', trainer: 'du5', sight: 4 });
-  b.chest('du1', 66, 32, 'argent', 5).chest('du2', 32, 13, 'eclat_sagesse', 2).chest('du3', 12, 7, 'coeur_ardent', 1).chest('du4', 78, 8, 'sangle_def', 1).chest('du5', 55, 28, 'infusion', 3).chest('du6', 20, 52, 'heures', 2).chest('duh1', 62, 22, 'perle', 1, true).chest('duh2', 70, 46, 'or', 1, true).chest('duh3', 32, 50, 'poussiere', 2, true);
+  b.chest('du1', 66, 32, 'argent', 5).chest('du2', 32, 13, 'eclat_sagesse', 2).chest('du3', 12, 7, 'coeur_ardent', 1).chest('du4', 78, 8, 'sangle_def', 1).chest('du5', 55, 26, 'infusion', 3).chest('du6', 20, 52, 'heures', 2).chest('duh1', 62, 22, 'perle', 1, true).chest('duh2', 70, 46, 'or', 1, true).chest('duh3', 32, 50, 'poussiere', 2, true);
   return b.spawn(88, 32).done();
 };
 /** étoffes et étals du souk */

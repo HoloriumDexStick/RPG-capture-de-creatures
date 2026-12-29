@@ -14,7 +14,7 @@ export const belleanse = () => {
   b.stairs(17, 25, 'o', 2).stairs(33, 20, 'n', 2).stairs(56, 22, 'n', 2).stairs(10, 46, 'o', 2).stairs(28, 30, 'n', 2).stairs(48, 28, 'n', 2).stairs(19, 40, 'o', 2);
   // la jetée
   b.bridge(42, 32, 3, 15).bridge(36, 45, 14, 3).bridge(36, 41, 3, 4); b.prop('navette', 47, 43.4, { rot: 0 }).prop('barque', 40, 36.6, { s: .9 }).prop('barque', 33, 43, { s: .9 });
-  b.gite(23, 22, 'gite_belleanse').boutique(49, 20, 'boutique_belleanse').house({ x: 38, z: 19, w: 6, d: 4, h: 3.2, wall: 'pierre', roof: 't_bleu', door: 2.5, style: 'plat', chimney: true }, 'capitainerie', 5.5, 7.6).house({ x: 25, z: 4, w: 6, d: 4, h: 2.4, wall: 'chaux', roof: 't_rouge', door: 2.5, chimney: true }, 'maison_filets', 5.5, 7.6).house({ x: 43, z: 3, w: 5, d: 4, h: 2.3, wall: 'colombage', roof: 't_violet', door: 2, chimney: true }, 'cartographe', 5.5, 7.6).house({ x: 10, z: 34, w: 5, d: 4, h: 2.3, wall: 'chaux', roof: 't_bleu', door: 2 }, 'vieux_loup', 4.5, 7.6);
+  b.gite(25, 22, 'gite_belleanse').boutique(49, 20, 'boutique_belleanse').house({ x: 38, z: 19, w: 6, d: 4, h: 3.2, wall: 'pierre', roof: 't_bleu', door: 2.5, style: 'plat', chimney: true }, 'capitainerie', 5.5, 7.6).house({ x: 25, z: 4, w: 6, d: 4, h: 2.4, wall: 'chaux', roof: 't_rouge', door: 2.5, chimney: true }, 'maison_filets', 5.5, 7.6).house({ x: 43, z: 3, w: 5, d: 4, h: 2.3, wall: 'colombage', roof: 't_violet', door: 2, chimney: true }, 'cartographe', 5.5, 7.6).house({ x: 10, z: 34, w: 5, d: 4, h: 2.3, wall: 'chaux', roof: 't_bleu', door: 2 }, 'vieux_loup', 4.5, 7.6);
   for (const [x, z] of [[25, 26], [51, 24], [40, 23], [27, 8], [45, 7], [12, 38]]) b.path([[x + 1, z + .6], [x + 1, z + 2.4]], 2);
   b.beacon('belleanse', 38, 29.6);
   devale(b, 47, 15);

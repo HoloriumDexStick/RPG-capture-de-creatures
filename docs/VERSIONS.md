@@ -51,7 +51,16 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.18.3 | `2f2c696` |
 | v0.18.4 | `79f93c2` |
 | v0.18.5 | `9a81e48` |
-| v0.18.6 | dernier commit de la branche |
+| v0.18.6 | `bcc2800` |
+| v0.18.7 | dernier commit de la branche |
+
+## v0.18.7 — Les raccords, carte par carte
+Toutes les cartes d’extérieur et de grotte ont été photographiées de près (276 vues) et relues ; chaque cause commune a été corrigée dans le moteur, donc partout.
+- **Cascades** : la source, la chute et le bassin ne forment plus qu’une eau, avec des langues d’eau en haut et de l’écume au pied. Celle de la Plaine rejoint la rivière. L’eau ne remonte plus jamais une marche, et un filet d’eau d’une seule case rejoint son bassin au lieu de s’arrêter à sec.
+- **Falaises** : elles ne mordent plus sur les escaliers ni sur les chutes, leurs pans se rejoignent vus de dos, et deux roches différentes s’imbriquent sans trait droit. Les fines lignes claires entre les cases ont disparu.
+- **Grottes** : plus de trous noirs ni de dallage peint sur les murs, plus d’objet pris dans la roche, plus de coffre ni d’escalier caché par une paroi ni posé dessus. Le phare et le manoir ont des murs droits, et leurs fenêtres ne s’y enfoncent plus.
+- **Cartes retouchées** : Baie, Crêtes, Plaine, Salines, Saulnoy, Belle-Anse, Fournaise, Verger, Saules, Lagune, Scories, Dunes, Ajoncs, Tombeau, Île du Phare, Grotte des Échos, Grotte des Marées, Seuil de Minuit, Cœur de braise.
+- **Prévention** : le test `cartes` refuse désormais ces défauts, et `tools/raccords.mjs` photographie toute carte à relire avant livraison.
 
 ## v0.18.6 — Tous les arbres au niveau de l’Arbre qui rêve
 

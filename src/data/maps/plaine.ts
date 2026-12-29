@@ -29,7 +29,7 @@ export const plaine = () => {
   b.pont(38, 23, 'ns').pont(22, 32, 'eo').pont(60, 25, 'ns'); b.stairs(21, 19, 'n', 2).stairs(61, 22, 'n', 2).stairs(60, 53, 'n', 2).stairs(15, 13, 'n', 2).stairs(68, 14, 'n', 2).stairs(60, 7, 's', 2);
   b.saut(54, 13, 2, 'o'); b.border([['chene', 4], ['chene2', 3], ['bouleau', 2]], 3);
   // la cascade de la grand-route : elle ne se monte que prise par le gel
-  const perchoir = and(E(20, 24, 5.4, 3), (_x, z) => z > 20 && z < 27); b.cascade('pl_c', 19, 29, perchoir).lake(E(20, 24, 2, 1.6), 'galets', 'pierre').lake(E(20, 31, 2.8, 1.2), 'galets', 'pierre'); va([[15.6, 32.6], [16.6, 30.4], [18, 29.6]], 1);
+  const perchoir = and(E(20, 24, 5.4, 3), (_x, z) => z > 20 && z < 27); b.cascade('pl_c', 19, 29, perchoir, 'o'); b.lake(R(22, 29, 3, 2), 'galets'); /* l'eau de la chute rejoint la rivière */ va([[15.6, 32.6], [16.6, 30.4], [18, 29.6]], 1);
   // deux bois au milieu des routes ; celui du nord cache une clairière, que l'on gagne par une trouée au sud-est
   const BOIS: [string, number][] = [['chene', 4], ['chene2', 3], ['bouleau', 2]], trouee = or(E(43.5, 15.6, 2, 1.6, .05), R(44, 17, 1, 5)); b.each(trouee, i => { b.m.path[i] ||= 2; });
   // talus : des collines vers les chemins

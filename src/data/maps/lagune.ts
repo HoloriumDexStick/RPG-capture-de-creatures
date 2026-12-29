@@ -30,7 +30,7 @@ export const lagune = () => {
   const ports = or(E(73, 29, 15, 9, 0), R(58, 48, 30, 28)), eau: Shape = (x, z) => !!b.m.water[b.i(x, z)] && !b.m.solid[b.i(x, z)];
   b.zone(1, 'plage', and(or(E(31, 8.6, 5, 2, .3), E(64, 9.6, 4, 2, .3), E(15, 24, 3, 2.4, .3), E(46, 27, 5, 2.4, .3), E(88, 57, 5, 2.4, .2), E(50, 41, 7, 3, .3), E(14, 42, 5, 3, .3), E(100, 34, 4, 7, .3)), not(ports)), ['herbe_seche', 'herbe']).zone(2, 'recif', and(eau, not(R(58, 48, 30, 28)))).zone(1, 'plage', and(eau, R(8, 44, 28, 14))).zone(2, 'recif', and(or(ile1, ile3), not(eau)), ['herbe_seche']);
   // un éboulement ferme l'escalier des dunes : on y va par le port, et on le dégage d'en bas
-  b.porte('la_v', 'e_la_l', 'gravats', [[19, 14], [20, 14], [21, 14]]).each(R(15, 14, 12, 1), (i, x) => { if (x < 19 || x > 21) { b.m.solid[i] = 1; b.m.path[i] = 0; b.prop('rocher2', x + .5, 14.5); } }).enigme('levier', 'la_l', 23, 21, { txt: 'Un étai retient l’éboulis de l’escalier. Il n’attendait que toi.' });
+  b.porte('la_v', 'e_la_l', 'gravats', [[19, 14], [20, 14], [21, 14]]).each(R(15, 14, 12, 1), (i, x) => { if (x < 19 || x > 21) { b.m.solid[i] = 1; b.m.path[i] = 0; b.prop(x % 3 === 1 ? 'rocher' : 'rocher2', x + .5 + [.1, -.15, .05, .18][x % 4], 14.5 + [.12, -.2, .22, -.05, .1][x % 5], { s: [1.15, .85, 1.3, .95, 1.05][x % 5], rot: x * 67 }); if (x % 2) b.prop('fougere', x + .1, 15.05, { r: 0, s: .7 }); } }).enigme('levier', 'la_l', 23, 21, { txt: 'Un étai retient l’éboulis de l’escalier. Il n’attendait que toi.' });
   // les hauteurs sont boisées ; le port, la plage, le cap et les îles restent à découvert
   sylve(b, or(and(not(moyen), not(E(51, 39, 5, 3.4, .3))), ports, E(97, 33, 7, 3), E(88, 7, 2.4, 2), E(102, 27, 2, 2)), [['palmier', 4], ['pin', 3]], [['buisson', 4], ['ajonc', 2], ['fougere', 3]]);
   b.scatter([['palmier', 5]], .035, not(moyen), { gap: 1, sep: 2 }).scatter([['coquillage', 5], ['corail', 1]], .07, not(moyen), { on: ['sable'], gap: 1 }).scatter([['rocher2', 4], ['buisson_sec', 2], ['rocher_gres', 1]], .022, undefined, { gap: 1 }).scatter([['fleurs', 4], ['fleurs_b', 4], ['herbe', 4]], .08, moyen, { on: ['herbe', 'savane'] }).scatter([['algues', 3], ['corail', 1]], .03, eau, { water: true });
@@ -57,7 +57,8 @@ export const maree = () => {
   b.porte('mr_v1', 'e_mr_l1 & e_mr_l2', 'vanne', [[12, 10], [12, 11]]).porte('mr_v2', 'e_mr_l1 & e_mr_l2', 'vanne', [[31, 9], [31, 10]]).enigme('levier', 'mr_l1', 4, 12, { txt: 'Une vieille vanne de cuivre. Une chaîne file vers l’est, une autre vers la salle haute.' }).enigme('levier', 'mr_l2', 34, 11, { txt: 'La sœur jumelle de la vanne de l’ouest. La salle haute ne s’ouvre que si les deux sont levées.' });
   b.warp(13, 39.2, 7, .8, 'lagune', 30.5, 42.6, 's');
   b.npc({ id: 'et7', look: 'eteigneur', x: 6, z: 18, dir: 'e', trainer: 'et7', sight: 5, show: '!t_et7' }).npc({ id: 'et8', look: 'eteigneur', x: 31, z: 15, dir: 'e', trainer: 'et8', sight: 5, show: '!t_et8' }).npc({ id: 'et9', look: 'eteigneur', x: 22, z: 9, dir: 's', trainer: 'et9', talk: 'perle_maree', show: '!t_et9' });
-  b.chest('ma1', 41, 22, 'astrale', 1).chest('ma3', 26, 16, 'perle', 2).chest('ma2', 5, 17, 'braisette', 2).chest('mah1', 27, 6, 'poussiere', 3, true);
+  b.chest('ma1', 41, 22, 'astrale', 1).chest('ma3', 26, 16, 'perle', 2).chest('ma2', 4, 16, 'braisette', 2).chest('mah1', 27, 6, 'poussiere', 3, true);
   b.trigger(20, 7, 5, 2, 'perle_maree', { cond: 't_et9 & q:maree<3' });
+  for (const x of [12, 29]) b.each(R(x, 11, 5, 3), i => { if (b.m.ground[i] === b.m.void) b.m.height[i] = Math.min(b.m.height[i], 3); }); /* la roche s'abaisse devant les deux escaliers : on voit qui monte */
   return b.spawn(16, 35).done();
 };

@@ -15,7 +15,7 @@ export const baie = () => {
   b.bridge(5, 37, 7, 3).bridge(60, 45, 3, 5).level(R(60, 45, 3, 5), 2).bridge(67, 36, 3, 2).level(R(67, 36, 3, 2), 2); const va = (p: P[], w = 2, g = 'terre') => b.path(souple(p), w, g);
   // la rue haute, qui serpente d'un bout à l'autre de la terrasse
   va([[17, 15], [22, 12.6], [29, 14.4], [36, 11.6], [44, 14], [52, 12.4], [58, 14.6], [61, 15]], 3); va([[60, 13.4], [57, 9], [60, 5], [59, 0]], 3); va([[38, 12.4], [38.5, 16]]); va([[17, 14], [15.6, 11]]); va([[61, 14], [66, 11.4], [70, 12]]); va([[36, 11.6], [40, 7.4], [38, 4.4]]); va([[70, 37], [73, 38.4], [76, 37]], 3);
-  b.stairs(16, 18, 'n', 2).stairs(60, 18, 'n', 2).stairs(37, 18, 'n', 3).stairs(11, 30, 'e', 2);
+  b.stairs(21, 18, 'n', 2).stairs(60, 18, 'n', 2).stairs(37, 18, 'n', 3).stairs(11, 30, 'e', 2);
   // la barge et ses trois accostages
   b.enigme('levier', 'bg_quai', 25, 31, { aspect: 'treuil', txt: 'Le treuil du quai. La chaîne file sous l’eau, vers la barge.' }).enigme('levier', 'bg_ilot', 35, 32, { aspect: 'treuil', txt: 'Le treuil de l’îlot. Sa chaîne part vers le nord.' }).enigme('levier', 'bg_mareyeurs', 41, 21, { txt: 'Le verrou de la grille. Il est du côté de l’eau : les mareyeurs n’aiment pas les visites.' });
   b.prop('mat_grues', 38.5, 34); for (const [x, z, s, f] of [[36.6, 36.4, 1, 1], [40.8, 31.4, .95, 0], [52.8, 32, 1, 1], [70.6, 34.6, 1, 0]] as [number, number, number, number][]) b.prop('grue', x, z, { s, flip: !!f, show: '!bg_nid' }); b.prop('grue', 66.4, 34.4, { s: 1, show: 'bg_nid' }).prop('grue', 65.6, 34.9, { s: .5, show: 'bg_nid' }).prop('grue', 66.2, 35.3, { s: .45, flip: true, show: 'bg_nid' }).prop('grue', 70.8, 34.6, { show: 'bg_nid' }).prop('grue', 71.5, 35, { s: .5, show: 'bg_nid' });
@@ -26,7 +26,7 @@ export const baie = () => {
   b.beacon('baie', 21, 29);
   // annexes : cour du fumoir, chute, îlot des casiers
   barre(b, R(65, 4, 2, 14), [[65, 11], [66, 11], [65, 10], [66, 10]], [['rocher', 3], ['rocher2', 2]], 4); b.path([[64, 11], [69, 11]], 2).block('bg_f', 'feu', [[66, 10], [66, 11]]); clairiere(b, E(71, 11, 3.6, 4.4, .15)); b.paint(E(71, 11, 3.4, 4, .2), 'cendre').prop('sechoir', 70.5, 8.6).prop('sechoir', 73, 10).prop('brasero', 69.6, 13.6);
-  const source = and(E(16.4, 5.2, 4.8, 3.2, .15), (x, z) => z > 2 && z < 8 && x > 12); b.cascade('bg_c', 15, 10, source).lake(and(E(16.4, 5, 1.9, 1.7), (_x, z) => z > 2 && z < 7), 'galets', 'pierre').path([[17, 10], [19, 11]], 1);
+  const source = and(E(16.4, 5.2, 4.8, 3.2, .15), (x, z) => z > 2 && z < 8 && x > 12); b.cascade('bg_c', 15, 10, source, 'e').path([[17, 10], [19, 11]], 1);
   const eau: Shape = (x, z) => !!b.m.water[b.i(x, z)]; b.zone(1, 'baie', and(or(E(53, 6, 3.6, 3, .3), E(33, 6, 3.4, 2.6, .3), E(64, 15.4, 2.4, 1.6, .3), E(72, 43, 3, 4, .3), E(72, 31, 2.6, 3, .3)), not(eau)), ['herbe', 'herbe2']).zone(2, 'recif', eau);
   b.barge('bg_ba', 'e_bg_quai & !e_bg_ilot', 27, 33, 7, 3, 2).barge('bg_bb', '!e_bg_quai & !e_bg_ilot', 43, 33, 7, 3, 2).barge('bg_bc', 'e_bg_ilot', 37, 23, 3, 7, 2).porte('bg_grille', 'e_bg_mareyeurs', 'grille', [[37, 20], [38, 20], [39, 20]]).porte('bg_nids', 'bg_nid', 'nid', [[68, 36], [68, 37]]);
   clairiere(b, or(casiers, greve, R(15, 44, 10, 3), R(59, 42, 5, 4), E(73.6, 44.4, 2.4, 3.6, .1)));

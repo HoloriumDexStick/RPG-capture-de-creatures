@@ -1,6 +1,6 @@
 // Nappes animées, calculées pixel par pixel : brume épaisse, chute d'eau (vive ou prise en glace), glace d'un étang, courant, lumière d'un guetteur.
 import * as THREE from 'three';
-import { U, NOISE } from './shared'; import { NIGHT } from './buildings'; import { MapData, groundY, LV } from '../world/types'; import { hash2 } from '../core/rng'; import { Dir, DV } from '../world/dir';
+import { U, NOISE } from './shared'; import { eauQuiTombe } from './terrain'; import { NIGHT } from './buildings'; import { MapData, groundY, LV } from '../world/types'; import { hash2 } from '../core/rng'; import { Dir, DV } from '../world/dir';
 const V = 'attribute vec4 aP; varying vec2 u; varying vec4 g; varying vec3 w; void main(){ u=uv; g=aP; w=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }';
 const FIN = 'if(a<.02) discard; c=pow(c,vec3(2.2)); gl_FragColor=vec4(mix(c,c*vec3(.34,.42,.72),uNight*NUIT),a); }', TETE = `uniform float uTime,uNight; varying vec2 u; varying vec4 g; varying vec3 w; ${NOISE}\nfloat fb(vec2 p){ return vno(p)*.55+vno(p*2.1+3.7)*.3+vno(p*4.3+9.1)*.15; }\nvoid main(){ vec3 c=vec3(0.); float a=0.;`;
 const mats = new Map<string, THREE.ShaderMaterial>(), mat = (k: string, f: string, nuit = .8) => mats.get(k) ?? mats.set(k, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uTime: U.uTime, uNight: NIGHT }, vertexShader: V, fragmentShader: TETE + f + FIN.replace('NUIT', nuit.toFixed(2)) })).get(k)!;
@@ -19,9 +19,7 @@ const BRUME = `vec2 T=vec2(3.4,2.7),p=(floor(u*T*32.)+.5)/32.,G=floor(g.xy*64.+.
 export function brume(m: MapData, L: Case[]) {
   const G = new THREE.Group(), ma = mat('brume', BRUME, .62); for (const [x, z] of L) for (const k of [0, 1]) { const g = new THREE.PlaneGeometry(3.4, 2.7), h = hash2(x * 3.1 + k, z * 5.7), q = [h, hash2(z + k, x), 0, 0]; g.setAttribute('aP', new THREE.Float32BufferAttribute([...q, ...q, ...q, ...q], 4)); const me = new THREE.Mesh(g, ma); me.position.set(x + .5 + (h - .5) * .5, groundY(m, x + .5, z + .5) + 1.3 + k * .1, z + .25 + k * .5); me.renderOrder = 5; G.add(me); } return G;
 }
-/** cascade : nappe d'écume qui dévale la pente ; une fois prise par le gel, des marches de glace */
-const VIVE = `vec2 p=(floor(u*vec2(32.))+.5)/32.; float X=floor(w.x*32.)/32., Z=floor(w.z*32.)/32.; ${ROUND}
-  float vit=g.w>1.5?1.:1., s=vno(vec2(X*9.,Z*1.5-uTime*3.4))*.55+vno(vec2(X*19.,Z*3.1-uTime*5.2))*.45; float l=floor(clamp(s*1.25-.08,0.,.99)*5.); c=l<1.?vec3(.16,.47,.72):l<2.?vec3(.27,.62,.84):l<3.?vec3(.47,.79,.93):l<4.?vec3(.76,.93,.98):vec3(1.); a=step(.05+.1*vno(vec2(X*7.,Z*6.-uTime*2.)),bord)*.97; if(bord<.17) c=mix(c,vec3(1.),.7);`;
+/** cascade prise par le gel : des marches de glace */
 const GELEE = `vec2 p=(floor(u*vec2(32.))+.5)/32.; float X=floor(w.x*32.)/32., Z=floor(w.z*32.)/32.; ${ROUND}
   float m1=fract(p.y*4.), n=fb(vec2(X*3.4,Z*3.4)), s=.42+.42*(1.-m1)+(n-.5)*.7; float l=floor(clamp(s,0.,.99)*5.); c=l<1.?vec3(.36,.60,.83):l<2.?vec3(.52,.75,.92):l<3.?vec3(.68,.87,.97):l<4.?vec3(.84,.95,1.):vec3(1.); if(m1>.86) c=vec3(.30,.52,.78); float f=abs(vno(vec2(X*5.,Z*2.))-.5); if(f<.018) c=vec3(.95,1.,1.); if(h21(floor(vec2(X,Z)*32.)+floor(uTime*1.5))>.997) c=vec3(1.); a=step(.04+.09*vno(vec2(X*7.,Z*6.)),bord)*.97;`;
 /** marches de glace : un dessus et un devant par marche, posés juste devant celles du sol */
@@ -31,7 +29,22 @@ function marches(m: MapData, L: Case[], ma: THREE.Material) {
     for (let s = 0; s < 4; s++) { const a = s / 4, b = a + .25, y0 = h + a * LV, y1 = h + b * LV + .025, z0 = z + 1 - b, z1 = z + 1 - a + .03, t = [n[0], n[1], 1, 1]; quad([[x, y1, z0], [x, y1, z1], [x + 1, y1, z1], [x + 1, y1, z0]], [[0, .05], [0, .2], [1, .2], [1, .05]], t); quad([[x, y1, z1], [x, y0, z1], [x + 1, y0, z1], [x + 1, y1, z1]], [[0, .2], [0, .247], [1, .247], [1, .2]], t); } }
   const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2)); G.setAttribute('aP', new THREE.Float32BufferAttribute(A, 4)); G.setIndex(I); const me = new THREE.Mesh(G, ma); me.renderOrder = 1; return me;
 }
-export function chute(m: MapData, L: Case[], gelee: boolean) { const G = new THREE.Group(); G.add(gelee ? marches(m, L, mat('gelee', GELEE, .7)) : carres(m, L, LV / 4 + .05, voisins(L), mat('vive', VIVE, .7), 1, false)); return G; }
+/** écume posée au pied d'une chute, de xa à xb ; sur la lave, des éclats de feu */
+export function ecume(xa: number, xb: number, y: number, z: number, lave = false, noir = false) {
+  const E = new THREE.PlaneGeometry(xb - xa + 1, 1.7).rotateX(-Math.PI / 2), q = [xb - xa + 1, hash2(xa, z), +lave, +noir]; E.setAttribute('aP', new THREE.Float32BufferAttribute([...q, ...q, ...q, ...q], 4)); const ec = new THREE.Mesh(E, mat('ecume', ECUME, .6)); ec.position.set((xa + xb) / 2, y, z); ec.renderOrder = 3; return ec;
+}
+/** écume au pied d'une chute : une frange blanche qui avance et recule, trouée vers le large */
+const ECUME = `vec2 q=floor(w.xz*28.)/28.; float t=floor(uTime*9.)/9., W=g.x, x=(u.x-.5)*W, y=(1.-u.y)*1.7, bout=W*.5-abs(x), n=fb(vec2(q.x*2.6,q.y*2.6-t*1.1)), n2=vno(vec2(q.x*7.,q.y*7.-t*2.2)); float L=.62+.75*vno(vec2(q.x*1.9+t*.35,3.))+.3*vno(vec2(q.x*5.,t*.9)); L*=smoothstep(0.,.95,bout); float haut=.16+.3*vno(vec2(q.x*4.+7.,t*1.2)), d=y/max(L,.01);
+  if(d<1.&&y>haut*step(.02,bout)*.9){ a=d<.55?1.:step(d-.42,n); c=n2>.62-.2*(1.-d)?vec3(1.):n>.5?vec3(.86,.97,1.):vec3(.66,.89,.95); a*=.96; if(g.z>.5) c=n2>.62-.2*(1.-d)?vec3(1.,.93,.55):n>.5?vec3(1.,.72,.22):vec3(1.,.5,.12); else if(g.w>.5) c*=vec3(.3,.4,.62); }`;
+/** cascade vive : une seule nappe, qui part du fil de la source, bascule au bord et plonge dans le bassin */
+export function chute(m: MapData, L: Case[], gelee: boolean) {
+  const g0 = new THREE.Group(); if (gelee) { g0.add(marches(m, L, mat('gelee', GELEE, .7))); return g0; }
+  const X = L.map(q => q[0]), Z = L.map(q => q[1]), xa = Math.min(...X) - .22, xb = Math.max(...X) + 1.22, za = Math.min(...Z), zb = Math.max(...Z), ya = m.height[za * m.w + X[0]] * LV - .19, yb = m.height[zb * m.w + X[0]] * LV - .19, z0 = za + .56, z1 = zb + .42, nx = 8, nz = 22, P: number[] = [], T: number[] = [], B: number[] = [], I: number[] = []; let l = 0, py = ya, pz = z0;
+  for (let j = 0; j <= nz; j++) { const t = j / nz, z = z0 + (z1 - z0) * t, u = Math.max(0, (z - za - 1) / (z1 - za - 1)), y = ya - (ya - yb) * Math.min(1, u ** 1.55 * 1.04); l += Math.hypot(y - py, z - pz); py = y; pz = z; for (let i = 0; i <= nx; i++) { /* au bord, la nappe a la largeur de la source ; elle s'ouvre en tombant */ const e = .2 * (1 - Math.min(1, t * 2.2)), A = xa + e, C = xb - e, x = A + (C - A) * i / nx; P.push(x, y, z); T.push(x, z < za + 1 ? (z - za - 1) / 1.1 : .13 * Math.min(1, u * 9) + .87 * u, l + .4); B.push(Math.min(x - A, C - x)); if (i < nx && j < nz) { const o = j * (nx + 1) + i; I.push(o, o + nx + 1, o + nx + 2, o, o + nx + 2, o + 1); } } }
+  const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('aU', new THREE.Float32BufferAttribute(T, 3)); G.setAttribute('aE', new THREE.Float32BufferAttribute(B, 1)); G.setIndex(I); G.computeVertexNormals(); const me = new THREE.Mesh(G, eauQuiTombe(m)); me.renderOrder = 2; g0.add(me);
+  // l'écume du pied : elle bouillonne sur le bassin et couvre la ligne où la nappe touche l'eau
+g0.add(ecume(xa, xb, yb + .03, z1 + .28)); return g0;
+}
 /** glace d'un étang : plaques pâles, fêlures blanches, givre sur les bords */
 const GLACE = `vec2 p=(floor(u*vec2(32.))+.5)/32., q=floor(w.xz*32.)/32.; ${ROUND} float n=fb(q*.9), n2=fb(q*3.1+5.), s=.52+(n-.5)*1.1+(n2-.5)*.35; float l=floor(clamp(s,0.,.99)*4.); c=l<1.?vec3(.42,.66,.88):l<2.?vec3(.54,.77,.94):l<3.?vec3(.66,.86,.97):vec3(.78,.93,1.);
   float f=min(abs(vno(q*1.3+2.)-.5),abs(vno(q*1.7+vec2(9.,4.))-.52)); if(f<.012) c=vec3(.93,.99,1.); else if(f<.024) c*=.9; float r=fract((q.x+q.y*1.6)*.35+.02*sin(q.x*3.)); if(r>.9&&n>.45) c+=.09; float gi=bord-.22*fb(q*4.); if(gi<.1) c=vec3(.93,.97,1.); if(h21(floor(q*32.)+floor(uTime*1.3))>.998) c=vec3(1.); a=.95;`;
