@@ -22,7 +22,7 @@ export const manoir_etage = () => {
 };
 export const manoir_aile = () => {
   const b = piece('manoir_aile', 'La bibliothèque', 'Les livres se rangent seuls, mal', 14, 8, { dark: .34 }); alcove(b, 2).prop('passage', 2.5, 3.14, { r: 0, rot: 0 }).warp(2.1, 3.1, .8, .7, 'manoir', 2.5, 5.4, 'n', { sound: 'porte' }); alcove(b, 12, 'ma_v3', 'e_ma_dalle').chest('man3', 12, 3, 'pendule', 1);
-  b.enigme('bloc', 'ma_char', 5, 7, { aspect: 'chariot' }).enigme('dalle', 'ma_dalle', 9, 8, { txt: 'Un déclic, sous la dalle. Un rideau glisse au fond de la salle.' }); for (const [x, z] of [[5, 3.5], [7, 3.5], [9, 3.5], [14.2, 6.8], [12.2, 9.6], [14.2, 9.6], [3, 10]]) b.prop('etagere', x, z); b.prop('chandelier', 1.7, 7).prop('chandelier', 10.4, 6).prop('chandelier', 10.6, 10.4).prop('echelle', 9.9, 3.6);
+  b.enigme('bloc', 'ma_char', 5, 7, { aspect: 'chariot' }).enigme('dalle', 'ma_dalle', 9, 8, { txt: 'Un déclic, sous la dalle. Un rideau glisse au fond de la salle.' }); for (const [x, z] of [[5, 3.5], [7, 3.5], [9, 3.5], [13.9, 6.8], [11.9, 9.6], [13.9, 9.6], [3, 10]]) b.prop('etagere', x, z); b.prop('chandelier', 1.7, 7).prop('chandelier', 10.4, 6).prop('chandelier', 10.6, 10.4).prop('echelle', 9.9, 3.6);
   return b.zone(1, 'manoir', R(3, 5, 12, 6)).npc({ id: 'ma2', look: 'archiviste', x: 8, z: 9, dir: 'n', trainer: 'ma2', sight: 3 }).done();
 };
 export const manoir_cave = () => {

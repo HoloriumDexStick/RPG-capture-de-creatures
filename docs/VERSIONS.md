@@ -52,7 +52,17 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.18.4 | `79f93c2` |
 | v0.18.5 | `9a81e48` |
 | v0.18.6 | `bcc2800` |
-| v0.18.7 | dernier commit de la branche |
+| v0.18.7 | `ab0c509` |
+| v0.18.8 | dernier commit de la branche |
+
+## v0.18.8 — Rien d’inutile
+Les 276 vues des cartes d’extérieur et de grotte ont été relues une seconde fois, à la recherche d’objets et de bouts d’objets sans raison d’être.
+- **Ponts et passerelles** : un pont couvre l’eau et une case d’appui sur chaque rive, pas plus. Il existe en quatre longueurs (5 à 8 cases) et le jeu choisit tout seul la bonne. Les planches posées en pleine terre redeviennent du chemin, et les lames sont toujours en travers de la marche. L’éditeur suit la même règle.
+- **Objets retirés ou replacés** (une centaine) : lampions pris dans un talus ou devant un panneau, barques et flotteurs à sec, clôtures qui ne ferment rien, caisses et torches perdues, objets cachés sous les arbres, étal devant un escalier, coffres masqués.
+- **Bouts de chemin** qui ne menaient à rien : reliés à la rue voisine ou effacés. Les rues pavées rondes de Saulnoy et de Rosépine ne sont plus coupées, et un escalier de rue pavée garde ses pavés.
+- **Deux passages réparés** : l’escalier des Ruches vers les terrasses, qui butait sur une marche, et l’éboulement de la Corniche, qui restait bouché une fois dégagé.
+- **Grottes** : on change d’étage par une échelle de mineur, plus par un escalier de maison à tapis rouge.
+- **Prévention** : le test `cartes` refuse un pont trop long, une planche en pleine terre, un objet flottant à sec, un décor demandé mais jamais posé, un objet devant un coffre.
 
 ## v0.18.7 — Les raccords, carte par carte
 Toutes les cartes d’extérieur et de grotte ont été photographiées de près (276 vues) et relues ; chaque cause commune a été corrigée dans le moteur, donc partout.

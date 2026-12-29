@@ -73,7 +73,7 @@ export function tailler(b: MB, L: [Shape, number][], toit: (x: number, z: number
 /** échelle de grotte : une niche dans la paroi du nord, (x, z) = la niche ; on arrive et on repart par la case juste devant */
 export function niche(b: MB, x: number, z: number, sens: 'haut' | 'bas', to: string, tx: number, tz: number) {
   const m = b.m, h = m.height[b.i(x, z + 1)]; b.each((X, Z) => X >= x - 2 && X <= x + 2 && Z >= z - 4 && Z <= z, i => { m.solid[i] = 1; m.height[i] = h + 3; m.ground[i] = b.void(); m.water[i] = 0; }); b.each((X, Z) => X >= x - 1 && X <= x + 1 && Z > z && Z < z + 4 && m.height[b.i(X, Z)] === h, i => { m.path[i] = 1; });
-  const k = b.i(x, z); m.solid[k] = 0; m.height[k] = h; m.path[k] = 1; m.ground[k] = m.ground[b.i(x, z + 1)]; return b.prop('escalier_' + sens, x + .5, z + .72, { r: 0, rot: 0 }).props('torche', [[x - 1, z + 1]]).warp(x + .1, z + .2, .8, .7, to, tx, tz, 'n', { sound: 'porte' });
+  const k = b.i(x, z); m.solid[k] = 0; m.height[k] = h; m.path[k] = 1; m.ground[k] = m.ground[b.i(x, z + 1)]; return b.prop('puits_' + sens, x + .5, z + .72, { r: 0, rot: 0 }).props('torche', [[x - 1, z + 1]]).warp(x + .1, z + .2, .8, .7, to, tx, tz, 'n', { sound: 'porte' });
 }
 /** crevasse de deux cases sur deux : on y tombe à l'étage du dessous, sans retour */
 export function crevasse(b: MB, x: number, z: number, to: string, tx: number, tz: number) {

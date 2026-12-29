@@ -1,6 +1,6 @@
 // Mini-langage de construction de cartes (déterministe : même code => même monde).
 import { PAYS, TYPE, genre } from './pays';
-import { MapData, PropInst, Building, NpcDef, Barrage, groundY } from './types';
+import { MapData, PropInst, Building, NpcDef, Barrage, Pont, groundY } from './types';
 import { Rng, noise2 } from '../core/rng';
 import { G } from '../core/assets';
 import type { Dir } from './dir'; import { Enigme, Sorte, nappe, pistes, derive } from './enigmes';
@@ -32,6 +32,8 @@ export function lueur(d: string, x: number, z: number, indoor?: boolean) { const
 /** la lampe d'un réverbère penche au bout de son bras */
 export const bras = (p: PropInst, l: { x: number; z: number }) => { l.x = p.x + Math.cos(p.rot! / 57.3) * .45; l.z = p.z - Math.sin(p.rot! / 57.3) * .45 + .1; };
 for (const [v, k] of Object.entries(TYPE)) if (k) { RAD[v] ??= RAD[k] ?? 0; if (LONGS[k]) LONGS[v] ??= LONGS[k]; } Object.assign(RAD, { lit_grec: .6, table_ronde: .62, table_grec: .6, poele: .5, faience: .55, etabli: .8 });
+/** sols vivants : là où l'on passe, ils deviennent de la terre battue */
+const NATUREL = new Set(['herbe', 'foret', 'savane'].map(k => G(k)));
 export class MB {
   m: MapData; r: Rng; W: number; H: number;
   constructor(id: string, name: string, biome: string, w: number, h: number, o: { ground: string; side: string; seed?: number; base?: number; music: string; sub?: string; indoor?: boolean; dark?: number; amb?: string }) {
@@ -58,16 +60,36 @@ export class MB {
   river(p: [number, number, number][], bed = 'galets') { const s = ruban(p), S = courbe(p), m = this.m; this.lake(s, bed); m.flow ??= new Float32Array(this.W * this.H * 2); return this.each((x, z) => !!m.water[this.i(x, z)], (i, x, z) => { let b = 9, k = -1; S.forEach((q, j) => { const d = Math.hypot(x + .5 - q[0], z + .5 - q[1]) - q[2] / 2; if (d < b) { b = d; k = j; } }); if (k < 0) return; const f = Math.max(0, 1 - Math.max(0, b) / 4); m.flow![i * 2] = S[k][3] * f; m.flow![i * 2 + 1] = S[k][4] * f; }); }
   /** pont cambré au-dessus de l'eau : on marche dessus, la rivière passe dessous */
   pont(x: number, z: number, axe: 'ns' | 'eo') { const m = this.m, w = axe === 'ns' ? 3 : 7, d = axe === 'ns' ? 7 : 3; m.pont ??= new Uint8Array(this.W * this.H); (m.ponts ??= []).push({ x, z, w, d, axe }); this.each(R(x, z, w, d), i => { if (m.water[i]) m.pont![i] = 2; else m.pont![i] = 1; m.water[i] = 0; m.solid[i] = 0; m.path[i] = 1; }); for (const k of [0, 1]) this.each(axe === 'ns' ? R(k ? x + w : x - 1, z, 1, d) : R(x, k ? z + d : z - 1, w, 1), i => { m.path[i] ||= 2; }); m.props.push({ id: 'pont_' + axe, x: x + w / 2, z: z + d / 2, y: m.height[this.i(x, z)], r: 0 }); return this; }
+  /** un pont n'est jamais plus long que la rivière : une case d'appui sur chaque rive, pas davantage */
+  portee(p: Pont) {
+    const m = this.m, ns = p.axe === 'ns', L0 = ns ? p.d : p.w, C = (t: number) => [0, 1, 2].map(k => ns ? [p.x + k, p.z + t] : [p.x + t, p.z + k]).filter(([a, b]) => this.in(a, b)).map(([a, b]) => this.i(a, b)), eau = (t: number) => C(t).some(k => m.water[k] || m.pont![k] === 2);
+    let a = 0; while (a < L0 && !eau(a)) a++; if (a === L0) return; let b = L0 - 1; while (!eau(b)) b--; while (eau(a - 1)) a--; while (eau(b + 1)) b++; const L = b - a + 3; if (L > 8) return; const plus = Math.max(0, 5 - L), t0 = a - 1 - (plus >> 1), t1 = b + 1 + plus - (plus >> 1);
+    const D = m.props.find(q => q.id.startsWith('pont_') && Math.hypot(q.x - p.x - p.w / 2, q.z - p.z - p.d / 2) < .1); if (!D) return;
+    for (let t = Math.min(0, t0); t <= Math.max(L0 - 1, t1); t++) for (const k of C(t)) if (t < t0 || t > t1) { m.pont![k] = 0; if (!m.indoor && NATUREL.has(m.ground[k])) m.ground[k] = G('terre'); } else if (!m.pont![k]) { m.pont![k] = m.water[k] ? 2 : 1; m.water[k] = 0; m.solid[k] = 0; m.path[k] = 1; }
+    if (ns) { p.z += t0; p.d = t1 - t0 + 1; } else { p.x += t0; p.w = t1 - t0 + 1; } const n = ns ? p.d : p.w; Object.assign(D, { id: 'pont_' + p.axe + (n === 7 ? '' : n), x: p.x + p.w / 2, z: p.z + p.d / 2 });
+  }
+  /** cases de planches posées au-dessus de l'eau, et le sol qu'elles recouvrent ailleurs */
+  private dessous = new Map<number, { eau: boolean; sol: number; side: number; path: number }>();
+  /** une passerelle ne court pas sur l'herbe : seules restent les planches au-dessus de l'eau */
+  private tabliers() {
+    const m = this.m, P = G('plancher'), pl = (x: number, z: number) => this.in(x, z) && m.ground[this.i(x, z)] === P, eau = (x: number, z: number) => this.in(x, z) && (!!m.water[this.i(x, z)] || m.pont?.[this.i(x, z)] === 2), garde = new Set<number>(), L = [...this.dessous.keys()].filter(k => m.ground[k] === P && !m.water[k]); if (!L.length) return;
+    const bout = (x: number, z: number, a: number, b: number) => { while (pl(x, z)) { x += a; z += b; } return eau(x, z); };
+    for (const k of L) { const x = k % m.w, z = k / m.w | 0; if (this.dessous.get(k)!.eau || bout(x, z, 0, -1) && bout(x, z, 0, 1) || bout(x, z, -1, 0) && bout(x, z, 1, 0)) garde.add(k); }
+    if (!garde.size) return; for (let n = 0; n < 2; n++) for (const k of L) if (!garde.has(k) && (garde.has(k - 1) || garde.has(k + 1)) && (garde.has(k - m.w) || garde.has(k + m.w))) garde.add(k);
+    for (const k of L) if (!garde.has(k)) { const d = this.dessous.get(k)!, v = [k - 1, k + 1, k - m.w, k + m.w].filter(q => m.path[q] === 1 && m.ground[q] !== P && !m.water[q] && m.height[q] === m.height[k]); m.ground[k] = v.length ? m.ground[v[0]] : NATUREL.has(d.sol) || d.sol === P ? G('terre') : d.sol; m.side[k] = d.side; }
+  }
   /** pont de planches sur l'eau */
-  bridge(x: number, z: number, w: number, d: number) { return this.each(R(x, z, w, d), i => { this.m.water[i] = 0; this.m.ground[i] = G('plancher'); this.m.side[i] = G('plancher'); this.m.path[i] = 1; }); }
+  bridge(x: number, z: number, w: number, d: number) { return this.each(R(x, z, w, d), i => { if (!this.dessous.has(i)) this.dessous.set(i, { eau: !!this.m.water[i], sol: this.m.ground[i], side: this.m.side[i], path: this.m.path[i] }); this.m.water[i] = 0; this.m.ground[i] = G('plancher'); this.m.side[i] = G('plancher'); this.m.path[i] = 1; }); }
   /** escalier : (x,z) = case basse touchant la falaise ; monte vers dir ; w cases de large */
   stairs(x: number, z: number, dir: Dir, w = 2) {
     const m = this.m, c = { n: 1, e: 2, s: 3, o: 4 }[dir], [dx, dz] = { n: [0, -1], s: [0, 1], e: [1, 0], o: [-1, 0] }[dir], hc = Math.floor((w - 1) / 2), cx = x + (dx ? 0 : hc), cz = z + (dz ? 0 : hc), h = (t: number) => m.height[this.i(cx + dx * t, cz + dz * t)];
     let t0 = 99; for (const t of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5]) if (this.in(cx + dx * (t + 1), cz + dz * (t + 1)) && this.in(cx + dx * t, cz + dz * t) && h(t + 1) > h(t)) { t0 = t; break; }
     if (t0 === 99) throw new Error(`${m.id}: escalier sans dénivelé en ${x},${z}`); const lo = h(t0), hi = h(t0 + 1), n = hi - lo;
-    for (let k = 0; k < w; k++) for (let t = -n - 1; t <= 2; t++) { const X = x + (dx ? 0 : k) + dx * (t0 + t), Z = z + (dz ? 0 : k) + dz * (t0 + t); if (!this.in(X, Z)) continue; const I = this.i(X, Z); m.path[I] = 1; m.water[I] = 0; m.solid[I] = 0; if (['herbe', 'foret', 'savane'].some(g => G(g) === m.ground[I])) m.ground[I] = G('terre'); if (t > 0) m.height[I] = Math.max(hi, t > 1 ? m.height[I] : hi); else if (t > -n) { m.height[I] = hi - 1 + t; m.ramp[I] = c; if (!m.indoor || m.dark) for (const [kk, s] of [[0, -1], [w - 1, 1]]) if (k === kk) this.prop('limon', X + .5 + (dx ? 0 : s * .5), Z + .5 + (dz ? 0 : s * .5), { r: 0, y: m.height[I], rot: { n: 0, o: 90, s: 180, e: -90 }[dir], flip: false }); } else m.height[I] = lo; }
+    // au pied et en haut, le sol de la rue qui y mène : des pavés dans une rue pavée, sinon de la terre battue
+    let pave = 0; for (let k = -1; k <= w; k++) for (const t of [-n - 2, -n - 1, 2, 3]) { const X = x + (dx ? 0 : k) + dx * (t0 + t), Z = z + (dz ? 0 : k) + dz * (t0 + t); if (this.in(X, Z) && m.path[this.i(X, Z)] === 1 && m.ground[this.i(X, Z)] === G('paves')) pave++; } const rue = pave > 1, sol = G(rue ? 'paves' : 'terre');
+    for (let k = 0; k < w; k++) for (let t = -n - 1; t <= 2; t++) { const X = x + (dx ? 0 : k) + dx * (t0 + t), Z = z + (dz ? 0 : k) + dz * (t0 + t); if (!this.in(X, Z)) continue; const I = this.i(X, Z); m.path[I] = 1; m.water[I] = 0; m.solid[I] = 0; if (['herbe', 'foret', 'savane'].some(g => G(g) === m.ground[I])) m.ground[I] = sol; if (t > 0) m.height[I] = Math.max(hi, t > 1 ? m.height[I] : hi); else if (t > -n) { m.height[I] = hi - 1 + t; m.ramp[I] = c; if (!m.indoor || m.dark) for (const [kk, s] of [[0, -1], [w - 1, 1]]) if (k === kk) this.prop('limon', X + .5 + (dx ? 0 : s * .5), Z + .5 + (dz ? 0 : s * .5), { r: 0, y: m.height[I], rot: { n: 0, o: 90, s: 180, e: -90 }[dir], flip: false }); } else m.height[I] = lo; }
     // la terre battue s'étale en tache ronde aux deux bouts, jamais en carré
-    if (!m.indoor) for (const [t, H] of [[-n - .4, lo], [1.4, hi]]) { const ax = x + (dx ? .5 : w / 2) + dx * (t0 + t), az = z + (dz ? .5 : w / 2) + dz * (t0 + t); this.each(E(ax, az, dx ? 1.9 : w / 2 + 1.1, dx ? w / 2 + 1.1 : 1.9, .3), i => { if (m.height[i] === H && !m.water[i] && !m.ramp[i] && ['herbe', 'foret', 'savane'].some(g => G(g) === m.ground[i])) m.ground[i] = G('terre'); }); }
+    if (!m.indoor && !rue) for (const [t, H] of [[-n - .4, lo], [1.4, hi]]) { const ax = x + (dx ? .5 : w / 2) + dx * (t0 + t), az = z + (dz ? .5 : w / 2) + dz * (t0 + t); this.each(E(ax, az, dx ? 1.9 : w / 2 + 1.1, dx ? w / 2 + 1.1 : 1.9, .3), i => { if (m.height[i] === H && !m.water[i] && !m.ramp[i] && ['herbe', 'foret', 'savane'].some(g => G(g) === m.ground[i])) m.ground[i] = G('terre'); }); }
     return this;
   }
   /**
@@ -105,7 +127,7 @@ export class MB {
   /** petits décors placés au plus près du point voulu, sur une case libre, plate et hors des chemins */
   deco(L: [string, number, number][]) {
     const m = this.m; for (const [id, x, z] of L) { let b: [number, number] | null = null, d = 1e9; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const X = x + i, Z = z + j, q = Math.hypot(i, j); if (q >= d || !this.in(X, Z) || !this.free(X, Z) || m.water[this.i(X, Z)] || m.solid[this.i(X, Z)]) continue; const h = m.height[this.i(X, Z)]; if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => !this.in(X + a, Z + c) || m.height[this.i(X + a, Z + c)] !== h || m.water[this.i(X + a, Z + c)])) continue; if (m.props.some(p => Math.hypot(p.x - X - .5, p.z - Z - .5) < (p.r ?? 0) + (RAD[id] ?? 0) + (LONGS[id] || LONGS[p.id] ? .75 : .35)) || m.warps.some(w => Math.abs(w.x + w.w / 2 - X - .5) < 2 && Z + .5 > w.z - .5 && Z < w.z + 2.5) || m.buildings.some(q => X >= q.x - 1 && X < q.x + q.w + 1 && Z >= q.z - 1 && Z <= q.z + q.d)) continue; b = [X, Z]; d = q; }
-      if (b) this.prop(id, b[0] + .5, b[1] + .5); } return this;
+      if (b) this.prop(id, b[0] + .5, b[1] + .5); else (m.oublis ??= []).push(`${id} ${x},${z}`); } return this;
   }
   fence(x0: number, z0: number, x1: number, z1: number, id = 'cloture') { const n = Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0)); for (let i = 0; i <= n; i++) { const x = x0 + Math.sign(x1 - x0) * i, z = z0 + Math.sign(z1 - z0) * i; if (!this.m.path[this.i(x, z)]) this.prop(id, x + .5, z + .5); } return this; }
   /** lisses des barrières : chaque poteau se relie à ses voisins de l'est et du sud, dans le bon sens */
@@ -203,7 +225,7 @@ export class MB {
     for (const c of m.chests) { const x = Math.floor(c.x), z = Math.floor(c.z), h = m.height[this.i(x, z)]; for (let a = x - 1; a <= x + 1; a++) if (mur(a, z + 1) && m.height[this.i(a, z + 1)] > h) m.height[this.i(a, z + 1)] = h; }
     this.each(ALL, (i, x, z) => { if (!m.water[i]) return; const v = [[x - 1, z], [x + 1, z], [x, z - 1], [x, z + 1]].filter(([a, b]) => this.in(a, b)).map(([a, b]) => this.i(a, b)); if (v.some(k => m.water[k] || m.pont?.[k]) || [i - m.w - 1, i - m.w + 1, i + m.w - 1, i + m.w + 1].some(k => m.water[k])) return; const k = v.find(q => !m.solid[q] && m.height[q] === m.height[i]) ?? v[0]; m.water[i] = 0; m.zone[i] = 0; m.ground[i] = m.ground[k]; });
   }
-  done() { const m = this.m; this.chutes(); this.roches(); this.raccords(); this.chutes(); this.rives(); m.props = m.props.filter(p => p.id === 'veilleuse' || !m.beacons.some(b => Math.hypot((p.x - b.x) / 3, (p.z - b.z) / 2.6) < 1)); this.oriente(); this.crete(); this.longs(); if (!m.indoor) this.range(); this.lisses(); return this.degage(); }
+  done() { const m = this.m; this.chutes(); this.roches(); this.raccords(); this.chutes(); this.rives(); for (const p of m.ponts ?? []) this.portee(p); this.tabliers(); m.props = m.props.filter(p => p.id === 'veilleuse' || !m.beacons.some(b => Math.hypot((p.x - b.x) / 3, (p.z - b.z) / 2.6) < 1)); this.oriente(); this.crete(); this.longs(); if (!m.indoor) this.range(); this.lisses(); return this.degage(); }
   /** un meuble long arrête le joueur sur toute sa longueur */
   longs() { const m = this.m; for (const p of [...m.props]) if (p.r) for (const d of LONGS[p.id] ?? []) { const a = (p.rot ?? 0) * Math.PI / 180, q = d * (p.s ?? 1); m.props.push({ id: 'bloc', x: p.x + Math.cos(a) * q, z: p.z - Math.sin(a) * q, r: p.r }); } }
   /** rien ne bouche la case d'un personnage ou d'un coffre */

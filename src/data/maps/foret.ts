@@ -19,7 +19,7 @@ export const foret = () => {
   for (const [x, z] of [[27.8, 43.4], [23.6, 40.4], [26, 36.6], [23.4, 33.6], [20.4, 30.6], [24.8, 25.4], [21.2, 22]]) b.prop('champi_bleu', x, z, { s: .7 });
   // hameau de Sylvombre
   b.house({ x: 7, z: 34, w: 5, d: 4, h: 2.3, wall: 'planches', roof: 't_vert', door: 2, chimney: true }, 'cabane_mousse', 5.5, 7.6); b.house({ x: 15, z: 34, w: 4, d: 4, h: 2.2, wall: 'colombage', roof: 't_vert', style: 'pignon', door: 1.5, doorK: 1 }, 'tisserande', 4.5, 7.6);
-  b.path([[9, 39], [9, 42]], 2).path([[16, 39], [16, 42]], 2); b.prop('puits', 12.5, 46.4).props('tonneau', [[13, 36], [20, 37]]).props('caisse', [[6, 40]]).prop('banc', 19.4, 41).props('lanterne', [[4, 40], [13, 40]]).props('souche_lampe', [[21, 47], [36, 45], [63, 22], [66, 47]]).props('torche', [[57, 37], [66, 9]]);
+  b.path([[9, 39], [9, 42]], 2).path([[16, 39], [16, 42]], 2); b.prop('puits', 12.5, 46.4).props('tonneau', [[13, 36], [20, 37]]).prop('banc', 19.4, 41).props('lanterne', [[4, 40], [13, 40]]).props('souche_lampe', [[21, 47], [36, 45], [63, 22], [66, 47]]).props('torche', [[66, 9]]);
   b.deco([['nichoir', 10, 44], ['nichoir', 30, 44], ['carillon', 18, 39], ['charrette', 8, 43], ['cairn', 24, 21], ['cairn', 58, 24], ['cairn', 64, 12], ['jardiniere', 15, 38]]);
   b.gite(27, 36, 'gite_foret').boutique(35, 36, 'boutique_foret').path([[30, 40], [30, 42]], 2).path([[38, 40], [38, 42]], 2);
   const creux = E(14, 71.4, 5, 1.7); b.path([[15, 66], [15, 71]], 1); b.block('fo_b', 'brume', [[14, 69], [15, 69], [16, 69]]);

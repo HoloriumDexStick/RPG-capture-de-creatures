@@ -43,9 +43,9 @@ export const petales = () => {
   // le bois remplit le bas de la colline et serre le sentier, sans jamais le cacher au sud
   const secret = or(E(32, 80, 4, 2, .1), R(28, 74, 2, 6), E(88, 40, 2.6, 2.4, .1), R(83, 39, 4, 2));
   b.each(secret, i => { b.m.solid[i] = 0; b.m.path[i] ||= 2; }); sylve(b, or(secret, clos, ile, ilot, E(48, 29, 5, 3.4), R(26, 59, 10, 4), R(62, 59, 10, 4), E(74, 24, 2.4, 2), E(70, 69, 3, 2)), [['chene', 3], ['cerisier', 4], ['bouleau', 2], ['chene2', 2]]);
-  b.props('lampion', [[5, 22], [24, 60], [60, 48.6], [83, 69]]).props('souche_lampe', [[13, 15], [58, 9], [82, 34], [69, 29]]).props('borne', [[23, 63], [38, 36], [78, 44]]).props('torche', [[45, 38], [42, 50]]).props('flotteurs', [[30, 70], [68, 67]]);
-  b.prop('barque', 71, 66).prop('saule', 30, 67).prop('saule', 47.6, 70.6).prop('ancien', 11, 71.4, { s: .8 });
-  b.deco([['tente', 72, 23], ['brasero', 74, 27], ['buches', 69, 23], ['charrette', 15, 58], ['banc', 44, 23.2], ['banc', 55, 50], ['nichoir', 14, 46], ['nichoir', 35, 9], ['nichoir', 86, 47], ['carillon', 57.4, 19], ['cairn', 37, 31], ['cairn', 24, 26], ['cairn', 66, 24], ['ruche', 29, 58.6], ['oriflamme', 38, 33], ['epouvantail', 4, 44]]);
+  b.props('lampion', [[5, 22], [24, 60], [60, 48.6], [83, 69]]).props('souche_lampe', [[13, 15], [58, 9], [82, 34], [69, 29]]).props('borne', [[23, 63], [38, 36], [78, 44]]).props('torche', [[45, 38], [42, 50]]);
+  b.prop('barque', 63.6, 66.4).prop('saule', 30, 67).prop('saule', 47.6, 70.6).prop('ancien', 11, 71.4, { s: .8 });
+  b.deco([['charrette', 15, 58], ['banc', 44, 23.2], ['banc', 55, 50], ['nichoir', 35, 9], ['nichoir', 86, 47], ['cairn', 37, 31], ['cairn', 24, 26], ['cairn', 66, 24], ['ruche', 29, 58.6]]);
   b.props('menhir', [[43, 32], [53, 32], [57, 26]], { s: .9 }).prop('champi_bleu', 30.4, 80.6).prop('champi_bleu', 34.4, 80.4).prop('champi_bleu', 89, 40.6);
   // les trois fleurs de lune de l'herboriste
   for (const [x, z] of [[48.2, 25.4], [51.8, 71]]) b.prop('fleurs_r', x, z, { s: 1.7 }).light(x, z + .2, b.m.height[b.i(Math.floor(x), Math.floor(z))], 0xff9ad0, 5, 3.4);

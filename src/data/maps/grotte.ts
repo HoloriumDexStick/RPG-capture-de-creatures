@@ -31,11 +31,11 @@ export const grotte = () => {
   b.path([[32, 58], [32, 46], [20, 43], [15, 40], [15, 33]], 2, 'pierre').path([[20, 43], [9, 40]], 2, 'pierre').path([[32, 46], [43, 44], [43, 34], [43, 24], [37, 20]], 2, 'pierre').path([[43, 24], [30, 23]], 2, 'pierre').path([[47, 14], [47, 1]], 2, 'pierre').path([[47, 10], [54, 9]], 2, 'pierre').path([[47, 9], [38, 9], [28, 8]], 2, 'pierre');
   b.stairs(42, 35, 'n', 2).stairs(28, 23, 'e', 2).stairs(46, 17, 'n', 2); b.porte('gr_grille', 'e_gr_levier', 'grille', [[46, 14], [47, 14]]); b.each(R(44, 13, 6, 2), (i, x) => { if (x < 46 || x > 47) { b.m.solid[i] = 1; b.m.height[i] = 7; b.m.ground[i] = b.void(); } }); b.enigme('levier', 'gr_levier', 49, 11);
   niche(b, 36, 17, 'haut', 'grotte_haut', 9.5, 33.4); niche(b, 54, 6, 'haut', 'grotte_haut', 40.5, 7.4); niche(b, 8, 37, 'bas', 'grotte_bas', 9.5, 9.4); niche(b, 8, 9, 'bas', 'grotte_bas', 43.5, 8.4);
-  b.props('torche', [[30, 53], [44, 40], [50, 4]]).props('lampe_mine', [[35, 44], [45, 30], [45, 4]]);
+  b.props('torche', [[30, 53], [44, 40], [49, 4]]).props('lampe_mine', [[35, 44], [45, 30], [45, 4]]);
   eclats(b, [[22, 39, 1], [10, 43, 1.2], [54, 45, 1.3], [54, 40, .9], [50, 21, 1], [49, 27, 1.1], [27, 33, .8], [7, 28, 1.3], [24, 7, 1.2], [5, 12, 1.1], [52, 12, 1]]).props('cristaux_r', [[30, 5], [51, 46]]);
   b.zone(1, 'grotte', and(sol, or(E(15, 40, 8, 5), E(49, 43, 9, 5), E(43, 24, 8, 6), E(29, 8, 7, 4), E(18, 27, 13, 8), E(32, 44, 9, 5)))).zone(2, 'mare', and(lac, bas));
   b.scatter([['stalagmite', 5], ['rocher', 1], ['rocher2', 3]], .1, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 4], ['champi_bleu', 1]], .06, sol, { gap: 1 });
-  b.prop('barque', 23.6, 31.8).beacon('grotte', 32, 45).sign(34, 50, 'Grotte des Échos. Sud : Sylvombre. Nord : Crêtes d’Ardoise.\nGrille baissée : passer par les hautes galeries.');
+  b.beacon('grotte', 32, 45).sign(34, 50, 'Grotte des Échos. Sud : Sylvombre. Nord : Crêtes d’Ardoise.\nGrille baissée : passer par les hautes galeries.');
   b.warp(29, 57.2, 7, .8, 'foret', 64.5, 2.2, 's').warp(44, 0, 6, .8, 'cretes', 24, 71.2, 'n');
   b.npc({ id: 'gr1', look: 'mineur_h', x: 44, z: 39, dir: 'o', trainer: 'gr1', sight: 4 }).npc({ id: 'gr2', look: 'enfant_a:2', x: 18, z: 41, dir: 'e', trainer: 'gr2', sight: 5 }).npc({ id: 'et4', look: 'eteigneur', x: 46, z: 7, dir: 's', trainer: 'et4', sight: 4 }).npc({ id: 'echo', look: 'ancien:2', x: 33, z: 25, dir: 'e', talk: 'echo' });
   b.chest('gr1', 14, 23, 'eclat_sagesse', 3).chest('gr2', 55, 42, 'abysse', 3).chest('gr3', 24, 9, 'montre', 1).chest('gr4', 11, 43, 'infusion', 2).chest('grh1', 10, 14, 'poussiere', 2, true).chest('gr5', 6, 14, 'plume_eleve', 1);
@@ -44,7 +44,7 @@ export const grotte = () => {
 export const grotte_haut = () => {
   const b = new MB('grotte_haut', 'Hautes galeries', 'grotte', 54, 42, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'Le vent passe entre les pierres', seed: 311, base: 4, dark: .6, indoor: true, amb: 'grotte' });
   const bas = or(E(11, 35, 8, 4.4, .2), R(7, 33, 6, 4), R(15, 33, 17, 5), E(39, 34, 9, 5, .2), R(36, 26, 6, 6)), milieu = or(E(40, 21, 8, 5, .2), R(28, 19, 8, 5), E(22, 20, 9, 5.4, .2), R(4, 18, 11, 5), E(6, 21, 4, 4, .1), R(36, 22, 6, 4), R(14, 13, 5, 6)), haut = or(E(15, 8, 8, 4.6, .2), R(20, 6, 14, 5), E(39, 9, 8, 4.4, .2), R(38, 6, 6, 4), R(14, 9, 5, 4));
-  const sol = strates(b, [[bas, 1], [milieu, 3], [haut, 5]]);
+  const sol = strates(b, [[bas, 1], [milieu, 3], [haut, 5]]); b.each(R(26, 13, 8, 4), i => { if (b.m.solid[i]) b.m.height[i] = Math.max(6, b.m.height[i]); });
   b.path([[9, 34], [12, 36], [30, 35], [39, 34], [39, 22], [23, 21], [16, 18]], 2, 'pierre').path([[17, 10], [17, 8], [36, 8], [41, 8]], 2, 'pierre').path([[16, 20], [6, 20]], 2, 'pierre');
   b.stairs(38, 27, 'n', 2).stairs(16, 15, 'n', 2);
   // une faille coupe la galerie du haut : la pierre ronde la comble
@@ -63,7 +63,7 @@ export const grotte_bas = () => {
   const b = new MB('grotte_bas', 'Profondeurs des Échos', 'grotte', 52, 42, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'Tout ce qui tombe finit ici', seed: 313, base: 4, dark: .78, indoor: true, amb: 'grotte' });
   const lac = or(E(16, 30, 8, 4.6, .2), R(7, 30, 4, 4)), bas = or(E(20, 26, 13, 8.6, .2), E(33, 29, 9, 6, .2), R(38, 22, 6, 8), R(22, 14, 11, 7), R(9, 18, 5, 6), R(6, 29, 6, 8), E(8, 36, 5, 3, .1)), ouest = or(E(9, 13, 6, 4, .2), R(7, 9, 6, 4), R(9, 14, 5, 4)), corniche = E(27, 12, 5, 3.4, .1), est = or(E(43, 13, 5.4, 6, .15), R(41, 8, 6, 5), R(38, 17, 6, 5));
   const sol = strates(b, [[bas, 1], [ouest, 3], [corniche, 3], [est, 3]]);
-  b.lake(and(lac, bas), 'galets', 'pierre').path([[9, 10], [11, 14], [11, 21], [20, 24], [33, 29], [40, 25], [40, 12], [43, 9]], 2, 'pierre').path([[27, 11], [27, 14]], 2, 'pierre');
+  b.lake(and(lac, bas, not(R(17, 25, 1, 1))), 'galets', 'pierre').path([[9, 10], [11, 14], [11, 21], [20, 24], [33, 29], [40, 25], [40, 12], [43, 9]], 2, 'pierre').path([[27, 11], [27, 14]], 2, 'pierre');
   b.stairs(11, 18, 'n', 2).stairs(39, 22, 'n', 2); devale(b, 26, 12);
   b.block('gb_o', 'rocher_fele', [[40, 17], [41, 17]]).each(R(37, 17, 9, 1), (i, x) => { if (x < 40 || x > 41) { b.m.solid[i] = 1; b.m.height[i] = 4; b.m.ground[i] = b.void(); } });
   niche(b, 9, 8, 'haut', 'grotte', 8.5, 38.4); niche(b, 43, 7, 'haut', 'grotte', 8.5, 10.4);

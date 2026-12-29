@@ -19,7 +19,7 @@ export const gue = () => {
   b.border([['chene', 4], ['chene2', 2], ['bouleau', 2]], 3); b.path([[8, 26], [8, 28]], 3).enigme('trou', 'gu_t', 8, 22, { txt: 'Le tronc prend la place de la planche emportée. On peut passer, une fois pour toutes !' }).enigme('bloc', 'gu_b', 8, 28, { aspect: 'tronc' });
   sylve(b, or(ilot, E(3.6, 30, 2.4, 1.6), E(51.4, 34, 2.4, 1.6), E(49, 10, 4, 3)), [['chene', 4], ['chene2', 2], ['bouleau', 3]]);
   b.prop('barque', 39.4, 28.6).prop('saule', 21, 26.4).prop('saule', 50, 31.6).props('lampion', [[39, 6], [33, 17], [28, 28]]).props('borne', [[10, 17], [7, 27], [39, 40]]).prop('banc', 49, 8.6);
-  b.deco([['cairn', 43, 7], ['nichoir', 21, 10], ['souche', 27, 12], ['carillon', 34, 30], ['charrette', 26, 30], ['nichoir', 17, 33], ['epouvantail', 30, 39]]);
+  b.deco([['cairn', 43, 7], ['nichoir', 21, 10], ['souche', 27, 12], ['charrette', 26, 30], ['nichoir', 17, 33], ['epouvantail', 30, 39]]);
   b.scatter([['roseaux', 1]], .4, bord(eau), { on: ['herbe', 'sable'] }).scatter([['rocher2', 4], ['rocher', 1]], .12, bord(eau), { edge: true, gap: 1 }).scatter([['nenuphar', 1]], .14, and(anse, eau), { water: true }).scatter([['rocher2', 2], ['buisson', 3], ['fougere', 4]], .34, pied(b), { edge: true });
   b.scatter([['fleurs', 4], ['fleurs_b', 3], ['fleurs_r', 1], ['herbe2', 4]], .15, undefined, { on: ['herbe'] });
   b.sign(33, 5, 'ROUTE DU VIEUX GUÉ\nNord : Clairval. Sud : Plaine des Rosées.\nLe gué, lui, a été emporté par la crue.').sign(11, 28, 'Planches posées par Lise. Il en manque une.\nUn tronc bien poussé ferait l’affaire.').sign(39, 43, 'Sud : Plaine des Rosées. Nord : Clairval, par le pont.');

@@ -14,7 +14,7 @@ export async function buildTerrain(carte: MapData, marge = 0) {
   const m = marge ? elargir(carte, marge) : carte;
   const names = PACK.meta.ground, n = names.length, tex = await (groundTex ??= layers(PACK.ground, n)), W = m.w, H = m.h;
   const at = (a: Uint8Array, x: number, z: number, d = 0) => x < 0 || z < 0 || x >= W || z >= H ? d : a[z * W + x], hAt = (x: number, z: number) => at(m.height, Math.max(0, Math.min(W - 1, x)), Math.max(0, Math.min(H - 1, z)));
-  const sol = new Uint8Array(W * H * 2); for (let k = 0; k < W * H; k++) { sol[k * 2] = m.ground[k]; sol[k * 2 + 1] = m.height[k]; } const id = new THREE.DataTexture(sol, W, H, THREE.RGFormat); id.needsUpdate = true;
+  const sol = new Uint8Array(W * H * 4), sens = traverse(m); for (let k = 0; k < W * H; k++) { sol[k * 4] = m.ground[k]; sol[k * 4 + 1] = m.height[k]; sol[k * 4 + 2] = sens[k]; } const id = new THREE.DataTexture(sol, W, H, THREE.RGBAFormat); id.needsUpdate = true;
   const pr = new Float32Array(40); names.forEach((k, i) => pr[i] = PRIO[k] ?? 0);
   const mat = new THREE.MeshLambertMaterial({ side: THREE.FrontSide }); (mat as any).defines = { NIM: 1 };
   mat.onBeforeCompile = sh => {
@@ -23,6 +23,7 @@ export async function buildTerrain(carte: MapData, marge = 0) {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray; varying vec4 vT; varying vec3 vW; varying vec3 vN2; uniform sampler2DArray uG; uniform sampler2D uId; uniform vec2 uSz; uniform float uPr[40]; uniform float uNat[40]; uniform float uIn,uNet,uVo,uLava,uPl,uMg;\n' + HEAD + `
 vec2 tq(vec2 q){ return floor(texelFetch(uId,ivec2(clamp(floor(q)+uMg,vec2(0),uSz-1.)),0).rg*255.+.5); } // sol, hauteur
 float tid(vec2 q){ return tq(q).r; }
+float tse(vec2 q){ return texelFetch(uId,ivec2(clamp(floor(q)+uMg,vec2(0),uSz-1.)),0).b*255.; } // sens de marche sur les planches
 float tih(vec2 q,float h,float i){ vec2 t=tq(q); return t.g==h?t.r:i; } // un sol ne déborde jamais d'un étage sur l'autre
 vec2 wob(vec2 p){ return uNet>.5?vec2(0):(vec2(vno(p*1.7),vno(p*1.7+31.))-.5)*.75+(vec2(vno(p*6.),vno(p*6.+13.))-.5)*.32; }
 vec2 brise(vec2 p,vec2 u,float i){ if(uNat[int(i)]>.5){ vec2 ce=floor(p*.5+vec2(vno(p*1.9),vno(p*1.9+7.))*.7); u+=floor(vec2(h21(ce),h21(ce+3.7))*64.)/32.; } return u; } // brise la répétition des sols naturels
@@ -33,7 +34,7 @@ vec3 nuance(vec2 p){ float mv=vno(p*.075+11.); return (.86+.28*vno(p*.19))*mix(v
   if(vT.x>2.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; if(vT.x>3.5){ float f=(vT.x-4.)*1.15; if(f>.03&&.5+(vno(p*2.1)*.55+vno(p*7.)*.45-.5)*2.1<f) discard; } /* la terre éboulée se perd dans le sol, sans bord droit */ tc=texture(uG,vec3(p*.5,vT.y)); }
   else if(vT.x<.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; { /* sur l'arête exacte d'une case, le pixel lisait la voisine, un étage plus bas ou plus haut : un fil clair courait le long des falaises */ float hv=ceil(vT.z-.01); if(tq(p).g!=hv){ vec2 e=fract(vW.xz), o=vec2(e.x<.1?-1.:e.x>.9?1.:0.,e.y<.1?-1.:e.y>.9?1.:0.)/32.; if(tq(p+vec2(0.,o.y)).g==hv) p.y+=o.y; else if(tq(p+vec2(o.x,0.)).g==hv) p.x+=o.x; else if(tq(p+o).g==hv) p+=o; } } float h0=tq(p).g; vec2 q=p+wob(p); if(tq(vec2(q.x,p.y)).g!=h0) q.x=p.x; if(tq(q).g!=h0) q.y=p.y; float i0=tid(q); if(i0==uPl||i0==uVo||tid(p)==uPl){q=p;i0=tid(p);} vec2 uvp=p; if(i0==uLava){uvp+=vec2(sin(uTime*.25+p.y)*.12,uTime*.035);uvp=floor(uvp*32.)/32.;}
     uvp=brise(p,uvp,i0);
-    if(uIn<.5&&i0==uPl&&(tid(p+vec2(3.,0.))==uPl||tid(p-vec2(3.,0.))==uPl)&&tid(p+vec2(0.,3.))!=uPl&&tid(p-vec2(0.,3.))!=uPl) uvp=p.yx; // passerelle d'est en ouest : les planches se posent en travers
+    if(uIn<.5&&i0==uPl&&tse(p)>1.5) uvp=p.yx; // passerelle d'est en ouest : les planches se posent en travers
     tc=texture(uG,vec3(uvp*.5,i0)); float pa=uPr[int(i0)];
     float n1=uPr[int(tih(q+vec2(0.,-.07),h0,i0))], n2=uPr[int(tih(q+vec2(-.05,0.),h0,i0))], n3=uPr[int(tih(q+vec2(0.,.05),h0,i0))];
     if(uIn<.5){ if(max(n1,n2)>pa) tc.rgb*=.66; else if(n3<pa) tc.rgb*=1.1; tc.rgb*=nuance(p); }
@@ -79,6 +80,8 @@ vec3 nuance(vec2 p){ float mv=vno(p*.075+11.); return (.86+.28*vno(p*.19))*mix(v
       else { quad([[x, bed(x, z), z], [x, bed(x, z + 1), z + 1], [x + 1, bed(x + 1, z + 1), z + 1], [x + 1, bed(x + 1, z), z]], 0, 1, 0, 0, 0, y, [ao(x, z), ao(x, z + 1), ao(x + 1, z + 1), ao(x + 1, z)]); }
       // passerelle de bois : une poutre de rive ferme chaque bord, le plancher ne s'arrête jamais à vif
       if (!m.indoor && m.ground[k] === PLK && !r && !m.pont?.[k]) for (const [dx, dz] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const a = x + dx, b = z + dz; if (a < 0 || b < 0 || a >= W || b >= H || m.ground[b * W + a] === PLK || m.pont?.[b * W + a] || m.ramp[b * W + a]) continue;
+        if (!m.water[b * W + a] && m.height[b * W + a] === h0 && (sens[k] === 2) === !!dx) { // au bout, le tablier s'appuie sur la rive par quelques planches de longueur inégale, sans courir plus loin
+          const N = 3; for (let n = 0; n < N; n++) { const s = [.36, .27, .33][(n + x + z) % 3], g = n / N, d2 = (n + 1) / N, hy = y + .05, [ax, bx] = dx ? dx > 0 ? [x + 1, x + 1 + s] : [x - s, x] : [x + g, x + d2 - .015], [az, bz] = dz ? dz > 0 ? [z + 1, z + 1 + s] : [z - s, z] : [z + g, z + d2 - .015], T = .92 + .1 * ((n * 7 + x * 3 + z) % 3); quad([[ax, hy, az], [ax, hy, bz], [bx, hy, bz], [bx, hy, az]], 0, 1, 0, 3, PLK, hy, [T, T, T, T]); quad([[ax, hy, bz], [ax, y - .02, bz], [bx, y - .02, bz], [bx, hy, bz]], 0, 0, 1, 3, PLK, hy, [.42, .34, .34, .42]); quad([[bx, hy, bz], [bx, y - .02, bz], [bx, y - .02, az], [bx, hy, az]], 1, 0, 0, 3, PLK, hy, [.4, .34, .34, .4]); quad([[ax, hy, az], [ax, y - .02, az], [ax, y - .02, bz], [ax, hy, bz]], -1, 0, 0, 3, PLK, hy, [.4, .34, .34, .4]); } continue; }
         const lar = .13, ht = y + .075, cx = x + .5 + dx * .5, cz = z + .5 + dz * .5, x0 = dx ? cx - (dx > 0 ? lar : .05) : x - .02, x1 = dx ? cx + (dx > 0 ? .05 : lar) : x + 1.02, z0 = dz ? cz - (dz > 0 ? lar : .05) : z - .02, z1 = dz ? cz + (dz > 0 ? .05 : lar) : z + 1.02;
         quad([[x0, ht, z0], [x0, ht, z1], [x1, ht, z1], [x1, ht, z0]], 0, 1, 0, 3, PLK, ht, [.74, .74, .74, .74]); quad([[x0, ht, z1], [x0, y - .12, z1], [x1, y - .12, z1], [x1, ht, z1]], 0, 0, 1, 3, PLK, ht, [.42, .34, .34, .42]); quad([[x1, ht, z1], [x1, y - .12, z1], [x1, y - .12, z0], [x1, ht, z0]], 1, 0, 0, 3, PLK, ht, [.4, .34, .34, .4]); quad([[x0, ht, z0], [x0, y - .12, z0], [x0, y - .12, z1], [x0, ht, z1]], -1, 0, 0, 3, PLK, ht, [.4, .34, .34, .4]); }
       const toit = m.toits?.indexOf(k) ?? -1; if (toit >= 0 && toit % 2 === 0) { const Y = m.toits![toit + 1] * LV; quad([[x, Y, z], [x, Y, z + 1], [x + 1, Y, z + 1], [x + 1, Y, z]], 0, 1, 0, 0, 0, Y, [1, 1, 1, 1]); }
@@ -108,6 +111,9 @@ const sousChute = (m: MapData, k: number) => { if (m.ramp[k] !== 1) return false
 /** Filets d'eau. Une case mouillée dont les quatre coins touchent la rive (« mince ») n'aurait pas d'eau visible : on la découpe en éventail, centre + 8 points du tour,
  *  avec la distance à la rive de chacun ; ses voisines larges font de même, pour que les deux eaux se rejoignent. null = case ordinaire. */
 const MINCES = new WeakMap<MapData, { d: Float32Array; m: Uint8Array }>();
+/** sens de marche sur les planches : 1 = du nord au sud, 2 = d'ouest en est ; elles se posent toujours en travers */
+const traverse = (m: MapData) => { const W = m.w, H = m.h, P = G('plancher'), o = new Uint8Array(W * H); if (m.indoor) return o; const va = (x: number, z: number, a: number, b: number) => { let n = 0; while (x >= 0 && z >= 0 && x < W && z < H && m.ground[z * W + x] === P) { x += a; z += b; n++; } const k = z * W + x; return [n, x >= 0 && z >= 0 && x < W && z < H && !m.water[k] ? 1 : 0]; };
+  for (let k = 0; k < W * H; k++) if (m.ground[k] === P) { const x = k % W, z = k / W | 0, e = va(x, z, 1, 0), w = va(x, z, -1, 0), s = va(x, z, 0, 1), n = va(x, z, 0, -1), h = e[1] + w[1], v = s[1] + n[1]; o[k] = h === 2 && v < 2 ? 2 : v === 2 && h < 2 ? 1 : e[0] + w[0] > s[0] + n[0] ? 2 : 1; } return o; };
 const mouille = (m: MapData, x: number, z: number) => x >= 0 && z >= 0 && x < m.w && z < m.h && !!(m.water[z * m.w + x] || m.pont?.[z * m.w + x] === 2);
 function maille(m: MapData, x: number, z: number): [number, number, number][] | null {
   const W = m.w, H = m.h; let r = MINCES.get(m);

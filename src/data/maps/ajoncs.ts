@@ -14,7 +14,7 @@ export const ajoncs = () => {
   // les chemins creux
   va([[0, 6.6], [9, 8], [18, 11.6], [21, 20], [17, 28.6], [21, 36], [31, 39.6], [40, 35], [43, 27.6], [51, 21.4], [59, 25.6], [61, 34], [71, 38]], 3); va([[18, 11.6], [30, 10], [41, 12.6], [48, 20.4]]); va([[31, 39.6], [38, 46], [50, 45.4], [59, 41.4], [63, 36]]); va([[17, 28.6], [8, 29.4], [6, 37]]);
   // la lande : ses sentiers, au vent
-  va([[26, 14], [27, 17.4], [35, 17], [41, 18], [39, 24], [37, 31], [28, 33.4], [26, 27], [25.6, 18]]); va([[33, 17], [33, 15]]); va([[31, 30], [31, 33]]); va([[31, 26], [31, 22]]); 
+  va([[27, 17.4], [35, 17], [41, 18], [39, 24], [37, 31], [28, 33.4], [26, 27], [25.6, 18]]); va([[33, 17], [33, 15]]); va([[31, 30], [31, 33]]); va([[31, 26], [31, 22]]); 
   va([[47, 13], [52, 15], [60, 16.4], [66, 18], [66.6, 27]]); va([[58, 16], [58, 13]]); va([[58, 11], [55, 9.6]]); va([[47, 28], [52, 28.6], [54, 34], [50, 39]]); va([[52, 28.6], [51, 26]]); va([[50, 39], [45.6, 40.4]]); va([[10, 13], [11, 20], [9, 24]]); va([[12, 12], [9, 15]]); va([[14, 35], [13, 42], [20, 46], [28, 47]]); va([[17, 43], [21, 42]]);
   b.stairs(33, 13, 's', 2).stairs(31, 35, 'n', 2).stairs(30, 28, 'n', 2).stairs(57, 13, 'n', 2).stairs(46, 14, 'e', 2).stairs(11, 11, 's', 2).stairs(18, 36, 'o', 2).stairs(49, 42, 'n', 2);
   return finir(b, lande, creux);
@@ -24,8 +24,8 @@ function finir(b: MB, lande: Shape, creux: Shape) {
   clairiere(b, or(E(6, 37, 2.6, 2), E(56, 9, 4, 2.4), E(31, 23.4, 4, 3)));
   b.zone(1, 'ajoncs', or(E(30, 7.6, 4, 1.4, .2), E(20, 17, 1.8, 4, .3), E(9, 27.6, 3, 1.4, .2), E(50, 47, 5, 1.4, .2), E(44, 24, 2, 3, .3), E(61, 29, 2, 3, .3), E(34, 20, 3, 1.4, .2), E(38, 27, 1.8, 3, .2), E(62, 18.4, 4, 1.6, .2), E(50, 32, 2.6, 3, .3), E(11, 17, 2.4, 3, .3), E(18, 47, 4, 1.8, .3)), ['herbe', 'herbe_seche']);
   b.border([['ajonc', 7], ['pin', 3], ['chene', 1]], 3); barre(b, R(41, 7, 2, 13), [], [['rocher', 2], ['rocher2', 3]], 1); sylve(b, or(creux, E(56, 9, 4, 2.4), E(31, 23.4, 4, 3)), [['pin', 4], ['ajonc', 3], ['chene', 1]], [['ajonc', 7], ['rocher2', 1], ['fougere', 2]]);
-  b.prop('moulin', 55, 7.4).props('cairn', [[29, 21], [61, 15], [14, 20], [50, 36]]).props('borne', [[24, 12], [27, 42], [56, 27.4]]).props('lampion', [[5, 9], [15, 9.6], [44.2, 33], [65, 35]]).prop('menhir', 33.6, 22, { s: 1.1 }).prop('menhir', 28.6, 22.6);
-  b.deco([['banc', 34, 25], ['charrette', 36, 9], ['souche', 12, 28], ['buches', 45, 44], ['nichoir', 40, 20], ['panier', 60, 8.4], ['tente', 21, 45], ['brasero', 19, 45], ['ruche', 53, 32]]);
+  b.prop('moulin', 55, 7.4).props('cairn', [[29, 21], [61, 15], [14, 20], [50, 36]]).props('borne', [[24, 12], [27, 42], [56, 27.4]]).props('lampion', [[8, 4], [15, 9.6], [42.9, 33], [68, 35]]).prop('menhir', 33.6, 22, { s: 1.1 }).prop('menhir', 28.6, 22.6);
+  b.prop('banc', 28.6, 26).deco([['charrette', 36, 9], ['souche', 12, 28], ['buches', 45, 44], ['nichoir', 40, 20], ['panier', 60, 8.4], ['tente', 21, 45], ['brasero', 19, 45], ['ruche', 53, 32]]);
   b.scatter([['ajonc', 8], ['rocher2', 2], ['fougere', 2]], .42, pied(b), { edge: true }).scatter([['fleurs', 6], ['fleurs_r', 2], ['herbe_seche', 4]], .2, undefined, { on: ['herbe'] }).scatter([['fougere', 3], ['buisson', 2]], .05, creux, { gap: 1 });
   b.sign(4, 5, 'ROUTE DES AJONCS\nOuest : Saulnoy. Est : Belle-Anse.\nEn bas, à l’abri. En haut, au vent.\nÉboulement au nord : prendre par le sud.').sign(66, 34.4, 'Est : Belle-Anse. On sent déjà la mer.').sign(35, 14, 'Au sud, par l’escalier : la lande et les Deux-Bavards.');
   b.warp(0, 4, .8, 6, 'saulnoy', 65.6, 47.5, 'o').warp(71.2, 35, .8, 6, 'belleanse', 2.4, 15.5, 'e');

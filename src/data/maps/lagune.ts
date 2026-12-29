@@ -17,10 +17,10 @@ export const lagune = () => {
   b.stairs(19, 18, 'n', 3).stairs(71, 18, 'n', 3).stairs(9, 30, 'n', 2).stairs(31, 33, 'n', 3).stairs(71, 37, 'n', 3).stairs(87, 37, 'n', 2).stairs(90, 50, 'e', 2);
   b.saut(98, 55, 2);
   // Port-Nacre
-  b.paint(E(73, 29, 13, 5.6, .1), 'paves').each(E(73, 29, 13, 5.6, .1), i => { if (!b.m.ramp[i] && b.m.height[i] === 2) b.m.path[i] = 1; });
+  b.paint(and(E(73, 29, 13, 5.6, .1), (x, z) => b.m.height[b.i(x, z)] === 2), 'paves').each(E(73, 29, 13, 5.6, .1), i => { if (!b.m.ramp[i] && b.m.height[i] === 2) b.m.path[i] = 1; });
   b.gite(61, 22, 'auberge_port').boutique(76, 21, 'criee').house({ x: 84, z: 23, w: 5, d: 4, h: 2.2, wall: 'chaux', roof: 't_rouge', style: 'pignon', door: 2 }, 'maison_nino', 4.5, 7.6);
-  b.beacon('lagune', 72, 30).props('lanterne', [[66, 27], [81, 26]]).props('oriflamme', [[66, 33], [79, 33]]).props('flotteurs', [[69, 40], [75, 40], [34, 40], [86, 34]]).props('torche', [[50, 6], [18, 22]]).props('borne', [[46, 12], [60, 14]]).props('casier', [[64, 32], [69, 45], [82, 28]]).prop('filet', 67.4, 45.4).prop('filet', 78.6, 45.4).prop('etal', 81, 32.4).prop('etal', 69.3, 26.3).prop('banc', 76.6, 25.5).prop('puits', 67.4, 31.1).prop('tonneau', 83.4, 28.4).prop('caisse', 84.5, 29.1);
-  b.deco([['carillon', 64, 31], ['carillon', 81, 31], ['jardiniere', 70, 29], ['jardiniere', 76, 29], ['charrette', 62, 30], ['cairn', 48, 8], ['cairn', 20, 20], ['cairn', 34, 36], ['nichoir', 56, 12]]);
+  b.beacon('lagune', 72, 30).props('lanterne', [[66, 27], [81, 26]]).props('oriflamme', [[69, 32], [75, 32]]).props('torche', [[50, 6], [18, 22]]).props('borne', [[46, 12], [60, 14]]).props('casier', [[64, 32], [69, 45], [82, 28]]).prop('filet', 67.4, 45.4).prop('filet', 78.6, 45.4).prop('etal', 81, 32.4).prop('etal', 69.3, 26.3).prop('banc', 76.6, 25.5).prop('puits', 67.4, 31.1).prop('tonneau', 83.4, 28.4).prop('caisse', 84.5, 29.1);
+  b.deco([['carillon', 64, 31], ['carillon', 81, 31], ['charrette', 62, 30], ['cairn', 48, 8], ['cairn', 20, 20], ['cairn', 34, 36], ['nichoir', 56, 12]]);
   // pontons : une boucle, puis l'arène
   b.bridge(71, 50, 3, 12).bridge(60, 60, 25, 3).bridge(60, 63, 3, 8).bridge(82, 63, 3, 8).bridge(60, 71, 25, 3).bridge(68, 66, 9, 5).bridge(71, 63, 3, 3); b.props('flotteurs', [[71, 56], [60, 60], [84, 60], [60, 73], [84, 73], [68, 66], [76, 66]]);
   // plage
@@ -52,7 +52,7 @@ export const maree = () => {
   const epi = or(R(12, 8, 1, 2), R(12, 12, 3, 2), R(31, 7, 1, 2), R(31, 11, 1, 1), R(29, 11, 2, 2), R(29, 7, 2, 2));
   const sol = strates(b, [[bas, 1], [or(R(6, 12, 5, 11), E(8, 14, 5, 5, .2), R(8, 9, 7, 4), R(31, 9, 5, 9), R(29, 8, 7, 4), balcon), 3], [salle, 5]].map(([s, h]) => [and(s as Shape, not(epi)), h] as [Shape, number]));
   b.lake(and(lac, sol), 'galets', 'pierre'); b.path([[16, 38], [16, 30], [9, 26], [9, 15], [12, 10], [22, 9]], 2, 'pierre').path([[17, 30], [24, 26], [31, 25], [33, 14], [32, 10], [22, 9]], 2, 'pierre'); b.stairs(8, 23, 'n', 2).stairs(32, 18, 'n', 2).stairs(13, 10, 'e', 2).stairs(31, 9, 'o', 2); devale(b, 21, 12, 3); devale(b, 19, 20);
-  b.props('torche', [[13, 33], [20, 31], [7, 21], [34, 12], [18, 5], [26, 5]]).props('corail', [[11, 28], [27, 27], [41, 24], [11, 18], [26, 15]]).props('coquillage', [[14, 31], [18, 33], [28, 25], [9, 19], [20, 11]]).props('cristaux', [[34, 28], [5, 11], [15, 6], [18, 17]]).prop('conque', 22.5, 6);
+  b.props('torche', [[13, 33], [19, 33], [7, 21], [34, 12], [18, 5], [26, 5]]).props('corail', [[11, 28], [27, 27], [41, 24], [11, 18], [26, 15]]).props('coquillage', [[14, 31], [18, 33], [28, 25], [9, 19], [20, 11]]).props('cristaux', [[34, 28], [5, 11], [15, 6], [18, 17]]).prop('conque', 22.5, 6);
   b.zone(1, 'abysse', and(sol, not(or(salle, lac, balcon, R(13, 32, 7, 8))))); b.scatter([['stalagmite', 4], ['rocher2', 3]], .07, and(sol, not(salle)), { gap: 1, sep: 1 }).scatter([['champi_bleu', 1], ['petits_champi', 3]], .05, and(sol, not(salle)), { gap: 1 });
   b.porte('mr_v1', 'e_mr_l1 & e_mr_l2', 'vanne', [[12, 10], [12, 11]]).porte('mr_v2', 'e_mr_l1 & e_mr_l2', 'vanne', [[31, 9], [31, 10]]).enigme('levier', 'mr_l1', 4, 12, { txt: 'Une vieille vanne de cuivre. Une chaîne file vers l’est, une autre vers la salle haute.' }).enigme('levier', 'mr_l2', 34, 11, { txt: 'La sœur jumelle de la vanne de l’ouest. La salle haute ne s’ouvre que si les deux sont levées.' });
   b.warp(13, 39.2, 7, .8, 'lagune', 30.5, 42.6, 's');

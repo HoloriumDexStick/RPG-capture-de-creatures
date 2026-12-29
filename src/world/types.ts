@@ -22,7 +22,7 @@ export interface MapData {
   props: PropInst[]; buildings: Building[]; warps: Warp[]; npcs: NpcDef[]; chests: Chest[]; obstacles: Obstacle[]; signs: Sign[]; lights: Light[]; beacons: { x: number; z: number; id: string }[];
   /** lieu en contrebas : la lumière baisse avec l'altitude du héros, de `haut` à `bas` */ profond?: { haut: number; bas: number; noir: number }; /** objets à pousser, dalles, leviers, portes, cadrans, miroirs, lucioles */ enigmes?: Enigme[]; /** heure propre au lieu */ heure?: number; /** ici, le liquide est de la lave : jamais franchissable, et elle éclaire */ lave?: boolean; /** carte taillée dans la roche : ses plateaux, où l'on ne va pas, portent aussi leur crête */ taillee?: boolean; /** nom du cadran qui règle l'heure de plusieurs cartes à la fois */ domaine?: string; /** quartiers qui vivent chacun à leur heure */ heures?: { x: number; z: number; r: number; h: number }[]; /** nuit épaisse en plein air, 0..1 : on ne voit que ce que l'on éclaire */ ombre?: number;
   /** dresseurs et rencontres propres à une carte de l'éditeur */ dresseurs?: Record<string, Trainer>; tables?: Record<string, Enc[]>;
-  spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; sauts?: Saut[]; /** cases couvertes par une pente à dévaler : 1..4 = descend vers N,E,S,O */ toits?: number[]; glisse?: Uint8Array; pont?: Uint8Array; flow?: Float32Array;
+  spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; /** décors demandés à deco() mais jamais posés, faute de place : le test « cartes » les refuse */ oublis?: string[]; sauts?: Saut[]; /** cases couvertes par une pente à dévaler : 1..4 = descend vers N,E,S,O */ toits?: number[]; glisse?: Uint8Array; pont?: Uint8Array; flow?: Float32Array;
 }
 /** lisière : au-delà du bord, les arbres et les rochers du pourtour se répètent en miroir, sauf dans l'axe des routes */
 export function lisiere(m: MapData, P: number): PropInst[] {
@@ -39,12 +39,12 @@ export interface Pont { x: number; z: number; w: number; d: number; axe: 'ns' | 
 /** touche-t-on le garde-corps d'un pont ? On n'y entre et n'en sort que par ses deux bouts. */
 export const rambarde = (m: MapData, x: number, z: number, r: number) => !!m.ponts?.some(p => { const [u, v, L] = p.axe === 'ns' ? [x - p.x, z - p.z, p.d] : [z - p.z, x - p.x, p.w]; return v > -.15 - r * .7 && v < L + .15 + r * .7 && (Math.abs(u - .1) < r + .07 || Math.abs(u - 2.9) < r + .07); });
 /** cambrure du tablier d'un pont */
-export const cambre = (t: number) => .42 * Math.sin(Math.PI * Math.max(0, Math.min(1, t))) ** .8;
+export const cambre = (t: number, L = 7) => .06 * L * Math.sin(Math.PI * Math.max(0, Math.min(1, t))) ** .8;
 export const LV = 1; // hauteur d'un niveau
 /** ramp : 0 = aucune, sinon 1..4 = monte vers N,E,S,O (la case est au niveau bas) */
 export function groundY(m: MapData, x: number, z: number) {
   const i = Math.max(0, Math.min(m.w - 1, Math.floor(x))), j = Math.max(0, Math.min(m.h - 1, Math.floor(z))), k = j * m.w + i, h = m.height[k], r = m.ramp[k], u = x - i, v = z - j;
-  if (m.pont?.[k]) for (const p of m.ponts!) if (x >= p.x && x < p.x + p.w && z >= p.z && z < p.z + p.d) return h * LV + cambre(p.axe === 'ns' ? (z - p.z) / p.d : (x - p.x) / p.w);
+  if (m.pont?.[k]) for (const p of m.ponts!) if (x >= p.x && x < p.x + p.w && z >= p.z && z < p.z + p.d) return h * LV + (p.axe === 'ns' ? cambre((z - p.z) / p.d, p.d) : cambre((x - p.x) / p.w, p.w));
   const gl = m.glisse?.[k]; if (gl) return (h + pente(gl === 1 ? 1 - v : gl === 2 ? u : gl === 3 ? v : 1 - u)) * LV;
   if (!r) return h * LV - (m.water[k] ? .28 : 0); return (h + Math.max(0, Math.min(1, r === 1 ? 1 - v : r === 2 ? u : r === 3 ? v : 1 - u))) * LV;
 }
