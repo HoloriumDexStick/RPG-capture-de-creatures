@@ -25,7 +25,7 @@ TypeScript, rendu WebGL par Three.js, assemblage par esbuild. Aucune ressource e
 
 Le parti pris est décrit dans [ART.md](ART.md). Deux chaînes, selon ce que l'on dessine :
 
-- **décor** (code) : `arbres.mjs`, `palmier.mjs`, `rue.mjs` (extérieur), `mobilier.mjs` (intérieur) et `props.mjs` (petite nature) sculptent des volumes que `voxel.mjs` convertit en cubes fins ; `ground.mjs` peint les sols et les murs ; `monde.mjs` la carte du monde. Tout est refait par `npm run art`, qui ne recalcule que ce qui a changé ;
+- **décor** (code) : `arbres.mjs`, `ecorce.mjs` (écorce commune à tous les troncs), `palmier.mjs`, `rue.mjs` (extérieur), `mobilier.mjs` (intérieur) et `props.mjs` (petite nature) sculptent des volumes que `voxel.mjs` convertit en cubes fins ; `ground.mjs` peint les sols et les murs ; `monde.mjs` la carte du monde. Tout est refait par `npm run art`, qui ne recalcule que ce qui a changé ;
 - **vivants, objets, interface** (planches) : `nimbe.py`, `personnage.py`, `accroupi.py`, `objets.py`, `lanternes.py` et `interface.py` lisent `dessins/` et écrivent dans `assets/`. `natif.py` ramène un dessin à sa vraie grille de pixels.
 
 | Pour refaire… | Commande |

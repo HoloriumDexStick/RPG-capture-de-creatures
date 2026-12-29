@@ -50,7 +50,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.18.2 | `01e044d` |
 | v0.18.3 | `2f2c696` |
 | v0.18.4 | `79f93c2` |
-| v0.18.5 | dernier commit de la branche |
+| v0.18.5 | `9a81e48` |
+| v0.18.6 | dernier commit de la branche |
+
+## v0.18.6 — Tous les arbres au niveau de l’Arbre qui rêve
+
+- **Quatorze essences reprises.** Onze reçoivent une écorce sculptée : chênes, arbre ancien, arbre d’automne, cerisier, saule, rosier et quatre arbres des songes (nervures, fibres dans le sens du bois, racines noueuses, mousse) à la place des zigzags peints.
+- **Bouleau** : écorce blanche à traits couchés, nœuds noirs, pied crevassé. **Sapins** : étages de rameaux séparés, ombre dessous, tronc caché. **Saule** : mèches de longueurs inégales, ouvertes devant le tronc.
+- Le code de l’écorce est commun à tous les arbres (`tools/art/ecorce.mjs`).
 
 ## v0.18.5 — Les lianes de l’Arbre qui rêve
 
