@@ -47,7 +47,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.17.0 | `3a882bf` |
 | v0.18.0 | `7b2e120` |
 | v0.18.1 | `bacb36c` |
-| v0.18.2 | dernier commit de la branche |
+| v0.18.2 | `01e044d` |
+| v0.18.3 | dernier commit de la branche |
+
+## v0.18.3 — L’écorce de l’Arbre qui rêve
+
+- **Le tronc n’est plus lisse** : de grosses nervures en relief s’enroulent, se rejoignent et s’interrompent sur le fût, l’arche, les racines et les branches, avec des creux profonds, des fibres dans le sens du bois et quelques entailles.
+- La sève turquoise coule dans ces creux, un lierre bleu-vert grimpe et retombe devant la voûte, et la mousse pousse sur ce qui regarde le ciel.
+- Le grain du tronc est plus fin.
 
 ## v0.18.2 — L’Arbre qui rêve
 
