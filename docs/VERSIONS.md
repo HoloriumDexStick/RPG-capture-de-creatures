@@ -53,7 +53,21 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.18.5 | `9a81e48` |
 | v0.18.6 | `bcc2800` |
 | v0.18.7 | `ab0c509` |
-| v0.18.8 | dernier commit de la branche |
+| v0.18.8 | `c8d0cdf` |
+| v0.19.0 | dernier commit de la branche |
+
+## v0.19.0 — La Route des Digues
+Le sud-est reprend : depuis Baie-des-Grues, la route de l’est s’ouvre enfin.
+- **Une nouvelle route**, sur une haute digue entre un lac et des champs en contrebas. Six levées de terre descendent vers le sud, séparées par quatre casiers : des champs que l’on noie ou que l’on vide.
+- **Un mécanisme nouveau, les vannes.** Une vanne remplit deux casiers et en vide deux autres : l’eau monte ou descend sous les yeux du joueur. À sec, on traverse le fond à pied ; plein, on le traverse sur le dos d’un Nimbe. Un coffre au fond disparaît sous l’eau et revient quand elle part.
+- **Le Moulin de la Noue** : une grande roue qui tourne, une pièce où l’on entre, un pont-levis à abaisser pour ouvrir le raccourci du haut.
+- Treize coffres dehors et un au moulin, sept dresseurs, quatre habitants. Trois recoins fermés pour de bon par les ronces, la brume ou le feu.
+- Le lieu est à sa vraie forme sur la carte du monde.
+- Quatre décors nouveaux ; le casier et le pont-levis se posent aussi dans l’éditeur.
+
+Vérifications ajoutées : tous les réglages des vannes sont rejoués, à pied comme à la nage. On n’est jamais coincé et chaque coffre s’atteint.
+
+**Pas encore là** : le Marais de Fangeline, au bout de la route. Un message le dit sur place.
 
 ## v0.18.8 — Rien d’inutile
 Les 276 vues des cartes d’extérieur et de grotte ont été relues une seconde fois, à la recherche d’objets et de bouts d’objets sans raison d’être.
