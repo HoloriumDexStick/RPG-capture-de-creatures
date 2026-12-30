@@ -9,7 +9,7 @@ Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 ![Plan du monde](images/plan-monde.png)
 
 - **20 villes** : 8 principales (l'histoire et les Gardiens), 7 que l'on traverse en chemin, 5 qui s'ouvrent après la fin.
-- **2 carrefours** : deux routes ne se croisent jamais dans le vide, il y a toujours un lieu rond et nommé. La Plaine des Rosées (jouable) au centre, les Trois-Chemins au sud de Sylvombre.
+- **2 carrefours** : deux routes ne se croisent jamais dans le vide, il y a toujours un lieu rond et nommé. La Plaine des Rosées au centre, les Trois-Chemins au sud de Sylvombre, tous deux jouables.
 - **23 routes**, sans croisement inutile. Droites sur ce plan, jamais en jeu.
 - **20 lieux annexes**, au bord des routes : grottes, bois, manoir, hôtel, grands magasins, thermes, îles, mont.
 - **6 autres passages** (pointillés) : la Grotte des Échos et les Galeries de braise, déjà comptées dans les annexes, et quatre traversées en bateau, sans carte propre.
@@ -87,7 +87,7 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 | **Cartes anciennes resserrées (fait, v0.14.0)** | — | Vergers, Gué, Plaine, Pétales, Saules, Salines, Corniche, Ajoncs | Sylvombre, Crêtes, Côte de Nacre, Marées, Passage des Racines, Cascade | — |
 | **Mécanismes nouveaux (fait, v0.15.0)** | — | Gorge et Ruches resserrées ; courant, brume, cascades | glace du Bois des Songes, croûte des Galeries, rondes des Mines | — |
 | **Intérieurs par pays, Gouffre (fait, v0.16.0)** | 11 maisons ouvertes | — | Gouffre et Seuil de Minuit | 2 |
-| **4 (en cours : Baie-des-Grues, v0.17.0 ; Route des Digues, v0.19.0 ; Fangeline, v0.21.0)** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
+| **4 (en cours : Baie-des-Grues, v0.17.0 ; Route des Digues, v0.19.0 ; Fangeline, v0.21.0 ; Grands Fûts, Trois-Chemins et Grand Vent, v0.22.0)** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
 | **5** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
 

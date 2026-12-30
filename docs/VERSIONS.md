@@ -58,7 +58,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.19.1 | `659c39a` |
 | v0.20.0 | `2aa4490` |
 | v0.20.1 | `a21ff22` |
-| v0.21.0 | dernier commit de la branche |
+| v0.21.0 | `d1d5a85` |
+| v0.22.0 | dernier commit de la branche |
+
+## v0.22.0 — De Sylvombre à la mer, par les Trois-Chemins
+Il manquait la route entre Sylvombre et Baie-des-Grues. Elle existe, en trois cartes, et tout l’est du monde se parcourt à pied.
+- **Route des Grands Fûts** : une forêt coupée par des ravins, sans pont. **Mécanisme nouveau** : de très grands arbres morts tiennent encore debout au bord ; on les pousse depuis leur pied, ils tombent en travers et font un pont pour toujours. Il faut trouver le bon côté.
+- **Trois-Chemins** : la place ronde où se croisent les routes, avec sa Veilleuse, le relais et la maison du cantonnier. Trois bras de chemin s’enroulent autour de la place. Une quête, « L’encoche vide », et un secret : un poteau qui a une encoche de trop.
+- **Route du Grand Vent** : trois grandes marches qui descendent vers la mer. **Mécanisme nouveau** : des couloirs de vent emportent le marcheur ; un rocher y sert d’abri, une manche à air montre le sens. Le grand moulin retourne tous les vents à la fois.
+- **Trois intérieurs habités**, treize dresseurs, une quête, et un recoin fermé pour de bon au moins sur chaque carte.
+- **Accès** : le passage au sud de Sylvombre s’ouvre avec le Sceau de l’Onde.
+- **Correction** : une partie reprise sur un étang gelé dont la glace a fondu ramène au bord, plus jamais dans l’eau.
+- **Éditeur** : arbre à pousser, couloir de vent, borne à main, manche à air, grand poteau.
+
+La sortie est des Trois-Chemins mène à Rochelande ; elle reste fermée tant que cette ville n’existe pas.
 
 ## v0.21.0 — Fangeline, la ville dans la brume
 Deuxième ville du sud-est, au bout de la Route des Digues, avec la sixième salle de Gardien ouverte.

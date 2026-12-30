@@ -100,6 +100,10 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.21.0 | le chemin d’un escalier traçait une bande claire sur un sol sombre | la terre d’un escalier reprend le sol du pays | à l’œil |
 | v0.21.0 | un lampion juste devant un escalier | rien dans l’axe d’un escalier, à deux cases | à l’œil |
 | v0.21.0 | un arbre d’un autre pays, trop vif pour un marais | une essence propre au lieu (`saule_noir`) | à l’œil |
+| v0.22.0 | une ville annoncée au sud d’une autre sans aucune route entre les deux | avant un nouveau lieu, suivre du doigt chaque liaison du plan du monde | à l’œil, sur la vue du monde |
+| v0.22.0 | des rochers posés sur une seule ligne en travers d’une rivière : on dirait un barrage | décaler chaque rocher, en biais | à l’œil |
+| v0.22.0 | une lande plantée de grands pins serrés : le vent ne se voit plus | la végétation basse d’abord, les arbres par bouquets | à l’œil |
+| v0.22.0 | un arbre dessiné couché, plat une fois debout | dessiner un objet qui bascule dans sa position debout, écorce sur toutes ses faces | à l’œil, dans les deux positions |
 
 ## À reprendre
 
