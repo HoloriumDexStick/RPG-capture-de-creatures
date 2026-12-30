@@ -1,0 +1,103 @@
+# CARTES — le procédé
+
+Comment on fabrique une carte de NIMBES, dans l’ordre. On le suit pour chaque nouvelle carte et pour chaque reprise. **Il grandit avec le jeu** : chaque problème trouvé ajoute une ligne au [carnet](#carnet-des-problèmes), et un contrôle quand il se mesure.
+
+Les outils cités sont décrits dans [TECHNIQUE.md](TECHNIQUE.md) ; les lieux à venir dans la [feuille de route](FEUILLE_DE_ROUTE.md). Cartes à imiter : **Route des Pétales** (spirale), **Route des Saules** (rivière qui revient sur elle-même), **Route de la Gorge** (relief et torrent), **Thermes de Cendre** (deux eaux qui se rejoignent).
+
+## 1. L’idée
+
+- [ ] **Une phrase** résume le lieu : ce qu’on y voit, ce qu’on y fait, ce qu’on raconte en sortant. Sans cette phrase, on ne dessine pas.
+- [ ] **Une seule nouveauté** : un mécanisme propre au lieu, montré sans danger, puis seul, puis combiné.
+- [ ] **Une forme que les cartes voisines n’ont pas** : spirale, boucle en huit, éventail, gradins autour d’un creux, rivière en lacet, crête en diagonale…
+- [ ] **Une palette** : essences, sols, falaises, lumière, décor de combat.
+- [ ] Les entrées sont du côté indiqué par la carte du monde.
+
+## 2. La masse et les lignes
+
+On pose le plein avant le vide, et **en biais dès le premier trait**.
+
+- [ ] La masse centrale (lac, colline, bois, gouffre) que l’on contourne.
+- [ ] L’eau : une source, un lit qui tourne, une fin. Un affluent ou un bras qui la rejoint vaut mieux qu’un seul trait. Lit d’au moins 2 cases, sauf pour un gué d’énigme.
+- [ ] Le relief : des étages qui se chevauchent et tournent autour de la masse, jamais des étagères l’une sous l’autre.
+- [ ] Les chemins : ils montent en travers de la pente, se croisent et se rejoignent. Au moins deux façons d’aller d’un point important à l’autre, une boucle, un détour imposé, un raccourci qui se gagne.
+- [ ] Pour une grotte : des salles de tailles différentes, reliées de travers ; jamais deux ailes jumelles.
+- [ ] Ce qui est bâti reste d’équerre (salle de Gardien, tombeau, salins, digues, place d’une ville) et tranche sur le reste.
+
+## 3. La pliure
+
+- [ ] La carte écrite, on la courbe : `.pli([[x, z, rx, rz, angle]…], …salles à garder droites)` juste avant `.done()`. Deux tours de sens contraire donnent un S ; 45 à 60 degrés se voient, 20 ne se voient pas.
+- [ ] Si la carte reste raide après la pliure, c’est le dessin de départ qui est à refaire : la pliure assouplit, elle ne rattrape pas un mauvais plan.
+
+## 4. Le premier regard : le plan nu
+
+`node tools/formes.mjs dossier carte` donne le plan sans décor et ses mesures. **On ne pose aucun décor tant que ce plan n’est pas beau.**
+
+| Mesure | On vise | Le test refuse |
+|---|---|---|
+| contours en biais | 45 % ou plus | moins de 36 % |
+| falaise toute droite | 10 cases ou moins | plus de 16 |
+| rive toute droite | 6 cases ou moins | plus de 11 |
+| plan en miroir | 50 % ou moins | plus de 62 % |
+
+- [ ] En fermant à demi les yeux, on reconnaît une forme, pas des bandes ni une croix.
+- [ ] Aucune eau coupée, aucun chemin qui finit sans raison.
+
+## 5. Les blocages
+
+- [ ] Depuis l’entrée, sans rien résoudre, environ un tiers de la carte est ouvert.
+- [ ] La route directe se voit, mais le terrain la coupe.
+- [ ] Au moins un obstacle de Sceau ferme un vrai cul-de-sac, visible depuis le chemin, avec un trésor plus rare derrière.
+- [ ] Un dresseur ne s’évite pas ; les autres gardent un virage ou un bout de pont.
+- [ ] Une erreur ramène au départ de l’énigme, sans perte.
+
+## 6. Le décor
+
+- [ ] Les bois et la roche remplissent tout ce qui n’est ni chemin ni clairière, et continuent au-delà du bord.
+- [ ] Chaque objet a sa raison d’être là. Sinon on ne le pose pas.
+- [ ] Rien ne cache un coffre, un panneau, un habitant, une porte ou le héros.
+- [ ] Un coin caché récompense la curiosité.
+- [ ] Toute maison s’ouvre sur quelqu’un.
+
+## 7. Le contrôle
+
+1. `npm run art`, `npm run build`, puis les tests `cartes`, `progression`, `énigmes`, `éditeur`, `gîtes`, `scripts` et `sauvegardes`.
+2. **La carte entière** : `node tools/plans.mjs dossier carte`. La forme se lit-elle toujours, une fois habillée ?
+3. **De près, pan par pan** : `node tools/raccords.mjs dossier carte`. On suit chaque rivière de sa source à sa fin, puis chaque falaise d’un bout à l’autre : c’est là que se cachent les coupures.
+4. Un défaut trouvé se corrige **à la source** (l’outil commun), puis on repasse toutes les cartes que cet outil touche.
+5. Un test qui passe ne suffit pas : ce qui déplaît à l’œil est un défaut.
+
+## 8. La livraison
+
+- [ ] Tous les tests passent sur la version finale.
+- [ ] Le propriétaire reçoit l’image de **chaque** carte touchée et la vue du monde.
+- [ ] On dit ce qui n’est pas encore au niveau.
+- [ ] Le carnet ci-dessous est à jour.
+
+## Carnet des problèmes
+
+Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On essaie d’abord le contrôle sur le défaut lui-même : s’il ne le voit pas, il ne sert à rien.
+
+| Vu en | Le problème | Ce qu’on fait maintenant | Contrôle |
+|---|---|---|---|
+| v0.6.1 | une route « à quatre passages » qui paraît toute droite | elle zigzague, monte et redescend un vrai relief | à l’œil |
+| v0.11.0 | tout est accessible, il suffit de contourner | un obstacle ferme un vrai cul-de-sac (`barre`) | test `progression` |
+| v0.13.0 | la lave s’écarte poliment du sentier | le terrain coupe la route directe | test `progression` |
+| v0.13.1 | des coulées de lave venues de nulle part | une source et une fin visibles | à l’œil |
+| v0.14.0 | des cartes comme des carrés vides | la masse d’abord, le chemin creusé dedans (`sylve`, `tailler`) | à l’œil |
+| v0.18.0 | la porte d’une salle de Gardien n’est pas centrée | un axe : porte, allée, escalier, Gardien | test `cartes` |
+| v0.18.7 | un raccord d’eau et de falaise bâclé | une cascade est une seule eau ; photos pan par pan | test `cartes` (raccords) |
+| v0.18.8 | des ponts trop longs, des objets inutiles | un pont couvre l’eau et une case par rive | test `cartes` |
+| v0.19.1 | des coffres et des habitants derrière un arbre | `clairs` dégage la vue ; doublons et entailles effacés | test `cartes` (dessin) |
+| v0.20.0 | des étagères horizontales, une rivière de haut en bas | dessin en biais, puis pliure | test `cartes` (forme) |
+| v0.20.0 | la pliure coupait une rivière (Ruches, Gorge) | `plier` rouvre le lit au plus court | en partie : l’eau qui ne se touche que par un coin ; le reste à l’œil |
+| v0.20.0 | des langues d’eau et des pointes de terre d’une case | elles se retirent jusqu’à la rive | à l’œil |
+| v0.20.0 | effacer une « miette » d’eau ouvrait un trésor fermé (Grotte des Échos) | relancer `progression` après toute retouche de l’eau | test `progression` |
+| v0.20.0 | des grottes et des villes en miroir | deux moitiés qui ne se répondent pas | test `cartes` (forme) |
+
+## À reprendre
+
+Le test les tolère pour l’instant, sans les laisser empirer. Une carte reprise quitte cette liste **et** sa ligne dans `MIROIR` ou `LONG` (`tools/test.mjs`).
+
+- **Trop en miroir** : Fond de la mine, Profondeurs des Échos, Rosépine, Passage des Racines, Ambrelune, Grotte des Marées.
+- **Une falaise encore trop droite** : Mines de Hautécaille, Crêtes d’Ardoise.
+- **Trop carrées à l’œil** : Hautes galeries.

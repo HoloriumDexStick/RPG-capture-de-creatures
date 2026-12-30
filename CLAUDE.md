@@ -14,6 +14,7 @@ Répondre au propriétaire du projet **en français, avec des mots simples**.
 - Un Nimbe garde la même stature de face, de dos et de profil (clé `tailles`, calculée dans `tools/art/build.mjs`).
 
 ## Cartes
+- **Avant toute carte, lire `docs/CARTES.md` et suivre ses étapes dans l'ordre.** Chaque problème trouvé (par le propriétaire ou un contrôle) ajoute aussitôt une ligne à son carnet, avec un contrôle automatique quand il se mesure. Le plan nu (`node tools/formes.mjs dossier carte…`) doit être beau avant de poser le moindre décor.
 - Jamais une simple route droite : au moins deux chemins entre deux points importants, des boucles, des raccourcis à sens unique (`saut`), des coins cachés récompensés, des détours facultatifs.
 - La géographie commande : relief, eau, bois, puis routes, puis habitants. Aucun mur invisible. On arrive toujours du côté d'où l'on vient (sortir par le bas = arriver par le haut). Un escalier a deux bords, une sortie de grotte laisse entrer le jour. La carte du monde ne dévoile rien de l'histoire. Après un changement de carte, `npm run art` remet la carte du monde à jour.
 - Une grotte dépose toujours le joueur devant la sortie par laquelle il est entré. Un coffre vidé disparaît. Le contour des continents (`dessins/carte/continents.png`) est le tracé du propriétaire : ne pas le remplacer.

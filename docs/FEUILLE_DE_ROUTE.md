@@ -68,12 +68,12 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 - **Un lieu, un mécanisme** : montré sans danger, puis seul, puis combiné. Se tromper coûte un pas en arrière, jamais un blocage.
 - **Le retour est court** : saut, raccourci ouvert une fois pour toutes, ou sortie au fond.
 - **La variété vient du répertoire** : une douzaine de formes, chacune trois ou quatre fois au plus. D’une carte à la suivante, cinq traits sur sept changent (forme, axe, largeur, longueur, matière, ciel, verrou).
-- **Eau et lave** : un bassin compact, avec une source ; jamais un filet qui serpente.
+- **Eau et lave** : une source et une fin ; un lit assez large, qui tourne.
 - **Dresseurs** : sur le chemin, à un virage ou un bout de pont ; un ou deux par route ne s’évitent pas.
 - **Objets visibles** : au bout d’un endroit étroit, vus avant d’être atteints.
 - **Une ville, une silhouette** : un métier, une matière, un vide au centre, deux hauteurs, un recoin qui attend un Sceau.
 
-**Ordre de construction d’une carte** : une phrase qui la résume ; les entrées ; la masse centrale ; l’axe qui la contourne ; la boucle ; les bords ; les hauteurs ; les haies ; l’eau ; puis l’herbe, les dresseurs, les objets et les panneaux.
+**Comment on fabrique une carte**, étape par étape : [CARTES.md](CARTES.md).
 
 **Fait en v0.9.0.** Les énigmes de NIMBES s’appuient sur les quatre heures du Cadran, avec toujours un moyen, sur place, de changer l’heure. Quatre mécanismes existent, dans le jeu et dans l’éditeur : objet que l’on pousse, levier ou dalle, cadran qui change l’heure d’un lieu, lumière qui ne montre qu’autour de soi (et les miroirs qui la conduisent).
 

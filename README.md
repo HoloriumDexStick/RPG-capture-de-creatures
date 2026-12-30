@@ -39,6 +39,7 @@ Double-clique sur **`EDITEUR.bat`** : l’éditeur de cartes s’ouvre dans sa p
 | les personnages, leurs rôles et leurs variantes | [docs/PERSONNAGES.md](docs/PERSONNAGES.md) |
 | ce qui a changé à chaque version | [docs/VERSIONS.md](docs/VERSIONS.md) |
 | ce qui est prévu, et les cartes à venir | [docs/FEUILLE_DE_ROUTE.md](docs/FEUILLE_DE_ROUTE.md) |
+| comment on fabrique une carte | [docs/CARTES.md](docs/CARTES.md) |
 | les règles de dessin | [docs/ART.md](docs/ART.md) |
 | comment ajouter un Nimbe | [docs/DESSINER_UN_NIMBE.md](docs/DESSINER_UN_NIMBE.md) |
 | comment le code est rangé | [docs/TECHNIQUE.md](docs/TECHNIQUE.md) |
