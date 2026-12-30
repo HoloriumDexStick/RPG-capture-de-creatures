@@ -59,7 +59,7 @@ export const petales = () => {
   b.npc({ id: 'rp1', look: 'fermier:3', x: 39, z: 51, dir: 's', trainer: 'rp1', sight: 3 }).npc({ id: 'rp2', look: 'enfant_b:4', x: 79, z: 24, dir: 'e', trainer: 'rp2', sight: 4 }).npc({ id: 'rp3', look: 'enfant_a:2', x: 38, z: 44, dir: 'n', trainer: 'rp3', sight: 3 }).npc({ id: 'rp4', look: 'pecheur:3', x: 49, z: 70, dir: 's', trainer: 'rp4', sight: 3 }).npc({ id: 'rp5', look: 'villageoise:3', x: 88, z: 73, dir: 'n', trainer: 'rp5', sight: 6 });
   b.chest('pet1', 46, 19, 'verre', 4).chest('pet2', 73, 50, 'infusion', 2).chest('pet3', 45, 31, 'eclat_sagesse', 1).chest('pet4', 27, 29, 'plume_or', 1).chest('pet5', 9, 74, 'gourde', 1).chest('pet6', 63, 75, 'coquille', 1).chest('pet7', 32, 80, 'argent', 3).chest('pet8', 88, 40, 'eveil', 1).chest('peth1', 29, 44, 'baie', 3, true).chest('peth2', 75, 14, 'miel', 1, true).chest('peth3', 58, 61, 'poussiere', 1, true);
   b.trigger(46, 24, 4, 3, 'fleur_crete', { cond: 'q:petales==1 & !fl_crete' }).trigger(50, 71, 3, 3, 'fleur_ile', { cond: 'q:petales==1 & !fl_ile' });
-  return b.spawn(3, 24).done();
+  return b.spawn(3, 24).pli([[46, 38, 50, 44, 55]], [26, 71, 37, 83]).done();
 };
 /** Passage des Racines : les galeries courent sous le plateau, d'une gueule à l'autre ; la salle des racines est à l'étage, par l'est, et l'on en redescend d'un bond. Le recoin de l'ouest est pris dans les ronces. */
 export const terrier = () => {
@@ -75,5 +75,5 @@ export const terrier = () => {
   b.npc({ id: 'rp6', look: 'mineur_h', x: 32, z: 14, dir: 's', trainer: 'rp6', sight: 3 }).chest('ter1', 7, 6, 'veilleuse_poche', 1).chest('ter4', 5, 8, 'or', 2).chest('ter2', 39, 7, 'argent', 2).chest('ter3', 29, 6, 'poussiere', 1);
   b.trigger(19, 5, 3, 3, 'fleur_racines', { cond: 'q:petales==1 & !fl_racines' });
   b.warp(7, 26.2, 5, .8, 'petales', 33.5, 60.2, 's').warp(34, 26.2, 5, .8, 'petales', 64.5, 60.2, 's');
-  return b.spawn(9, 24).done();
+  return b.spawn(9, 24).pli([[24, 13, 24, 14, 30]]).done();
 };

@@ -7,7 +7,7 @@ import { MB, R, E, or, not, and, ruban } from '../../world/builder'; import { P,
  */
 export const gue = () => {
   const b = new MB('gue', 'Route du Vieux Gué', 'plaine', 56, 46, { ground: 'herbe', side: 'f_terre', music: 'plaine', sub: 'Un pont, des planches et un regret', seed: 311, amb: 'oiseaux' });
-  const cours: [number, number, number][] = [[-2, 23.5, 3.4], [8, 22, 3.2], [16, 24, 3.4], [24, 22.6, 3], [30.5, 22.6, 3], [37, 25, 3.4], [45, 27, 4.6], [58, 25.5, 4]], anse = E(45.5, 27.5, 5.8, 3.7, .12), ilot = E(45.5, 27.6, 1.9, 1.5, .05), eau = and(or(ruban(cours), anse), not(ilot));
+  const cours: [number, number, number][] = [[-2, 23.5, 3.4], [8, 22, 3.2], [16, 24, 3.4], [24, 22.6, 3], [30.5, 22.6, 3], [37, 25, 3.4], [45, 27, 4.6], [58, 25.5, 4]], anse = E(45.8, 28, 7.4, 5, .2), ilot = E(45.6, 27.8, 3.5, 2.5, .15), eau = and(or(ruban(cours), anse), not(ilot));
   b.level(or(E(46, 11, 9, 6.6, .16), R(50, 4, 6, 10)), 2); b.lake(and(anse, not(ilot)), 'galets', 'sable').river(cours); b.each(ilot, i => { b.m.water[i] = 0; b.m.solid[i] = 0; b.m.height[i] = 1; }).paint(ilot, 'herbe');
   const va = (p: P[], w = 2) => b.path(souple(p), w);
   va([[36, 0], [36, 5], [30, 9], [23, 7.5], [18.5, 12], [24, 17], [30.5, 18.5]], 3); va([[30.5, 26], [30, 29], [36, 32], [44, 34.5], [43, 39], [37, 41], [36.5, 45]], 3);
@@ -27,5 +27,5 @@ export const gue = () => {
   b.npc({ id: 'passeur', look: 'pecheur:4', x: 41, z: 31, dir: 'n', talk: 'passeur_gue' }).npc({ id: 'gu1', look: 'enfant_b:2', x: 27, z: 15, dir: 's', trainer: 'gu1', sight: 7 }).npc({ id: 'gu2', look: 'villageoise:4', x: 18, z: 34, dir: 'n', trainer: 'gu2', sight: 3 });
   b.block('gu_r', 'rocher_fele', [[37, 12], [37, 13]]).chest('gu1', 45, 27, 'argent', 3).chest('gu2', 52, 8, 'pendule', 1).chest('gu3', 3, 30, 'nectar', 1).chest('guh1', 52, 34, 'miel', 1, true).chest('guh2', 13, 14, 'baie', 2, true);
   combler(b, 36, 3, [['chene', 3], ['bouleau', 2]]);
-  return b.spawn(36, 3).done();
+  return b.spawn(36, 3).pli([[28, 24, 30, 26, 45]]).done();
 };

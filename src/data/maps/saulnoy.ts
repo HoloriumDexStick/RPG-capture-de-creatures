@@ -37,5 +37,5 @@ export const saulnoy = () => {
   b.chest('sn1', 61, 54, 'eclat_sagesse', 2).chest('sn2', 18, 6, 'argent', 4).chest('sn3', 56, 32, 'heures', 2).chest('sn4', 53, 7, 'infusion', 2).chest('snh1', 4, 26, 'perle', 1, true).chest('snh2', 22, 56, 'nectar', 1, true);
   b.trigger(3, 31, 2, 7, 'arrivee_saulnoy', { cond: 'q:songes==0' });
   combler(b, 30, 56, [['saule', 3], ['chene', 2]]);
-  return b.spawn(30, 56).done();
+  return b.spawn(30, 56).pli([[34, 24, 54, 48, 42]]).done();
 };

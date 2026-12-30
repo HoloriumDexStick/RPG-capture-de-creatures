@@ -35,7 +35,7 @@ export const scories = () => {
   b.npc({ id: 'nomade_sc', look: 'nomade:4', x: 41, z: 30, dir: 's', talk: 'nomade_scories' }).npc({ id: 'rival_sc', look: 'rival', x: 41, z: 43, dir: 'e', talk: 'nael_scories', show: '!nael_sc' });
   b.npc({ id: 'sc1', look: 'nomade:2', x: 25, z: 6, dir: 's', trainer: 'sc1', sight: 3 }).npc({ id: 'sc2', look: 'enfant_a:4', x: 56, z: 16, dir: 's', trainer: 'sc2', sight: 4 }).npc({ id: 'sc3', look: 'mineur:3', x: 27, z: 44, dir: 's', trainer: 'sc3', sight: 3 }).npc({ id: 'sc4', look: 'forgeron', x: 49, z: 69, dir: 's', trainer: 'sc4', sight: 3 }).npc({ id: 'sc5', look: 'montagnard:4', x: 38, z: 84, dir: 's', trainer: 'sc5', sight: 3 });
   b.chest('sc1', 60, 6, 'argent', 5).chest('sc2', 13, 47, 'eclat_sagesse', 4).chest('sc3', 16, 65, 'infusion', 3).chest('sc4', 65, 86, 'abysse', 3).chest('sc5', 63, 16, 'heures', 3).chest('sch1', 53, 72, 'perle', 1, true).chest('sch2', 5, 27, 'plume_or', 1, true).chest('sch3', 21, 85, 'or', 2, true);
-  return b.spawn(38, 4).done();
+  return b.spawn(38, 4).pli([[40, 24, 40, 30, -40], [36, 66, 38, 28, 28]]).done();
 };
 /**
  * Thermes de Cendre : quatre vasques en gradins, un torrent d'eau chaude au milieu, et des geysers pour ascenseurs.
@@ -47,14 +47,15 @@ export const thermes = () => {
   const b = new MB('thermes', 'Thermes de Cendre', 'thermes', 68, 66, { ground: 'sable', side: 'f_gres', music: 'lagune', sub: 'On y monte comme un bouchon', seed: 877, amb: 'desert' });
   const g = (z0: number, a: number): Shape => (x, z) => z + .5 < z0 + Math.sin(x * .19 + a) * 1.8 + Math.sin(x * .47 + a) * .6, g3 = g(43, 0), g5 = g(29.5, 2), g7 = g(16, 4); b.level(g3, 3).level(g5, 5).level(g7, 7);
   b.paint(N(.4, .13), 'galets').paint(and(N(.3, .12, 6), (_x, z) => z > 44), 'cendre').paint(and(g7, N(.6, .16, 3)), 'cendre');
-  const torrent = ruban([[34, 8, 5], [34, 15, 4], [33, 21, 5], [34, 29, 4], [35, 35, 5], [34, 43, 4], [33, 49, 5], [36, 56, 4.4], [35, 66, 4.4]]), vasques = or(E(34, 8, 7, 3, .12), E(33, 22.4, 7, 3, .12), E(35, 36, 7.4, 3, .12), E(32, 50, 8, 3.4, .12), E(15, 36, 5, 2.4, .12), E(54, 22.4, 4.6, 2.4, .12), E(13, 57, 5, 2.4, .12), E(55, 52, 5, 2.6, .12)), eau = or(torrent, vasques);
+  // la grande source jaillit à l'est ; le trop-plein du bain de l'est rejoint le torrent en biais
+  const torrent = ruban([[45, 7.4, 5], [42, 14, 4], [36, 20, 5], [37.5, 28, 4], [31.6, 35, 5], [33.4, 43, 4], [29.6, 50, 5], [35, 56, 4.4], [40, 61, 4], [38, 67, 4.4]]), bras = ruban([[54, 53, 5], [48, 51.6, 5], [41, 54, 5], [33, 51, 5]]), vasques = or(E(46, 8, 6, 2.8, .2), E(35.4, 21.4, 5.6, 3, .2), E(32, 36.4, 5, 3, .2), E(29.4, 50.4, 5.4, 3.4, .2), E(15, 36, 5, 2.4, .2), E(54, 22.4, 4.6, 2.4, .2), E(10.6, 57.2, 4.4, 2.4, .2), E(55, 52.4, 4.6, 4.2, .2)), eau = or(torrent, bras, vasques);
   b.lake(eau, 'galets', 'galets');
   const va = (p: P[], w = 2, s = 'terre') => b.path(souple(p), w, s);
   va([[0, 52], [6, 51], [13, 50], [19, 53], [24, 57.4], [32, 58], [44, 58], [50, 58], [60, 56], [62, 49], [55, 47], [47, 47]], 3); va([[13, 50], [11, 47]]);
   va([[11, 43], [10, 40], [8, 36], [9, 33]]); va([[10, 40], [18, 40], [26, 38]]); va([[26, 38], [25, 33], [18, 31.6]]);
   va([[9, 26], [15, 25], [22, 26], [24, 22]]); va([[15, 25], [13, 21], [18, 19]]); va([[9, 26], [6, 21]]);
-  va([[47, 40], [53, 39], [60, 38], [61, 33]]); va([[53, 39], [46, 36], [45, 32]]); va([[61, 28], [60, 24], [58, 18.6], [49, 19.6], [45, 25]]);
-  va([[22, 13], [18, 9], [24, 5], [33, 3.6], [43, 5], [47, 10], [52, 12]]); va([[18, 9], [11, 9]]);
+  va([[47, 40], [53, 39], [60, 38], [61, 33]]); va([[53, 39], [46, 36], [45, 32]]); va([[61, 28], [60, 24], [58, 18.6], [49, 18.6]]); va([[60, 26], [53, 26], [46, 25.6]]);
+  va([[22, 13], [18, 9], [24, 5], [33, 3.8], [43, 3], [52, 5], [54, 10], [52, 13]]); va([[18, 9], [11, 9]]);
   b.pont(33, 57, 'eo'); b.stairs(10, 44, 'n', 2).stairs(60, 30, 'n', 2); devale(b, 24, 26); devale(b, 49, 26); devale(b, 52, 41);
   b.enigme('geyser', 'th_g1', 9, 33, { vers: [9, 27] }).enigme('geyser', 'th_g2', 47, 47, { vers: [47, 40], si: 'e_th_v1' }).enigme('geyser', 'th_g3', 22, 22, { vers: [22, 13], si: 'e_th_v1 & e_th_v2' });
   b.enigme('levier', 'th_v1', 6, 20, { txt: 'Une vanne de bronze. L’eau gronde sous les pierres, puis file vers l’autre rive.' }).enigme('levier', 'th_v2', 49, 18, { txt: 'La seconde vanne. Quelque part sur l’autre rive, une bouche de pierre se racle la gorge.' });
@@ -64,7 +65,7 @@ export const thermes = () => {
   b.house({ x: 17, z: 58, w: 6, d: 4, h: 2.6, wall: 'enduit', roof: 't_romain', door: 2.5, style: 'romain', porche: true }, 'domus', 6.5, 9.6).house({ x: 22, z: 44, w: 4, d: 3, h: 2.4, wall: 'enduit', roof: 't_romain', door: 1.5, style: 'romain' }, 'etuve', 4.5, 7.6);
   b.border([['rocher_gres', 3], ['pin', 3], ['rocher2', 2]], 3); boiser(b, [['pin', 3], ['rocher_gres', 3], ['rocher2', 2], ['buisson_sec', 2]], (x, z) => eau(x, z) || bord(eau)(x, z), { nord: 3 });
    b.path([[19.6, 62.6], [23, 62], [24, 58]], 2); b.path([[23.6, 47.6], [22.6, 50], [20, 53]], 2);
-  b.props('lampion', [[8, 49], [23, 60], [42, 55], [59, 58], [13, 42], [44, 38]]).props('torche', [[27, 40], [57, 41], [20, 30], [26, 4]]).deco([['banc', 18, 49], ['banc', 47, 55], ['panier', 20, 55], ['jarre', 27, 46], ['jarre', 58, 54], ['cairn', 9, 11], ['cairn', 51, 14], ['cairn', 62, 41], ['carillon', 44, 6], ['parasol', 24, 53]]);
+  b.props('lampion', [[8, 49], [23, 60], [44, 60.5], [59, 58], [13, 42], [44, 38]]).props('torche', [[27, 40], [57, 41], [20, 30], [26, 4]]).deco([['banc', 18, 49], ['banc', 52, 61], ['panier', 20, 55], ['jarre', 20, 47], ['jarre', 63, 55], ['cairn', 9, 11], ['cairn', 51, 14], ['cairn', 62, 41], ['carillon', 44, 6], ['parasol', 24, 53]]);
   b.scatter([['rocher2', 4], ['rocher', 1]], .13, bord(eau), { edge: true, gap: 1 }).scatter([['roseaux', 1]], .1, bord(eau), { gap: 1 }).scatter([['rocher2', 3], ['buisson_sec', 2], ['fougere', 2]], .3, pied(b), { edge: true }).scatter([['pin', 2], ['buisson_sec', 3], ['ajonc', 2]], .035, undefined, { gap: 1, sep: 2 }).scatter([['herbe_seche', 3], ['fleurs_r', 1]], .08);
   b.sign(5, 48, 'THERMES DE CENDRE\nOuest : Route des Scories.\nBain chaud, bain très chaud, bain déconseillé.').sign(7, 31, 'GEYSER\nPlacez-vous au centre. Pliez les genoux. Pensez à autre chose.').sign(44, 46, 'Geyser de l’Est. Hors service sans la vanne du haut, rive ouest.').sign(20, 24, 'Grand geyser. Il lui faut ses deux vannes.');
   b.warp(0, 50, .8, 5, 'scories', 71.4, 56.5, 'o');
@@ -72,5 +73,5 @@ export const thermes = () => {
   b.npc({ id: 'th1', look: 'pecheur:2', x: 57, z: 57, dir: 'o', trainer: 'th1', sight: 4 }).npc({ id: 'th2', look: 'villageoise:4', x: 23, z: 36, dir: 's', trainer: 'th2', sight: 3 }).npc({ id: 'th3', look: 'garde:3', x: 56, z: 20, dir: 'o', trainer: 'th3', sight: 4 }).npc({ id: 'et14', look: 'eteigneur', x: 32, z: 4, dir: 'o', trainer: 'et14', talk: 'eteigneur_source', sight: 5, show: '!t_et14' });
   b.block('th_f', 'feu', [[14, 8], [14, 9], [14, 10]]).chest('th1', 18, 30, 'argent', 5).chest('th2', 52, 10, 'or', 4).chest('th3', 62, 61, 'infusion', 3).chest('th4', 10, 8, 'elixir', 2).chest('th5', 46, 26, 'eclat_sagesse', 3).chest('th6', 7, 62, 'heures', 2).chest('thh1', 62, 38, 'perle', 1, true).chest('thh2', 27, 32, 'nectar', 3, true);
   combler(b, 4, 52, [['pin', 3], ['rocher_gres', 3]]);
-  return b.spawn(4, 52).done();
+  return b.spawn(4, 52).pli([[34, 32, 58, 58, 52]]).done();
 };

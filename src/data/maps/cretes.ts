@@ -33,7 +33,7 @@ export const cretes = () => {
   b.chest('cr1', 52, 58, 'foulard', 1).chest('cr2', 8, 24, 'elixir', 1).chest('cr3', 84, 60, 'astrale', 1).chest('cr4', 22, 5, 'plume_or', 1).chest('cr5', 66, 3, 'prisme_pur', 1).chest('crg1', 74, 31, 'medaille', 1).chest('cr6', 86, 24, 'sangle_vit', 1).chest('cr7', 7, 51, 'double_anneau', 1).chest('crh1', 86, 40, 'perle', 1, true).chest('crh2', 5, 47, 'poussiere', 2, true);
   b.trigger(20, 60, 8, 4, 'arrivee_cretes', { cond: 'q:cadran==6' });
   b.trigger(19, 20.6, 4, 2, 'noctar1', { cond: 'i:sceau_roche & !noctar1' });
-  return b.spawn(23, 65).done();
+  return b.spawn(23, 65).pli([[26, 34, 40, 44, -45], [68, 34, 40, 44, 50]]).done();
 };
 /**
  * Mines de Hautécaille : deux étages. La galerie de l'ouest monte jusqu'à une grille ; celle de l'est descend au fond, d'où l'on remonte devant la salle de Bastan.
@@ -52,7 +52,7 @@ export const mines = () => {
   b.warp(25, 55.2, 7, .8, 'cretes', 20.5, 21.3, 's', { sound: 'porte' }).sign(33, 43, 'Galeries de Hautécaille. Ouest : grille, levier au fond. Est : descente au fond.');
   b.npc({ id: 'bastan', look: 'g_roche', x: 29.5, z: 5, talk: 'bastan' }).npc({ id: 'mi1', look: 'mineur:2', x: 21, z: 41, dir: 'o', trainer: 'mi1', sight: 4, move: 'ronde', ronde: [[13, 41]] }).npc({ id: 'mi2', look: 'mineur_h:3', x: 46, z: 40, dir: 'o', trainer: 'mi2', sight: 4, move: 'ronde', ronde: [[37, 40]] }).npc({ id: 'et5', look: 'eteigneur', x: 26, z: 20, dir: 's', trainer: 'et5', sight: 3, show: '!t_et5' }).npc({ id: 'et6', look: 'eteigneur', x: 38, z: 20, dir: 's', trainer: 'et6', sight: 3, show: '!t_et6' }).npc({ id: 'perdu', look: 'enfant_a:3', x: 6, z: 36, talk: 'perdu', show: 'q:mineur==1' });
   b.chest('mi1', 54, 37, 'marteau', 1).chest('mi2', 15, 23, 'sangle_def', 1).chest('mi3', 37, 7, 'coeur_givre', 1).chest('mih1', 12, 36, 'poussiere', 2, true);
-  return b.spawn(28, 53).done();
+  return b.spawn(28, 53).pli([[30, 30, 32, 30, 55]], [18, 2, 41, 20]).done();
 };
 /** Le fond de la mine : on descend en terrasses, on remonte de l'autre côté ; une pierre bouche la faille du haut, mais seulement depuis l'est. */
 export const mines_fond = () => {
@@ -68,5 +68,5 @@ export const mines_fond = () => {
   b.props('lampe_mine', [[12, 11], [13, 21], [18, 29], [33, 29], [38, 20], [36, 11]]).props('caisse', [[5, 20], [20, 31], [31, 32], [46, 21]]).props('tonneau', [[6, 22], [19, 31], [47, 9]]).props('engrenage', [[28, 26], [45, 21]]).props('cristaux', [[14, 33], [36, 34], [4, 9], [47, 12]]).props('cristaux_r', [[5, 36], [46, 36], [30, 18]]);
   b.zone(1, 'mines', and(sol, not(R(5, 6, 8, 5)))).scatter([['stalagmite', 4], ['rocher', 2], ['rocher2', 4]], .09, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 3], ['sac', 1]], .05, sol, { gap: 1 });
   b.npc({ id: 'mi3', look: 'mineur_h:2', x: 21, z: 28, dir: 's', trainer: 'mi3', sight: 4 }).chest('mf1', 7, 36, 'plume_or', 2).chest('mf2', 43, 36, 'prisme_pur', 1).chest('mf3', 17, 9, 'eclat_sagesse', 2);
-  return b.spawn(8, 9).done();
+  return b.spawn(8, 9).pli([[26, 20, 28, 22, 50]]).done();
 };

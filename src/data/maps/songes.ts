@@ -52,5 +52,5 @@ export const bois_songes = () => {
   combler(b, 58, 30.6, bois);
   // au cœur des fourrés, les cimes se touchent déjà : un arbre sur deux suffit, et la carte reste légère à afficher
   { const m = b.m, bord = (x: number, z: number) => { for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const X = Math.floor(x) + i, Z = Math.floor(z) + j; if (X >= 0 && Z >= 0 && X < m.w && Z < m.h && !m.solid[Z * m.w + X]) return true; } return false; }; let q = 0; const ote = new Set(m.props.filter(p => bois.some(([id]) => id === p.id) && !bord(p.x, p.z) && q++ % 2 === 1)), eteints = new Set([...ote].map(p => JSON.stringify(lueur(p.id, p.x, p.z)))); m.props = m.props.filter(p => !ote.has(p)); m.lights = m.lights.filter(l => !eteints.has(JSON.stringify(l))); }
-  enchante(b); return b.spawn(58, 30.6).done();
+  enchante(b); return b.spawn(58, 30.6).pli([[18, 38, 20, 22, 40]], [21, 4, 41, 20]).done();
 };

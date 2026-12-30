@@ -13,7 +13,7 @@ export const cascade = () => {
   b.warp(12, 35.2, 7, .8, 'plaine', 79.6, 20.2, 's').warp(25, 35.2, 5, .8, 'verger', 21.5, 8.2, 's');
   b.chest('cas5', 9, 25, 'infusion', 1); b.sign(17, 29, 'Quelqu’un a gravé : « L’eau cache, la lumière montre. À l’est, l’air sent la pomme. »').block('cas_o', 'rocher_fele', [[5, 18], [6, 18]]).each(R(3, 17, 7, 2), (i, x) => { if (x < 5 || x > 6) { b.m.solid[i] = 1; b.m.height[i] = 2; b.m.ground[i] = b.void(); } });
   b.chest('cas1', 4, 11, 'ruban', 1).chest('cas2', 30, 10, 'perle', 1, true).chest('cas3', 28, 7, 'plume_or', 1).chest('cas4', 18, 9, 'eclat_sagesse', 3);
-  return b.spawn(15, 33).done();
+  return b.spawn(15, 33).pli([[17, 16, 24, 22, 35]]).done();
 };
 /**
  * Grotte des Échos : trois étages reliés par des échelles.
@@ -39,7 +39,7 @@ export const grotte = () => {
   b.warp(29, 57.2, 7, .8, 'foret', 64.5, 2.2, 's').warp(44, 0, 6, .8, 'cretes', 24, 71.2, 'n');
   b.npc({ id: 'gr1', look: 'mineur_h', x: 44, z: 39, dir: 'o', trainer: 'gr1', sight: 4 }).npc({ id: 'gr2', look: 'enfant_a:2', x: 18, z: 41, dir: 'e', trainer: 'gr2', sight: 5 }).npc({ id: 'et4', look: 'eteigneur', x: 46, z: 7, dir: 's', trainer: 'et4', sight: 4 }).npc({ id: 'echo', look: 'ancien:2', x: 33, z: 25, dir: 'e', talk: 'echo' });
   b.chest('gr1', 14, 23, 'eclat_sagesse', 3).chest('gr2', 55, 42, 'abysse', 3).chest('gr3', 24, 9, 'montre', 1).chest('gr4', 11, 43, 'infusion', 2).chest('grh1', 10, 14, 'poussiere', 2, true).chest('gr5', 6, 14, 'plume_eleve', 1);
-  return b.spawn(32, 55).done();
+  return b.spawn(32, 55).pli([[32, 28, 34, 32, 50]], [8, 19, 20, 29]).done();
 };
 export const grotte_haut = () => {
   const b = new MB('grotte_haut', 'Hautes galeries', 'grotte', 54, 42, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'Le vent passe entre les pierres', seed: 311, base: 4, dark: .6, indoor: true, amb: 'grotte' });
@@ -57,7 +57,7 @@ export const grotte_haut = () => {
   b.zone(1, 'grotte', and(sol, or(E(11, 36, 7, 4), E(39, 35, 9, 4), E(40, 21, 8, 4), E(15, 8, 8, 4), E(39, 10, 8, 3)))).scatter([['stalagmite', 5], ['rocher2', 3]], .09, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 4], ['champi_bleu', 1]], .06, sol, { gap: 1 });
   b.sign(24, 24, 'Craie blanche sur la roche :\n« Deux trous, deux chutes. La plus petite des deux surprises est au nord-est. »').npc({ id: 'gr3', look: 'mineur', x: 32, z: 20, dir: 's', trainer: 'gr3', sight: 3 });
   b.chest('gh1', 46, 36, 'nectar', 2).chest('gh2', 9, 9, 'eveil', 1).chest('gh3', 5, 20, 'astrale', 1);
-  return b.spawn(9, 34).done();
+  return b.spawn(9, 34).pli([[20, 22, 24, 24, 50], [38, 20, 18, 20, -40]]).done();
 };
 export const grotte_bas = () => {
   const b = new MB('grotte_bas', 'Profondeurs des Échos', 'grotte', 52, 42, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'Tout ce qui tombe finit ici', seed: 313, base: 4, dark: .78, indoor: true, amb: 'grotte' });
@@ -70,5 +70,5 @@ export const grotte_bas = () => {
   eclats(b, [[5, 13, 1.2], [15, 22, 1], [28, 23, 1.3], [40, 32, 1.1], [30, 33, .9], [47, 15, 1.2], [6, 38, 1], [30, 12, .8]]).props('cristaux_r', [[23, 21], [37, 26], [11, 37]]).props('champi_bleu', [[25, 32], [19, 22], [35, 33], [45, 11]]);
   b.zone(1, 'profondeurs', and(sol, not(or(lac, ouest, corniche)))).zone(2, 'mare', and(lac, bas)).scatter([['stalagmite', 6], ['rocher2', 3]], .1, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 3], ['champi_bleu', 2]], .08, sol, { gap: 1 });
   b.npc({ id: 'gr4', look: 'archiviste', x: 25, z: 26, dir: 's', trainer: 'gr4', sight: 3 }).chest('gb1', 27, 10, 'coeur_givre', 1).chest('gb2', 8, 36, 'prisme_pur', 1).chest('gb3', 39, 30, 'gourde', 1).chest('gb4', 46, 12, 'argent', 3);
-  return b.spawn(9, 11).done();
+  return b.spawn(9, 11).pli([[26, 20, 28, 22, -45]], [1, 27, 15, 41]).done();
 };

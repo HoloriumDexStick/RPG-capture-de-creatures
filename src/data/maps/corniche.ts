@@ -34,5 +34,5 @@ export const corniche = () => {
   b.npc({ id: 'co1', look: 'garde:2', x: 17, z: 18.6, dir: 'n', trainer: 'co1', sight: 3 }).npc({ id: 'co2', look: 'villageoise:3', x: 29, z: 23.4, dir: 's', trainer: 'co2', sight: 3 }).npc({ id: 'co3', look: 'pecheur:3', x: 27, z: 35.4, dir: 'n', trainer: 'co3', sight: 3 }).npc({ id: 'co4', look: 'fauconniere:3', x: 34, z: 8, dir: 'n', trainer: 'co4', sight: 3 }).npc({ id: 'co5', look: 'enfant_a:2', x: 20, z: 31, dir: 's', trainer: 'co5', sight: 7 });
   b.chest('co1', 4, 26, 'argent', 5).chest('co2', 25, 4, 'eclat_sagesse', 3).chest('co3', 48, 24, 'elixir', 1).chest('co4', 58, 5, 'or', 3).chest('co5', 4, 33, 'abysse', 3).chest('co6', 79, 26, 'plume_or', 1).chest('co7', 66, 44, 'double_anneau', 1).chest('coh1', 42, 18, 'perle', 2, true).chest('coh2', 74, 25, 'poussiere', 3, true).chest('coh3', 78, 36, 'nectar', 2, true);
   combler(b, 3, 16.6, [['pin', 3], ['ajonc', 3]]);
-  return b.spawn(3, 16.6).done();
+  return b.spawn(3, 16.6).pli([[42, 14, 66, 44, 26], [24, 22, 26, 26, -45], [62, 26, 26, 24, 40]]).done();
 };

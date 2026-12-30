@@ -42,7 +42,7 @@ export const lagune = () => {
   b.npc({ id: 'nael3', look: 'rival', x: 36, z: 43, dir: 'o', trainer: 'sa3', sight: 6, show: 'q:maree>=3 & !t_sa3' });
   b.chest('la1', 8, 41, 'loupe', 1).chest('la2', 101, 48, 'monocle', 1).chest('la3', 88, 7, 'elixir', 1).chest('la4', 38, 26, 'grelot', 1).chest('la5', 22, 73, 'coeur_givre', 1).chest('la6', 94, 77, 'eclat_sagesse', 2).chest('la7', 53, 76, 'perle', 1).chest('lah1', 44, 7, 'poussiere', 2, true).chest('lah2', 102, 27, 'perle', 1, true).chest('lah3', 26, 47, 'nectar', 3, true);
   b.trigger(45, 5, 7, 3, 'arrivee_lagune', { cond: 'q:maree==0' });
-  return b.spawn(48, 3).done();
+  return b.spawn(48, 3).pli([[54, 32, 84, 50, -26], [30, 36, 30, 30, 45]], [62, 57, 82, 75]).done();
 };
 /** Grotte des Marées : bassins immobiles, deux galeries qui montent en terrasses, la conque vide tout en haut ; le bassin de l'est garde son îlot pour qui sait voguer. */
 export const maree = () => {
@@ -60,5 +60,5 @@ export const maree = () => {
   b.chest('ma1', 41, 22, 'astrale', 1).chest('ma3', 26, 16, 'perle', 2).chest('ma2', 4, 16, 'braisette', 2).chest('mah1', 27, 6, 'poussiere', 3, true);
   b.trigger(20, 7, 5, 2, 'perle_maree', { cond: 't_et9 & q:maree<3' });
   for (const x of [12, 29]) b.each(R(x, 11, 5, 3), i => { if (b.m.ground[i] === b.m.void) b.m.height[i] = Math.min(b.m.height[i], 3); }); /* la roche s'abaisse devant les deux escaliers : on voit qui monte */
-  return b.spawn(16, 35).done();
+  return b.spawn(16, 35).pli([[22, 18, 24, 22, 35]], [14, 2, 31, 21]).done();
 };

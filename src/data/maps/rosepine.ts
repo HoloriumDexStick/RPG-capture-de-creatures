@@ -39,5 +39,5 @@ export const rosepine = () => {
   b.chest('ro1', 64, 5, 'eclat_sagesse', 2).chest('ro2', 64, 55, 'argent', 3).chest('ro3', 6, 46, 'infusion', 2).chest('ro4', 10, 11, 'miel', 1).chest('roh1', 66, 10, 'perle', 1, true).chest('roh2', 24, 53, 'nectar', 1, true).chest('roh3', 47, 20, 'baie', 3, true);
   b.trigger(66, 31, 1, 6, 'barrage_foret', { cond: 'q:cadran<4' }).trigger(59, 31, 2, 7, 'nael_rose', { cond: 'q:cadran>=4 & !t_sa_rose & !i:sceau_seve' });
   combler(b, 36, 58, [['cerisier', 3], ['chene', 2]]);
-  return b.spawn(36, 58).done();
+  return b.spawn(36, 58).pli([[36, 14, 62, 34, 24], [36, 40, 36, 30, 34]]).done();
 };

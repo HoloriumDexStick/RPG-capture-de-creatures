@@ -22,7 +22,7 @@ export const dunes = () => {
   b.enigme('trou', 'du_t1', 21, 27, { txt: 'La pierre se cale dans la brèche. La corniche tient de nouveau.' }).enigme('bloc', 'du_b1', 29, 25, { aspect: 'pierre' });
   b.zone(1, 'desert', and(or(E(84, 43, 2.6, 4, .3), E(70, 51, 5, 2, .3), E(68, 47, 3, 2, .3), E(78, 19, 5, 2, .3), E(63, 20, 3, 2.4, .3), E(48, 8, 5, 2, .3), E(29, 44, 3, 3, .3), E(27, 29, 4, 2, .3), E(13, 29, 4, 2, .3), E(11, 48, 3, 4, .3), E(6, 39, 3, 2, .3)), or(bas, terrasse, crete), not(or(lac, mare))), ['herbe_seche']).zone(2, 'mare2', or(lac, mare));
   for (const [x, z] of [[8.4, 8.6], [17.4, 9.4], [9, 13.4], [17, 14], [34.6, 35.6], [54.6, 47.4]] as P[]) b.prop('palmier', x, z);
-  b.prop('obelisque', 38.5, 7.4).props('ossements', [[68, 45], [31, 51], [71, 32]]).props('borne', [[80, 30], [60, 51], [87, 22], [11, 36]]).deco([['cairn', 88, 35], ['cairn', 52, 7], ['charrette', 82, 36], ['colonne_brisee', 33, 11], ['colonne_brisee', 26, 28.6], ['banc', 80, 8]]);
+  b.prop('obelisque', 38.5, 7.4).props('ossements', [[68, 45], [31, 51], [71, 32]]).props('borne', [[80, 30], [60, 51], [86, 25], [11, 36]]).deco([['cairn', 88, 35], ['cairn', 52, 7], ['charrette', 82, 36], ['colonne_brisee', 33, 11], ['colonne_brisee', 26, 28.6], ['banc', 80, 8]]);
   b.scatter([['rocher2', 3], ['buisson_sec', 3], ['cactus2', 2]], .2, pied(b), { edge: true }).scatter([['cactus', 3], ['cactus2', 2], ['buisson_sec', 3]], .03, undefined, { gap: 1, sep: 2, on: ['sable', 'savane'] }).scatter([['buisson', 2], ['ajonc', 3], ['fleurs', 2]], .07, undefined, { on: ['herbe'], gap: 1 }).scatter([['herbe_seche', 1]], .1, undefined, { on: ['savane'] });
   b.sign(85, 34, 'ROUTE DES DUNES\nEst : Plaine des Rosées. Ouest : Ambrelune, l’oasis.\nLa route tout droit s’est effondrée. On vogue : lac Salé au nord, gorges au sud.\nSans le Sceau de l’Onde, revenez plus tard.').sign(75, 32, 'ROUTE COUPÉE.\nLa falaise est descendue d’un étage. Elle n’a prévenu personne.').sign(54, 52, 'Sud : Gorges rousses. Nord : le Lac Salé.\nPas de pont. Pas de barque. On vogue, avec le Sceau de l’Onde, ou on fait demi-tour.').sign(5, 35, 'Ouest : Ambrelune.\nOn y vit la nuit. Le jour, on y attend la nuit.').sign(16, 25, 'Au nord : l’oasis des Trois Palmes.\n(Quelqu’un a ajouté : « Quand le vent voudra. »)');
   b.block('du_t', 'tempete', [[12, 19], [13, 19], [14, 19], [15, 19], [16, 19]].filter(([x, z]) => terrasse(x, z)) as P[]).block('du_f', 'rocher_fele', [[82, 24], [83, 24], [84, 24], [85, 24], [86, 24], [87, 24]].filter(([x, z]) => terrasse(x, z)) as P[]).block('du_r', 'ronces', [[82, 15], [83, 15], [84, 15], [85, 15], [86, 15]].filter(([x, z]) => terrasse(x, z)) as P[]);
@@ -30,7 +30,7 @@ export const dunes = () => {
   b.npc({ id: 'chamelier', look: 'nomade:3', x: 67, z: 48, dir: 's', talk: 'chamelier' }).npc({ id: 'meteo', look: 'mineur_h:2', x: 80, z: 34, dir: 'e', talk: 'mesureur_vent' });
   b.npc({ id: 'du1', look: 'nomade:2', x: 74, z: 18, dir: 's', trainer: 'du1', sight: 4 }).npc({ id: 'du2', look: 'enfant_b:2', x: 79, z: 50, dir: 's', trainer: 'du2', sight: 4 }).npc({ id: 'du3', look: 'fauconniere:2', x: 53, z: 7, dir: 's', trainer: 'du3', sight: 3 }).npc({ id: 'du4', look: 'montagnard:3', x: 30, z: 41, dir: 's', trainer: 'du4', sight: 3 }).npc({ id: 'du5', look: 'garde:2', x: 14, z: 26, dir: 's', trainer: 'du5', sight: 4 });
   b.chest('du1', 66, 32, 'argent', 5).chest('du2', 32, 13, 'eclat_sagesse', 2).chest('du3', 12, 7, 'coeur_ardent', 1).chest('du4', 78, 8, 'sangle_def', 1).chest('du5', 55, 26, 'infusion', 3).chest('du6', 20, 52, 'heures', 2).chest('duh1', 62, 22, 'perle', 1, true).chest('duh2', 70, 46, 'or', 1, true).chest('duh3', 32, 50, 'poussiere', 2, true);
-  return b.spawn(88, 32).done();
+  return b.spawn(88, 32).pli([[46, 30, 48, 34, 45]], [4, 3, 20, 15]).done();
 };
 /** étoffes et étals du souk */
 const SOUK: P[] = [[24, 43.4], [28.6, 41], [44.6, 41], [49.2, 41]];
@@ -69,7 +69,7 @@ export const ambrelune = () => {
   b.block('am_f', 'feu', [[62, 24], [63, 24]]).chest('am1', 63, 18, 'or', 3).chest('am2', 40, 23, 'eclat_sagesse', 3).chest('am3', 14, 7, 'heures', 3).chest('am4', 57, 7, 'ruban', 1).chest('amh1', 12, 58, 'perle', 1, true).chest('amh2', 63, 58, 'plume_or', 1, true);
   b.trigger(66, 32, 2, 7, 'arrivee_ambrelune', { cond: 'q:sabliers==0' });
   combler(b, 68, 36, ROCS);
-  return b.spawn(68, 36).done();
+  return b.spawn(68, 36).pli([[37, 28, 58, 52, 42]], [26, 2, 46, 18]).done();
 };
 /**
  * Gorges rousses : la terre s'est ouverte, et l'on circule sur quatre hauteurs à la fois.
@@ -113,5 +113,5 @@ export const rousses = () => {
   b.npc({ id: 'geologue', look: 'mineur_h:3', x: 36, z: 55, dir: 's', talk: 'geologue' }).npc({ id: 'rx1', look: 'montagnard:2', x: 24, z: 9, dir: 's', trainer: 'rx1', sight: 3 }).npc({ id: 'ro2', look: 'mineur:2', x: 22, z: 27, dir: 'e', trainer: 'ro2', sight: 3 }).npc({ id: 'ro3', look: 'nomade:3', x: 42, z: 34, dir: 'o', trainer: 'ro3', sight: 4 }).npc({ id: 'ro4', look: 'fauconniere:4', x: 64, z: 24, dir: 's', trainer: 'ro4', sight: 3 });
   b.chest('gor1', 6, 18, 'marteau', 1).chest('gor2', 19, 32, 'argent', 5).chest('gor3', 32, 36, 'eclat_sagesse', 2).chest('gor4', 76, 17, 'infusion', 3).chest('gor5', 79, 32, 'breloque_roche', 1).chest('gor6', 80, 52, 'or', 3).chest('gor7', 17, 60, 'heures', 2).chest('gor8', 4, 5, 'medaille', 1).chest('gorh1', 58, 37, 'perle', 1, true).chest('gorh2', 71, 47, 'plume_or', 1, true);
   combler(b, 38, 4, ROCS);
-  return b.spawn(38, 4).done();
+  return b.spawn(38, 4).pli([[28, 34, 34, 34, 50], [64, 36, 30, 32, -50]]).done();
 };

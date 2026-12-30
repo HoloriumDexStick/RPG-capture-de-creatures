@@ -45,5 +45,5 @@ export const saules = () => {
   b.npc({ id: 'sl1', look: 'enfant_a:3', x: 57, z: 9, dir: 'n', trainer: 'sl1', sight: 6 }).npc({ id: 'sl2', look: 'fermier:3', x: 17, z: 18, dir: 's', trainer: 'sl2', sight: 3 }).npc({ id: 'sl3', look: 'villageoise:4', x: 47, z: 32, dir: 's', trainer: 'sl3', sight: 3 }).npc({ id: 'sl4', look: 'garde:2', x: 24, z: 49, dir: 'n', trainer: 'sl4', sight: 3 }).npc({ id: 'sl5', look: 'fauconniere:2', x: 44, z: 56, dir: 'o', trainer: 'sl5', sight: 4 });
   b.block('sl_b', 'brume', [[53, 17], [53, 18], [53, 19], [53, 20]]).chest('sl7', 57, 17, 'coquille', 1).block('sl_f', 'feu', [[24, 11], [25, 11]]).chest('sl1', 27, 3, 'sangle_mag', 1).chest('sl2', 36, 26, 'eclat_sagesse', 2).chest('sl3', 68, 24, 'infusion', 3).chest('sl4', 64, 62, 'miel', 2).chest('sl5', 12, 62, 'heures', 2).chest('sl6', 61, 50, 'nectar', 3).chest('slh1', 6, 46, 'perle', 1, true).chest('slh2', 57, 21, 'poussiere', 2, true).chest('slh3', 34, 63, 'plume_or', 1, true);
   combler(b, 64, 3, [['saule', 3], ['chene', 2]]);
-  return b.spawn(64, 3).done();
+  return b.spawn(64, 3).pli([[36, 38, 54, 54, 48]]).done();
 };

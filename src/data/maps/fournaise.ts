@@ -35,7 +35,7 @@ export const fournaise = () => {
   b.block('fo_r', 'rocher_fele', [[13, 7], [13, 8]]).block('fo_f', 'feu', [[71, 56], [70, 56], [69, 56]]).chest('fou1', 7, 8, 'heures', 4).chest('fou2', 71, 61, 'griffe_ivoire', 1).chest('fou3', 73, 23, 'argent', 5).chest('fou4', 45, 60, 'eclat_sagesse', 3).chest('fouh1', 8, 63, 'perle', 1, true).chest('fouh2', 57, 7, 'plume_or', 1, true);
   b.trigger(34, 7, 9, 2, 'arrivee_fournaise', { cond: 'q:souffle==0' });
   combler(b, 37, 4, CENDRE);
-  return b.spawn(37, 4).done();
+  return b.spawn(37, 4).pli([[50, 34, 40, 40, 55], [22, 52, 24, 20, -40]], [55, 5, 72, 18]).done();
 };
 const gale = (id: string, name: string, w: number, h: number, sub: string, seed: number) => new MB(id, name, 'volcan', w, h, { ground: 'cendre', side: 'f_basalte', music: 'grotte', sub, seed, base: 4, dark: .6, indoor: true, amb: 'lave' });
 /**
@@ -62,7 +62,7 @@ export const galeries = () => {
   b.warp(28, 51.2, 7, .8, 'fournaise', 72.5, 44.4, 's').sign(35, 41, 'Ouest : évent du haut. Est : ascenseur à vapeur (en panne).').sign(20, 26, 'CROÛTE TIÈDE\nUn pas par plaque. Pas deux.\nToutes d’une traite, et elle tiendra pour de bon.');
   b.npc({ id: 'ga1', look: 'mineur:3', x: 16, z: 38, dir: 's', trainer: 'ga1', sight: 3, move: 'guet' }).npc({ id: 'ga2', look: 'mineur_h:2', x: 28, z: 19, dir: 's', trainer: 'ga2', sight: 2 }).npc({ id: 'et15', look: 'eteigneur', x: 16, z: 11, dir: 'e', trainer: 'et15', sight: 3, show: '!t_et15' });
   b.chest('ga1', 7, 43, 'argent', 5).chest('ga2', 56, 44, 'infusion', 3).chest('ga3', 40, 23, 'eclat_sagesse', 3).chest('ga4', 58, 27, 'heures', 3).chest('ga6', 34, 26, 'coeur_ardent', 1).chest('gah1', 5, 30, 'poussiere', 3, true);
-  return b.spawn(31, 50).done();
+  return b.spawn(31, 50).pli([[32, 26, 38, 32, -50]]).done();
 };
 /**
  * Galeries de braise, le fond : les deux autres évents, puis le cœur de la montagne.
@@ -86,5 +86,5 @@ export const galeries_fond = () => {
   b.npc({ id: 'ga3', look: 'montagnard:3', x: 37, z: 36, dir: 'n', trainer: 'ga3', sight: 3 }).npc({ id: 'et16', look: 'eteigneur', x: 31, z: 14, dir: 's', trainer: 'et16', talk: 'capitaine_braise', sight: 4, show: '!t_et16' });
   b.trigger(28, 11, 7, 3, 'coeur_volcan', { cond: 't_et16 & q:souffle<3' });
   b.chest('gf1', 4, 20, 'or', 3).chest('gf2', 25, 37, 'braisette', 3).chest('gf6', 56, 46, 'griffe_ivoire', 1).chest('gf3', 59, 33, 'brasier', 1).chest('gf4', 31, 9, 'astrale', 1).chest('gf5', 33, 15, 'eclat_sagesse', 4).chest('gfh1', 9, 37, 'perle', 2, true);
-  return b.spawn(10, 9).done();
+  return b.spawn(10, 9).pli([[34, 28, 40, 36, 50]]).done();
 };

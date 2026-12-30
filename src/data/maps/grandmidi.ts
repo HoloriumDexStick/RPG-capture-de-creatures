@@ -42,5 +42,5 @@ export const grandmidi = () => {
   b.chest('gm1', 7, 60, 'argent', 4).chest('gm2', 88, 66, 'eclat_sagesse', 2).chest('gm3', 43, 15, 'heures', 2).chest('gm4', 88, 37, 'eveil', 1).chest('gmh1', 5, 32, 'poussiere', 2, true).chest('gmh2', 86, 57, 'perle', 1, true).chest('gmh3', 77, 9, 'nectar', 2, true).chest('gmh4', 54, 68, 'baie', 5, true);
   b.trigger(33, 72, 9, 1, 'barrage_midi', { cond: 'q:heure<3 & !i:sceau_seve' });
   combler(b, 4, 50, [['chene', 3], ['cerisier', 2]]);
-  return b.spawn(4, 50).done();
+  return b.spawn(4, 50).pli([[30, 24, 32, 28, 45], [70, 44, 28, 28, -35]]).done();
 };

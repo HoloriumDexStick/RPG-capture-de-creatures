@@ -55,7 +55,18 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.18.7 | `ab0c509` |
 | v0.18.8 | `c8d0cdf` |
 | v0.19.0 | `abddae7` |
-| v0.19.1 | dernier commit de la branche |
+| v0.19.1 | `659c39a` |
+| v0.20.0 | dernier commit de la branche |
+
+## v0.20.0 — Des cartes aux formes naturelles
+Toutes les cartes ont été mesurées : combien de rives, de falaises et de chemins filent tout droit, combien partent en biais. Beaucoup étaient bâties comme des étagères, avec une rivière tirée de haut en bas.
+- **33 cartes reprises** : routes, villes, bois et grottes. Les falaises tournent, les chemins partent en biais, les rives serpentent. Énigmes, coffres, habitants et passages gardent leur rôle et leur solution.
+- **Thermes de Cendre** : le torrent naît à l’est, descend en diagonale par des chutes, et le trop-plein du bain de l’est vient le rejoindre avant le pont.
+- **Route des Ruches et Gorge** : la rivière ne coupe plus la carte par le milieu, elle serpente.
+- **Route du Vieux Gué** : l’îlot du coffre est rond, dans une anse plus large.
+- **Restent réguliers exprès**, parce qu’ils sont bâtis : tombeau, salins, polders des digues, Baie-des-Grues sur ses pilotis, manoir, phare, sanctuaire du Seuil et salles des Gardiens.
+
+Vérification ajoutée : le test `cartes` (« forme ») refuse une rive ou une falaise toute droite trop longue, une carte sans assez de biais et une rivière qui descend tout droit. Essayé sur les anciennes cartes, il en refuse 22 points, dont les Thermes, les Ruches et la Gorge.
 
 ## v0.19.1 — Audit graphique complet
 Toutes les cartes, les 72 pièces, les 12 décors de combat et les menus ont été contrôlés. Les défauts sont corrigés, et des vérifications les empêchent de revenir.

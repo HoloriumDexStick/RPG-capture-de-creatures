@@ -31,6 +31,6 @@ export const verger = () => {
   b.warp(27, 57.2, 5, .8, 'ruchers', 11.5, 2.4, 's').warp(0, 29, .8, 5, 'clairval', 55.6, 24.5, 'o').warp(77.2, 27, .8, 5, 'rosepine', 2.4, 33.5, 'e').warp(33, 0, 5, .9, 'lucioles', 31.1, 53.4, 'n');
   b.npc({ id: 'ruchelle', look: 'apicultrice', x: 30, z: 24, talk: 'apicultrice' }).npc({ id: 've1', look: 'enfant_b:4', x: 20, z: 31, dir: 'n', trainer: 've1', sight: 4 }).npc({ id: 've2', look: 'fermier:3', x: 51, z: 31, dir: 's', trainer: 've2', sight: 4 }).npc({ id: 'et1', look: 'eteigneur', x: 40, z: 9, dir: 's', trainer: 'et1', sight: 3, show: '!t_et1 & q:ruches>=1' }).npc({ id: 'et2', look: 'eteigneur', x: 46, z: 8, dir: 's', trainer: 'et2', sight: 3, show: '!t_et2 & q:ruches>=1' }).npc({ id: 've3', look: 'enfant_a:2', x: 53, z: 10, dir: 's', trainer: 've3', sight: 6 });
   b.block('ver_r', 'rocher_fele', [[50, 47], [50, 48]]).block('ver_n', 'ronces', [[46, 10], [47, 10]]).chest('ver1', 56, 5, 'miel', 2).chest('ver4', 64, 36, 'eclat_sagesse').chest('ver2', 65, 50, 'gourde', 1).chest('ver3', 24, 52, 'infusion', 2).chest('verh1', 48, 5, 'plume_or', 1).chest('verh2', 8, 47, 'baie', 5, true);
-  return b.spawn(3, 30).done();
+  return b.spawn(3, 30).pli([[30, 28, 40, 36, -45], [58, 14, 24, 20, 40]], [57, 24, 75, 44], [43, 24, 47, 41]).done();
 };
 void R;

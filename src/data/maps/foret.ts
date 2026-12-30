@@ -40,5 +40,5 @@ export const foret = () => {
   b.npc({ id: 'sacha2', look: 'rival', x: 62, z: 11, dir: 'e', trainer: 'sa2', sight: 6, show: 'i:sceau_seve & !t_sa2' }).npc({ id: 'cerf', look: '', creature: 'Mousselin', x: 73, z: 57, talk: 'cerf', show: 'q:faon==1' });
   b.chest('fo1', 77, 9, 'argent', 3).chest('fo2', 10, 60, 'ecorce', 1).chest('fo3', 57, 64, 'racine', 1).chest('fo4', 80, 42, 'prisme_pur').chest('fo5', 74, 60, 'eveil', 2).chest('fo6', 38, 22, 'miel', 2).chest('fo7', 50, 13, 'argent', 4).chest('fo8', 11, 71, 'arome_vit', 1).chest('fo9', 17, 71, 'or', 3).chest('foh1', 31, 9, 'poussiere', 2, true).chest('foh2', 46, 70, 'perle', 1, true);
   b.trigger(4, 39, 2, 6, 'arrivee_foret', { cond: 'q:cadran==4' });
-  return b.spawn(3, 42).done();
+  return b.spawn(3, 42).pli([[44, 38, 46, 42, 40]], [18, 8, 30, 20]).done();
 };

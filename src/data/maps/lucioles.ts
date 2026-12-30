@@ -24,5 +24,5 @@ export const lucioles = () => {
   b.chest('lu1', 27, 9, 'echo', 3).chest('lu2', 33, 9, 'eclat_sagesse', 2).chest('lu3', 8, 50, 'verre', 4).chest('lu4', 6, 20, 'infusion', 2).chest('luh1', 42, 26, 'poussiere', 1, true).chest('luh2', 24, 26, 'miel', 1, true);
   b.trigger(28, 12, 5, 2, 'coeur_lucioles', { cond: '!lu_coeur' });
   combler(b, 31, 52, [['pin', 3], ['chene2', 3]]);
-  return b.spawn(31, 52).done();
+  return b.spawn(31, 52).pli([[31, 26, 32, 28, 40]]).done();
 };

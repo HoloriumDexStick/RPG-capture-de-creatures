@@ -1,4 +1,4 @@
-import { MB, R, E, or, not, and, Shape } from '../../world/builder'; import { P, souple, sylve, pied, clairiere, combler } from './outils';
+import { MB, R, E, or, not, and, ruban, Shape } from '../../world/builder'; import { P, souple, sylve, pied, clairiere, combler } from './outils';
 /**
  * Route des Ruches, de la Plaine à Rosépine : un coteau de quatre terrasses, rayé par une rigole.
  *  - par le bas, on traverse les hautes herbes, puis l'on monte de terrasse en terrasse en zigzag ;
@@ -8,7 +8,7 @@ import { MB, R, E, or, not, and, Shape } from '../../world/builder'; import { P,
 export const ruchers = () => {
   const b = new MB('ruchers', 'Route des Ruches', 'plaine', 68, 64, { ground: 'herbe', side: 'f_terre', music: 'plaine', sub: 'Quatre terrasses et mille bourdonnements', seed: 347, amb: 'oiseaux' });
   const L = (z0: number, x0: number, k: number): Shape => (x, z) => x + Math.sin(z * .35 + k) * 1.2 > x0 && z < z0 + Math.sin(x * .19 + k) * 1.5 + Math.sin(x * .43) * .5, t2 = L(47, 25, 1), t3 = L(33, 27, 2), t4 = L(18, 33, 3), rond = E(16, 24, 5.6, 4.6, .06);
-  b.level(and(t2, not(R(20, 23, 8, 4))), 2).level(t3, 3).level(t4, 4); const rigole = or(R(43, 4, 1, 60), E(43.5, 5.4, 2.6, 1.8, .1), E(44, 59, 6, 3.4, .14)); b.lake(rigole, 'galets');
+  b.level(and(t2, not(R(20, 23, 8, 4))), 2).level(t3, 3).level(t4, 4); const rigole = or(R(43, 23, 1, 7), ruban([[43.5, 6, 2.6], [44, 9, 2.4], [47.6, 14, 2.8], [45, 20, 2.6], [43.6, 24, 1.8]]), ruban([[43.6, 29, 1.8], [40.6, 34, 2.8], [43.4, 39, 2.6], [43.6, 43, 2.6], [46, 47.5, 2.8], [44, 52, 2.6], [44, 58, 3]]), E(43.5, 5.4, 2.6, 1.8, .1), E(44, 59, 6, 3.4, .14)); b.lake(rigole, 'galets');
   b.m.flow = new Float32Array(b.W * b.H * 2); b.each(R(43, 7, 1, 50), i => { b.m.flow![i * 2 + 1] = 1; });
   const va = (p: P[], w = 2) => b.path(souple(p), w);
   va([[14, 63], [15, 57], [22, 53], [30, 55.5], [38, 52], [42, 52.5]], 3); va([[44, 52.5], [52, 55], [58, 52], [59, 49]], 3); va([[59, 44], [54, 40.5], [47, 42]], 3); va([[40, 41.5], [34, 38], [30, 42], [28, 39], [30, 37]]); va([[59, 43], [63, 39], [61, 35]]);
@@ -34,5 +34,5 @@ export const ruchers = () => {
   b.npc({ id: 'ru0', look: 'apicultrice:2', x: 53, z: 26, dir: 's', talk: 'gardeur_ruches' }).npc({ id: 'ru1', look: 'fermier:2', x: 41, z: 51, dir: 's', trainer: 'ru1', sight: 4 }).npc({ id: 'ru2', look: 'enfant_a:3', x: 63, z: 41, dir: 'o', trainer: 'ru2', sight: 4 }).npc({ id: 'ru3', look: 'villageoise:2', x: 28, z: 42, dir: 'e', trainer: 'ru3', sight: 4 }).npc({ id: 'ru4', look: 'garde:3', x: 60, z: 25, dir: 'o', trainer: 'ru4', sight: 4 });
   b.block('ru_r', 'rocher_fele', [[43, 8], [43, 9]]).chest('ru1', 38, 14, 'monocle', 1).chest('ru2', 36, 24, 'infusion', 1).chest('ru3', 50, 58, 'verre', 3).chest('ru4', 63, 14, 'miel', 2).chest('ru5', 4, 24, 'argent', 2).chest('ruh1', 62, 57, 'baie', 4, true).chest('ruh2', 25, 38, 'poussiere', 1, true).chest('ruh3', 21, 17, 'nectar', 1, true);
   combler(b, 14, 60, [['cerisier', 3], ['chene', 2]]);
-  return b.spawn(14, 60).done();
+  return b.spawn(14, 60).pli([[42, 32, 42, 44, 62], [14, 34, 16, 26, -30]]).done();
 };
