@@ -93,11 +93,10 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.20.0 | des langues d’eau et des pointes de terre d’une case | elles se retirent jusqu’à la rive | à l’œil |
 | v0.20.0 | effacer une « miette » d’eau ouvrait un trésor fermé (Grotte des Échos) | relancer `progression` après toute retouche de l’eau | test `progression` |
 | v0.20.0 | des grottes et des villes en miroir | deux moitiés qui ne se répondent pas | test `cartes` (forme) |
+| v0.20.1 | des grottes faites de rectangles assemblés | une galerie est un ruban courbe (`ruban`), jamais une suite de `R` | test `cartes` (forme) |
+| v0.20.1 | la pliure rouvrait un passage à côté d’une vanne (Marées) | toute cloison d’énigme va dans les zones à garder droites de `.pli` | test `progression` |
+| v0.20.1 | des éclats de roche clairs dans le noir, au pied des grottes | une paroi s’éteint en s’éloignant du sol (`terrain.ts`) | à l’œil |
 
 ## À reprendre
 
-Le test les tolère pour l’instant, sans les laisser empirer. Une carte reprise quitte cette liste **et** sa ligne dans `MIROIR` ou `LONG` (`tools/test.mjs`).
-
-- **Trop en miroir** : Fond de la mine, Profondeurs des Échos, Rosépine, Passage des Racines, Ambrelune, Grotte des Marées.
-- **Une falaise encore trop droite** : Mines de Hautécaille, Crêtes d’Ardoise.
-- **Trop carrées à l’œil** : Hautes galeries.
+Aucune carte connue pour l’instant. Restent ronds ou d’équerre exprès, et notés dans `MIROIR` et `LONG` (`tools/test.mjs`) : l’île du Phare, le Gouffre, Rosépine et la salle de Bastan, dans les Mines.

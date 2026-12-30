@@ -57,6 +57,17 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.19.0 | `abddae7` |
 | v0.19.1 | `659c39a` |
 | v0.20.0 | `2aa4490` |
+| v0.20.1 | dernier commit de la branche |
+
+## v0.20.1 — Les neuf cartes encore trop régulières
+Premier passage du procédé de `docs/CARTES.md` sur les cartes restées carrées ou en miroir.
+- **Six grottes redessinées** en galeries courbes. Fond de la mine : une grande spirale, une poche fermée en son centre. Hautes galeries : un lacet qui monte en travers. Profondeurs des Échos : un croissant autour d’un lac. Passage des Racines : une galerie en S. Mines de Hautécaille : deux longues diagonales.
+- **Grotte des Marées** : les deux galeries jumelles ont disparu. La vanne de l’ouest ouvre la galerie de l’est, qui garde la seconde vanne ; les deux ensemble ouvrent la salle haute.
+- **Rosépine** : quatre pétales de tailles différentes, la boutique plus au sud-est, une entrée sud qui tourne. **Ambrelune** : les ruelles du sud et la terrasse ne se répondent plus.
+- **Crêtes d’Ardoise** : les trois pentes ne partent plus d’une seule falaise droite.
+- **Toutes les grottes** : plus d’éclats de roche clairs dans le noir.
+
+Énigmes, coffres, dresseurs et passages gardent leur rôle. Le test `cartes` n’accorde plus de tolérance qu’aux lieux ronds ou bâtis exprès.
 
 ## v0.20.0 — Des cartes aux formes naturelles
 Toutes les cartes ont été mesurées : combien de rives, de falaises et de chemins filent tout droit, combien partent en biais. Beaucoup étaient bâties comme des étagères, avec une rivière tirée de haut en bas.
