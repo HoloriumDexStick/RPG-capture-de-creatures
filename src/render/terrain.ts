@@ -4,7 +4,7 @@ import { ecume } from './nappes'; import { MapData, LV, pente, prolonge } from '
 import { layers, PACK, G } from '../core/assets';
 import { noise2 } from '../core/rng'; import { U, HEAD, bind } from './shared'; import { buildRoom } from './rooms';
 let groundTex: Promise<THREE.DataArrayTexture>;
-const PRIO: Record<string, number> = { galets: 0, lave: 0, terre: 1, boue: 2, paves: 3, sable: 2, pierre: 3, grotte: 2, cendre: 4, glace: 1, labour: 1, ruine: 3, plancher: 1, tapis: 2, laiton: 2, neige: 6, herbe: 5, foret: 6, savane: 4, reve: 5 };
+const PRIO: Record<string, number> = { galets: 0, lave: 0, terre: 1, boue: 2, paves: 3, sable: 2, pierre: 3, grotte: 2, cendre: 4, glace: 1, labour: 1, ruine: 3, plancher: 1, vase: 1, tapis: 2, laiton: 2, neige: 6, herbe: 5, foret: 6, savane: 4, reve: 5 };
 /** la même carte, élargie de P cases : le sol, l'eau et les falaises du bord se prolongent. On ne voit jamais où le monde s'arrête */
 function elargir(m: MapData, P: number): MapData {
   const W = m.w + 2 * P, H = m.h + 2 * P, src = (x: number, z: number) => prolonge(m, x - P, z - P), F = <T extends Uint8Array | Float32Array>(a: T, n = 1, bord = true): T => { const o = new (a.constructor as any)(W * H * n) as T; for (let z = 0; z < H; z++) for (let x = 0; x < W; x++) { if (!bord && (x < P || z < P || x >= W - P || z >= H - P)) continue; for (let c = 0; c < n; c++) o[(z * W + x) * n + c] = a[src(x, z) * n + c]; } return o; };
@@ -105,7 +105,7 @@ vec3 nuance(vec2 p){ float mv=vno(p*.075+11.); return (.86+.28*vno(p*.19))*mix(v
   if (m.indoor && !m.dark && m.void !== undefined) group.add(await buildRoom(m)); const wm = buildWater(m, marge); if (wm) group.add(wm); group.position.set(-marge, 0, -marge); return group;
 }
 export const WATER: Record<string, [string, string, string]> = { defaut: ['#2f7fc0', '#58c0d8', '#f0fbff'], marais: ['#3f6a50', '#6f9a5c', '#c8dc9a'], lagune: ['#1f86b8', '#5fe0d4', '#ffffff'], reve: ['#5a4ac0', '#b48cf0', '#fff0ff'], grotte: ['#22407a', '#3f7ab8', '#b0e8ff'], neige: ['#4a86b8', '#9ad4ec', '#ffffff'], desert: ['#2a90a8', '#6fd8c8', '#ffffff'], thermes: ['#1fa0a8', '#7af0dc', '#ffffff'], lave: ['#8a2418', '#ff7a22', '#ffe27a'] };
-const NAT = new Set(['herbe', 'foret', 'savane', 'terre', 'sable', 'boue', 'neige', 'cendre', 'grotte', 'reve', 'sente_reve', 'galets', 'ruine']);
+const NAT = new Set(['vase', 'herbe', 'foret', 'savane', 'terre', 'sable', 'boue', 'neige', 'cendre', 'grotte', 'reve', 'sente_reve', 'galets', 'ruine']);
 /** case en pente sous une cascade à geler : l'eau y continue, ce n'est pas une berge */
 const sousChute = (m: MapData, k: number) => { if (m.ramp[k] !== 1) return false; let n = 0; while (k >= m.w && m.ramp[k] === 1 && n++ < 5) k -= m.w; return !!m.water[k]; };
 /** Filets d'eau. Une case mouillée dont les quatre coins touchent la rive (« mince ») n'aurait pas d'eau visible : on la découpe en éventail, centre + 8 points du tour,

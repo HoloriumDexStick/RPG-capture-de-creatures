@@ -57,7 +57,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.19.0 | `abddae7` |
 | v0.19.1 | `659c39a` |
 | v0.20.0 | `2aa4490` |
-| v0.20.1 | dernier commit de la branche |
+| v0.20.1 | `a21ff22` |
+| v0.21.0 | dernier commit de la branche |
+
+## v0.21.0 — Fangeline, la ville dans la brume
+Deuxième ville du sud-est, au bout de la Route des Digues, avec la sixième salle de Gardien ouverte.
+- **La ville** : un grand croissant de quais sur pilotis autour d’un étang noyé de brume. Le quai de l’ouest et celui de l’est se voient, mais on ne passe de l’un à l’autre que par l’étang. Des saules couleur de lichen (`saule_noir`), propres à cette ville, ferment tout autour.
+- **Un mécanisme nouveau, les follets** : dans la brume, sans lumière, on se perd et l’on revient au dernier fanal. On appelle un feu follet au premier fanal, il éclaire un cercle autour du héros, et on le dépose dans le fanal suivant. Il déteste l’eau et la vase : le chemin court le fait fuir, il faut trouver le chemin sec, et baisser deux passerelles.
+- **Célestin**, Gardien du poison, attend au pied du grand fanal. Battu, il donne le **Sceau de la Brume**, le fanal se rallume et la brume se retire pour toujours.
+- **Cinq intérieurs**, tous habités : le Gîte de la Grenouille, la boutique du Bocal, la maison à une seule botte, la maison aux chapeaux et son énigme de paroles, la maison des passeurs. Une quête, sept dresseurs, quinze coffres dont quatre cachés.
+- **Trois recoins fermés pour de bon**, par un tourbillon, un rocher fêlé et un feu.
+- **Éditeur** : fanal, nappe de brume, vase, planches sur pilotis, toit de jonc, nasse, grand fanal, saule noir.
+- **Contrôles** : le jeu prouve tout seul que chaque fanal s’atteint à pied sec avec un follet ; une phrase de dialogue ne peut plus prendre la place d’un portrait.
+
+La route de Rochelande est tracée au nord-est, mais reste fermée tant que cette ville n’existe pas.
 
 ## v0.20.1 — Les neuf cartes encore trop régulières
 Premier passage du procédé de `docs/CARTES.md` sur les cartes restées carrées ou en miroir.

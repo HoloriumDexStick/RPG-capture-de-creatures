@@ -32,6 +32,7 @@ export const REGIONS: Region[] = [
   { id: 'digues', nom: 'Route des Digues', x: 420, y: 298, r: 36, niv: '26-29', route: true, liens: [['marais', [436, 294], [446, 280]]] },
   { id: 'carrefour', nom: 'Trois-Chemins', x: 430, y: 256, r: 36, niv: '27-30', liens: [] },
   { id: 'marais', nom: 'Fangeline', x: 468, y: 288, r: 50, niv: '26-31', liens: [] },
+  { id: 'rochelande', nom: 'Rochelande', x: 476, y: 250, r: 34, niv: '28-31', liens: [] },
   { id: 'fournaise', nom: 'Fournaise', x: 70, y: 280, r: 58, niv: '30-36', liens: [] },
   { id: 'neige', nom: 'Névé d’Aubegivre', x: 592, y: 112, r: 54, niv: '36-42', liens: [] },
   { id: 'ruines', nom: 'Le Grand Cadran', x: 112, y: 62, r: 34, niv: '42-48', liens: [] },

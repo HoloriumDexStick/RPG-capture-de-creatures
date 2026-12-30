@@ -197,7 +197,7 @@ async function peinture() {
   g.putImageData(im, 0, 0); return cv;
 }
 /** le repère d'un pays est sa Veilleuse, à l'échelle exacte du continent (un pixel = deux cases) : on voit d'où l'on part et où l'on arrive ; un lieu pas encore bâti a son point écrit ici */
-const REPERE: Record<string, [number, number]> = { desert: [74, 176], volcan: [80, 274], neige: [592, 112], marais: [468, 284] };
+const REPERE: Record<string, [number, number]> = { desert: [74, 176], volcan: [80, 274], neige: [592, 112] };
 export function repere(id: string): [number, number] { if (REPERE[id]) return REPERE[id]; const r = REGIONS.find(r => r.id === id)!, m = getMap(id), b = m.beacons[0] ?? { x: m.w / 2, z: m.h / 2 } /* une route n'a pas de Veilleuse : son milieu */; return [Math.round(r.x + (b.x - m.w / 2) / ECHELLE), Math.round(r.y + (b.z - m.h / 2) / ECHELLE)]; }
 /** la mer continue au-delà du tableau (assets/large.png) : sur un écran plus large ou plus haut, la carte n'est jamais coupée net */
 let large: HTMLImageElement | null = null;

@@ -1,6 +1,6 @@
 // Énigmes du monde : objets que l'on pousse, dalles, leviers, portes, cadrans, miroirs, lucioles. Règles seules, sans aucun affichage : les tests les parcourent.
-import type { MapData } from './types'; import { groundY } from './types'; import type { Dir } from './dir'; import { DV, opp } from './dir';
-export const SORTES = ['bloc', 'trou', 'dalle', 'levier', 'porte', 'cadran', 'miroir', 'rayon', 'cible', 'nuee', 'foyer', 'geyser', 'gel', 'courant', 'tiede', 'casier'] as const;
+import type { MapData } from './types'; import { groundY } from './types'; import type { Dir } from './dir'; import { DV, opp } from './dir'; import { G } from '../core/assets';
+export const SORTES = ['bloc', 'trou', 'dalle', 'levier', 'porte', 'cadran', 'miroir', 'rayon', 'cible', 'nuee', 'foyer', 'geyser', 'gel', 'courant', 'tiede', 'casier', 'fanal', 'voile'] as const;
 export type Sorte = typeof SORTES[number];
 /**
  * L'état tient dans les drapeaux de la partie, sous le nom « e_<id> » :
@@ -9,16 +9,18 @@ export type Sorte = typeof SORTES[number];
  * gel = tout l'étang où il est posé prend en glace quand `si` est vrai ; courant = le rectangle qui va de sa case à `vers` emporte le nageur vers `dir` (sens inverse quand `si` est vrai) ; tiede = croûte de lave : elle ne porte qu'un passage, et la première de la carte vaut 1 une fois toutes les plaques foulées d'une seule traite.
  * levis = passerelle levée au-dessus de l'eau : même règle que la barge, mais elle reste en place et s'abat quand `si` est vrai.
  * casier = bassin entre deux digues : tout le fond de même niveau que sa case, jusqu'aux talus et aux portes (et dans le rectangle qui va jusqu'à `vers`, s'il est donné), se couvre d'eau jusqu'au niveau `haut` quand `si` est vrai, et se vide sinon. Les marches plus basses que l'eau sont noyées, les autres restent au sec.
+ * voile = brume épaisse sur l'ovale qui tient dans le rectangle de sa case à `vers` : on n'y entre que près d'un fanal allumé, ou un feu follet avec soi ; elle se lève pour toujours quand `si` est vrai.
+ * fanal = lanterne d'un feu follet : 1 une fois allumée (`pli` 1 = allumée dès le départ). On y prend un follet, que l'eau et la vase éteignent, et on le mène à un autre fanal.
  * Un bloc qui n'est pas calé reprend sa place quand on quitte la carte.
  */
-export interface Enigme { id: string; sorte: Sorte; x: number; z: number; /** bloc, porte : dessin */ aspect?: string; /** porte : condition d'ouverture (voir `cond`) */ si?: string; /** rayon : sens de la lumière */ dir?: Dir; /** geyser : case où il dépose celui qui marche dessus ; courant, casier : coin opposé du rectangle */ vers?: [number, number]; /** barge : niveau du pont, plus haut que l'eau ; casier : niveau de l'eau quand il est plein */ haut?: number; /** miroir : penchant de départ, 0 = « / », 1 = « \ » */ pli?: 0 | 1; /** dalle, trou, foyer, cible : phrase dite quand il sert ; levier, cadran : phrase dite quand on s'en approche */ txt?: string }
+export interface Enigme { id: string; sorte: Sorte; x: number; z: number; /** bloc, porte : dessin */ aspect?: string; /** porte : condition d'ouverture (voir `cond`) */ si?: string; /** rayon : sens de la lumière */ dir?: Dir; /** geyser : case où il dépose celui qui marche dessus ; courant, casier : coin opposé du rectangle */ vers?: [number, number]; /** barge : niveau du pont, plus haut que l'eau ; casier : niveau de l'eau quand il est plein */ haut?: number; /** miroir : penchant de départ, 0 = « / », 1 = « \ » ; fanal : 1 = allumé au départ */ pli?: 0 | 1; /** dalle, trou, foyer, cible : phrase dite quand il sert ; levier, cadran : phrase dite quand on s'en approche */ txt?: string }
 export const ASPECTS = { bloc: ['tronc', 'pierre', 'chariot'], porte: ['grille', 'gravats', 'racines', 'rideau', 'tenture', 'vanne', 'coulee', 'barge', 'levis', 'nid'], levier: ['levier', 'sablier', 'treuil'], geyser: ['event', 'souffle'] };
 export const caseDe = (m: { w: number }, x: number, z: number) => Math.floor(z) * m.w + Math.floor(x);
 /** dessin d'une pièce à son état de départ, pour l'éditeur */
-export const dessinDe = (e: Enigme): string => e.sorte === 'bloc' ? 'bloc_' + (e.aspect ?? 'pierre') : e.sorte === 'porte' ? 'porte_' + (e.aspect ?? 'grille') : e.sorte === 'cadran' ? 'cadran_pied' : e.sorte === 'rayon' ? 'oculus' : e.sorte === 'levier' ? e.aspect ?? 'levier' : e.sorte === 'geyser' ? e.aspect === 'souffle' ? 'souffle' : 'event' : e.sorte === 'nuee' ? 'champi_bleu' : e.sorte === 'gel' ? 'cristaux' : e.sorte === 'courant' ? 'fleche_eau' : e.sorte === 'tiede' ? 'croute' : e.sorte === 'casier' ? 'echelle_eau' : e.sorte;
+export const dessinDe = (e: Enigme): string => e.sorte === 'bloc' ? 'bloc_' + (e.aspect ?? 'pierre') : e.sorte === 'porte' ? 'porte_' + (e.aspect ?? 'grille') : e.sorte === 'cadran' ? 'cadran_pied' : e.sorte === 'rayon' ? 'oculus' : e.sorte === 'levier' ? e.aspect ?? 'levier' : e.sorte === 'geyser' ? e.aspect === 'souffle' ? 'souffle' : 'event' : e.sorte === 'nuee' ? 'champi_bleu' : e.sorte === 'gel' ? 'cristaux' : e.sorte === 'courant' ? 'fleche_eau' : e.sorte === 'tiede' ? 'croute' : e.sorte === 'casier' ? 'echelle_eau' : e.sorte === 'voile' ? 'nappe_brume' : e.sorte;
 type Drapeaux = Record<string, any>;
 /** ce qui occupe une case, au moment présent */
-export const occupe = (m: MapData, f: Drapeaux, pos: Map<string, [number, number]>, x: number, z: number, ouverte: (e: Enigme) => boolean) => m.enigmes!.find(e => { const [a, b] = pos.get(e.id) ?? [Math.floor(e.x), Math.floor(e.z)]; if (a !== x || b !== z) return false; switch (e.sorte) { case 'trou': case 'dalle': case 'nuee': case 'geyser': case 'gel': case 'courant': case 'tiede': case 'casier': return false; case 'bloc': return !f['e_' + e.id]; case 'porte': return !ouverte(e); default: return true; } });
+export const occupe = (m: MapData, f: Drapeaux, pos: Map<string, [number, number]>, x: number, z: number, ouverte: (e: Enigme) => boolean) => m.enigmes!.find(e => { const [a, b] = pos.get(e.id) ?? [Math.floor(e.x), Math.floor(e.z)]; if (a !== x || b !== z) return false; switch (e.sorte) { case 'trou': case 'dalle': case 'nuee': case 'geyser': case 'gel': case 'courant': case 'tiede': case 'casier': case 'voile': return false; case 'bloc': return !f['e_' + e.id]; case 'porte': return !ouverte(e); default: return true; } });
 /** un gros décor tient-il dans cette case ? */
 const encombre = (m: MapData, x: number, z: number) => m.props.some(p => (p.r ?? 0) > .15 && Math.hypot(Math.max(x, Math.min(x + 1, p.x)) - p.x, Math.max(z, Math.min(z + 1, p.z)) - p.z) < p.r! - .06) || m.chests.some(c => !c.hidden && Math.floor(c.x) === x && Math.floor(c.z) === z);
 /** où arrive un bloc poussé d'une case : la case, et le logement où il se cale. null = il ne bouge pas */
@@ -68,3 +70,15 @@ export function emplit(m: MapData, plein: (e: Enigme) => boolean) { for (const {
 export function vannes(m: MapData) { const V = (m.enigmes ?? []).filter(e => e.sorte === 'levier' && m.enigmes!.some(c => c.sorte === 'casier' && c.si?.includes('e_' + e.id))); return { V, plein: (n: number) => (e: Enigme) => (e.si ?? '').split('&').every(q => { q = q.trim(); const non = q[0] === '!', v = V.findIndex(l => 'e_' + l.id === q.replace(/^!/, '')); return !q || !!(v >= 0 && n >> v & 1) !== non; }) }; }
 /** la carte vivante d'une partie : une copie où les blocs calés, les trous comblés et les portes ont leur place */
 export function vivante(m: MapData): MapData { const c = m.enigmes?.some(e => e.sorte === 'casier') ? { bassins: bassins(m), ramp: new Uint8Array(m.ramp) } : {}; return { ...m, ...c, height: new Uint8Array(m.height), solid: new Uint8Array(m.solid), water: new Uint8Array(m.water), lights: [...m.lights] }; }
+// ---- brume et fanaux
+/** portée d'un fanal allumé, en cases */
+export const CLARTE = 6.6;
+/** le point est-il pris dans ce voile ? Un ovale au bord ondulé : 0 au bord, 1 au cœur, négatif dehors */
+export function dansVoile(e: Enigme, x: number, z: number) { const [X, Z] = e.vers ?? [Math.floor(e.x), Math.floor(e.z)], a = Math.min(Math.floor(e.x), X), b = Math.max(Math.floor(e.x), X) + 1, c = Math.min(Math.floor(e.z), Z), d = Math.max(Math.floor(e.z), Z) + 1, u = (x - (a + b) / 2) / ((b - a) / 2), v = (z - (c + d) / 2) / ((d - c) / 2), g = Math.atan2(v, u); return 1 + .035 * Math.sin(g * 5 + 1) + .025 * Math.sin(g * 9) - Math.hypot(u, v); }
+/** cases noyées de brume, ou null s'il n'y en a pas. `leve` : ce voile s'est-il levé ? `luit` : ce fanal est-il allumé ? */
+export function brumes(m: MapData, leve: (e: Enigme) => boolean, luit: (e: Enigme) => boolean): Uint8Array | null {
+  const V = (m.enigmes ?? []).filter(e => e.sorte === 'voile' && !(e.si && leve(e))); if (!V.length) return null; const F = m.enigmes!.filter(e => e.sorte === 'fanal' && (e.pli === 1 || luit(e))), B = new Uint8Array(m.w * m.h);
+  for (let z = 0; z < m.h; z++) for (let x = 0; x < m.w; x++) if (V.some(e => dansVoile(e, x + .5, z + .5) > 0) && !F.some(f => Math.hypot(x + .5 - f.x, z + .5 - f.z) < CLARTE)) B[z * m.w + x] = 1; return B;
+}
+/** l'eau et la vase éteignent un feu follet */
+export const mouille = (m: MapData, k: number) => !!m.water[k] || m.ground[k] === G('vase') && !m.enigmes?.some(e => flotte(e) && Math.floor(e.z) * m.w + Math.floor(e.x) === k && m.height[k] === (e.haut ?? 2)); // une passerelle baissée garde les pieds au sec

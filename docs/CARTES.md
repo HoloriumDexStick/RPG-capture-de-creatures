@@ -96,6 +96,10 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.20.1 | des grottes faites de rectangles assemblés | une galerie est un ruban courbe (`ruban`), jamais une suite de `R` | test `cartes` (forme) |
 | v0.20.1 | la pliure rouvrait un passage à côté d’une vanne (Marées) | toute cloison d’énigme va dans les zones à garder droites de `.pli` | test `progression` |
 | v0.20.1 | des éclats de roche clairs dans le noir, au pied des grottes | une paroi s’éteint en s’éloignant du sol (`terrain.ts`) | à l’œil |
+| v0.21.0 | un obstacle posé trop court laissait un tour d’une case à côté | poser l’obstacle sur toute la largeur du passage, calculée après la forêt et les falaises | test `progression` |
+| v0.21.0 | le chemin d’un escalier traçait une bande claire sur un sol sombre | la terre d’un escalier reprend le sol du pays | à l’œil |
+| v0.21.0 | un lampion juste devant un escalier | rien dans l’axe d’un escalier, à deux cases | à l’œil |
+| v0.21.0 | un arbre d’un autre pays, trop vif pour un marais | une essence propre au lieu (`saule_noir`) | à l’œil |
 
 ## À reprendre
 

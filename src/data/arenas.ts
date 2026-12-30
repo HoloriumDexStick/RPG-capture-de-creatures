@@ -8,7 +8,7 @@ const D: Record<string, A> = {
   grotte: { g: 'grotte', alt: 'pierre', side: 'f_grotte', back: [['stalagmite', 5], ['cristaux', 1], ['rocher', 2]], low: [['petits_champi', 2]], mid: [['rocher2', 2], ['cristaux', 1], ['stalagmite', 2]], d: .16 },
   desert: { g: 'sable', alt: 'savane', side: 'f_gres', back: [['cactus', 2], ['rocher_gres', 3], ['palmier', 1]], low: [['herbe_seche', 3]], mid: [['cactus2', 2], ['rocher2', 1], ['ossements', 1]] },
   lagune: { g: 'sable', alt: 'galets', side: 'f_gres', back: [['palmier', 3], ['corail', 1]], low: [['coquillage', 2], ['herbe', 2]], mid: [['corail', 2], ['rocher2', 1]], lake: true },
-  marais: { g: 'boue', alt: 'foret', side: 'f_terre', back: [['saule', 4], ['mort', 3]], low: [['herbe_marais', 7], ['roseaux', 3], ['petits_champi', 1]], mid: [['souche', 2], ['champignon', 1]], lake: true },
+  marais: { g: 'boue', alt: 'foret', side: 'f_terre', back: [['saule_noir', 4], ['mort', 3]], low: [['herbe_marais', 7], ['roseaux', 3], ['petits_champi', 1]], mid: [['souche', 2], ['champignon', 1]], lake: true },
   volcan: { g: 'cendre', alt: 'pierre', side: 'f_basalte', back: [['charbon', 3], ['rocher_lave', 3]], low: [['herbe_cendre', 5]], mid: [['rocher_lave', 2], ['ossements', 1]], lave: true },
   thermes: { g: 'galets', alt: 'sable', side: 'f_gres', back: [['rocher_gres', 3], ['pin', 2]], low: [['herbe_seche', 3]], mid: [['rocher2', 2]], lake: true },
   neige: { g: 'neige', alt: 'glace', side: 'f_glace', back: [['pin_neige', 5], ['rocher_neige', 1]], low: [['herbe_neige', 4]], mid: [['rocher_neige', 1], ['cristaux', 1]] },
