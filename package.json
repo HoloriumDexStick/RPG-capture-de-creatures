@@ -1,6 +1,6 @@
 {
   "name": "nimbes",
-  "version": "0.19.0",
+  "version": "0.19.1",
   "description": "NIMBES - Le Cadran Brise : RPG 2,5D d'exploration et de capture de creatures",
   "private": true,
   "type": "module",

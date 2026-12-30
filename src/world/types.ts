@@ -1,6 +1,7 @@
 import type { Dir } from './dir';
 import type { Bassin, Enigme } from './enigmes';
 import type { Trainer } from '../data/trainers'; import type { Enc } from '../data/encounters';
+import { noise2 } from '../core/rng';
 export interface PropInst { id: string; x: number; z: number; s?: number; r?: number; flip?: boolean; tag?: string; y?: number; /** pivot autour de la verticale, en degrés */ rot?: number; /** n'existe que si la condition est vraie à l'arrivée sur la carte */ show?: string }
 export interface Building { x: number; z: number; w: number; d: number; h: number; wall: string; roof: string; door?: number; doorK?: number; style?: 'pignon' | 'plat' | 'tour' | 'grec' | 'romain'; /** style antique : portique à colonnes, coupole */ porche?: boolean; dome?: boolean; round?: boolean; stone?: boolean; chimney?: boolean; /** enseigne commune : mêmes murs, même toit partout */ sign?: 'gite' | 'boutique' }
 export interface Warp { x: number; z: number; w: number; d: number; to: string; tx: number; tz: number; dir?: Dir; cond?: string; msg?: string; sound?: string; /** crevasse : on tombe à l'étage du dessous, sans retour par là */ chute?: boolean }
@@ -24,10 +25,15 @@ export interface MapData {
   /** dresseurs et rencontres propres à une carte de l'éditeur */ dresseurs?: Record<string, Trainer>; tables?: Record<string, Enc[]>;
   spawn: { x: number; z: number }; zones: Record<number, string>; triggers: { x: number; z: number; w: number; d: number; run: string; cond?: string; once?: string }[]; void?: number; ponts?: Pont[]; /** décors demandés à deco() mais jamais posés, faute de place : le test « cartes » les refuse */ oublis?: string[]; sauts?: Saut[]; /** cases couvertes par une pente à dévaler : 1..4 = descend vers N,E,S,O */ toits?: number[]; glisse?: Uint8Array; pont?: Uint8Array; flow?: Float32Array;
 }
-/** lisière : au-delà du bord, les arbres et les rochers du pourtour se répètent en miroir, sauf dans l'axe des routes */
+/** case du bord que prolonge une case située hors de la carte : le prolongement ondule de plus en plus, jamais une falaise ni une route tirée au cordeau */
+export function prolonge(m: MapData, x: number, z: number) {
+  const dx = x < 0 ? -x : x >= m.w ? x - m.w + 1 : 0, dz = z < 0 ? -z : z >= m.h ? z - m.h + 1 : 0, o = (d: number, s: number) => d ? Math.round((noise2(d * .3, s, 91) - .5) * Math.min(d, 5) * 1.5) : 0, B = (v: number, n: number) => Math.max(0, Math.min(n - 1, v));
+  return B(z + (dz ? 0 : o(dx, x < 0 ? 3 : 7)), m.h) * m.w + B(x + (dx ? 0 : o(dz, z < 0 ? 11 : 15)), m.w);
+}
+/** lisière : au-delà du bord, les arbres et les rochers du pourtour se répètent, déplacés et de taille changée pour qu'aucun rang ne se lise, sauf dans l'axe des routes */
 export function lisiere(m: MapData, P: number): PropInst[] {
-  const S = (v: number, n: number) => [v, ...(v < P ? [-v] : []), ...(v > n - P ? [2 * n - v] : [])], L: PropInst[] = [], k = (x: number, z: number) => Math.max(0, Math.min(m.h - 1, Math.floor(z))) * m.w + Math.max(0, Math.min(m.w - 1, Math.floor(x)));
-  for (const p of m.props) if ((p.r ?? 0) > .2 && BORDURE.has(p.id)) for (const x of S(p.x, m.w)) for (const z of S(p.z, m.h)) { if (x === p.x && z === p.z) continue; const i = k(x, z); if (m.water[i] || [-1.2, 0, 1.2].some(d => m.path[k(x + d, z)] === 1 || m.path[k(x, z + d)] === 1)) continue; L.push({ ...p, id: p.id === 'geant_songe' ? 'onirique_cime' : p.id, x, z, y: m.height[i] * LV, r: 0 }); }
+  const S = (v: number, n: number) => [v, ...(v < P ? [-v] : []), ...(v > n - P ? [2 * n - v] : [])], L: PropInst[] = [], k = (x: number, z: number) => prolonge(m, Math.floor(x), Math.floor(z)), G = (v: number, n: number) => v < 0 ? Math.min(-.3, v) : v > n ? Math.max(n + .3, v) : v;
+  for (const p of m.props) if ((p.r ?? 0) > .2 && BORDURE.has(p.id)) for (const x0 of S(p.x, m.w)) for (const z0 of S(p.z, m.h)) { if (x0 === p.x && z0 === p.z) continue; const u = noise2(x0 * 3.1, z0 * 2.7, 92) - .5, v = noise2(x0 * 2.3, z0 * 3.7, 93) - .5, dehors = x0 !== p.x, x = dehors ? G(x0 + u * 2, m.w) : x0 + u * 3, z = z0 !== p.z ? G(z0 + v * 2, m.h) : z0 + v * 3, i = k(x, z); if (m.water[i] || [-1.2, 0, 1.2].some(d => m.path[k(x + d, z)] === 1 || m.path[k(x, z + d)] === 1)) continue; L.push({ ...p, id: p.id === 'geant_songe' ? 'onirique_cime' : p.id, s: (p.s ?? 1) * (1 + u * .4), x, z, y: m.height[i] * LV, r: 0 }); }
   return L;
 }
 const BORDURE = new Set(['chene', 'chene2', 'automne', 'bouleau', 'cerisier', 'pin', 'pin_neige', 'saule', 'mort', 'charbon', 'palmier', 'onirique', 'glycine', 'arbre_lune', 'geant_songe', 'onirique_cime', 'lune_cime', 'buisson_reve', 'buisson', 'buisson_baies', 'ajonc', 'buisson_sec', 'rocher', 'rocher2', 'rocher_gres', 'rocher_neige', 'rocher_lave']);

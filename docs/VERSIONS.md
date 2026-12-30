@@ -54,7 +54,21 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.18.6 | `bcc2800` |
 | v0.18.7 | `ab0c509` |
 | v0.18.8 | `c8d0cdf` |
-| v0.19.0 | dernier commit de la branche |
+| v0.19.0 | `abddae7` |
+| v0.19.1 | dernier commit de la branche |
+
+## v0.19.1 — Audit graphique complet
+Toutes les cartes, les 72 pièces, les 12 décors de combat et les menus ont été contrôlés. Les défauts sont corrigés, et des vérifications les empêchent de revenir.
+- **On voit toujours ce qui compte.** Un coffre, un panneau, un habitant ou un chemin n’est plus caché par un arbre : quelques arbres laissent la place à des buissons, environ 97 % des arbres restent. Un fourré qui ne menait nulle part est rempli.
+- **Derrière un grand bâtiment**, la vue se relève doucement jusqu’à ce que le héros réapparaisse. Rien ne devient transparent.
+- **Sols et talus nettoyés** : entailles et bosses d’une seule case, miettes de sol, objets posés deux fois au même endroit, plantes dans les maisons, habitants pris dans la roche.
+- **Au bord des cartes**, buissons, pierres et falaises se répétaient en colonnes bien droites. La bordure ondule et varie, sans aucun rang visible.
+- **Dunes et Scories** : les hauts plateaux avaient des falaises tirées à la règle ; elles serpentent.
+- **Thermes** : l’étuve avait sa porte dans l’eau. Elle est au sec, au bord de son chemin.
+- **Intérieurs** : plus de bandes noires au-dessus des renfoncements ; le jour entre par la fenêtre dans le bon sens.
+- **Combats** : au volcan, les Nimbes ne marchent plus dans la lave ; en grotte, ils sont mieux éclairés et le sol n’est plus un tapis de champignons.
+
+Vérifications ajoutées : le test `cartes` refuse chacun de ces défauts sur chaque carte. `tools/ecrans.mjs` ouvre les menus et signale tout texte coupé ou qui se chevauche.
 
 ## v0.19.0 — La Route des Digues
 Le sud-est reprend : depuis Baie-des-Grues, la route de l’est s’ouvre enfin.

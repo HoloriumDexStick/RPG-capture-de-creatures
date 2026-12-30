@@ -1,13 +1,13 @@
 // Terrain en 3D à partir d'une MapData : sols fondus au pixel, falaises, escaliers, eau.
 import * as THREE from 'three';
-import { ecume } from './nappes'; import { MapData, LV, pente } from '../world/types';
+import { ecume } from './nappes'; import { MapData, LV, pente, prolonge } from '../world/types';
 import { layers, PACK, G } from '../core/assets';
 import { noise2 } from '../core/rng'; import { U, HEAD, bind } from './shared'; import { buildRoom } from './rooms';
 let groundTex: Promise<THREE.DataArrayTexture>;
 const PRIO: Record<string, number> = { galets: 0, lave: 0, terre: 1, boue: 2, paves: 3, sable: 2, pierre: 3, grotte: 2, cendre: 4, glace: 1, labour: 1, ruine: 3, plancher: 1, tapis: 2, laiton: 2, neige: 6, herbe: 5, foret: 6, savane: 4, reve: 5 };
 /** la même carte, élargie de P cases : le sol, l'eau et les falaises du bord se prolongent. On ne voit jamais où le monde s'arrête */
 function elargir(m: MapData, P: number): MapData {
-  const W = m.w + 2 * P, H = m.h + 2 * P, src = (x: number, z: number) => Math.max(0, Math.min(m.h - 1, z - P)) * m.w + Math.max(0, Math.min(m.w - 1, x - P)), F = <T extends Uint8Array | Float32Array>(a: T, n = 1, bord = true): T => { const o = new (a.constructor as any)(W * H * n) as T; for (let z = 0; z < H; z++) for (let x = 0; x < W; x++) { if (!bord && (x < P || z < P || x >= W - P || z >= H - P)) continue; for (let c = 0; c < n; c++) o[(z * W + x) * n + c] = a[src(x, z) * n + c]; } return o; };
+  const W = m.w + 2 * P, H = m.h + 2 * P, src = (x: number, z: number) => prolonge(m, x - P, z - P), F = <T extends Uint8Array | Float32Array>(a: T, n = 1, bord = true): T => { const o = new (a.constructor as any)(W * H * n) as T; for (let z = 0; z < H; z++) for (let x = 0; x < W; x++) { if (!bord && (x < P || z < P || x >= W - P || z >= H - P)) continue; for (let c = 0; c < n; c++) o[(z * W + x) * n + c] = a[src(x, z) * n + c]; } return o; };
   return { ...m, w: W, h: H, height: F(m.height), ground: F(m.ground), side: F(m.side), water: F(m.water), ramp: F(m.ramp, 1, false), pont: m.pont && F(m.pont), glisse: m.glisse && F(m.glisse, 1, false), flow: m.flow && F(m.flow, 2), toits: m.toits?.map((v, i) => i % 2 ? v : (Math.floor(v / m.w) + P) * W + v % m.w + P) };
 }
 export async function buildTerrain(carte: MapData, marge = 0) {
