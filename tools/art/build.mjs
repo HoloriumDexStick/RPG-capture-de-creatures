@@ -8,9 +8,9 @@ const root = new URL('../../', import.meta.url), A = new URL('assets/', root), r
 // décors en volume : tout sauf la végétation basse, qui reste en touffes
 const PLAT = new Set(['herbe', 'herbe2', 'herbe_seche', 'herbe_marais', 'herbe_neige', 'herbe_cendre', 'herbe_reve', 'ble']);
 /** objets que le monde peut faire pivoter librement : modelés aussi de dos */
-const DOS = new Set(['wagon', 'rail_c', 'butoir', 'fut', 'manche_air', 'limon', 'limon_craie', 'raie', 'raie_aile', 'lanterne', 'banc', 'panneau', 'poteau', 'coffre', 'coffre_ouvert', 'tonneau', 'caisse', 'barque', 'casier', 'filet', 'souche', 'roseaux', 'fleurs', 'fleurs_b', 'fleurs_r', 'fougere', 'algues', 'coquillage', 'petits_champi', 'nenuphar', 'miroir', 'oculus']);
+const DOS = new Set(['wagon', 'rail_c', 'butoir', 'fut', 'manche_air', 'limon', 'limon_craie', 'raie', 'raie_aile', 'lanterne', 'banc', 'panneau', 'poteau', 'coffre', 'coffre_ouvert', 'tonneau', 'caisse', 'barque', 'casier', 'filet', 'souche', 'roseaux', 'fleurs', 'fleurs_b', 'fleurs_r', 'fougere', 'algues', 'coquillage', 'petits_champi', 'nenuphar', 'linaigrette', 'coussin', 'radeau', 'miroir', 'oculus']);
 /** petite végétation, posée par centaines : grain de 32, comme l'herbe */
-const FIN = new Set(['roseaux', 'algues', 'fougere', 'fleurs', 'fleurs_b', 'fleurs_r', 'petits_champi', 'nenuphar', 'coquillage']);
+const FIN = new Set(['roseaux', 'algues', 'fougere', 'fleurs', 'fleurs_b', 'fleurs_r', 'petits_champi', 'nenuphar', 'coquillage', 'linaigrette']);
 /** très gros volumes : grain et finesse des facettes, pour rester légers à afficher */
 const GROS = { arbre_reve: [32, 10], grand_fanal: [48, 24], grand_fanal_on: [48, 24], geant_songe: [40, 8], fut: [48, 24], onirique: [48, 10], glycine: [48, 10], ...Object.fromEntries(['chene', 'chene2', 'ancien', 'automne', 'cerisier', 'saule', 'saule_noir', 'arbre_lune', 'rosier'].map(n => [n, [64, 12]])) };
 const VOX = {}; for (const n in PROPS) if (!PLAT.has(n)) VOX[n] = { draw: PROPS[n].draw }; for (const n in MOBILIER) VOX[n] = { draw: MOBILIER[n] }; for (const n in INTERIEURS) VOX[n] = { draw: INTERIEURS[n], pays: 1 }; for (const n in RUE) VOX[n] = { draw: RUE[n], rue: 1 }; for (const n in ENIGMES) VOX[n] = { draw: ENIGMES[n], enigme: 1 }; for (const n in ARBRES) VOX[n] = { draw: ARBRES[n].tronc, arbre: 1 };

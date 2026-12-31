@@ -10,6 +10,7 @@ const D: Record<string, A> = {
   carriere: { g: 'craie', alt: 'savane', side: 'f_craie', back: [['rocher_craie', 4], ['pin', 2], ['blocs_tailles', 1]], low: [['herbe_seche', 4], ['fleurs_b', 1]], mid: [['rocher_craie', 1], ['rocher2', 1]], d: .4 },
   desert: { g: 'sable', alt: 'savane', side: 'f_gres', back: [['cactus', 2], ['rocher_gres', 3], ['palmier', 1]], low: [['herbe_seche', 3]], mid: [['cactus2', 2], ['rocher2', 1], ['ossements', 1]] },
   lagune: { g: 'sable', alt: 'galets', side: 'f_gres', back: [['palmier', 3], ['corail', 1]], low: [['coquillage', 2], ['herbe', 2]], mid: [['corail', 2], ['rocher2', 1]], lake: true },
+  tourbe: { g: 'sphaigne', alt: 'boue', side: 'f_tourbe', back: [['automne', 4], ['pin', 3]], low: [['linaigrette', 6], ['coussin', 5]], mid: [['tas_tourbe', 1], ['souche', 2]], lake: true },
   marais: { g: 'boue', alt: 'foret', side: 'f_terre', back: [['saule_noir', 4], ['mort', 3]], low: [['herbe_marais', 7], ['roseaux', 3], ['petits_champi', 1]], mid: [['souche', 2], ['champignon', 1]], lake: true },
   volcan: { g: 'cendre', alt: 'pierre', side: 'f_basalte', back: [['charbon', 3], ['rocher_lave', 3]], low: [['herbe_cendre', 5]], mid: [['rocher_lave', 2], ['ossements', 1]], lave: true },
   thermes: { g: 'galets', alt: 'sable', side: 'f_gres', back: [['rocher_gres', 3], ['pin', 2]], low: [['herbe_seche', 3]], mid: [['rocher2', 2]], lake: true },

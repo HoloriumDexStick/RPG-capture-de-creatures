@@ -63,7 +63,18 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.23.0 | `628051a` |
 | v0.24.0 | `1f80eab` |
 | v0.24.1 | `dafef6a` |
-| v0.24.2 | dernier commit de la branche |
+| v0.24.2 | `7cf954a` |
+| v0.25.0 | dernier commit de la branche |
+
+## v0.25.0 — La Route des Tremblants
+
+- **Nouvelle route, de Fangeline à Rochelande** : une tourbière rousse où « le sol y voyage ». Le sud-est forme maintenant une boucle complète, avec les Trois-Chemins.
+- **Un mécanisme nouveau, le radeau de tourbe** : on monte, on marche vers le large, et il file tout droit jusqu'à ce qui l'arrête. Trois fondrières : la première s'apprend d'une poussée ; dans la deuxième, de vieilles souches servent d'arrêts ; dans la troisième, un radeau en arrête un autre. Une corde, sur la rive, rappelle toujours le radeau.
+- **La fondrière** : coussins de mousse rouge, or et olive sur une eau brune ; on n'y nage pas. Linaigrettes, meules de tourbe, souches noyées, forêt d'automne, décor de combat assorti.
+- Six dresseurs, quatorze trésors, quatre passages fermés (ronces, rocher fêlé, vent, cascade), la cabane du tourbier et la quête de la chaussée.
+- Rochelande gagne une sortie au sud ; la carte du monde montre la tourbière. Sur la carte du monde, une maison de la côte n'a plus les pieds dans l'eau.
+- **Contrôle automatique** : toutes les positions possibles des radeaux sont rejouées depuis chaque entrée ; chaque rive et chaque trésor se rejoint, et l'on peut toujours revenir.
+- L'éditeur connaît le radeau, la corde et la fondrière.
 
 ## v0.24.2 — Des gisements, plus de miettes
 

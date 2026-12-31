@@ -116,6 +116,9 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.24.2 | des cristaux semés au hasard : un petit ici, trois là | un beau décor se pose en masse : quelques gisements serrés contre la paroi (`gisement`), du vide entre eux ; un objet qui sert a son socle | `cartes` |
 | v0.24.1 | une grotte de cristal où les cristaux n’étaient que des bibelots posés par terre | le thème d’un lieu est dans ses murs, son sol et sa lumière : une couleur dominante, une roche éteinte de la même teinte, des filons dans la paroi (`veine`), de gros blocs, des petits | à l’œil |
 | v0.24.0 | un lac de grotte réduit à des flaques | dans une petite nappe, la rive et l’îlot mangent l’eau : même matière que le sol, et un îlot petit | à l’œil |
+| v0.25.0 | une fondrière de la même couleur que la terre : on ne voyait pas où marcher | ce qui arrête et ce qui porte se distinguent d’un coup d’œil : terre claire, eau sombre, une bordure nette et irrégulière entre les deux | à l’œil |
+| v0.25.0 | un détroit oublié laissait un radeau passer d’une énigme à la suivante | une énigme de glissade se rejoue en entier, depuis chaque entrée, avec toutes les positions possibles | `énigmes` (« radeaux ») |
+| v0.25.0 | de grands arbres devant la fondrière cachaient le radeau | aucun grand arbre dans les quatre rangs sous une énigme : des buissons | à l’œil |
 
 ## À reprendre
 

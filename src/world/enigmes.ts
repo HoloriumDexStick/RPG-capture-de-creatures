@@ -1,6 +1,6 @@
 // Énigmes du monde : objets que l'on pousse, dalles, leviers, portes, cadrans, miroirs, lucioles. Règles seules, sans aucun affichage : les tests les parcourent.
 import type { MapData } from './types'; import { groundY } from './types'; import type { Dir } from './dir'; import { DV, opp } from './dir'; import { G } from '../core/assets';
-export const SORTES = ['bloc', 'trou', 'dalle', 'levier', 'porte', 'cadran', 'miroir', 'rayon', 'cible', 'nuee', 'foyer', 'geyser', 'gel', 'courant', 'tiede', 'casier', 'fanal', 'voile', 'wagon', 'rail', 'note', 'chant'] as const;
+export const SORTES = ['bloc', 'trou', 'dalle', 'levier', 'porte', 'cadran', 'miroir', 'rayon', 'cible', 'nuee', 'foyer', 'geyser', 'gel', 'courant', 'tiede', 'casier', 'fanal', 'voile', 'wagon', 'rail', 'note', 'chant', 'radeau', 'amarre'] as const;
 export type Sorte = typeof SORTES[number];
 /**
  * L'état tient dans les drapeaux de la partie, sous le nom « e_<id> » :
@@ -17,9 +17,11 @@ export type Sorte = typeof SORTES[number];
  * wagon = wagonnet au bout d'un câble : poussé, il part vers `dir`, suit les voies raccordées, enfonce l'éboulis (porte d'aspect « gravats » ou « eboulis ») qu'il rencontre, puis son câble le ramène. On ne peut donc jamais le perdre.
  * note = cristal qui sonne quand on le touche (`ton` 0 à 4 : sa couleur, sa hauteur et son nombre de pointes) ; elle ne retient rien.
  * chant = grand cristal : il joue son `air` (les notes, dans l'ordre), et attend qu'on le lui rejoue en touchant chacune ; `pli` 1 = il faut le rendre à l'envers. Une fausse note fait tout recommencer ; il vaut 1 pour toujours une fois l'air rendu.
- * Un bloc qui n'est pas calé reprend sa place quand on quitte la carte.
+ * radeau = motte de tourbe de deux cases sur deux (sa case est le coin en haut à gauche), posée sur une fondrière (eau au lit « tremblant », où l'on ne nage pas) : poussé du pied, il file tout droit jusqu'à la rive, une souche ou un autre radeau.
+ * amarre = piquet et corde : on y tire un radeau (`air` : son nom, sinon le plus proche ; les noms qui suivent sont ceux des radeaux que la corde renvoie à leur place) jusqu'à soi (`vers`, sinon la place la plus proche). On n'est donc jamais coincé sur une rive.
+ * Un radeau reprend sa place quand on quitte la carte, et un bloc qui n'est pas calé aussi.
  */
-export interface Enigme { id: string; sorte: Sorte; x: number; z: number; /** bloc, porte : dessin */ aspect?: string; /** porte : condition d'ouverture (voir `cond`) */ si?: string; /** rayon : sens de la lumière */ dir?: Dir; /** geyser : case où il dépose celui qui marche dessus ; courant, casier : coin opposé du rectangle */ vers?: [number, number]; /** barge : niveau du pont, plus haut que l'eau ; casier : niveau de l'eau quand il est plein */ haut?: number; /** miroir : penchant de départ, 0 = « / », 1 = « \ » ; fanal : 1 = allumé au départ */ pli?: 0 | 1; /** note : 0 à 4, du plus grave au plus aigu */ ton?: number; /** chant : identifiants des notes, séparés par des espaces */ air?: string; /** chant : phrase dite après l'avoir écouté ; dalle, trou, foyer, cible : phrase dite quand il sert ; levier, cadran : phrase dite quand on s'en approche */ txt?: string }
+export interface Enigme { id: string; sorte: Sorte; x: number; z: number; /** bloc, porte : dessin */ aspect?: string; /** porte : condition d'ouverture (voir `cond`) */ si?: string; /** rayon : sens de la lumière */ dir?: Dir; /** geyser : case où il dépose celui qui marche dessus ; courant, casier : coin opposé du rectangle */ vers?: [number, number]; /** barge : niveau du pont, plus haut que l'eau ; casier : niveau de l'eau quand il est plein */ haut?: number; /** miroir : penchant de départ, 0 = « / », 1 = « \ » ; fanal : 1 = allumé au départ */ pli?: 0 | 1; /** note : 0 à 4, du plus grave au plus aigu */ ton?: number; /** chant : identifiants des notes, séparés par des espaces ; amarre : le radeau qu'elle tient */ air?: string; /** chant : phrase dite après l'avoir écouté ; dalle, trou, foyer, cible : phrase dite quand il sert ; levier, cadran : phrase dite quand on s'en approche */ txt?: string }
 export const ASPECTS = { bloc: ['tronc', 'pierre', 'chariot'], porte: ['grille', 'gravats', 'eboulis', 'racines', 'rideau', 'tenture', 'vanne', 'coulee', 'barge', 'levis', 'fut', 'nid', 'cristal'], courant: ['eau', 'vent'], levier: ['levier', 'sablier', 'treuil', 'borne_main', 'aiguille'], geyser: ['event', 'souffle', 'nacelle'] };
 export const caseDe = (m: { w: number }, x: number, z: number) => Math.floor(z) * m.w + Math.floor(x);
 /** dessin d'une pièce à son état de départ, pour l'éditeur */
@@ -32,7 +34,7 @@ export const air = (e: Enigme, rendu = false) => { const L = (e.air ?? '').split
 export const suite = (e: Enigme, n: number, id: string) => { const L = air(e, true); return L[n] === id ? n + 1 : L[0] === id ? 1 : 0; };
 type Drapeaux = Record<string, any>;
 /** ce qui occupe une case, au moment présent */
-export const occupe = (m: MapData, f: Drapeaux, pos: Map<string, [number, number]>, x: number, z: number, ouverte: (e: Enigme) => boolean) => m.enigmes!.find(e => { const [a, b] = pos.get(e.id) ?? [Math.floor(e.x), Math.floor(e.z)]; if (a !== x || b !== z) return false; switch (e.sorte) { case 'trou': case 'dalle': case 'nuee': case 'geyser': case 'gel': case 'courant': case 'tiede': case 'casier': case 'voile': case 'rail': return false; case 'bloc': return !f['e_' + e.id]; case 'porte': return !ouverte(e); default: return true; } });
+export const occupe = (m: MapData, f: Drapeaux, pos: Map<string, [number, number]>, x: number, z: number, ouverte: (e: Enigme) => boolean) => m.enigmes!.find(e => { const [a, b] = pos.get(e.id) ?? [Math.floor(e.x), Math.floor(e.z)]; if (a !== x || b !== z) return false; switch (e.sorte) { case 'trou': case 'dalle': case 'nuee': case 'geyser': case 'gel': case 'courant': case 'tiede': case 'casier': case 'voile': case 'rail': case 'radeau': return false; case 'bloc': return !f['e_' + e.id]; case 'porte': return !ouverte(e); default: return true; } });
 /** un gros décor tient-il dans cette case ? */
 const encombre = (m: MapData, x: number, z: number) => m.props.some(p => (p.r ?? 0) > .15 && Math.hypot(Math.max(x, Math.min(x + 1, p.x)) - p.x, Math.max(z, Math.min(z + 1, p.z)) - p.z) < p.r! - .06) || m.chests.some(c => !c.hidden && Math.floor(c.x) === x && Math.floor(c.z) === z);
 /** où arrive un bloc poussé d'une case : la case, et le logement où il se cale. null = il ne bouge pas */
@@ -105,3 +107,27 @@ export function brumes(m: MapData, leve: (e: Enigme) => boolean, luit: (e: Enigm
 }
 /** l'eau et la vase éteignent un feu follet */
 export const mouille = (m: MapData, k: number) => !!m.water[k] || m.ground[k] === G('vase') && !m.enigmes?.some(e => flotte(e) && Math.floor(e.z) * m.w + Math.floor(e.x) === k && m.height[k] === (e.haut ?? 2)); // une passerelle baissée garde les pieds au sec
+
+// ---- fondrières et radeaux
+type Case = [number, number];
+const LIBRES = new WeakMap<Uint8Array, Uint8Array>();
+/** cases où un radeau flotte : la fondrière, moins les souches et les rochers. Relevé une fois pour toutes, avant que les radeaux ne portent personne */
+export const fondriere = (m: MapData): Uint8Array => { let L = LIBRES.get(m.ground); if (!L) { L = new Uint8Array(m.w * m.h); for (let k = 0; k < L.length; k++) L[k] = +(!!m.water[k] && m.ground[k] === G('tremblant') && !encombre(m, k % m.w, k / m.w | 0)); LIBRES.set(m.ground, L); } return L; };
+/** les quatre cases que couvre un radeau */
+export const sousRadeau = (m: { w: number }, [x, z]: Case) => [[x, z], [x + 1, z], [x, z + 1], [x + 1, z + 1]].map(([a, b]) => b * m.w + a);
+/** le radeau tient-il là ? `autres` : la place des autres radeaux */
+export const flottant = (m: MapData, q: Case, autres: Case[]) => q[0] >= 0 && q[1] >= 0 && q[0] < m.w - 1 && q[1] < m.h - 1 && sousRadeau(m, q).every(k => fondriere(m)[k]) && !autres.some(([a, b]) => Math.abs(a - q[0]) < 2 && Math.abs(b - q[1]) < 2);
+/** où s'arrête un radeau poussé vers d */
+export function lance(m: MapData, q: Case, d: Dir, autres: Case[]): Case { let [x, z] = q; for (const [a, b] = DV[d]; flottant(m, [x + a, z + b], autres);) { x += a; z += b; } return [x, z]; }
+/** chemin de halage : de place en place, le plus court ; null si rien ne passe */
+export function hale(m: MapData, de: Case, vers: Case, autres: Case[]): Case[] | null { const cle = (q: Case) => q[1] * m.w + q[0], D = new Map<number, Case | null>([[cle(de), null]]), F: Case[] = [de]; while (F.length) { const q = F.shift()!; if (cle(q) === cle(vers)) { const L: Case[] = []; for (let c: Case | null = q; c; c = D.get(cle(c)) ?? null) L.unshift(c); return L; } for (const [a, b] of Object.values(DV)) { const n: Case = [q[0] + a, q[1] + b]; if (!D.has(cle(n)) && flottant(m, n, autres)) { D.set(cle(n), q); F.push(n); } } } return null; }
+/** le radeau d'une amarre, et la place où elle l'amène ; si elle en nomme d'autres, ils regagnent leur place de départ */
+export function amarrage(m: MapData, e: Enigme): { r: Enigme; q: Case } | null {
+  const R = m.enigmes!.filter(r => r.sorte === 'radeau'), d = (r: Enigme) => Math.hypot(r.x + .5 - e.x, r.z + .5 - e.z), r = R.find(r => r.id === air(e)[0]) ?? R.sort((a, b) => d(a) - d(b))[0]; if (!r) return null; if (e.vers) return { r, q: e.vers };
+  let q: Case = [Math.floor(r.x), Math.floor(r.z)], D = 1e9; for (let z = Math.floor(e.z) - 4; z <= e.z + 3; z++) for (let x = Math.floor(e.x) - 4; x <= e.x + 3; x++) { const v = Math.hypot(x + 1 - e.x, z + 1 - e.z); if (v < D && flottant(m, [x, z], [])) { D = v; q = [x, z]; } } return { r, q };
+}
+/** toutes les places où chaque radeau peut s'arrêter, quoi que fassent les autres : ce qu'il finit par desservir */
+export function escales(m: MapData): Map<string, Case[]> {
+  const E = m.enigmes!, P = new Map<string, Case[]>(), cle = (q: Case) => q.join(); for (const r of E) if (r.sorte === 'radeau') P.set(r.id, [[Math.floor(r.x), Math.floor(r.z)]]); for (const e of E) if (e.sorte === 'amarre') { const a = amarrage(m, e); if (a && P.has(a.r.id)) P.get(a.r.id)!.push(a.q); }
+  for (let neuf = true; neuf;) { neuf = false; for (const [id, L] of P) { const vu = new Set(L.map(cle)), A = [...P].filter(q => q[0] !== id).flatMap(q => q[1]); for (let i = 0; i < L.length; i++) for (const d of Object.keys(DV) as Dir[]) { const [a, b] = DV[d]; let [x, z] = L[i]; for (;;) { const n: Case = [x + a, z + b], fin = !flottant(m, n, []); if ((fin || A.some(([p, q]) => Math.abs(p - n[0]) < 2 && Math.abs(q - n[1]) < 2)) && !vu.has(x + ',' + z)) { vu.add(x + ',' + z); L.push([x, z]); neuf = true; } if (fin) break; [x, z] = n; } } } } return P;
+}
