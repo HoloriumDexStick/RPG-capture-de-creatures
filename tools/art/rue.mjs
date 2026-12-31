@@ -28,6 +28,7 @@ const roc = (t, seed, sz, o = {}) => b => {
 export const RUE = {
   rocher: roc('f_roche', 1, 1.2, { dessus: 'herbe', touffe: '#6db257' }), rocher2: roc('f_roche', 4, .78, { bas: 1, touffe: '#6db257' }),
   rocher_t: roc('f_terre', 1, 1.2, { dessus: 'herbe', touffe: '#6db257' }), rocher2_t: roc('f_terre', 4, .78, { bas: 1, touffe: '#6db257' }),
+  rocher_c: roc('f_cime', 6, 1.2, { dessus: 'alpage', touffe: '#7cb68a' }), rocher2_c: roc('f_cime', 8, .8, { bas: 1, touffe: '#7cb68a' }),
   rocher_g: roc('f_grotte', 1, 1.2), rocher2_g: roc('f_grotte', 4, .78, { bas: 1 }),
   rocher_gres: roc('f_gres', 2, 1.2), rocher_craie: roc('f_craie', 7, 1.2), rocher_neige: roc('f_glace', 3, 1.2, { dessus: 'neige' }), rocher_lave: roc('f_basalte', 5, 1.2),
   // pierre levée des anciens Veilleurs : bloc taillé à grands éclats, cadran gravé dont les traits luisent, mousse et lichen

@@ -124,6 +124,13 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.26.0 | l’ombre de la verrière tombait aussi sur l’herbe, dehors | une lumière propre à un lieu couvert s’arrête à ses murs (`uToit`) | à l’œil |
 | v0.26.0 | un pont de liane oublié aurait enfermé le joueur sur un îlot | une énigme qui déplace des ponts se rejoue en entier, et chaque situation garde un retour | `énigmes` (« lianes ») |
 | v0.26.0 | une forêt de très gros arbres ralentissait la carte | dans une masse, un arbre très détaillé reste rare | à l’œil |
+| v0.27.0 | le cor existait, on pouvait le sonner, mais rien ne le dessinait | toute pièce que l’on touche a son dessin (`vox` dans `mecanismes.ts`) | `énigmes` (« jamais dessinée ») |
+| v0.27.0 | la Route des Nuages mettait 28 secondes à s’ouvrir | n’essayer que les réglages possibles : un seul troupeau, donc un seul cor à la fois | `cartes` (« à construire ») |
+| v0.27.0 | au fond d’un creux de deux étages, le héros disparaissait derrière la paroi du sud | un gradin de roche au pied de chaque paroi tournée vers nous | `cartes` (« dessin ») |
+| v0.27.0 | un îlot dessiné comme un rectangle dans les nuages | deux ovales qui se chevauchent, comme pour un étang | à l’œil |
+| v0.27.0 | une crête nue et toute droite autour des combes | la semer de genévriers et de rochers, à écarts inégaux | à l’œil |
+| v0.27.0 | un grand arbre devant un cor | aucun arbre haut devant un cor, un coffre ou un panneau | `cartes` pour coffres et panneaux ; à l’œil pour un cor |
+| v0.27.0 | des nuages calculés à chaque image, trop lourds | préparer le relief une fois, puis le faire glisser (`tapis` dans `nuees.ts`) | à l’œil |
 
 ## À reprendre
 

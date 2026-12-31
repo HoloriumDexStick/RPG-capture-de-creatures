@@ -1,7 +1,7 @@
 // Toile de fond des combats : ciel de l'heure, astres, nuages et reliefs du biome.
 import * as THREE from 'three';
 import { U } from './shared';
-const H: Record<string, [string, string, number]> = { plaine: ['#5c8f6a', '#8fb6a0', .25], foret: ['#2e5a4a', '#5a8a78', .4], montagne: ['#6a7290', '#a4aec8', 1.1], carriere: ['#b8a47c', '#ddd0b0', .5], desert: ['#c08a58', '#e4bc8c', .3], lagune: ['#3a7a9a', '#7ab4c8', .08], marais: ['#4a5a48', '#7a8a6a', .25], tourbe: ['#7a5a48', '#b48c68', .28], serre: ['#2e6a5a', '#7ab89a', .35], volcan: ['#4a2c38', '#7a4448', 1.0], neige: ['#8aa4cc', '#c4d8ee', .9], ruines: ['#5a5272', '#8a82a4', .6], reve: ['#7a5ac0', '#b48ae0', .7] };
+const H: Record<string, [string, string, number]> = { plaine: ['#5c8f6a', '#8fb6a0', .25], foret: ['#2e5a4a', '#5a8a78', .4], montagne: ['#6a7290', '#a4aec8', 1.1], cimes: ['#8c9cc4', '#d8e0f4', 1.0], carriere: ['#b8a47c', '#ddd0b0', .5], desert: ['#c08a58', '#e4bc8c', .3], lagune: ['#3a7a9a', '#7ab4c8', .08], marais: ['#4a5a48', '#7a8a6a', .25], tourbe: ['#7a5a48', '#b48c68', .28], serre: ['#2e6a5a', '#7ab89a', .35], volcan: ['#4a2c38', '#7a4448', 1.0], neige: ['#8aa4cc', '#c4d8ee', .9], ruines: ['#5a5272', '#8a82a4', .6], reve: ['#7a5ac0', '#b48ae0', .7] };
 const SKY = [['#6a74c8', '#f4a8b0', '#ffe0b0'], ['#3a86d8', '#8cc8f0', '#e4f4f4'], ['#4a3a86', '#e0705e', '#ffc070'], ['#0e1238', '#28306e', '#4a4c94']].map(L => L.map(c => new THREE.Color(c)));
 export class Sky {
   mesh: THREE.Mesh; u: Record<string, { value: any }>;

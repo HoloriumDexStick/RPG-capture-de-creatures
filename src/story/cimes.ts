@@ -1,0 +1,42 @@
+// Le nord-est : la Route des Nuages et Nid-du-Vent, où Naël change de camp.
+import { def } from './scripts'; import { S, nbSceaux } from '../core/state'; import { rayon } from '../data/butin'; import type { Game } from './game'; import { cry } from '../core/audio';
+const F = () => S.g.flags;
+/** un petit nuage perdu : trois en tout, un par combe */
+async function perdu(g: Game, k: number) {
+  if (F()['np' + k]) return; F()['np' + k] = 1; g.sound('troupeau'); await g.say(null, ['Un tout petit nuage, coincé contre la pierre. Il te regarde. Il se fait encore plus petit.', 'Un petit nuage tourne en rond au fond du creux. Il cherche la sortie. Elle est au-dessus.', 'Un petit nuage dort au pied de l’îlot. Il ronfle un peu. Ça fait de la bruine.'][k - 1]);
+  const n = [1, 2, 3].filter(i => F()['np' + i]).length; await g.fade(() => g.w.refreshNpcs()); await g.say(null, `Il te suit, à hauteur d’épaule. (${n} sur 3)`); if (n === 3) await g.quest('laine', 2);
+}
+def({
+  async arrivee_nuages(g) { F().vu_nuages = 1; await g.look(30, 44, 1500); await g.say(null, 'Derrière la brume, plus de vallée. Le sol s’arrête, et c’est blanc jusqu’au bout du monde.'); await g.look(42, 58, 1200); await g.say(null, 'La crête continue de l’autre côté d’un grand creux. Sur ce bord, quelqu’un a posé un cor plus long que toi.'); await g.look(null); },
+  async bergere_rn(g, n) { await g.talk(n!, 'Églantine, bergère de nuages', ...(F().vu_eg ? ['Il n’y a qu’un troupeau. S’il est ici, il n’est pas là-bas. C’est bête, mais tout le monde oublie.', 'Et quand il s’en va, regarde le trou qu’il laisse. Souvent, c’est là qu’il faut passer.'] : ['Tu n’as jamais marché sur un nuage ? Il faut le lui demander. On souffle là-dedans, et il vient se coucher.', 'Ils aiment les creux. Ils se tassent, ils ronflent, et toi, tu passes sur leur dos. Doucement. Ce sont des bêtes sensibles.'])); F().vu_eg = 1; },
+  dormeur_rn: async (g, n) => { await g.talk(n!, 'Anatole, qui campe trop bas', 'Tout le monde passe là-haut, sur la crête. Moi, je dors ici, au ras des nuages. C’est comme la mer, mais sans les mouettes.', 'Le grand cor, au bout de la grève ? Personne n’en joue. Enfin si : toi, bientôt. Préviens-moi, je me bouche les oreilles.'); },
+  perdu1: g => perdu(g, 1), perdu2: g => perdu(g, 2), perdu3: g => perdu(g, 3),
+  async arrivee_nid(g) { F().vu_nid = 1; await g.look(35, 28, 1700); await g.say(null, 'Des maisons, posées sur des rochers. Entre les rochers, rien. Et sur le rien, des ponts qui se balancent.'); await g.look(23, 14, 1100); await g.say(null, 'Tout ce qui pouvait s’envoler a été attaché. Le reste s’est envolé.'); await g.look(null); },
+  // Naël change de camp
+  async nael_nid(g, n) {
+    if (F().nael_nid) return; const q = n ?? g.w.npcs.find(p => p.d.id === 'nael_nd'), t = (...L: string[]) => g.talk(q!, 'Naël', ...L); await g.look(66, 25, 900);
+    await t('Reste là. S’il te plaît.'); await g.say(null, 'Naël ne se retourne pas. Il regarde la grille, et la neige derrière.');
+    await t('Ce matin, il y avait un Plumiau, au col. Tombé du nid. Il appelait. Je l’ai entendu d’en bas.', 'J’ai couru. Je n’avais pas de lacets défaits. Je ne me suis pas trompé de chemin. J’ai tout fait bien.', 'Il s’est tu une minute avant que j’arrive.'); await g.look(null, 0, 300);
+    await t('Une minute. Toujours la même. Au début, c’était drôle.', 'Les manteaux noirs disent que Noctar peut arrêter la dernière heure de la nuit. Plus rien ne commence. Mais plus rien ne finit.', `Personne n’arriverait plus jamais trop tard, ${S.g.nom}. Tu comprends ? Personne.`);
+    if (await g.confirm('Lui dire que rien ne grandirait plus, non plus ?')) await t('Je sais. J’y ai pensé toute la journée. Et je me suis dit que c’était un prix.'); else await t('Tu ne dis rien. C’est gentil. C’est pire.');
+    await t('Je ne te demande pas d’être d’accord. Je te demande de me montrer que j’ai tort. Comme d’habitude. Allez.');
+    if (!(await g.duel('sa4'))) return; F().nael_nid = 1;
+    await t('… Tu vois. Même ça, tu le fais à l’heure.', 'Je ne suis pas en colère. J’aurais préféré.'); await g.say(null, 'Il sort de sa poche un ruban noir, et le noue à son bras. Ses mains tremblent. Il s’y reprend à deux fois.');
+    await t('La prochaine fois, je ne serai plus ton rival. Je serai devant toi. Ce n’est pas pareil.', 'Fais attention aux ponts. La rampe du milieu est usée.'); cry('Zéphalcon'); await g.say(null, 'Son Zéphalcon passe la grille d’un coup d’aile. Lui passe dessous, par une planche que personne n’avait vue, et la neige efface ses pas.'); await g.fade(() => g.w.refreshNpcs());
+    await g.say(null, 'Sur la rampe, il a laissé un sac de graines à Plumiau. Il est plein.');
+  },
+  garde_nd: async (g, n) => { await g.talk(n!, 'Garde Hermine', ...(F().nael_nid ? ['Ton ami est passé. Je l’ai vu trop tard. … Pardon. Mauvaise façon de le dire.', 'La grille reste fermée. Derrière, on ne voit pas ses propres mains. Quand la tempête tombera, je sonnerai la cloche.'] : ['La Porte des Neiges est fermée. Tempête sur le Névé. Même les Manchottes sont rentrées.', 'Le garçon, là, regarde la grille depuis midi. Il n’a pas froid. C’est ce qui m’inquiète.'])); },
+  async bergere_nd(g, n) {
+    const t = (...L: string[]) => g.talk(n!, 'Bérengère, bergère de nuages', ...L), q = g.q('laine');
+    if (q === 2) { for (const x of ['Un petit nuage quitte ton épaule.', 'Puis un autre. Puis le dernier, qui hésite.']) await g.say(null, x); g.sound('troupeau'); await t('Pompon. Édredon. Et Bruine, évidemment. Bruine se perd toujours.', 'Regarde-les se serrer. Dans une heure, on ne saura plus qui est qui. Eux non plus. C’est reposant.', 'Tiens. C’est filé avec leur laine. Ça ne pèse rien, et ça ne craint pas le vent.'); g.gold(4000); await g.give('breloque_rafale', 1); await g.quest('laine', 3); return; }
+    if (q > 2) return t('Tu peux marcher sur ceux de l’enclos. Ils sont habitués. Évite seulement celui qui boude.'); if (q === 1) return t('Trois petits, perdus dans les combes de la route. Dans des creux. Vides, les creux : sinon, tu ne verras rien.');
+    await t('Vingt-sept, vingt-huit, vingt-neuf. … Vingt-neuf. Il en manque trois.', 'Les petits s’endorment, le grand troupeau s’en va, et eux restent au fond. Ils n’osent pas appeler.'); await t('Tu repasses par les combes ? Trois petits. Tu les reconnaîtras : ce sont les seuls nuages qui ont peur de toi.'); await g.quest('laine', 1); await g.w.refreshNpcs(); },
+  cordier_nd: async (g, n) => { await g.talk(n!, 'Donatien, cordier', 'Un pont suspendu, c’est une corde qui a pris de l’assurance.', 'Je les refais tous les ans, brin par brin. Quand j’ai fini le cinquième, le premier est à refaire. C’est un métier rond.'); },
+  gosse_nd: async (g, n) => { await g.talk(n!, 'Philomène', 'Mon cerf-volant tire tellement fort qu’il a fallu l’attacher au rocher. Mamie dit que c’est le village qui vole, et que le cerf-volant nous retient.', 'Je n’ai pas dormi, après.'); },
+  fileuse_nd: async (g, n) => { await g.talk(n!, 'Victorine, fileuse', 'La laine de nuage, ça se file mouillé et ça se tricote vite. Si tu t’arrêtes pour boire, il pleut sur tes genoux.', 'Mon mari a un gilet. On ne le retrouve qu’à la tombée du soir, quand l’air se refroidit.'); },
+  mch_nid: async (g, n) => { await g.shop('Boutique du Dernier Clou', n!.d.look, rayon('nid', nbSceaux(), ['or', 'elixir'])); },
+  dormeuse_nid: async (g, n) => { await g.talk(n!, 'Solène, qui dort debout', 'Les lits sont en nuage. On s’enfonce, on s’enfonce. J’ai mis deux jours à me lever.', 'Je dors debout, depuis. C’est plus prudent.'); },
+  berger_mb: async (g, n) => { await g.talk(n!, 'Isidore, vieux berger', 'Quarante ans de troupeau. On me demande si je n’en ai pas assez, du blanc. Du blanc ! Il y en a au moins douze, des blancs.', ...(F().nael_nid ? ['Le petit au ruban noir a dormi ici, hier. Il a mangé deux bols, et il a fait la vaisselle. On ne fait pas la vaisselle, quand on est méchant.'] : ['On a un petit gars, dans l’autre lit. Il ne dort pas. Il regarde l’heure.'])); },
+  tisseuse_al: async (g, n) => { await g.talk(n!, 'Apolline, tisseuse', 'Ne cours pas ! … Trop tard. Tu as fait un courant d’air. J’en ai pour l’après-midi à rattraper cette écharpe.', 'Elle est au plafond. Elle est bien, au plafond.'); },
+  cordiere_mc: async (g, n) => { await g.talk(n!, 'Gersende, qui compte les nœuds', 'Mon mari fait les ponts. Moi, je les vérifie. Il ne le sait pas.', 'Sept nœuds de travers, cette année. Je les ai refaits de nuit. Un ménage, c’est aussi ça.'); },
+});

@@ -44,6 +44,7 @@ export const TABLES: Record<string, Enc[]> = {
   carrefour: T([26, 29], 'Grignotin:22 Plumiau:20 Abeillon:16 Roselane:14 Cabrioche:12 Loirgueil:10 Girouaile:4 Ruchelle:2'),
   quatre: T([27, 30], 'Mousselin:4 Hiboulette:22 Follette:20 Masquerin:14 Quartzille:14 Tictaquin:12 Somnours:3 Cocolampe:11', { Hiboulette: {}, Follette: {} }),
   carriers: T([27, 30], 'Marcaillou:24 Cabrioche:18 Taupignon:16 Gravelin:14 Plumiau:12 Quartzille:8 Girouaile:4 Foretaupe:4'),
+  nuages: T([32, 35], 'Cabrioche:20 Plumiau:18 Cervolant:16 Mousselin:14 Marcaillou:12 Spiroc:10 Furéclair:10 Lapivre:8 Vouivreau:5'),
   noue: T([28, 31], 'Vasouille:20 Mousselin:18 Loirgueil:16 Plumiau:14 Libellame:12 Champidou:12 Roselane:8 Crapuisard:4'),
   perte: T([28, 31], 'Têtarseau:28 Libellame:22 Nénufée:20 Vasouille:16 Lotusine:4', { Têtarseau: { eau: true } }),
   cristal: T([29, 32], 'Quartzille:28 Marcaillou:20 Chuchauve:18 Taupignon:14 Gravelin:12 Murmurion:8 Foretaupe:4', { Murmurion: { h: undefined } }),

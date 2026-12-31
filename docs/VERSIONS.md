@@ -64,8 +64,23 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.24.0 | `1f80eab` |
 | v0.24.1 | `dafef6a` |
 | v0.24.2 | `7cf954a` |
-| v0.26.0 | dernier commit de la branche |
 | v0.25.0 | `c4bf7a1` |
+| v0.26.0 | `fb94b10` |
+| v0.27.0 | dernier commit de la branche |
+
+## v0.27.0 — Nid-du-Vent, au-dessus des nuages
+
+Le nord-est s’ouvre. Au sommet des Crêtes d’Ardoise, la brume se lève avec le Sceau de la Brume, et la route continue au-dessus d’une mer de nuages.
+
+- **La Route des Nuages** (niveaux 32 à 35) : une crête en arc, trois combes qui la coupent, une quatrième en détour, une grève tout en bas au ras des nuages, et une vire qui redescend au départ d’un bond.
+- **Un mécanisme nouveau, le troupeau et les cors** : il n’y a qu’un troupeau de nuages. On sonne le cor d’une combe, il vient s’y coucher, et l’on marche sur son dos. Le creux qu’il quitte se vide : on peut y descendre, et c’est souvent par là qu’il faut passer. Chaque cor a son jumeau de l’autre côté, on n’est jamais coincé.
+- **Nid-du-Vent** : un village posé sur des rochers, reliés par cinq ponts suspendus. Un gîte, une boutique, trois maisons ouvertes, un enclos à nuages, des cerfs-volants. Un pays nouveau pour les intérieurs : bois clair, poêle, lits de laine.
+- **L’histoire avance** : Naël attend devant la Porte des Neiges. Il change de camp. Duel de niveau 34 à 36.
+- **« Vingt-neuf nuages »** : une quête pour Bérengère, qui a perdu trois petits.
+- Sept dresseurs, une table de rencontres, deux trésors derrière des obstacles, un décor de combat, treize décors et cinq matières propres au lieu.
+- La Porte des Neiges reste fermée : la suite, vers le Névé, n’est pas encore faite.
+- **Contrôles automatiques** : tous les réglages du troupeau sont rejoués ; une pièce d’énigme que l’on touche doit être dessinée ; une carte ne doit pas être longue à ouvrir.
+- L’éditeur connaît le cor, le troupeau, les ponts suspendus et tout le décor des cimes.
 
 ## v0.26.0 — La Serre oubliée
 
