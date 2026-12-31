@@ -64,7 +64,21 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.24.0 | `1f80eab` |
 | v0.24.1 | `dafef6a` |
 | v0.24.2 | `7cf954a` |
-| v0.25.0 | dernier commit de la branche |
+| v0.26.0 | dernier commit de la branche |
+| v0.25.0 | `c4bf7a1` |
+
+## v0.26.0 — La Serre oubliée
+
+Le quatrième chemin des Trois-Chemins mène enfin quelque part. Le sud-est est complet.
+
+- **La Serre oubliée** (niveaux 29 à 32) : un parc rendu à la forêt, enroulé autour d’un palais de verre que l’on voit bien avant de l’atteindre. Un bassin barre la cour, un canal barre l’est. En haut des marches, un belvédère d’où l’on saute droit vers la sortie.
+- **La grande serre** (30 à 34) : une jungle sous verre, à moitié noyée, avec onze îlots, une terrasse et une chute d’eau.
+- **Le Jardin des Songes** : la rotonde du fond, presque vide. Une horloge de fleurs donne l’heure juste, et un **Nébulours** dort au bout de l’allée. On peut le combattre ou l’accueillir ; il reste là tant qu’on ne l’a pas accueilli.
+- **Un mécanisme nouveau, la lumière et les grandes lianes** : une manivelle ouvre la verrière d’un seul côté. Toutes les lianes poussent alors de ce côté, de six pas, et font des ponts ; ceux d’avant se retirent. Deux lianes sont plantées dans des bacs, que l’on pousse. La lumière du lieu tourne vraiment avec la manivelle.
+- **« L’heure des fleurs »** : une quête pour Ancelin, le dernier jardinier, dans sa maison au milieu du parc.
+- Cinq dresseurs, trois tables de rencontres, deux trésors derrière des obstacles, un décor de combat, vingt et un décors et trois sols propres au lieu.
+- **Contrôle automatique** : 7 268 situations de la grande serre sont rejouées ; chaque îlot et chaque trésor se rejoint, et l’on peut toujours revenir.
+- L’éditeur connaît la manivelle, le miroir à soleil, la liane, son bac et le bassin de serre.
 
 ## v0.25.0 — La Route des Tremblants
 
@@ -108,7 +122,6 @@ L’entrée de grotte, au fond du puits de Rochelande, est ouverte.
 - **« La chanson sans fin »** : une quête en trois étapes. Elle explique pourquoi la grotte répète tout ; ensuite, plusieurs habitants de Rochelande parlent autrement.
 - Six dresseurs, trois tables de rencontres, une musique, un décor de combat et deux matières (poussière de quartz, roche à facettes) propres au lieu.
 
-La route de Fangeline à Rochelande et la Serre oubliée ne sont pas encore faites.
 
 ## v0.23.0 — Rochelande et la Route des Carriers
 

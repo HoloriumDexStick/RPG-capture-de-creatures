@@ -119,6 +119,11 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.25.0 | une fondrière de la même couleur que la terre : on ne voyait pas où marcher | ce qui arrête et ce qui porte se distinguent d’un coup d’œil : terre claire, eau sombre, une bordure nette et irrégulière entre les deux | à l’œil |
 | v0.25.0 | un détroit oublié laissait un radeau passer d’une énigme à la suivante | une énigme de glissade se rejoue en entier, depuis chaque entrée, avec toutes les positions possibles | `énigmes` (« radeaux ») |
 | v0.25.0 | de grands arbres devant la fondrière cachaient le radeau | aucun grand arbre dans les quatre rangs sous une énigme : des buissons | à l’œil |
+| v0.26.0 | des vitres enfoncées d’un étage, ou décalées en marches, au bord d’une terrasse | un mur courbe prend la hauteur du sol le plus haut juste derrière lui | à l’œil |
+| v0.26.0 | des nénuphars alignés, des buissons en rangs dehors | semer au hasard avec des écarts inégaux, jamais ligne par ligne | à l’œil |
+| v0.26.0 | l’ombre de la verrière tombait aussi sur l’herbe, dehors | une lumière propre à un lieu couvert s’arrête à ses murs (`uToit`) | à l’œil |
+| v0.26.0 | un pont de liane oublié aurait enfermé le joueur sur un îlot | une énigme qui déplace des ponts se rejoue en entier, et chaque situation garde un retour | `énigmes` (« lianes ») |
+| v0.26.0 | une forêt de très gros arbres ralentissait la carte | dans une masse, un arbre très détaillé reste rare | à l’œil |
 
 ## À reprendre
 

@@ -60,7 +60,9 @@ export const TABLES: Record<string, Enc[]> = {
   braises: T([32, 36], 'Veaulcan:26 Fourmilave:24 Flambrose:16 Gravelin:12 Tisonnet:1 Fumatou:6 Taurogne:6 Feufollaire:5 Mégalourd:2'),
   neige: T([36, 42], 'Manchotte:24 Lapivre:22 Mammouflon:20 Sanglacial:6 Empergel:5 Renardore:3 Lièvrost:4 Mastoneige:3'),
   ruines: T([42, 48], 'Gravelin:20 Tictaquin:20 Cadranuit:12 Encrelet:12 Mégalourd:5 Horlogarde:3 Masquerin:9 Calligrieuvre:4 Vesperoup:6'),
-  songes: T([34, 42], 'Somnours:24 Nénufée:18 Masquerin:14 Lunombelle:12 Hiboulette:8 Nébulours:3 Lotusine:3 Lièvrost:6 Encrelet:8'),
+  parc: T([29, 32], 'Grignotin:16 Champidou:20 Roselane:18 Abeillon:14 Hiboulette:12 Loirgueil:12 Mousselin:3 Cocolampe:5'),
+  serre: T([30, 33], 'Roselane:24 Champidou:18 Nénufée:20 Cocolampe:12 Abeillon:12 Somnours:10 Mycélion:4', { Nénufée: {}, Cocolampe: {} }),
+  songes: T([31, 34], 'Somnours:24 Nénufée:18 Masquerin:14 Lunombelle:12 Hiboulette:8 Nébulours:3 Lotusine:3 Lièvrost:6 Encrelet:8'),
 };
 /** niveau à partir duquel une espèce évoluée existe : celui de son évolution (30 quand elle demande un objet ou un lien) */
 const NIV: Record<string, number> = {}; for (const s of SPECIES) for (const e of s.evo) NIV[e.to] = Math.max(NIV[s.nom] ?? 0, e.c.lv ?? 30);

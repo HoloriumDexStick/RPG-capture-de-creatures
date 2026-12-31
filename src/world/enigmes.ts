@@ -1,6 +1,6 @@
 // Énigmes du monde : objets que l'on pousse, dalles, leviers, portes, cadrans, miroirs, lucioles. Règles seules, sans aucun affichage : les tests les parcourent.
 import type { MapData } from './types'; import { groundY } from './types'; import type { Dir } from './dir'; import { DV, opp } from './dir'; import { G } from '../core/assets';
-export const SORTES = ['bloc', 'trou', 'dalle', 'levier', 'porte', 'cadran', 'miroir', 'rayon', 'cible', 'nuee', 'foyer', 'geyser', 'gel', 'courant', 'tiede', 'casier', 'fanal', 'voile', 'wagon', 'rail', 'note', 'chant', 'radeau', 'amarre'] as const;
+export const SORTES = ['bloc', 'trou', 'dalle', 'levier', 'porte', 'cadran', 'miroir', 'rayon', 'cible', 'nuee', 'foyer', 'geyser', 'gel', 'courant', 'tiede', 'casier', 'fanal', 'voile', 'wagon', 'rail', 'note', 'chant', 'radeau', 'amarre', 'verriere', 'liane'] as const;
 export type Sorte = typeof SORTES[number];
 /**
  * L'état tient dans les drapeaux de la partie, sous le nom « e_<id> » :
@@ -19,13 +19,16 @@ export type Sorte = typeof SORTES[number];
  * chant = grand cristal : il joue son `air` (les notes, dans l'ordre), et attend qu'on le lui rejoue en touchant chacune ; `pli` 1 = il faut le rendre à l'envers. Une fausse note fait tout recommencer ; il vaut 1 pour toujours une fois l'air rendu.
  * radeau = motte de tourbe de deux cases sur deux (sa case est le coin en haut à gauche), posée sur une fondrière (eau au lit « tremblant », où l'on ne nage pas) : poussé du pied, il file tout droit jusqu'à la rive, une souche ou un autre radeau.
  * amarre = piquet et corde : on y tire un radeau (`air` : son nom, sinon le plus proche ; les noms qui suivent sont ceux des radeaux que la corde renvoie à leur place) jusqu'à soi (`vers`, sinon la place la plus proche). On n'est donc jamais coincé sur une rive.
+ * verriere = manivelle d'une serre : elle choisit le côté par où entre le jour (`dir` au départ). Toutes celles d'une carte n'en font qu'une : le sens est gardé dans le drapeau de la première.
+ *   D'aspect « heliostat », c'est un grand miroir tourné vers le soleil : même règle, à ciel ouvert.
+ * liane = pied d'une grande liane : elle pousse tout droit vers le jour, de PORTEE cases, au ras du sol ; au-dessus d'un bassin (eau au lit « bassin », où l'on ne nage pas) elle fait un pont. Un mur, un arbre mort, un étage l'arrêtent. `air` = le bac (un bloc) où elle est plantée, et qu'elle suit partout.
  * Un radeau reprend sa place quand on quitte la carte, et un bloc qui n'est pas calé aussi.
  */
 export interface Enigme { id: string; sorte: Sorte; x: number; z: number; /** bloc, porte : dessin */ aspect?: string; /** porte : condition d'ouverture (voir `cond`) */ si?: string; /** rayon : sens de la lumière */ dir?: Dir; /** geyser : case où il dépose celui qui marche dessus ; courant, casier : coin opposé du rectangle */ vers?: [number, number]; /** barge : niveau du pont, plus haut que l'eau ; casier : niveau de l'eau quand il est plein */ haut?: number; /** miroir : penchant de départ, 0 = « / », 1 = « \ » ; fanal : 1 = allumé au départ */ pli?: 0 | 1; /** note : 0 à 4, du plus grave au plus aigu */ ton?: number; /** chant : identifiants des notes, séparés par des espaces ; amarre : le radeau qu'elle tient */ air?: string; /** chant : phrase dite après l'avoir écouté ; dalle, trou, foyer, cible : phrase dite quand il sert ; levier, cadran : phrase dite quand on s'en approche */ txt?: string }
-export const ASPECTS = { bloc: ['tronc', 'pierre', 'chariot'], porte: ['grille', 'gravats', 'eboulis', 'racines', 'rideau', 'tenture', 'vanne', 'coulee', 'barge', 'levis', 'fut', 'nid', 'cristal'], courant: ['eau', 'vent'], levier: ['levier', 'sablier', 'treuil', 'borne_main', 'aiguille'], geyser: ['event', 'souffle', 'nacelle'] };
+export const ASPECTS = { bloc: ['tronc', 'pierre', 'chariot', 'bac'], porte: ['grille', 'gravats', 'eboulis', 'racines', 'rideau', 'tenture', 'vanne', 'coulee', 'barge', 'levis', 'fut', 'nid', 'cristal'], courant: ['eau', 'vent'], verriere: ['manivelle', 'heliostat'], levier: ['levier', 'sablier', 'treuil', 'borne_main', 'aiguille'], geyser: ['event', 'souffle', 'nacelle'] };
 export const caseDe = (m: { w: number }, x: number, z: number) => Math.floor(z) * m.w + Math.floor(x);
 /** dessin d'une pièce à son état de départ, pour l'éditeur */
-export const dessinDe = (e: Enigme): string => e.sorte === 'bloc' ? 'bloc_' + (e.aspect ?? 'pierre') : e.sorte === 'porte' ? 'porte_' + (e.aspect ?? 'grille') : e.sorte === 'cadran' ? 'cadran_pied' : e.sorte === 'rayon' ? 'oculus' : e.sorte === 'levier' ? e.aspect ?? 'levier' : e.sorte === 'geyser' ? e.aspect === 'souffle' ? 'souffle' : e.aspect === 'nacelle' ? 'nacelle' : 'event' : e.sorte === 'rail' ? 'rail_eo' : e.sorte === 'nuee' ? 'champi_bleu' : e.sorte === 'gel' ? 'cristaux' : e.sorte === 'courant' ? e.aspect === 'vent' ? 'manche_air' : 'fleche_eau' : e.sorte === 'tiede' ? 'croute' : e.sorte === 'casier' ? 'echelle_eau' : e.sorte === 'voile' ? 'nappe_brume' : e.sorte === 'note' ? 'note_' + (e.ton ?? 0) : e.sorte;
+export const dessinDe = (e: Enigme): string => e.sorte === 'bloc' ? 'bloc_' + (e.aspect ?? 'pierre') : e.sorte === 'porte' ? 'porte_' + (e.aspect ?? 'grille') : e.sorte === 'cadran' ? 'cadran_pied' : e.sorte === 'verriere' ? e.aspect ?? 'manivelle' : e.sorte === 'liane' ? 'liane_pied' : e.sorte === 'rayon' ? 'oculus' : e.sorte === 'levier' ? e.aspect ?? 'levier' : e.sorte === 'geyser' ? e.aspect === 'souffle' ? 'souffle' : e.aspect === 'nacelle' ? 'nacelle' : 'event' : e.sorte === 'rail' ? 'rail_eo' : e.sorte === 'nuee' ? 'champi_bleu' : e.sorte === 'gel' ? 'cristaux' : e.sorte === 'courant' ? e.aspect === 'vent' ? 'manche_air' : 'fleche_eau' : e.sorte === 'tiede' ? 'croute' : e.sorte === 'casier' ? 'echelle_eau' : e.sorte === 'voile' ? 'nappe_brume' : e.sorte === 'note' ? 'note_' + (e.ton ?? 0) : e.sorte;
 /** les cinq tons des cristaux : couleur, demi-tons au-dessus du plus grave, nom */
 export const TONS: { c: string; n: number; nom: string }[] = [{ c: '#ff7aa8', n: 0, nom: 'Rose, une pointe' }, { c: '#ffb84a', n: 3, nom: 'Ambre, deux pointes' }, { c: '#6ee08a', n: 5, nom: 'Vert, trois pointes' }, { c: '#5ac4ff', n: 7, nom: 'Bleu, quatre pointes' }, { c: '#b08aff', n: 10, nom: 'Violet, cinq pointes' }];
 /** l'air d'un chant : `rendu` = dans l'ordre où il faut le rejouer */
@@ -34,7 +37,7 @@ export const air = (e: Enigme, rendu = false) => { const L = (e.air ?? '').split
 export const suite = (e: Enigme, n: number, id: string) => { const L = air(e, true); return L[n] === id ? n + 1 : L[0] === id ? 1 : 0; };
 type Drapeaux = Record<string, any>;
 /** ce qui occupe une case, au moment présent */
-export const occupe = (m: MapData, f: Drapeaux, pos: Map<string, [number, number]>, x: number, z: number, ouverte: (e: Enigme) => boolean) => m.enigmes!.find(e => { const [a, b] = pos.get(e.id) ?? [Math.floor(e.x), Math.floor(e.z)]; if (a !== x || b !== z) return false; switch (e.sorte) { case 'trou': case 'dalle': case 'nuee': case 'geyser': case 'gel': case 'courant': case 'tiede': case 'casier': case 'voile': case 'rail': case 'radeau': return false; case 'bloc': return !f['e_' + e.id]; case 'porte': return !ouverte(e); default: return true; } });
+export const occupe = (m: MapData, f: Drapeaux, pos: Map<string, [number, number]>, x: number, z: number, ouverte: (e: Enigme) => boolean) => m.enigmes!.find(e => { const [a, b] = pos.get(e.id) ?? [Math.floor(e.x), Math.floor(e.z)]; if (a !== x || b !== z) return false; switch (e.sorte) { case 'trou': case 'dalle': case 'nuee': case 'geyser': case 'gel': case 'courant': case 'tiede': case 'casier': case 'voile': case 'rail': case 'radeau': return false; case 'liane': return !e.air; case 'bloc': return !f['e_' + e.id]; case 'porte': return !ouverte(e); default: return true; } });
 /** un gros décor tient-il dans cette case ? */
 const encombre = (m: MapData, x: number, z: number) => m.props.some(p => (p.r ?? 0) > .15 && Math.hypot(Math.max(x, Math.min(x + 1, p.x)) - p.x, Math.max(z, Math.min(z + 1, p.z)) - p.z) < p.r! - .06) || m.chests.some(c => !c.hidden && Math.floor(c.x) === x && Math.floor(c.z) === z);
 /** où arrive un bloc poussé d'une case : la case, et le logement où il se cale. null = il ne bouge pas */
@@ -42,7 +45,7 @@ export function pousse(m: MapData, f: Drapeaux, pos: Map<string, [number, number
   const [x0, z0] = pos.get(b.id) ?? [Math.floor(b.x), Math.floor(b.z)], x = x0 + DV[d][0], z = z0 + DV[d][1]; if (x < 0 || z < 0 || x >= m.w || z >= m.h) return null; const k = z * m.w + x, k0 = z0 * m.w + x0;
   const creux = m.enigmes!.find(e => (e.sorte === 'trou' || e.sorte === 'dalle') && !f['e_' + e.id] && Math.floor(e.x) === x && Math.floor(e.z) === z);
   if (occupe(m, f, pos, x, z, ouverte)) return null; if (creux?.sorte === 'trou' && m.height[k] <= m.height[k0]) return { x, z, dans: creux };
-  if (m.solid[k] || m.water[k] || m.ramp[k] || m.glisse?.[k] || m.pont?.[k] || m.height[k] !== m.height[k0] || encombre(m, x, z) || m.warps.some(w => x + 1 > w.x && x < w.x + w.w && z + 1 > w.z && z < w.z + w.d)) return null; return { x, z, dans: creux };
+  if (m.solid[k] || m.water[k] || fermee(m.ground[k]) || m.ramp[k] || m.glisse?.[k] || m.pont?.[k] || m.height[k] !== m.height[k0] || encombre(m, x, z) || m.warps.some(w => x + 1 > w.x && x < w.x + w.w && z + 1 > w.z && z < w.z + w.d)) return null; return { x, z, dans: creux };
 }
 /** chemin d'un rayon de lumière, de miroir en miroir ; `cible` = la fleur de verre qu'il touche */
 export function trace(m: MapData, f: Drapeaux, pos: Map<string, [number, number]>, r: Enigme, ouverte: (e: Enigme) => boolean): { pts: [number, number][]; cible?: Enigme } {
@@ -111,8 +114,10 @@ export const mouille = (m: MapData, k: number) => !!m.water[k] || m.ground[k] ==
 // ---- fondrières et radeaux
 type Case = [number, number];
 const LIBRES = new WeakMap<Uint8Array, Uint8Array>();
+/** eau où l'on ne nage jamais : la mousse y retient les bras, ou les épines des grands nénuphars */
+export const fermee = (g: number) => g === G('tremblant') || g === G('bassin');
 /** cases où un radeau flotte : la fondrière, moins les souches et les rochers. Relevé une fois pour toutes, avant que les radeaux ne portent personne */
-export const fondriere = (m: MapData): Uint8Array => { let L = LIBRES.get(m.ground); if (!L) { L = new Uint8Array(m.w * m.h); for (let k = 0; k < L.length; k++) L[k] = +(!!m.water[k] && m.ground[k] === G('tremblant') && !encombre(m, k % m.w, k / m.w | 0)); LIBRES.set(m.ground, L); } return L; };
+export const fondriere = (m: MapData): Uint8Array => { let L = LIBRES.get(m.ground); if (!L) { L = new Uint8Array(m.w * m.h); for (let k = 0; k < L.length; k++) L[k] = +(!!m.water[k] && fermee(m.ground[k]) && !encombre(m, k % m.w, k / m.w | 0)); LIBRES.set(m.ground, L); } return L; };
 /** les quatre cases que couvre un radeau */
 export const sousRadeau = (m: { w: number }, [x, z]: Case) => [[x, z], [x + 1, z], [x, z + 1], [x + 1, z + 1]].map(([a, b]) => b * m.w + a);
 /** le radeau tient-il là ? `autres` : la place des autres radeaux */
@@ -130,4 +135,22 @@ export function amarrage(m: MapData, e: Enigme): { r: Enigme; q: Case } | null {
 export function escales(m: MapData): Map<string, Case[]> {
   const E = m.enigmes!, P = new Map<string, Case[]>(), cle = (q: Case) => q.join(); for (const r of E) if (r.sorte === 'radeau') P.set(r.id, [[Math.floor(r.x), Math.floor(r.z)]]); for (const e of E) if (e.sorte === 'amarre') { const a = amarrage(m, e); if (a && P.has(a.r.id)) P.get(a.r.id)!.push(a.q); }
   for (let neuf = true; neuf;) { neuf = false; for (const [id, L] of P) { const vu = new Set(L.map(cle)), A = [...P].filter(q => q[0] !== id).flatMap(q => q[1]); for (let i = 0; i < L.length; i++) for (const d of Object.keys(DV) as Dir[]) { const [a, b] = DV[d]; let [x, z] = L[i]; for (;;) { const n: Case = [x + a, z + b], fin = !flottant(m, n, []); if ((fin || A.some(([p, q]) => Math.abs(p - n[0]) < 2 && Math.abs(q - n[1]) < 2)) && !vu.has(x + ',' + z)) { vu.add(x + ',' + z); L.push([x, z]); neuf = true; } if (fin) break; [x, z] = n; } } } } return P;
+}
+
+// ---- serre : les plantes poussent vers le jour
+/** longueur d'une grande liane, en cases, pied non compris */
+export const PORTEE = 6;
+export const COTES = ['n', 'e', 's', 'o'] as const;
+/** le côté ouvert de la verrière, ou null s'il n'y a pas de manivelle ici */
+export function jour(m: MapData, f: Drapeaux): Dir | null { const e = m.enigmes?.find(e => e.sorte === 'verriere'); if (!e) return null; const v = f['e_' + e.id]; return COTES.includes(v) ? v : e.dir ?? 's'; }
+/** où se trouve le pied d'une liane : sa case, ou celle de son bac */
+export const pied = (m: MapData, e: Enigme, pos: Map<string, Case>): Case => { const b = e.air ? m.enigmes!.find(q => q.id === e.air) : undefined, q = b ?? e; return pos.get(q.id) ?? [Math.floor(q.x), Math.floor(q.z)]; };
+/** les cases que couvre une liane plantée en q quand le jour vient de d */
+export function pousseVers(m: MapData, f: Drapeaux, pos: Map<string, Case>, q: Case, d: Dir, ouverte: (e: Enigme) => boolean): Case[] {
+  const L: Case[] = [], B = fondriere(m), h = m.height[q[1] * m.w + q[0]]; let [x, z] = q; for (let n = 0; n < PORTEE; n++) { x += DV[d][0]; z += DV[d][1]; const k = z * m.w + x; if (x < 0 || z < 0 || x >= m.w || z >= m.h || m.height[k] !== h || m.ramp[k] || occupe(m, f, pos, x, z, ouverte) || (fermee(m.ground[k]) ? !B[k] : m.solid[k] || m.water[k] || encombre(m, x, z))) break; L.push([x, z]); } return L;
+}
+/** toutes les places où l'on peut pousser un bac, sans compter ses pas ; et toutes les cases que les lianes finissent par couvrir */
+const VERTS = new WeakMap<Uint8Array, Uint8Array>();
+export function verdure(m: MapData): Uint8Array {
+  let V = VERTS.get(m.ground); if (V) return V; V = new Uint8Array(m.w * m.h); const oui = () => true, f: Drapeaux = {}; for (const e of m.enigmes ?? []) if (e.sorte === 'liane') { const b = m.enigmes!.find(q => q.id === e.air), P: Case[] = [pied(m, e, new Map())]; if (b) { const vu = new Set([P[0].join()]); for (let i = 0; i < P.length; i++) for (const d of COTES) { const r = pousse(m, f, new Map([[b.id, P[i]]]), b, d, oui); if (r && !vu.has(r.x + ',' + r.z)) { vu.add(r.x + ',' + r.z); P.push([r.x, r.z]); } } } for (const q of P) for (const d of COTES) for (const [x, z] of pousseVers(m, f, b ? new Map([[b.id, q]]) : new Map(), q, d, oui)) if (fermee(m.ground[z * m.w + x])) V[z * m.w + x] = 1; } VERTS.set(m.ground, V); return V;
 }
