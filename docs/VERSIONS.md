@@ -61,7 +61,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.21.0 | `d1d5a85` |
 | v0.22.0 | `c8ef9b5` |
 | v0.23.0 | `628051a` |
-| v0.24.0 | dernier commit de la branche |
+| v0.24.0 | `1f80eab` |
+| v0.24.1 | dernier commit de la branche |
+
+## v0.24.1 — De vrais cristaux
+
+Les cristaux ressemblaient à des crayons de couleur : pointes rondes, toutes les teintes dans le même bouquet, lumière qui brûlait tout en blanc. Ils sont tous redessinés, et la grotte avec eux.
+
+- **Taillés** : six pans plats inégaux, des arêtes vives, une pointe de travers, comme un quartz. Une seule matière par bouquet, du pied sombre à la pointe claire.
+- **Des couleurs électriques** : la lumière d’un cristal est une couleur, jamais du blanc. Toute la roche autour est d’un bleu nuit éteint.
+- **La grotte est en cristal** : des filons luisent dans les parois elles-mêmes ; de gros **blocs bruts** sortent du sol ; des **cristaux flottent** au bord des chemins, avec leur flaque de lumière.
+- **La Caverne est bleue, la Gorge du chant magenta** : on sent que l’on descend. La salle du Prismosaure va du bleu nuit au rose.
+- Un cristal qui sonne rayonne franchement, pour suivre l’air à l’œil.
+- L’éditeur propose les nouveaux cristaux ; le décor de combat suit.
+- Les ponts reprennent leur dernier dessin (celui de la v0.18.8), qui n’avait pas été refabriqué.
 
 ## v0.24.0 — La Caverne de Cristal
 

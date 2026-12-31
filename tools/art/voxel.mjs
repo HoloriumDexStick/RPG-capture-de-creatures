@@ -1,4 +1,5 @@
 // Sculpture -> volume : maillage voxel au pas du pixel des personnages (1/64 u), couleurs de rampe, normales lisses, occlusion cuite.
+// Clarté propre d'une couleur (em) : 0 mate, 1 lampe, 2 cristal (il luit du dedans, et les lumières voisines ne le blanchissent pas).
 // Seules les faces que la caméra peut voir (dessus, devant, côtés) sont conservées.
 import zlib from 'node:zlib'; import { sd, local } from './sculpt.mjs'; import { ramp } from './color.mjs';
 const { min, max, abs, ceil, floor, hypot, round, sqrt } = Math;
@@ -19,9 +20,9 @@ export function voxelize(S, o = {}) {
     const C = blk.get(((y >> 3) * 512 + (z >> 3)) * 512 + (x >> 3)), X = (O[0] + x + .5) * u, Y = (y + .5) * u, Z = (O[2] + z + .5) * u, e = u * .6; let gx = D(C, X + e, Y, Z) - D(C, X - e, Y, Z), gy = D(C, X, Y + e, Z) - D(C, X, Y - e, Z), gz = D(C, X, Y, Z + e) - D(C, X, Y, Z - e); const l = hypot(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l;
     const d0 = D(C, X, Y, Z), q = best; let ao = 0; for (const s of [.05, .1, .18]) { const px = X + gx * s, py = Y + gy * s, pz = Z + gz * s; ao += max(0, s - min(D(C, px, py, pz) - d0, py + .02)) / s; } ao = max(.42, 1 - ao * .27);
     const h = u * 1.6, lap = (D(C, X + h, Y, Z) + D(C, X - h, Y, Z) + D(C, X, Y + h, Z) + D(C, X, Y - h, Z) + D(C, X, Y, Z + h) + D(C, X, Y, Z - h) - 6 * d0) / h; best = q;
-    let c = q.col, em = q.em, tn = 4; if (q.pat) { const r2 = q.pat(local(q, X, Y, Z), [gx, gy, gz]); if (r2) { if (typeof r2 === 'string') c = r2; else { c = r2.c ?? c; if (r2.em) em = 1; tn += r2.d ?? 0; } } }
+    let c = q.col, em = q.em, tn = 4; if (q.pat) { const r2 = q.pat(local(q, X, Y, Z), [gx, gy, gz]); if (r2) { if (typeof r2 === 'string') c = r2; else { c = r2.c ?? c; if (r2.em) em = r2.em === 2 ? 2 : 1; tn += r2.d ?? 0; } } }
     if (!em) { if (lap > (o.edge ?? 1.05) && gy > .1 && q.ln) tn++; else if (lap < -.7) tn--; } else tn = max(4, tn); tn = max(0, min(6, tn));
-    /* petite végétation : lumière douce, presque toute venue du ciel, sinon des volumes si fins paraissent noirs */ if (o.doux) { tn = max(4, tn); ao = max(.72, ao); gx *= .45; gz *= .45; gy = gy * .4 + .8; } const R = ramp(c)[tn], key = (R[0] << 16 | R[1] << 8 | R[2]) * 2 + em; let k = pi.get(key); if (k === undefined) { k = pal.length; pi.set(key, k); pal.push([...R, em ? 255 : 0]); }
+    /* petite végétation : lumière douce, presque toute venue du ciel, sinon des volumes si fins paraissent noirs */ if (o.doux) { tn = max(4, tn); ao = max(.72, ao); gx *= .45; gz *= .45; gy = gy * .4 + .8; } const R = ramp(c)[tn], key = (R[0] << 16 | R[1] << 8 | R[2]) * 3 + em; let k = pi.get(key); if (k === undefined) { k = pal.length; pi.set(key, k); pal.push([...R, em === 2 ? 192 : em ? 255 : 0]); }
     const s = abs(gx) + abs(gy) + abs(gz); let a = gx / s, b = gz / s; if (gy < 0) [a, b] = [(1 - abs(b)) * (a < 0 ? -1 : 1), (1 - abs(a)) * (b < 0 ? -1 : 1)]; const fa = o.facettes ?? 30, Q = v => round(round((v * .5 + .5) * fa) * 30 / fa);
     r = { k, a: Q(a), b: Q(b), ao: fa < 30 ? min(15, round(ao * 5) * 3) : round(ao * 15) }; r.key = ((k * 32 + r.a) * 32 + r.b) * 16 + r.ao; info.set(id, r); return r;
   };

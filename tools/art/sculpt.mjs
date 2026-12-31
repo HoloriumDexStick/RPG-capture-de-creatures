@@ -3,7 +3,7 @@
 import { ramp } from './color.mjs';
 import { Img } from './png.mjs';
 const { sin, cos, sqrt, abs, max, min, hypot, floor, round, PI } = Math;
-const ELL = 0, CAP = 1, BOX = 2, TOR = 3, FIN = 4, CYL = 5;
+const ELL = 0, CAP = 1, BOX = 2, TOR = 3, FIN = 4, CYL = 5, GEM = 6;
 export const hash = (x, y, z = 0) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(z | 0, 1274126177) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 const mul = (A, B) => { const o = new Array(9); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) o[i * 3 + j] = A[i * 3] * B[j] + A[i * 3 + 1] * B[3 + j] + A[i * 3 + 2] * B[6 + j]; return o; };
 const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -27,7 +27,7 @@ export class Sculpt {
     f(this); [this.M, this.T, this.S, this.part] = this.st.pop(); return this;
   }
   add(o, opt) {
-    const s = this.S; const q = { ...o, part: this.part, k: (opt.k ?? this.K) * s, pat: opt.pat, em: opt.em ? 1 : 0, gl: opt.gl ?? 0, fur: opt.fur ?? 0, ba: (opt.bump?.[0] ?? 0) * s, bf: (opt.bump?.[1] ?? 1) / s, flat: opt.flat ?? 0, ln: opt.ln ?? 1 };
+    const s = this.S; const q = { ...o, part: this.part, k: (opt.k ?? this.K) * s, pat: opt.pat, em: opt.em === 2 ? 2 : opt.em ? 1 : 0, gl: opt.gl ?? 0, fur: opt.fur ?? 0, ba: (opt.bump?.[0] ?? 0) * s, bf: (opt.bump?.[1] ?? 1) / s, flat: opt.flat ?? 0, ln: opt.ln ?? 1 };
     q.br += q.ba + q.k; this.p.push(q); return this;
   }
   R(rot) { return rot ? mul(this.M, rotM(rot)) : this.M; }
@@ -44,6 +44,8 @@ export class Sculpt {
     const q = P.map(p => { const d = p.map((v, j) => v - c[j]); return [dot(d, X), dot(d, Y)]; });
     return this.add({ t: FIN, c, m: [X[0], Y[0], N[0], X[1], Y[1], N[1], X[2], Y[2], N[2]], q: Float64Array.from(q.flat()), x: th * s, y: (o.r ?? .02) * s, z: 0, br: max(...q.map(v => hypot(...v))) + .02, col }, { ...o, k: o.k ?? .01 });
   }
+  /** pierre taillée : volume convexe borné par des plans [nx, ny, nz, d] (n·p ≤ d) autour de `c` ; ses facettes sont vraiment planes. `h` = hauteur utile, `br` = rayon englobant */
+  gem(c, pl, h, br, col, o = {}) { const s = this.S; return this.add({ t: GEM, c: this.pt(c), m: this.R(o.rot), pl: pl.map(([a, b, d, e]) => { const l = hypot(a, b, d); return [a / l, b / l, d / l, e / l * s]; }), x: 1, y: h * s, z: 1, br: br * s, col }, o); }
   /** tube le long d'une courbe Catmull-Rom ; r = [début, fin] ou fonction(t) */
   tube(pts, r, col, o = {}) {
     const n = o.n ?? (pts.length - 1) * 4, R = typeof r === 'function' ? r : t => r[0] + (r[1] - r[0]) * t, g = i => pts[max(0, min(pts.length - 1, i))];
@@ -70,6 +72,7 @@ export function sd(q, X, Y, Z) {
   switch (q.t) {
     case ELL: { const a = x / q.x, b = y / q.y, e = z / q.z, k0 = sqrt(a * a + b * b + e * e), u = a / q.x, v = b / q.y, w = e / q.z, k1 = sqrt(u * u + v * v + w * w); d = k1 < 1e-9 ? -min(q.x, q.y, q.z) : k0 * (k0 - 1) / k1; break; }
     case BOX: { const a = abs(x) - q.x, b = abs(y) - q.y, e = abs(z) - q.z, A = a > 0 ? a : 0, B = b > 0 ? b : 0, E = e > 0 ? e : 0; d = sqrt(A * A + B * B + E * E) + min(max(a, b, e), 0) - q.rr; break; }
+    case GEM: { d = -1e9; for (const p of q.pl) { const e = p[0] * x + p[1] * y + p[2] * z - p[3]; if (e > d) d = e; } break; }
     case TOR: { const a = sqrt(x * x + z * z) - q.x, b = y * q.z; d = sqrt(a * a + b * b) - q.y; break; }
     case CYL: { const f = (y / q.y + 1) / 2, rr = q.x * (1 + (q.z - 1) * (f < 0 ? 0 : f > 1 ? 1 : f)), a = sqrt(x * x + z * z) - rr, b = abs(y) - q.y, A = a > 0 ? a : 0, B = b > 0 ? b : 0; d = (sqrt(A * A + B * B) + min(max(a, b), 0)) * (q.z === 1 ? 1 : .85) - q.rr; break; }
     default: {
@@ -84,11 +87,12 @@ export function sd(q, X, Y, Z) {
   }
   return q.ba ? d - q.ba * nz(X * q.bf, Y * q.bf, Z * q.bf) : d;
 }
-/** coordonnées locales fournies aux motifs : x,y,z normalisés, t le long d'un tube, e distance au bord d'une membrane */
+/** coordonnées locales fournies aux motifs : x,y,z normalisés, t le long d'un tube, e distance au bord d'une membrane ou à l'arête d'une gemme, f facette d'une gemme */
 export function local(q, X, Y, Z) {
   if (q.t === CAP) { const a = q.a, b = q.b, px = X - a[0], py = Y - a[1], pz = Z - a[2], h = max(0, min(1, (px * b[0] + py * b[1] + pz * b[2]) / q.l2)), r = q.x + (q.y - q.x) * h || 1e-6; return { x: (px - b[0] * h) / r, y: (py - b[1] * h) / r, z: (pz - b[2] * h) / r, t: q.t0 + (q.t1 - q.t0) * h, X, Y, Z, e: 0 }; }
   const m = q.m, c = q.c, px = X - c[0], py = Y - c[1], pz = Z - c[2], x = m[0] * px + m[3] * py + m[6] * pz, y = m[1] * px + m[4] * py + m[7] * pz, z = m[2] * px + m[5] * py + m[8] * pz;
   if (q.t === FIN) { const v = q.q; let dd = 1e9; for (let i = 0, n = v.length, j = n - 2; i < n; j = i, i += 2) { const ex = v[j] - v[i], ey = v[j + 1] - v[i + 1], wx = x - v[i], wy = y - v[i + 1], t = max(0, min(1, (wx * ex + wy * ey) / (ex * ex + ey * ey || 1e-9))); dd = min(dd, (wx - ex * t) ** 2 + (wy - ey * t) ** 2); } return { x: x / q.br, y: y / q.br, z, t: 0, e: sqrt(dd), X, Y, Z }; }
+  if (q.t === GEM) { let d = -1e9, d2 = -1e9, f = 0; q.pl.forEach((p, i) => { const e = p[0] * x + p[1] * y + p[2] * z - p[3]; if (e > d) { d2 = d; d = e; f = i; } else if (e > d2) d2 = e; }); return { x, y, z, t: y / q.y + .5, f, e: d - d2, X, Y, Z }; }
   if (q.t === TOR) return { x: x / q.x, y: y / q.y, z: z / q.x, t: Math.atan2(z, x) / (2 * PI) + .5, X, Y, Z, e: 0 };
   return { x: x / (q.x || 1), y: y / (q.y || 1), z: z / (q.t === CYL ? q.x : q.z || 1), t: 0, X, Y, Z, e: 0 };
 }
@@ -126,7 +130,7 @@ export function render(S, { w, h, yaw = 0, pitch = 18, scale, cx = w / 2, base =
     v += amb; const nf = nx * F[0] + ny * F[1] + nzv * F[2]; if (nf < .35 && v < .5) v += .08;
     let tn = v < .22 ? 1 : v < .43 ? 2 : v < .62 ? 3 : v < .87 ? 4 : 5; if (q.gl) { const hz = 2 * (nx * L[0] + ny * L[1] + nzv * L[2]); const rx = hz * nx - L[0], ry = hz * ny - L[1], rz = hz * nzv - L[2]; if (sh && rx * F[0] + ry * F[1] + rz * F[2] > 1 - q.gl) tn = 6; }
     if (q.flat) tn = max(tn, 4);
-    let c = q.col, e = q.em; if (q.pat) { const r = q.pat(local(q, X, Y, Z), [nx, ny, nzv]); if (r) { if (typeof r === 'string') c = r; else { c = r.c ?? c; if (r.em) e = 1; if (r.d) tn = max(1, min(6, tn + r.d)); } } }
+    let c = q.col, e = q.em; if (q.pat) { const r = q.pat(local(q, X, Y, Z), [nx, ny, nzv]); if (r) { if (typeof r === 'string') c = r; else { c = r.c ?? c; if (r.em) e = r.em === 2 ? 2 : 1; if (r.d) tn = max(1, min(6, tn + r.d)); } } }
     if (e) tn = max(4, tn);
     hit[i] = 1; dep[i] = t; tone[i] = tn; col[i] = c; part[i] = q.part; em[i] = e; ln[i] = q.ln;
   }

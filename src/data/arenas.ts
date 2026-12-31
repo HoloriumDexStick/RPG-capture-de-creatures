@@ -6,7 +6,7 @@ const D: Record<string, A> = {
   foret: { g: 'foret', alt: 'terre', side: 'f_terre', back: [['pin', 4], ['chene2', 3], ['chene', 2]], low: [['fougere', 5], ['herbe', 3], ['petits_champi', 2]], mid: [['souche', 1], ['champignon', 1], ['buisson', 2]] },
   montagne: { g: 'savane', alt: 'pierre', side: 'f_roche', back: [['pin', 3], ['rocher', 3]], low: [['herbe_seche', 5], ['fleurs_b', 1]], mid: [['rocher2', 3], ['buisson_sec', 1]] },
   grotte: { g: 'grotte', alt: 'pierre', side: 'f_grotte', back: [['stalagmite', 5], ['cristaux', 1], ['rocher', 2]], low: [['petits_champi', 2]], mid: [['rocher2', 2], ['cristaux', 1], ['stalagmite', 2]], d: .16 },
-  cristal: { g: 'quartz', alt: 'grotte', side: 'f_quartz', back: [['cristaux_r', 3], ['cristaux', 2], ['stalagmite', 3]], low: [['petits_champi', 1]], mid: [['cristaux_r', 1], ['cristaux', 1], ['geode', 1]], d: .1 },
+  cristal: { g: 'quartz', alt: 'grotte', side: 'f_quartz', back: [['bloc_cristal', 3], ['cristaux', 3], ['stalagmite', 2]], low: [['petits_champi', 1]], mid: [['cristaux', 2], ['cristal_flottant', 2], ['geode', 1]], d: .1 },
   carriere: { g: 'craie', alt: 'savane', side: 'f_craie', back: [['rocher_craie', 4], ['pin', 2], ['blocs_tailles', 1]], low: [['herbe_seche', 4], ['fleurs_b', 1]], mid: [['rocher_craie', 1], ['rocher2', 1]], d: .4 },
   desert: { g: 'sable', alt: 'savane', side: 'f_gres', back: [['cactus', 2], ['rocher_gres', 3], ['palmier', 1]], low: [['herbe_seche', 3]], mid: [['cactus2', 2], ['rocher2', 1], ['ossements', 1]] },
   lagune: { g: 'sable', alt: 'galets', side: 'f_gres', back: [['palmier', 3], ['corail', 1]], low: [['coquillage', 2], ['herbe', 2]], mid: [['corail', 2], ['rocher2', 1]], lake: true },

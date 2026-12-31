@@ -18,10 +18,11 @@ export async function buildTerrain(carte: MapData, marge = 0) {
   const pr = new Float32Array(40); names.forEach((k, i) => pr[i] = PRIO[k] ?? 0);
   const mat = new THREE.MeshLambertMaterial({ side: THREE.FrontSide }); (mat as any).defines = { NIM: 1 };
   mat.onBeforeCompile = sh => {
-    bind(sh); sh.uniforms.uG = { value: tex }; sh.uniforms.uId = { value: id }; sh.uniforms.uMg = { value: marge }; sh.uniforms.uSz = { value: new THREE.Vector2(W, H) }; sh.uniforms.uPr = { value: pr }; sh.uniforms.uNat = { value: Array.from({ length: 48 }, (_, i) => +NAT.has(names[i])) }; sh.uniforms.uIn = { value: m.indoor ? 1 : 0 }; sh.uniforms.uNet = { value: m.indoor && !m.dark ? 1 : 0 }; sh.uniforms.uVo = { value: m.void ?? 99 }; sh.uniforms.uPl = { value: PLK }; sh.uniforms.uLava = { value: names.indexOf('lave') };
+    bind(sh); sh.uniforms.uG = { value: tex }; sh.uniforms.uId = { value: id }; sh.uniforms.uMg = { value: marge }; sh.uniforms.uSz = { value: new THREE.Vector2(W, H) }; sh.uniforms.uPr = { value: pr }; sh.uniforms.uNat = { value: Array.from({ length: 48 }, (_, i) => +NAT.has(names[i])) }; sh.uniforms.uIn = { value: m.indoor ? 1 : 0 }; sh.uniforms.uNet = { value: m.indoor && !m.dark ? 1 : 0 }; sh.uniforms.uVo = { value: m.void ?? 99 }; sh.uniforms.uPl = { value: PLK }; sh.uniforms.uLava = { value: names.indexOf('lave') }; sh.uniforms.uFil = { value: names.indexOf('f_quartz') }; sh.uniforms.uVe = { value: (m.veine ?? ['#0a34c8', '#2f9cf6']).map(c => new THREE.Color(c)) };
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aT; uniform float uMg; varying vec4 vT; varying vec3 vW; varying vec3 vN2;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=aT; vW=position-vec3(uMg,0.,uMg); vN2=normal;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray; varying vec4 vT; varying vec3 vW; varying vec3 vN2; uniform sampler2DArray uG; uniform sampler2D uId; uniform vec2 uSz; uniform float uPr[40]; uniform float uNat[48]; uniform float uIn,uNet,uVo,uLava,uPl,uMg;\n' + HEAD + `
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nprecision highp sampler2DArray; varying vec4 vT; varying vec3 vW; varying vec3 vN2; uniform sampler2DArray uG; uniform sampler2D uId; uniform vec2 uSz; uniform float uPr[40]; uniform float uNat[48]; uniform float uIn,uNet,uVo,uLava,uPl,uMg,uFil; uniform vec3 uVe[2];\n' + HEAD + `
 vec2 tq(vec2 q){ return floor(texelFetch(uId,ivec2(clamp(floor(q)+uMg,vec2(0),uSz-1.)),0).rg*255.+.5); } // sol, hauteur
+vec4 lire(vec3 q){ return abs(q.z-uFil)<.5?texelFetch(uG,ivec3(ivec2(mod(floor(q.xy*64.),64.)),int(q.z+.5)),0):texture(uG,q); } // la roche à facettes porte des numéros, pas des couleurs : jamais de moyenne entre deux pixels
 float tid(vec2 q){ return tq(q).r; }
 float tse(vec2 q){ return texelFetch(uId,ivec2(clamp(floor(q)+uMg,vec2(0),uSz-1.)),0).b*255.; } // sens de marche sur les planches
 float tih(vec2 q,float h,float i){ vec2 t=tq(q); return t.g==h?t.r:i; } // un sol ne déborde jamais d'un étage sur l'autre
@@ -30,20 +31,21 @@ vec2 brise(vec2 p,vec2 u,float i){ if(uNat[int(i)]>.5){ vec2 ce=floor(p*.5+vec2(
 vec3 nuance(vec2 p){ float mv=vno(p*.075+11.); return (.86+.28*vno(p*.19))*mix(vec3(.9,1.02,1.06),vec3(1.12,1.02,.82),floor(smoothstep(.25,.75,mv+(vno(p*2.6)-.5)*.16)*5.)/5.); }`)
       .replace('#include <map_fragment>', `
   
-  vec4 tc; float lit=0.,rab=0.;
-  if(vT.x>2.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; if(vT.x>3.5){ float f=(vT.x-4.)*1.15; if(f>.03&&.5+(vno(p*2.1)*.55+vno(p*7.)*.45-.5)*2.1<f) discard; } /* la terre éboulée se perd dans le sol, sans bord droit */ tc=texture(uG,vec3(p*.5,vT.y)); }
+  vec4 tc; float lit=0.,rab=0.,fil=0.;
+  if(vT.x>2.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; if(vT.x>3.5){ float f=(vT.x-4.)*1.15; if(f>.03&&.5+(vno(p*2.1)*.55+vno(p*7.)*.45-.5)*2.1<f) discard; } /* la terre éboulée se perd dans le sol, sans bord droit */ tc=lire(vec3(p*.5,vT.y)); }
   else if(vT.x<.5){ vec2 p=(floor(vW.xz*32.)+.5)/32.; { /* sur l'arête exacte d'une case, le pixel lisait la voisine, un étage plus bas ou plus haut : un fil clair courait le long des falaises */ float hv=ceil(vT.z-.01); if(tq(p).g!=hv){ vec2 e=fract(vW.xz), o=vec2(e.x<.1?-1.:e.x>.9?1.:0.,e.y<.1?-1.:e.y>.9?1.:0.)/32.; if(tq(p+vec2(0.,o.y)).g==hv) p.y+=o.y; else if(tq(p+vec2(o.x,0.)).g==hv) p.x+=o.x; else if(tq(p+o).g==hv) p+=o; } } float h0=tq(p).g; vec2 q=p+wob(p); if(tq(vec2(q.x,p.y)).g!=h0) q.x=p.x; if(tq(q).g!=h0) q.y=p.y; float i0=tid(q); if(i0==uPl||i0==uVo||tid(p)==uPl){q=p;i0=tid(p);} vec2 uvp=p; if(i0==uLava){uvp+=vec2(sin(uTime*.25+p.y)*.12,uTime*.035);uvp=floor(uvp*32.)/32.;}
     uvp=brise(p,uvp,i0);
     if(uIn<.5&&i0==uPl&&tse(p)>1.5) uvp=p.yx; // passerelle d'est en ouest : les planches se posent en travers
-    tc=texture(uG,vec3(uvp*.5,i0)); float pa=uPr[int(i0)];
+    tc=lire(vec3(uvp*.5,i0)); float pa=uPr[int(i0)];
     float n1=uPr[int(tih(q+vec2(0.,-.07),h0,i0))], n2=uPr[int(tih(q+vec2(-.05,0.),h0,i0))], n3=uPr[int(tih(q+vec2(0.,.05),h0,i0))];
     if(uIn<.5){ if(max(n1,n2)>pa) tc.rgb*=.66; else if(n3<pa) tc.rgb*=1.1; tc.rgb*=nuance(p); }
     if(i0==uLava) lit=1.; }
-  else { bool xs=vT.x>1.1||(vT.x<1.05&&abs(vN2.x)>.5); float along=xs?vW.z:vW.x; vec2 p=(floor(vec2(along,vW.y)*32.)+.5)/32.; float d=vT.z-p.y; tc=texture(uG,vec3(p.x*.5,-p.y*.5,vT.y));
-    if(uIn<.5){ float lip=.09+.2*vno(vec2(along*5.,vT.z*3.))+.12*vno(vec2(along*17.,1.)); lip=floor(lip*32.)/32.; vec2 b=vW.xz-vN2.xz*.2; float hv=ceil(vT.z-.01); for(int k=0;k<5;k++){ if(tq(b).g==hv) break; b-=normalize(vN2.xz+1e-4)*.2; } /* on remonte jusqu'au vrai dessus : sinon le sol d'en bas se peint en haut de la paroi */ if(d<lip){ /* le sol qui retombe sur la paroi garde le grain, la teinte et la lumière du dessus */ vec2 s=(floor((vW.xz+vN2.xz*max(d,0.))*32.)+.5)/32.; float ib=tid(b); tc=texture(uG,vec3(brise(s,s,ib)*.5,ib)); tc.rgb*=nuance(s); rab=1.; } else if(d<lip+.07) tc.rgb*=.5; else { tc.rgb*=.86+.2*vno(vec2(along*.4,p.y*.5)); } } }
+  else { bool xs=vT.x>1.1||(vT.x<1.05&&abs(vN2.x)>.5); float along=xs?vW.z:vW.x; vec2 p=(floor(vec2(along,vW.y)*32.)+.5)/32.; float d=vT.z-p.y; tc=lire(vec3(p.x*.5,-p.y*.5,vT.y));
+    if(uIn<.5){ float lip=.09+.2*vno(vec2(along*5.,vT.z*3.))+.12*vno(vec2(along*17.,1.)); lip=floor(lip*32.)/32.; vec2 b=vW.xz-vN2.xz*.2; float hv=ceil(vT.z-.01); for(int k=0;k<5;k++){ if(tq(b).g==hv) break; b-=normalize(vN2.xz+1e-4)*.2; } /* on remonte jusqu'au vrai dessus : sinon le sol d'en bas se peint en haut de la paroi */ if(d<lip){ /* le sol qui retombe sur la paroi garde le grain, la teinte et la lumière du dessus */ vec2 s=(floor((vW.xz+vN2.xz*max(d,0.))*32.)+.5)/32.; float ib=tid(b); tc=lire(vec3(brise(s,s,ib)*.5,ib)); tc.rgb*=nuance(s); rab=1.; } else if(d<lip+.07) tc.rgb*=.5; else { tc.rgb*=.86+.2*vno(vec2(along*.4,p.y*.5)); } } }
+  if(tc.a>.93&&tc.a<.955){ /* roche à facettes : ce bloc est du cristal si un filon passe par là ; sinon, une pierre comme les autres */ vec2 g=pow(tc.rg,vec2(1./2.2)); vec2 w=vec2(vW.x+vW.z*.6,vW.y*1.3+vW.z*.35); float k=smoothstep(.62,.72,vno(w*.3+5.)*.8+vno(w*.9)*.2+(fract(g.y*7.3)-.5)*.2)*(1.-smoothstep(.45,.7,vN2.y))*step(.5,vT.x); vec3 pierre=mix(vec3(.018,.019,.06),vec3(.1,.11,.27),g.x), cri=g.x<.6?mix(uVe[0]*.1,uVe[0],g.x/.6):mix(uVe[0],uVe[1],(g.x-.6)/.4); tc=vec4(mix(pierre,cri,k),1.); fil=k*(.4+.1*sin(uTime*.8+w.x*.7)); }
   diffuseColor.rgb*=tc.rgb*mix(vT.w,1.,rab)*cloudShade(vW); float emi=step(.9,tc.a)*step(tc.a,.992);`)
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif(rab>.5) normal=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);')
-      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=tc.rgb*emi*1.5;');
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=tc.rgb*(emi*1.5+fil*1.7);');
   };
   const group = new THREE.Group(); group.userData.fin = () => id.dispose(); const CH = 16, PLK = G('plancher');
   for (let cz = 0; cz < H; cz += CH) for (let cx = 0; cx < W; cx += CH) {
@@ -104,7 +106,7 @@ vec3 nuance(vec2 p){ float mv=vno(p*.075+11.); return (.86+.28*vno(p*.19))*mix(v
   if (m.dark) { const nuit = new THREE.Mesh(new THREE.PlaneGeometry(W + 160, H + 160), new THREE.MeshBasicMaterial({ color: 0 })); nuit.rotation.x = -Math.PI / 2; nuit.position.set(W / 2, -.6, H / 2); group.add(nuit); }
   if (m.indoor && !m.dark && m.void !== undefined) group.add(await buildRoom(m)); const wm = buildWater(m, marge); if (wm) group.add(wm); group.position.set(-marge, 0, -marge); return group;
 }
-export const WATER: Record<string, [string, string, string]> = { defaut: ['#2f7fc0', '#58c0d8', '#f0fbff'], marais: ['#3f6a50', '#6f9a5c', '#c8dc9a'], lagune: ['#1f86b8', '#5fe0d4', '#ffffff'], reve: ['#5a4ac0', '#b48cf0', '#fff0ff'], grotte: ['#22407a', '#3f7ab8', '#b0e8ff'], cristal: ['#4a3a9a', '#9a78e0', '#f4d8ff'], neige: ['#4a86b8', '#9ad4ec', '#ffffff'], carriere: ['#2a9aa4', '#7ae0cc', '#ffffff'], desert: ['#2a90a8', '#6fd8c8', '#ffffff'], thermes: ['#1fa0a8', '#7af0dc', '#ffffff'], lave: ['#8a2418', '#ff7a22', '#ffe27a'] };
+export const WATER: Record<string, [string, string, string]> = { defaut: ['#2f7fc0', '#58c0d8', '#f0fbff'], marais: ['#3f6a50', '#6f9a5c', '#c8dc9a'], lagune: ['#1f86b8', '#5fe0d4', '#ffffff'], reve: ['#5a4ac0', '#b48cf0', '#fff0ff'], grotte: ['#22407a', '#3f7ab8', '#b0e8ff'], cristal: ['#122a86', '#2a6ce0', '#a8e4ff'], neige: ['#4a86b8', '#9ad4ec', '#ffffff'], carriere: ['#2a9aa4', '#7ae0cc', '#ffffff'], desert: ['#2a90a8', '#6fd8c8', '#ffffff'], thermes: ['#1fa0a8', '#7af0dc', '#ffffff'], lave: ['#8a2418', '#ff7a22', '#ffe27a'] };
 const NAT = new Set(['vase', 'herbe', 'foret', 'savane', 'terre', 'sable', 'boue', 'neige', 'cendre', 'grotte', 'reve', 'sente_reve', 'galets', 'ruine', 'quartz']);
 /** case en pente sous une cascade à geler : l'eau y continue, ce n'est pas une berge */
 const sousChute = (m: MapData, k: number) => { if (m.ramp[k] !== 1) return false; let n = 0; while (k >= m.w && m.ramp[k] === 1 && n++ < 5) k -= m.w; return !!m.water[k]; };
