@@ -31,7 +31,7 @@ export const geoOf = (id: string) => { let g = geos.get(id); if (!g) geos.set(id
 export const SOUPLE = new Set(['roseaux', 'algues', 'fougere', 'fleurs', 'fleurs_b', 'fleurs_r']);
 /** la nature n'a pas de face avant : chaque rocher ou touffe est tourné au hasard (toujours le même) */
 const LIBRE: Record<string, number> = { roseaux: 180, algues: 180, fougere: 180, fleurs: 180, fleurs_b: 180, fleurs_r: 180, petits_champi: 180, coquillage: 180, nenuphar: 180 };
-for (const n of ['rocher', 'rocher2', 'rocher_t', 'rocher2_t', 'rocher_g', 'rocher2_g', 'rocher_gres', 'rocher_neige', 'rocher_lave', 'stalagmite', 'cristaux', 'cristaux_r', 'corail', 'ossements', 'souche', 'jarre', 'sac', 'meule']) LIBRE[n] = 62;
+for (const n of ['rocher', 'rocher2', 'rocher_t', 'rocher2_t', 'rocher_g', 'rocher2_g', 'rocher_gres', 'rocher_craie', 'blocs_tailles', 'rocher_neige', 'rocher_lave', 'stalagmite', 'cristaux', 'cristaux_r', 'corail', 'ossements', 'souche', 'jarre', 'sac', 'meule']) LIBRE[n] = 62;
 /** arbres et buissons sont dessinés pour être vus de face : jamais de biais, seulement retournés vers la gauche ou vers la droite */
 const MIROIR = new Set(['mort', 'charbon', 'palmier', 'cactus', 'cactus2', 'champignon', 'champi_bleu', 'buisson_sec']);
 /** un rocher est un morceau de la falaise voisine : brun dans les collines de terre, violet dans les grottes, gris ailleurs */

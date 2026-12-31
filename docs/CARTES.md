@@ -104,6 +104,11 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.22.0 | des rochers posés sur une seule ligne en travers d’une rivière : on dirait un barrage | décaler chaque rocher, en biais | à l’œil |
 | v0.22.0 | une lande plantée de grands pins serrés : le vent ne se voit plus | la végétation basse d’abord, les arbres par bouquets | à l’œil |
 | v0.22.0 | un arbre dessiné couché, plat une fois debout | dessiner un objet qui bascule dans sa position debout, écorce sur toutes ses faces | à l’œil, dans les deux positions |
+| v0.23.0 | des falaises en tranchées droites au sud d’une carte : le dernier rang se prolonge | donner à `tailler` le niveau du plateau au sud (dernier paramètre, `rase`) | à l’œil, sur les gros plans du bas |
+| v0.23.0 | un escalier de descente qui butait sur un rebord : tout le bas de la ville était coupé | vérifier les hauteurs aux deux bouts de chaque escalier | test `cartes` (inaccessible) |
+| v0.23.0 | une nacelle qui déposait le héros au pied de la paroi | départ et arrivée à deux étages différents | test `énigmes` (« ne change pas d’étage ») |
+| v0.23.0 | des rochers et des marches gris au milieu d’une craie blonde | une matière de pays se tient partout : falaise, marches, crête, entrée de grotte, pavés, éboulis | à l’œil |
+| v0.23.0 | un rail qui disparaissait quand on changeait l’aiguille | dessiner toute la voie, et ne raccorder que le côté choisi | à l’œil, dans les deux positions |
 
 ## À reprendre
 

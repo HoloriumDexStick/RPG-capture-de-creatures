@@ -59,7 +59,7 @@ export function strates(b: MB, L: [Shape, number][]): Shape {
  * Carte taillée dans la roche, à ciel ouvert : on ne marche que dans les couloirs et les cirques donnés, chacun à son niveau (le dernier l'emporte). Tout le reste est falaise pleine.
  * Le rebord du sud reste bas, pour ne jamais cacher le héros ; le plateau, au-dessus, porte des rochers et des arbres.
  */
-export function tailler(b: MB, L: [Shape, number][], toit: (x: number, z: number) => string, semis: (x: number, z: number) => [string, number][]): Shape {
+export function tailler(b: MB, L: [Shape, number][], toit: (x: number, z: number) => string, semis: (x: number, z: number) => [string, number][], /** niveau du plateau au sud : sans lui, le dernier rang se prolonge et y creuse des tranchées toutes droites */ rase = 0): Shape {
   const m = b.m, sol: Shape = (x, z) => b.in(x, z) && L.some(([s]) => s(x, z)), H0 = new Uint8Array(b.W * b.H); for (const [s, h] of L) b.level(s, h).each(s, i => { H0[i] = h; });
   const at = (x: number, z: number) => b.in(x, z) ? H0[b.i(x, z)] : 0, haut = new Uint8Array(b.W * b.H), q: number[] = [];
   b.each((x, z) => !H0[b.i(x, z)], (i, x, z) => { const n = Math.max(at(x, z - 1), at(x, z - 2)), s = Math.max(at(x, z + 1), at(x, z + 2)); let c = 0; for (let j = -2; j <= 2; j++) for (let k = -2; k <= 2; k++) c = Math.max(c, at(x + k, z + j)); if (n) haut[i] = Math.max(n + 1, s && s + 2); else if (c) haut[i] = c + 2; if (haut[i]) q.push(i); });
@@ -67,6 +67,7 @@ export function tailler(b: MB, L: [Shape, number][], toit: (x: number, z: number
   // loin des chemins, les plateaux ondulent : une falaise ne file jamais en ligne droite jusqu'au bord de la carte
   const loin = new Uint8Array(b.W * b.H).fill(9), f: number[] = []; H0.forEach((h, i) => { if (h) { loin[i] = 0; f.push(i); } }); for (let k = 0; k < f.length; k++) { const i = f[k], x = i % b.W, z = i / b.W | 0; if (loin[i] < 8) for (const [a, c] of [[0, -1], [1, 0], [-1, 0], [0, 1]]) if (b.in(x + a, z + c)) { const j = b.i(x + a, z + c); if (loin[j] > loin[i] + 1) { loin[j] = loin[i] + 1; f.push(j); } } }
   { const v = haut.slice(), o = (x: number, z: number, g: number, d: number) => Math.round((noise2(x * .23, z * .23, g) - .5) * Math.min(d - 2, 5) * 2.6); b.each((x, z) => loin[b.i(x, z)] > 2, (i, x, z) => { const X = Math.max(0, Math.min(b.W - 1, x + o(x, z, 61, loin[i]))), Z = Math.max(0, Math.min(b.H - 1, z + o(x, z, 62, loin[i]))); haut[i] = v[b.i(X, Z)] || v[i]; }); }
+  if (rase) b.each((x, z) => !H0[b.i(x, z)] && loin[b.i(x, z)] > 2 && z > b.H - 7 + Math.sin(x * .31) * 1.6 + Math.sin(x * .83) * .9, i => { haut[i] = rase; });
   // les parois se lissent entre voisines : pas d'éclats de roche isolés au milieu d'un plateau
   m.taillee = true; for (let n = 0; n < 3; n++) { const v = haut.slice(); b.each((x, z) => !H0[b.i(x, z)], (i, x, z) => { const V: number[] = []; let sol = 0; for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) if (b.in(x + k, z + j)) { const h = v[b.i(x + k, z + j)]; if (h) V.push(h); else sol = Math.max(sol, at(x + k, z + j)); } V.sort((p, q) => p - q); haut[i] = Math.max(sol && sol + 1, V[V.length >> 1]); }); }
   b.each((x, z) => !H0[b.i(x, z)], (i, x, z) => { m.height[i] = haut[i] || 4; m.solid[i] = 1; m.path[i] = 0; m.zone[i] = 0; b.paint((X, Z) => X === x && Z === z, toit(x, z)); });

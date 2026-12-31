@@ -8,7 +8,7 @@ const root = new URL('../../', import.meta.url), A = new URL('assets/', root), r
 // décors en volume : tout sauf la végétation basse, qui reste en touffes
 const PLAT = new Set(['herbe', 'herbe2', 'herbe_seche', 'herbe_marais', 'herbe_neige', 'herbe_cendre', 'herbe_reve', 'ble']);
 /** objets que le monde peut faire pivoter librement : modelés aussi de dos */
-const DOS = new Set(['fut', 'manche_air', 'limon', 'raie', 'raie_aile', 'lanterne', 'banc', 'panneau', 'poteau', 'coffre', 'coffre_ouvert', 'tonneau', 'caisse', 'barque', 'casier', 'filet', 'souche', 'roseaux', 'fleurs', 'fleurs_b', 'fleurs_r', 'fougere', 'algues', 'coquillage', 'petits_champi', 'nenuphar', 'miroir', 'oculus']);
+const DOS = new Set(['wagon', 'rail_c', 'butoir', 'fut', 'manche_air', 'limon', 'limon_craie', 'raie', 'raie_aile', 'lanterne', 'banc', 'panneau', 'poteau', 'coffre', 'coffre_ouvert', 'tonneau', 'caisse', 'barque', 'casier', 'filet', 'souche', 'roseaux', 'fleurs', 'fleurs_b', 'fleurs_r', 'fougere', 'algues', 'coquillage', 'petits_champi', 'nenuphar', 'miroir', 'oculus']);
 /** petite végétation, posée par centaines : grain de 32, comme l'herbe */
 const FIN = new Set(['roseaux', 'algues', 'fougere', 'fleurs', 'fleurs_b', 'fleurs_r', 'petits_champi', 'nenuphar', 'coquillage']);
 /** très gros volumes : grain et finesse des facettes, pour rester légers à afficher */

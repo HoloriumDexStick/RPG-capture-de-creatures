@@ -43,6 +43,8 @@ export const TABLES: Record<string, Enc[]> = {
   futs: T([24, 28], 'Loirgueil:20 Hiboulette:16 Champidou:16 Louvio:14 Marcaillou:12 Grignotin:10 Cocolampe:6 Mycélion:4 Sylvaïeul:2', { Hiboulette: { h: N } }),
   carrefour: T([26, 29], 'Grignotin:22 Plumiau:20 Abeillon:16 Roselane:14 Cabrioche:12 Loirgueil:10 Girouaile:4 Ruchelle:2'),
   quatre: T([27, 30], 'Mousselin:4 Hiboulette:22 Follette:20 Masquerin:14 Quartzille:14 Tictaquin:12 Somnours:3 Cocolampe:11', { Hiboulette: {}, Follette: {} }),
+  carriers: T([27, 30], 'Marcaillou:24 Cabrioche:18 Taupignon:16 Gravelin:14 Plumiau:12 Quartzille:8 Girouaile:4 Foretaupe:4'),
+  bassin_craie: T([27, 30], 'Tortîlot:26 Libellame:22 Nénufée:14 Têtarseau:20 Lotusine:4', { Tortîlot: { eau: true }, Têtarseau: { eau: true } }),
   grandvent: T([25, 28], 'Plumiau:22 Cabrioche:20 Libellame:16 Roselane:14 Cervolant:12 Louvio:10 Girouaile:5 Spiroc:1'),
   cote_vent: T([25, 28], 'Pincoffre:22 Plumiau:18 Roselane:16 Libellame:14 Cervolant:12 Loirgueil:12 Girouaile:6'),
   digues: T([26, 29], 'Libellame:20 Roselane:18 Vasouille:16 Têtarseau:14 Champidou:10 Follette:10 Nénufée:8 Loirgueil:8 Alligorge:3', { Têtarseau: { eau: true } }),

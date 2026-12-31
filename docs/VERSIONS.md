@@ -59,7 +59,19 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.20.0 | `2aa4490` |
 | v0.20.1 | `a21ff22` |
 | v0.21.0 | `d1d5a85` |
-| v0.22.0 | dernier commit de la branche |
+| v0.22.0 | `c8ef9b5` |
+| v0.23.0 | dernier commit de la branche |
+
+## v0.23.0 — Rochelande et la Route des Carriers
+
+La sortie est des Trois-Chemins est ouverte : elle mène, par une carrière de craie, à Rochelande.
+
+- **Route des Carriers** (niveaux 27 à 30) : des wagonnets chargés de pierre roulent sur leurs rails et enfoncent les éboulis. Le premier dégage le chemin sous les yeux du joueur ; le second dépend de deux aiguilles, qui l’envoient vers trois éboulis différents. Une voie franchit la ravine sur un pont de bois. Six dresseurs, onze coffres dont trois cachés, un étang au fond d’un bassin.
+- **Rochelande** (niveaux 28 à 31) : une ville en spirale autour d’une carrière. On entre tout en haut, on fait le tour en descendant de quatre étages, et la Caverne de Cristal s’ouvre au fond. Une nacelle, une fois son treuil débloqué, relie le fond au gradin. Gîte, boutique, trois maisons habitées, trois dresseurs, huit coffres dont trois cachés.
+- **La diligence** : une quête en trois étapes, des Trois-Chemins à Rochelande.
+- Un pays de craie blonde : falaises, escaliers, crêtes, pavés, éboulis, savane dorée et pins, repris sur la carte du monde et en combat.
+
+La Caverne de Cristal est gardée fermée : elle n’est pas encore dessinée. La route de Fangeline à Rochelande non plus.
 
 ## v0.22.0 — De Sylvombre à la mer, par les Trois-Chemins
 Il manquait la route entre Sylvombre et Baie-des-Grues. Elle existe, en trois cartes, et tout l’est du monde se parcourt à pied.

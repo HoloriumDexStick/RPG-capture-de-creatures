@@ -21,6 +21,7 @@ const RAYONS: Record<string, string[]> = {
   passe: ['abysse', 'perle', 'gourde', 'breloque_onde', 'miroir', 'sou'],
   baie: ['abysse', 'eveil', 'echo', 'gourde', 'reserve', 'ruban', 'cape', 'plume_hate', 'ecorce', 'sou', 'breloque_onde', 'breloque_rafale', 'breloque_venin'],
   marais: ['eveil', 'echo', 'abysse', 'racine', 'coquille', 'fiole_cou', 'cape', 'loupe', 'gourde', 'sou', ...AROMES, 'breloque_venin', 'breloque_seve', 'breloque_songe', 'breloque_ombre'],
+  rochelande: ['felure', 'echo', 'abysse', 'heures', 'marteau', 'loupe', 'medaille', 'pendule', 'double_anneau', 'ancre', 'gourde', ...SANGLES, 'breloque_roche', 'breloque_lueur', 'breloque_ombre'],
   belleanse: ['abysse', 'heures', 'ancre', 'reserve', 'plume_hate', 'miroir', 'loupe', 'gourde', 'grelot', 'breloque_lueur', 'breloque_onde', 'breloque_rafale'],
   ambrelune: ['heures', 'eveil', 'felure', 'loupe', 'gourde', 'racine', 'foulard', 'cape', 'montre', 'sou', 'miroir', ...AROMES, 'breloque_roche', 'breloque_venin', 'breloque_songe'],
   fournaise: ['heures', 'felure', 'marteau', 'coeur_ardent', 'griffe_ivoire', 'double_anneau', 'medaille', 'monocle', 'tisane', ...SANGLES, 'breloque_braise', 'breloque_rouage', 'breloque_roche'],
