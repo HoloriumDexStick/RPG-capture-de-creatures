@@ -6,6 +6,7 @@ const D: Record<string, A> = {
   foret: { g: 'foret', alt: 'terre', side: 'f_terre', back: [['pin', 4], ['chene2', 3], ['chene', 2]], low: [['fougere', 5], ['herbe', 3], ['petits_champi', 2]], mid: [['souche', 1], ['champignon', 1], ['buisson', 2]] },
   montagne: { g: 'savane', alt: 'pierre', side: 'f_roche', back: [['pin', 3], ['rocher', 3]], low: [['herbe_seche', 5], ['fleurs_b', 1]], mid: [['rocher2', 3], ['buisson_sec', 1]] },
   grotte: { g: 'grotte', alt: 'pierre', side: 'f_grotte', back: [['stalagmite', 5], ['cristaux', 1], ['rocher', 2]], low: [['petits_champi', 2]], mid: [['rocher2', 2], ['cristaux', 1], ['stalagmite', 2]], d: .16 },
+  cristal: { g: 'quartz', alt: 'grotte', side: 'f_quartz', back: [['cristaux_r', 3], ['cristaux', 2], ['stalagmite', 3]], low: [['petits_champi', 1]], mid: [['cristaux_r', 1], ['cristaux', 1], ['geode', 1]], d: .1 },
   carriere: { g: 'craie', alt: 'savane', side: 'f_craie', back: [['rocher_craie', 4], ['pin', 2], ['blocs_tailles', 1]], low: [['herbe_seche', 4], ['fleurs_b', 1]], mid: [['rocher_craie', 1], ['rocher2', 1]], d: .4 },
   desert: { g: 'sable', alt: 'savane', side: 'f_gres', back: [['cactus', 2], ['rocher_gres', 3], ['palmier', 1]], low: [['herbe_seche', 3]], mid: [['cactus2', 2], ['rocher2', 1], ['ossements', 1]] },
   lagune: { g: 'sable', alt: 'galets', side: 'f_gres', back: [['palmier', 3], ['corail', 1]], low: [['coquillage', 2], ['herbe', 2]], mid: [['corail', 2], ['rocher2', 1]], lake: true },
@@ -18,7 +19,7 @@ const D: Record<string, A> = {
 };
 const cache = new Map<string, MapData>();
 export const arena = (biome: string) => {
-  let m = cache.get(biome); if (m) return m; const a = D[biome] ?? D.plaine, b = new MB('arene_' + biome, '', biome === 'grotte' ? 'ruines' : biome, 34, 24, { ground: a.g, side: a.side, seed: 31 + biome.length * 7, music: '' });
+  let m = cache.get(biome); if (m) return m; const a = D[biome] ?? D.plaine, b = new MB('arene_' + biome, '', biome === 'grotte' || biome === 'cristal' ? 'ruines' : biome, 34, 24, { ground: a.g, side: a.side, seed: 31 + biome.length * 7, music: '' });
   b.paint(or(E(20.5, 9.5, 3.4, 1.9, .3), E(12.5, 15.6, 3.8, 2.1, .3)), a.alt); if (a.lake) b.lake(or(E(4, 7, 5, 3, .4), E(30, 5, 6, 3.4, .4), E(27, 18, 4, 2.2, .3)), 'galets'); else b.level(or(R(0, 0, 34, 3), E(2, 6, 5, 4, .4), E(33, 6, 5, 4, .4)), 2);
   const lave = or(E(6.5, 8.6, 3.6, 1.5, .35), E(14, 7.4, 2.6, .9, .35), E(28, 8.4, 3.2, 1.3, .35), E(20.6, 14.4, 2.4, 1, .35));
   const mid = or(R(8, 12, 9, 12), R(16, 7, 10, 9), R(11, 8, 13, 16)); b.each(mid, i => { b.m.path[i] = 1; });

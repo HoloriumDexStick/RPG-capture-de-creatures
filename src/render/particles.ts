@@ -34,6 +34,7 @@ export function ambient(ps: Particles, biome: string, p: THREE.Vector3, night: n
     case 'marais': e(9, () => ({ x: X(), y: y + rnd(0, 1.4), z: Z(), vx: .05, vy: rnd(.1, .3), vz: 0, sway: .3, life: 5, size: .06, c: SPO, glow: .4 + night })); ff(); break;
     case 'reve': e(18, () => ({ x: X(), y: y + rnd(-.5, 3), z: Z(), vx: 0, vy: rnd(.15, .5), vz: 0, sway: .3, life: 6, size: rnd(.05, .11), c: DR[Math.random() * 3 | 0], glow: 1.2 })); break;
     case 'lagune': e(4, () => ({ x: X() - 3, y: y + rnd(.4, 4), z: Z(), vx: rnd(.4, 1), vy: .05, vz: 0, sway: .3, life: 5, size: .045, c: SNOW, glow: .3 })); break;
+    case 'cristal': e(5, () => ({ x: X(), y: y + rnd(.3, 4), z: Z(), vx: .04, vy: -.05, vz: 0, sway: .12, life: 6, size: .05, c: new THREE.Color(['#ffb0d8', '#d0b8ff', '#a8dcff'][Math.random() * 3 | 0]), glow: 1.3 })); break;
     case 'grotte': e(6, () => ({ x: X(), y: y + rnd(.3, 4), z: Z(), vx: .05, vy: -.08, vz: 0, sway: .1, life: 6, size: .045, c: DUST, glow: .6 })); break;
     case 'montagne': e(6, () => ({ x: X() - 4, y: y + rnd(.5, 5), z: Z(), vx: rnd(1, 2.4), vy: -.1, vz: 0, sway: .3, life: 5, size: .05, c: SNOW })); break;
     case 'ruines': e(9, () => ({ x: X(), y: y + rnd(0, 3), z: Z(), vx: 0, vy: rnd(.1, .35), vz: 0, sway: .2, life: 6, size: .06, c: GOLD, glow: 1 })); break;

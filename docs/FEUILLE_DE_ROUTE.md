@@ -87,7 +87,7 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 | **Cartes anciennes resserrées (fait, v0.14.0)** | — | Vergers, Gué, Plaine, Pétales, Saules, Salines, Corniche, Ajoncs | Sylvombre, Crêtes, Côte de Nacre, Marées, Passage des Racines, Cascade | — |
 | **Mécanismes nouveaux (fait, v0.15.0)** | — | Gorge et Ruches resserrées ; courant, brume, cascades | glace du Bois des Songes, croûte des Galeries, rondes des Mines | — |
 | **Intérieurs par pays, Gouffre (fait, v0.16.0)** | 11 maisons ouvertes | — | Gouffre et Seuil de Minuit | 2 |
-| **4 (en cours : Baie-des-Grues, v0.17.0 ; Route des Digues, v0.19.0 ; Fangeline, v0.21.0 ; Grands Fûts, Trois-Chemins et Grand Vent, v0.22.0 ; Route des Carriers et Rochelande, v0.23.0 ; restent la route de Fangeline à Rochelande, la Caverne de Cristal et la Serre oubliée)** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
+| **4 (en cours : Baie-des-Grues, v0.17.0 ; Route des Digues, v0.19.0 ; Fangeline, v0.21.0 ; Grands Fûts, Trois-Chemins et Grand Vent, v0.22.0 ; Route des Carriers et Rochelande, v0.23.0 ; Caverne de Cristal, v0.24.0 ; restent la route de Fangeline à Rochelande et la Serre oubliée)** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
 | **5** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
 

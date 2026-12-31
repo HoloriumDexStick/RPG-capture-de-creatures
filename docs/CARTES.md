@@ -109,6 +109,10 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.23.0 | une nacelle qui déposait le héros au pied de la paroi | départ et arrivée à deux étages différents | test `énigmes` (« ne change pas d’étage ») |
 | v0.23.0 | des rochers et des marches gris au milieu d’une craie blonde | une matière de pays se tient partout : falaise, marches, crête, entrée de grotte, pavés, éboulis | à l’œil |
 | v0.23.0 | un rail qui disparaissait quand on changeait l’aiguille | dessiner toute la voie, et ne raccorder que le côté choisi | à l’œil, dans les deux positions |
+| v0.24.0 | une cloison qui laissait un trou au bout : on contournait la porte | fermer toutes les cases libres de la rangée, pas seulement celles de la forme dessinée ; ne pas plier (`pli`) une carte à cloisons d’une case | test `progression` (part ouverte dès l’entrée) |
+| v0.24.0 | une salle dont l’escalier donnait sur une marche de trop | deux étages reliés par un escalier doivent se toucher : prolonger les deux sols jusqu’à lui | test `cartes` (PNJ inaccessible) |
+| v0.24.0 | la lumière du jour décalée à côté de la sortie | la sortie (`warp`) fait exactement la largeur du passage | à l’œil |
+| v0.24.0 | un lac de grotte réduit à des flaques | dans une petite nappe, la rive et l’îlot mangent l’eau : même matière que le sol, et un îlot petit | à l’œil |
 
 ## À reprendre
 

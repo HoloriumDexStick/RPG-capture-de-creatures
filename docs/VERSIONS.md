@@ -60,7 +60,20 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.20.1 | `a21ff22` |
 | v0.21.0 | `d1d5a85` |
 | v0.22.0 | `c8ef9b5` |
-| v0.23.0 | dernier commit de la branche |
+| v0.23.0 | `628051a` |
+| v0.24.0 | dernier commit de la branche |
+
+## v0.24.0 — La Caverne de Cristal
+
+L’entrée de grotte, au fond du puits de Rochelande, est ouverte.
+
+- **Caverne de Cristal** (niveaux 29 à 32) : une étoile à cinq branches, à trois hauteurs différentes, autour d’un lac où pousse un cristal géant. L’entrée est encore en craie blonde ; après, sols et parois passent au violet. On y trouve une crevasse où l’on tombe, une corniche accessible seulement par le bas, et un raccourci vers l’entrée.
+- **La Gorge du chant** (31 à 34) : l’étage profond, sur trois terrasses, et la grande salle du **Prismosaure**. On peut le combattre ou l’accueillir ; il reste là tant qu’on ne l’a pas accueilli.
+- **Un mécanisme nouveau, le chant des cristaux** : un grand cristal joue un air, on le rend en faisant sonner les petits dans le bon ordre. Chaque note a sa couleur, sa hauteur et son nombre de pointes (de une à cinq) : on peut jouer sans le son. Trois chants : le premier tout près, le deuxième sur trois hauteurs, le dernier à l’envers. Une fausse note ne coûte rien. L’éditeur sait aussi en composer.
+- **« La chanson sans fin »** : une quête en trois étapes. Elle explique pourquoi la grotte répète tout ; ensuite, plusieurs habitants de Rochelande parlent autrement.
+- Six dresseurs, trois tables de rencontres, une musique, un décor de combat et deux matières (poussière de quartz, roche à facettes) propres au lieu.
+
+La route de Fangeline à Rochelande et la Serre oubliée ne sont pas encore faites.
 
 ## v0.23.0 — Rochelande et la Route des Carriers
 

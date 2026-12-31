@@ -18,7 +18,7 @@ export const rochelande = () => {
   b.gite(20, 7, 'gite_rochelande').boutique(30, 4, 'boutique_rochelande');
   for (const [x, z, to] of [[38, 6, 'maison_echo'], [54, 24, 'maison_tailleur'], [29, 47, 'maison_solange']] as [number, number, string][]) b.house({ x, z, w: x === 54 ? 5 : 6, d: 4, h: 2.5, wall: 'pierre_blonde', roof: 't_lauze', door: 2.5, chimney: true }, to, 5.5, 7.6);
   va([[23, 11.4], [23.4, 13]], 2, 'paves'); va([[33, 8.4], [33, 11.6]], 2, 'paves'); va([[40.6, 10.4], [40.6, 12]], 2, 'paves'); va([[56.4, 28.4], [55, 30.4]], 2, 'paves'); va([[31.6, 51.4], [31.6, 53]], 2, 'paves'); va([[15, 22.6], [19.4, 23], [21, 26]]); va([[21, 21], [27, 17.6], [36, 17]]);
-  b.beacon('rochelande', 9, 24).antre(34, 23, 'cristal', 20, 40);
+  b.beacon('rochelande', 9, 24).antre(34, 23, 'cristal', 13.5, 57);
   // la nacelle des carriers : du fond du puits à l'ancien gradin, tout près de l'entrée
   b.enigme('levier', 'ro_l', 28, 28, { aspect: 'treuil', txt: 'Le treuil de la nacelle. Quelqu’un a accroché un mot : « Doucement. »' }).enigme('geyser', 'ro_n1', 24, 28, { aspect: 'nacelle', vers: [20, 26], si: 'e_ro_l' }).enigme('geyser', 'ro_n2', 20, 28, { aspect: 'nacelle', vers: [24, 30], si: 'e_ro_l' });
   // deux recoins fermés : la première taille, au sud-est, et le bout de l'ancien gradin
