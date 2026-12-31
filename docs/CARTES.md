@@ -113,6 +113,7 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.24.0 | une salle dont l’escalier donnait sur une marche de trop | deux étages reliés par un escalier doivent se toucher : prolonger les deux sols jusqu’à lui | test `cartes` (PNJ inaccessible) |
 | v0.24.0 | la lumière du jour décalée à côté de la sortie | la sortie (`warp`) fait exactement la largeur du passage | à l’œil |
 | v0.24.1 | des cristaux en crayons de couleur : pointes rondes, teintes mélangées, blanc brûlé | un cristal se dessine avec `gemme`, `bouquet` et `gangue` (`tools/art/gemmes.mjs`) : facettes planes, une matière par bouquet, une grande pointe et des petites très inégales | test `données` (« cristal ») |
+| v0.24.2 | des cristaux semés au hasard : un petit ici, trois là | un beau décor se pose en masse : quelques gisements serrés contre la paroi (`gisement`), du vide entre eux ; un objet qui sert a son socle | `cartes` |
 | v0.24.1 | une grotte de cristal où les cristaux n’étaient que des bibelots posés par terre | le thème d’un lieu est dans ses murs, son sol et sa lumière : une couleur dominante, une roche éteinte de la même teinte, des filons dans la paroi (`veine`), de gros blocs, des petits | à l’œil |
 | v0.24.0 | un lac de grotte réduit à des flaques | dans une petite nappe, la rive et l’îlot mangent l’eau : même matière que le sol, et un îlot petit | à l’œil |
 

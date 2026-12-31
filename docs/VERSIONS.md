@@ -62,7 +62,18 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.22.0 | `c8ef9b5` |
 | v0.23.0 | `628051a` |
 | v0.24.0 | `1f80eab` |
-| v0.24.1 | dernier commit de la branche |
+| v0.24.1 | `dafef6a` |
+| v0.24.2 | dernier commit de la branche |
+
+## v0.24.2 — Des gisements, plus de miettes
+
+Les cristaux étaient éparpillés : un petit ici, trois là, sans raison d’y être. Ils sont maintenant rassemblés.
+
+- **Des gisements** : une seule masse serrée, haute au fond, basse devant, collée au pied d’une paroi. Peu nombreux, et du sol nu entre deux.
+- **La paroi cristallise autour d’eux**, et nulle part ailleurs.
+- **Autour du lac**, des cristaux flottent en couronne près du plus grand ; il n’y en a plus ailleurs.
+- **Les cristaux qui sonnent ont un socle gravé**, cerclé de leur couleur : on voit tout de suite qu’ils servent à quelque chose.
+- Même règle dans toutes les autres grottes (Échos, Marées, Racines, mines, Cœur de braise, Seuil) et devant la Caverne à Rochelande. Un contrôle automatique refuse désormais un cristal isolé.
 
 ## v0.24.1 — De vrais cristaux
 

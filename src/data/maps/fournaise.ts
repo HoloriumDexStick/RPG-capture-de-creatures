@@ -80,7 +80,7 @@ export const galeries_fond = () => {
   niche(b, 10, 6, 'haut', 'galeries', 11.5, 7.4); niche(b, 53, 6, 'haut', 'galeries', 51.5, 7.4);
   // le passage vers la mer : un feu à chaque bout, et entre les deux une chambre que l'on voit des deux côtés
   b.block('ga_f', 'feu', [[53, 42], [54, 42], [53, 49], [54, 49]]).each(or(R(50, 42, 9, 1), R(50, 49, 9, 1)), (i, x) => { if (x < 53 || x > 54) { b.m.solid[i] = 1; b.m.height[i] = 2; b.m.ground[i] = b.void(); } });
-  b.props('lampe_mine', [[7, 12], [13, 22], [18, 34], [36, 37], [48, 35], [56, 13], [48, 20], [57, 36], [51, 45], [57, 45], [51, 54], [57, 54]]).props('rocher_lave', [[5, 21], [4, 36], [26, 26], [58, 34], [59, 22], [26, 12], [37, 12]]).props('brasero', [[29, 9], [34, 9]]).props('cristaux_r', [[15, 30], [49, 38]]);
+  b.props('lampe_mine', [[7, 12], [13, 22], [18, 34], [36, 37], [48, 35], [56, 13], [48, 20], [57, 36], [51, 45], [57, 45], [51, 54], [57, 54]]).props('rocher_lave', [[5, 21], [4, 36], [26, 26], [58, 34], [59, 22], [26, 12], [37, 12]]).props('brasero', [[29, 9], [34, 9]]);
   b.zone(1, 'braises', and(sol, not(or(lac, R(23, 6, 16, 17), R(50, 42, 9, 18), E(10, 9, 3, 3), E(53, 9, 3, 3))))).scatter([['rocher_lave', 2], ['rocher2', 4], ['stalagmite', 2]], .07, and(sol, not(or(lac, R(23, 6, 16, 17)))), { gap: 1, sep: 1 });
   b.warp(51, 57.2, 7, .8, 'lagune', 20.5, 39.4, 's').sign(56, 52, 'Nord : Galeries de braise, et Fournaise au-dessus.\nLe feu du passage ne laisse passer personne.');
   b.npc({ id: 'ga3', look: 'montagnard:3', x: 37, z: 36, dir: 'n', trainer: 'ga3', sight: 3 }).npc({ id: 'et16', look: 'eteigneur', x: 31, z: 14, dir: 's', trainer: 'et16', talk: 'capitaine_braise', sight: 4, show: '!t_et16' });

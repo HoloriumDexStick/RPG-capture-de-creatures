@@ -2,8 +2,8 @@ import { MB, ruban, R, E, or, not, and, Shape } from '../../world/builder'; impo
 type Pt = [number, number, number];
 /** couloir de roche aux largeurs inégales */
 const galerie = (p: Pt[]): Shape => { const q = souple(p.map(([x, z]): P => [x, z])); return ruban(q.map(([x, z]): Pt => { let w = 0, s = 0; for (const [a, c, v] of p) { const k = 1 / (1 + Math.hypot(a - x, c - z) ** 3); w += k * v; s += k; } return [x, z, w / s]; })); };
-/** gros blocs bruts au pied des parois, et cristaux qui flottent au bord des chemins : ce sont eux qui éclairent la marche */
-const seme = (b: MB, k: string, blocs: Pt[], vol: Pt[]) => { for (const [x, z, s] of blocs) b.prop('bloc_cristal' + k, x, z, { s }); for (const [x, z, s] of vol) b.prop('cristal_flottant' + k, x, z, { s }); };
+/** stalagmites en colonies au pied des murs, jamais une par une */
+const colonie: Shape = (x, z) => noise2(x * .2, z * .2, 83) > .66;
 /** cloison de roche en travers d'un passage : seules les cases `sauf` restent ouvertes */
 const cloison = (b: MB, s: Shape, sauf: P[], h: number) => b.each((x, z) => s(x, z) && !b.m.solid[b.i(x, z)], (i, x, z) => { if (!sauf.some(([a, c]) => a === x && c === z)) { b.m.solid[i] = 1; b.m.height[i] = h; b.m.ground[i] = b.void(); } });
 /**
@@ -30,10 +30,12 @@ export const cristal = () => {
   b.porte('cs_p2', 'e_cs_2', 'cristal', [[24, 17], [25, 17]]); cloison(b, (x, z) => z === 17 && x > 18 && x < 32, [[24, 17], [25, 17]], 3);
   niche(b, 21, 5, 'bas', 'cristal_fond', 9.5, 33.6); niche(b, 8, 18, 'bas', 'cristal_fond', 10.5, 21.4); crevasse(b, 52, 14, 'cristal_fond', 47.5, 13.5);
   b.block('cs_o', 'rocher_fele', [[53, 45], [54, 45]]); cloison(b, (x, z) => z === 45 && x > 45, [[53, 45], [54, 45]], 3);
-  b.props('grand_cristal_b', [[33, 30]]); for (const [x, z, s] of [[29, 24, 1], [41, 35, 1.1], [23, 28, .9], [36, 40, 1], [47, 40, 1.2], [58, 27, 1.1], [50, 21, .9], [57, 16, 1.2], [44, 12, .9], [20, 13, 1], [26, 24, .8], [5, 25, 1.2], [14, 20, 1]] as Pt[]) b.prop('cristaux', x + .5, z + .5, { s }); for (const [x, z, s] of [[30, 39, 1], [44, 35, .9], [51, 29, 1.1], [52, 10, 1], [24, 11, 1.1], [42, 9, .8], [11, 27, 1], [54, 50, 1.2], [15, 52, .8]] as Pt[]) b.prop('cristaux_r', x + .5, z + .5, { s });
-  b.props('geode', [[10, 51], [16, 41], [57, 26], [12, 22]]).props('lampe_mine', [[10, 55], [17, 43], [21, 35]]).props('caisse', [[13, 55]]).props('blocs_tailles', [[8, 47]]);
-  seme(b, '', [[24.4, 9, 1], [33, 37.2, .8], [45.4, 43.8, 1.1], [57.4, 47, 1], [48.4, 27.4, 1.2], [58.4, 18.6, 1], [41, 13.6, .9], [8, 30, 1.1], [7.2, 24.4, 1], [46.6, 9.6, 1], [41.4, 25.6, .8]], [[20.4, 10.6, 1], [27.4, 29.6, 1.1], [41.8, 28.6, 1], [39.6, 35.4, 1.15], [51.6, 47.4, 1], [50.4, 26.4, 1.1], [57.6, 15.6, 1], [44.6, 13.4, 1.1], [13, 24.6, 1], [9.6, 34.2, 1.1], [50.4, 9.4, 1], [24.4, 13.4, .9]]);
-  b.zone(1, 'cristal', and(sol, not(or(entree, seuil, lac, E(33, 25, 5, 3), R(40, 29, 7, 4), R(8, 28, 6, 6), E(38, 24, 5, 5))))).zone(2, 'lac_cristal', and(lac, coeur)).scatter([['stalagmite', 3], ['cristaux', 4]], .06, and(sol, not(craie)), { gap: 1, sep: 1, sc: [.55, .9] }).scatter([['rocher_craie', 2], ['stalagmite', 1]], .07, and(sol, craie), { gap: 1, sep: 1, sc: [.5, .7] });
+  b.props('grand_cristal_b', [[33, 30]]);
+  // des cristaux tournent lentement autour du plus grand
+  for (const [x, z, s] of [[30.7, 30.2, 1], [31.8, 33.6, .7], [36.4, 29.6, .85], [35.9, 32.6, 1.1], [33, 28.2, .8]] as Pt[]) b.prop('cristal_flottant', x, z, { s, r: 0 });
+  b.props('lampe_mine', [[10, 55], [17, 43], [21, 35]]).props('caisse', [[13, 55]]).props('blocs_tailles', [[8, 47]]);
+  b.gisement('', [[23, 7, 1], [8, 19, 1.1], [6, 29, .8], [29, 24, 1.1], [27, 30, .8], [47, 37, 1.3], [57, 47, .9], [49, 28, 1.1], [57, 15, .9], [46, 9, 1.3], [10, 42, .8]]);
+  b.zone(1, 'cristal', and(sol, not(or(entree, seuil, lac, E(33, 25, 5, 3), R(40, 29, 7, 4), R(8, 28, 6, 6), E(38, 24, 5, 5))))).zone(2, 'lac_cristal', and(lac, coeur)).scatter([['stalagmite', 1]], .5, and(sol, not(craie), colonie), { gap: 1, sep: 0, sc: [.5, .95] }).scatter([['rocher_craie', 2], ['stalagmite', 1]], .3, and(sol, craie, colonie), { gap: 1, sep: 1, sc: [.5, .7] });
   b.sign(14, 54, 'Craie bleue, sur la paroi :\n« Ici, on a cessé de creuser. Quelqu’un chantait. »').sign(38, 36, 'Gravé en tout petit :\n« Nord : fermé, mais ça répond.\nEst : ça monte. Sud-est : ça s’arrête. »');
   b.warp(11, 59.2, 5, .8, 'rochelande', 34.5, 25, 's');
   b.npc({ id: 'cc1', look: 'mineur:2', x: 22, z: 38, dir: 'o', trainer: 'cc1', sight: 4 }).npc({ id: 'cc2', look: 'forgeronne', x: 55, z: 22, dir: 's', trainer: 'cc2', sight: 4 }).npc({ id: 'cc3', look: 'archiviste', x: 49, z: 42, dir: 'o', trainer: 'cc3', sight: 4 }).npc({ id: 'accordeur', look: 'ancien:3', x: 29, z: 27, dir: 's', talk: 'accordeur' });
@@ -62,9 +64,8 @@ export const cristal_fond = () => {
   // la salle : allée, colonnes de cristal, et le maître des lieux dans l'axe
   ([[26, 15, .8], [26, 10, .9], [28, 6.6, .75]] as Pt[]).forEach(([x, z, s], i) => { const id = ['grand_cristal_b', 'grand_cristal', 'grand_cristal_r'][i % 3]; b.prop(id, x, z, { s, flip: false }).prop(id, 62 - x, z, { s, flip: true }); }); for (const z of [16.4]) b.prop('torche', 29, z).prop('torche', 33, z);
   b.block('cs_f', 'brume', [[50, 33], [51, 33], [52, 33], [53, 33], [54, 33], [55, 33], [56, 33]]);
-  for (const [x, z, s] of [[7, 40, 1], [18, 45, 1.1], [28, 48, .9], [40, 40, 1.2], [45, 38, .9], [15, 24, 1.1], [43, 23, 1], [56, 26, 1.1], [46, 11, 1.2], [38, 31, .9], [13, 31, .8]] as Pt[]) b.prop('cristaux_r', x + .5, z + .5, { s }); for (const [x, z, s] of [[6, 35, .9], [30, 48, 1.2], [44, 41, 1], [8, 26, 1], [22, 30, 1.1], [50, 24, .9], [51, 11, 1], [57, 32, 1.2]] as Pt[]) b.prop('cristaux_r', x + .5, z + .5, { s }); b.props('geode', [[12, 44], [20, 27], [44, 27], [45, 15]]);
-  seme(b, '_r', [[12.6, 39.4, 1], [19.6, 46, 1], [37.4, 46.2, 1.1], [44.6, 38, 1], [35.4, 30.8, .9], [17, 27.4, 1.1], [9, 22.6, 1], [56.6, 29.6, 1], [47.6, 15.4, 1.1], [42, 23.4, .9]], [[6.6, 36.6, 1], [18.4, 41.6, 1.1], [27, 43.6, 1], [38.6, 41.4, 1.1], [43.6, 33.8, 1], [21.6, 27.4, 1], [28.6, 30.6, 1.1], [14.6, 29, 1], [52.4, 25.4, 1.1], [54, 35.2, 1], [50.6, 11.6, 1], [54.6, 19.4, 1], [28, 12.6, .9], [34, 12.6, .9]]);
-  b.zone(1, 'cristal_fond', and(sol, not(or(lac, salle, corniche, E(31, 27, 7, 4), E(9, 35, 4, 3), R(39, 30, 6, 7), E(11, 22, 4, 3))))).zone(2, 'lac_cristal', and(lac, bas)).scatter([['stalagmite', 3], ['cristaux_r', 4]], .065, and(sol, not(salle)), { gap: 1, sep: 1, sc: [.55, .95] }).scatter([['champi_bleu', 1], ['petits_champi', 2]], .04, and(sol, not(salle)), { gap: 1 });
+  b.gisement('_r', [[8, 41, .8], [18, 43, 1.1], [29, 41, .9], [46, 38, 1.1], [16, 28, 1.1], [23, 25, .9], [44, 22, 1.3], [56, 27, 1], [48, 10, 1.3], [55, 35, .8], [14, 22, .9]]);
+  b.zone(1, 'cristal_fond', and(sol, not(or(lac, salle, corniche, E(31, 27, 7, 4), E(9, 35, 4, 3), R(39, 30, 6, 7), E(11, 22, 4, 3))))).zone(2, 'lac_cristal', and(lac, bas)).scatter([['stalagmite', 1]], .5, and(sol, not(salle), colonie), { gap: 1, sep: 0, sc: [.5, .95] });
   b.npc({ id: 'cc4', look: 'nomade:3', x: 27, z: 46, dir: 'o', trainer: 'cc4', sight: 4 }).npc({ id: 'cc5', look: 'eteigneur', x: 39, z: 30, dir: 'e', trainer: 'cc5', sight: 4 }).npc({ id: 'cc6', look: 'mineur_h:2', x: 18, z: 29, dir: 'e', trainer: 'cc6', sight: 4 }).npc({ id: 'prismo', look: '', creature: 'Prismosaure', size: 1.15, x: 30.5, z: 7, dir: 's', talk: 'prismo', show: '!prismo_pris' });
   b.chest('cf1', 47, 12, 'or', 3).chest('cf2', 54, 37, 'elixir_royal', 1).chest('cf3', 7, 24, 'arome_mag', 2).chest('cf4', 36, 40, 'ambroisie', 1).chest('cfh1', 29, 47, 'poussiere', 3, true).chest('cfh2', 45, 25, 'eclat_sagesse', 3, true);
   b.sign(37, 27, 'Une main d’enfant, il y a très longtemps :\n« Quand elle le dit à l’envers,\nc’est qu’elle veut jouer. »');
