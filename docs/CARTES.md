@@ -138,6 +138,10 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.28.0 | un escalier posé au bord de la glace, que l’on ne pouvait pas gravir | la première marche accueille celui qui s’arrête devant | `énigmes`, puis à l’essai en jeu |
 | v0.28.0 | un bord de baie gelée bleu nuit, coupé droit | le lit d’un étang toujours gelé est en `glace`, et la glace passe sous la berge | à l’œil |
 | v0.28.0 | des coraux et des buissons verts dans la neige | `houx_neige` et `serac_bas` les remplacent dans le biome `neige` | à l’œil |
+| v0.29.0 | une énigme de temps gagnée en piétinant à l’entrée | un seul long chemin minuté, et des leurres ajoutés tant qu’il reste le seul | `énigmes` (« se gagne en piétinant ») |
+| v0.29.0 | un jardin clos que l’on contournait par le bord | la haie du bas file jusqu’au vide, des deux côtés | `énigmes` (« on contourne le jardin ») |
+| v0.29.0 | un cadre de récifs carré autour d’une île de falaises | pas de `recifs` quand aucune plage ne mène à l’eau ; quelques glaces serrées contre les falaises | à l’œil, sur le plan entier |
+| v0.29.0 | un rocher fêlé de dix cases de large | ne barrer que le sentier ; la forêt ferme le reste | à l’œil |
 
 ## À reprendre
 

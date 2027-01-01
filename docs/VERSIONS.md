@@ -68,7 +68,18 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.26.0 | `fb94b10` |
 | v0.27.0 | `ca67b60` |
 | v0.27.1 | `6751ce9` |
-| v0.28.0 | dernier commit de la branche |
+| v0.28.0 | `b0bc40c` |
+| v0.29.0 | dernier commit de la branche |
+
+## v0.29.0 — Le Verger de Verre
+
+- **Un nouveau lieu légendaire** : le Verger de Verre, sur les falaises au sud d'Aubegivre. La grille du môle s'ouvre quand on a battu Ansgar. On voit le grand pommier de verre dès l'arrivée, de l'autre côté d'un bras de mer ; le chemin descend à l'ouest, puis remonte à l'est, de terrasse en terrasse.
+- **Un mécanisme nouveau, la pierre d'aube** : touchée au matin, elle lâche une lumière qui avance d'un pas à chacun de tes pas. Les fleurs de verre s'ouvrent devant toi et se referment derrière. Un bouton rose va s'ouvrir, une fleur bleuie va se fermer. Trop lent, on revient à la pierre, sans rien perdre. Trois jardins, du plus simple au plus long.
+- **Le verger revient à la vie** : chaque jardin traversé reste en fleurs, haies, arbres et sol compris.
+- **Aubelyre**, l'Heure de l'aube, peut enfin être rencontrée et attrapée (niveau 45). Si le combat est perdu ou manqué, elle revient.
+- Une cabane et sa jardinière : elle sait faire durer l'aube. Deux dresseurs, cinq trésors, une Veilleuse.
+- **Éditeur** : pierre d'aube, rangs de fleurs et leurs pas d'ouverture, haies, arches et pommiers de verre ou fleuris.
+- Contrôles : chaque jardin a une solution même en perdant deux pas, oblige à un détour, ne se gagne pas en piétinant et ne se contourne pas. Les trois ont aussi été joués au clavier.
 
 ## v0.28.0 — Le Névé et Aubegivre
 

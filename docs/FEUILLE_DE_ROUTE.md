@@ -88,7 +88,7 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 | **Mécanismes nouveaux (fait, v0.15.0)** | — | Gorge et Ruches resserrées ; courant, brume, cascades | glace du Bois des Songes, croûte des Galeries, rondes des Mines | — |
 | **Intérieurs par pays, Gouffre (fait, v0.16.0)** | 11 maisons ouvertes | — | Gouffre et Seuil de Minuit | 2 |
 | **4 (fait : Baie-des-Grues, v0.17.0 ; Route des Digues, v0.19.0 ; Fangeline, v0.21.0 ; Grands Fûts, Trois-Chemins et Grand Vent, v0.22.0 ; Route des Carriers et Rochelande, v0.23.0 ; Caverne de Cristal, v0.24.0 ; Route des Tremblants, v0.25.0 ; Serre oubliée, v0.26.0)** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
-| **5 (en cours : Nid-du-Vent et la Route des Nuages, v0.27.0 ; Névé et Aubegivre, v0.28.0)** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
+| **5 (en cours : Nid-du-Vent et la Route des Nuages, v0.27.0 ; Névé et Aubegivre, v0.28.0 ; Verger de Verre, v0.29.0)** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
 
 ## Les lieux des légendaires
@@ -97,7 +97,7 @@ Règle commune : **le chemin compte autant que la rencontre**. On aperçoit le l
 
 | Légendaire | Lieu | L’approche | Le mécanisme | Le face-à-face |
 |---|---|---|---|---|
-| **Aubelyre**, l’aube | le **Verger de Verre**, falaises de l’est, au-delà d’Aubegivre (lot 5) | un verger entier pris dans la glace, au bord du vide ; le soleil se lève sur la mer | à l’aube, un rang de fleurs dégèle devant soi, puis regèle derrière : on monte avec la lumière, sans traîner | le dernier arbre fleurit d’un coup ; Aubelyre était la branche la plus haute |
+| **Aubelyre**, l’aube | le **Verger de Verre**, falaises de l’est, au-delà d’Aubegivre (**fait**, v0.29.0) | un verger entier pris dans la glace, au bord du vide ; le soleil se lève sur la mer | à l’aube, un rang de fleurs dégèle devant soi, puis regèle derrière : on monte avec la lumière, sans traîner | le dernier arbre fleurit d’un coup ; Aubelyre était la branche la plus haute |
 | **Zénithar**, le zénith | la **Salle sans Ombre**, cœur du volcan, sous Fournaise (après le lot 4) | un escalier d’obélisques au-dessus de la lave ; les ombres raccourcissent à chaque palier | un pont de lumière n’existe qu’à midi ; avant, il faut tourner des miroirs pour amener le soleil au fond | plus aucune ombre au sol, sauf une, immense, au milieu : la sienne |
 | **Vesprelle**, le crépuscule | les **Piliers du Couchant**, au large du sud-ouest, à la nage depuis la Côte (lot 6) | des colonnes noires sortent d’une mer d’orage, éclairées par la foudre | l’éclair relie deux piliers : on traverse entre deux coups, en comptant | au sommet, l’orage se tait, et ce que l’on prenait pour un nuage se pose |
 | **Minuitaure**, minuit | le **Labyrinthe des Jours passés**, sous le Gouffre (Gouffre et Seuil faits, labyrinthe avec le lot 5) | cinq anneaux, le Seuil, les douze pierres qui s’allument | chaque salle est un lieu déjà visité, vide et à l’envers ; ses pas à lui répondent aux nôtres, et l’on avance quand il s’éloigne | une copie de la place de Clairval, à minuit ; il attend près du puits |
