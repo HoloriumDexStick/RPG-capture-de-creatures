@@ -40,3 +40,7 @@ export function merDeNuages(m: MapData, sol: number) {
     else if (r > .972) { let libre = true; for (let j = -3; j < 3 && libre; j++) for (let i = -4; i < 5; i++) if (!n(x + i, z + j)) { libre = false; break; } if (libre) D.push({ x: x + .5, y, z: z + .5, n: 2 + (e * 97 | 0) % 4, s: .9 + e * .7, amp: 1.1, v: .07 }); } }
   if (D.length) g.add(debout(D, { value: 1 })); return g;
 }
+/** rideau de cumulus derrière une arène au-dessus du ciel : trois rangs, du plus lointain au plus proche, qui montent vers les bords */
+export function rideau(w: number, y: number) {
+  const D: Debout[] = []; for (const [z, pas, s, bas] of [[-3.5, 3.4, 2.3, .9], [-.6, 2.9, 1.8, .1], [3.3, 1.7, .72, 2]]) for (let x = -6; x < w + 6; x += pas) { const r = hash2(Math.round(x * 7), Math.round(z * 7), 61), c = Math.abs(x - w / 2) / (w / 2); D.push({ x: x + r * pas * .6, y: y + bas + c * c * .8 + r * .5, z: z + r * .8 + (z > 0 ? c * c * 3.6 : 0), n: 2 + (r * 97 | 0) % 4, s: s * (.8 + r * .5), amp: .35, v: .12 }); } return debout(D, { value: 1 });
+}

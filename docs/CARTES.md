@@ -142,6 +142,10 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.29.0 | un jardin clos que l’on contournait par le bord | la haie du bas file jusqu’au vide, des deux côtés | `énigmes` (« on contourne le jardin ») |
 | v0.29.0 | un cadre de récifs carré autour d’une île de falaises | pas de `recifs` quand aucune plage ne mène à l’eau ; quelques glaces serrées contre les falaises | à l’œil, sur le plan entier |
 | v0.29.0 | un rocher fêlé de dix cases de large | ne barrer que le sentier ; la forêt ferme le reste | à l’œil |
+| v0.30.0 | une cloche posée sur une case en contrebas : visible, mais hors de portée de la main | la poser au niveau du sol où l’on marche | `énigmes` (« hors de portée », hauteur comprise) |
+| v0.30.0 | des ronces contournées par un couloir d’une case | prolonger le mur jusqu’au bord du vide | `progression` (« ne ferme rien ») |
+| v0.30.0 | des fosses rebouchées toutes seules dans une salle sombre | les creuser après `done()` | à l’œil |
+| v0.30.0 | un combat de fin dans un décor de grotte ordinaire | un lieu unique a son arène (`LIEUX` dans `arenas.ts`) | à l’œil |
 
 ## À reprendre
 

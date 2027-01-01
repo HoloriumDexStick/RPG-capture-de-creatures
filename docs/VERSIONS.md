@@ -69,7 +69,18 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.27.0 | `ca67b60` |
 | v0.27.1 | `6751ce9` |
 | v0.28.0 | `b0bc40c` |
-| v0.29.0 | dernier commit de la branche |
+| v0.29.0 | [`00fd5901de`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/00fd5901de99dcdea04ec75762db2f01b04cc44e) |
+| v0.30.0 | dernier commit de la branche |
+
+## v0.30.0 — Le Grand Cadran, et la fin de l'histoire
+
+- **L'histoire se joue jusqu'au bout** : avec les sept Sceaux, l'anneau de pierre de Clairval s'ouvre, et l'on monte au Grand Cadran. Dernier duel contre Naël, face à Noctar, retour à Clairval, puis le générique. La partie continue ensuite : Chronimbe attend dans la salle du balancier.
+- **Le Grand Cadran** : une horloge grande comme une ville, au-dessus des nuages. Une seule grande aiguille sert de pont ; on la tourne soi-même vers l'un des quatre quartiers, et l'heure change avec elle. Chaque quartier reprend un mécanisme du voyage, en plus serré : rondes de la nuit, jardin de l'aube, miroirs du zénith, troupeau de nuages et cloches du couchant.
+- **Le Cœur du Cadran** : une nef, des rouages dans le vide, puis une salle ronde et muette autour d'un balancier arrêté. Quand l'heure repart, il repart aussi.
+- **Deux décors de combat** à eux : au-dessus des nuages, et devant le balancier.
+- **Éditeur** : 23 nouveaux décors rangés sous « Grand Cadran », deux sols, une paroi, quatre musiques.
+- **Nouveau contrôle** : une pièce d'énigme posée un étage plus bas que la main est refusée. Il est né d'une cloche du Cadran qu'on ne pouvait pas atteindre.
+- Le duel contre Noctar est rude exprès : avec une équipe quelconque d'un niveau de moins, sans aucun soin, il se gagne une fois sur six environ.
 
 ## v0.29.0 — Le Verger de Verre
 

@@ -45,6 +45,6 @@ export const REGIONS: Region[] = [
   { id: 'neige', nom: 'Névé d’Aubegivre', x: 578, y: 108, r: 44, niv: '36-42', route: true, liens: [['aubegivre']] },
   { id: 'aubegivre', nom: 'Aubegivre', x: 597, y: 149, r: 34, niv: '', liens: [['verger_verre']] },
   { id: 'verger_verre', nom: 'Le Verger de Verre', x: 600, y: 162, r: 22, niv: '41-45', liens: [] },
-  { id: 'ruines', nom: 'Le Grand Cadran', x: 112, y: 62, r: 34, niv: '42-48', liens: [] },
+  { id: 'cadran', nom: 'Le Grand Cadran', x: 112, y: 62, r: 34, niv: '44-50', liens: [] },
 ];
 export const REG_OF: Record<string, string> = {};

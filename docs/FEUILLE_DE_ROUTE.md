@@ -19,13 +19,13 @@ Ce qui est déjà sorti, version par version : [VERSIONS.md](VERSIONS.md).
 
 | | Prévues | Jouables | À faire |
 |---|---|---|---|
-| Villes | 20 | 11 (Clairval, Rosépine, Grand-Midi, Sylvombre, Hautécaille, Saulnoy, Belle-Anse, Port-Nacre, Ambrelune, Fournaise, Baie-des-Grues) | 9 |
-| Carrefours | 2 | 1 (Plaine des Rosées) | 1 |
-| Routes | 24 | 12 (Passe des Courants, Vieux Gué, Ruches, Vergers, Pétales, Gorge, Saules, Salines, Ajoncs, Corniche, Dunes, Scories) | 12 |
-| Lieux annexes | 22 | 16 (Gouffre, Seuil de Minuit, Cascade, Échos, Mines, Marées, Lucioles, Grands Magasins, Manoir, Songes, Hôtel, Phare vieux, Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise) | 6 |
-| Fin de l'histoire | 1 | 0 | 1 |
-| **Grandes cartes** | **68** | **39** | **29** |
-| Intérieurs | plus de 100 | 79 pièces et salles | selon les villes |
+| Villes | 20 | 15 (Clairval, Rosépine, Grand-Midi, Sylvombre, Hautécaille, Saulnoy, Belle-Anse, Port-Nacre, Ambrelune, Fournaise, Baie-des-Grues, Fangeline, Rochelande, Nid-du-Vent, Aubegivre) | 5 |
+| Carrefours | 2 | 2 (Plaine des Rosées, Trois-Chemins) | 0 |
+| Routes | 24 | 19 (Passe des Courants, Vieux Gué, Ruches, Vergers, Pétales, Gorge, Saules, Salines, Ajoncs, Corniche, Dunes, Scories, Digues, Grands Fûts, Grand Vent, Carriers, Tremblants, Nuages, Névé) | 5 |
+| Lieux annexes | 23 | 19 (Gouffre, Seuil de Minuit, Cascade, Échos, Mines, Marées, Lucioles, Grands Magasins, Manoir, Songes, Hôtel, Phare vieux, Gorges rousses, Tombeau des Sabliers, Thermes, Galeries de braise, Serre oubliée, Caverne de Cristal, Verger de Verre) | 4 |
+| Fin de l'histoire | 1 | 1 (le Grand Cadran) | 0 |
+| **Grandes cartes** | **70** | **56** | **14** |
+| Intérieurs | plus de 100 | 100 pièces, et 12 étages ou fonds de grotte | selon les villes |
 
 - S'ajoute le Passage des Racines, un souterrain qui appartient à la Route des Pétales : une route peut avoir le sien.
 - Sylvombre, Hautécaille et Port-Nacre partagent aujourd'hui leur carte avec la nature qui les entoure (forêt, crêtes, côte).
@@ -88,7 +88,7 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 | **Mécanismes nouveaux (fait, v0.15.0)** | — | Gorge et Ruches resserrées ; courant, brume, cascades | glace du Bois des Songes, croûte des Galeries, rondes des Mines | — |
 | **Intérieurs par pays, Gouffre (fait, v0.16.0)** | 11 maisons ouvertes | — | Gouffre et Seuil de Minuit | 2 |
 | **4 (fait : Baie-des-Grues, v0.17.0 ; Route des Digues, v0.19.0 ; Fangeline, v0.21.0 ; Grands Fûts, Trois-Chemins et Grand Vent, v0.22.0 ; Route des Carriers et Rochelande, v0.23.0 ; Caverne de Cristal, v0.24.0 ; Route des Tremblants, v0.25.0 ; Serre oubliée, v0.26.0)** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
-| **5 (en cours : Nid-du-Vent et la Route des Nuages, v0.27.0 ; Névé et Aubegivre, v0.28.0 ; Verger de Verre, v0.29.0)** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
+| **5 (en cours : Nid-du-Vent et la Route des Nuages, v0.27.0 ; Névé et Aubegivre, v0.28.0 ; Verger de Verre, v0.29.0 ; le Grand Cadran, v0.30.0)** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; la fin de l'histoire (faite) | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
 
 ## Les lieux des légendaires
@@ -101,7 +101,7 @@ Règle commune : **le chemin compte autant que la rencontre**. On aperçoit le l
 | **Zénithar**, le zénith | la **Salle sans Ombre**, cœur du volcan, sous Fournaise (après le lot 4) | un escalier d’obélisques au-dessus de la lave ; les ombres raccourcissent à chaque palier | un pont de lumière n’existe qu’à midi ; avant, il faut tourner des miroirs pour amener le soleil au fond | plus aucune ombre au sol, sauf une, immense, au milieu : la sienne |
 | **Vesprelle**, le crépuscule | les **Piliers du Couchant**, au large du sud-ouest, à la nage depuis la Côte (lot 6) | des colonnes noires sortent d’une mer d’orage, éclairées par la foudre | l’éclair relie deux piliers : on traverse entre deux coups, en comptant | au sommet, l’orage se tait, et ce que l’on prenait pour un nuage se pose |
 | **Minuitaure**, minuit | le **Labyrinthe des Jours passés**, sous le Gouffre (Gouffre et Seuil faits, labyrinthe avec le lot 5) | cinq anneaux, le Seuil, les douze pierres qui s’allument | chaque salle est un lieu déjà visité, vide et à l’envers ; ses pas à lui répondent aux nôtres, et l’on avance quand il s’éloigne | une copie de la place de Clairval, à minuit ; il attend près du puits |
-| **Chronimbe**, toutes les heures | le **Cœur du Grand Cadran**, au nord-ouest, sous les nuages (fin de l’histoire) | les nuages s’ouvrent ; on marche sur des rouages grands comme des villages | les quatre mécanismes précédents, un par quartier du cadran | les quatre Heures s’arrêtent autour de lui, et l’aiguille s’immobilise |
+| **Chronimbe**, toutes les heures | le **Cœur du Grand Cadran**, au nord-ouest, au-dessus des nuages (**fait**, v0.30.0) | on aperçoit la porte ronde dès le quai, et les rouages arrêtés tournent un à un à mesure que les Heures s’éveillent | la grande aiguille, seul pont vers quatre quartiers ; dans chacun, un mécanisme du voyage | la salle est muette ; le balancier, penché depuis trois saisons, repart |
 
 **Déjà posé dans le jeu** : l’astronome d’Ambrelune et le vieux marin de Belle-Anse en parlent à demi-mot ; le Gouffre se voit dès Clairval ; au Seuil de Minuit, les douze pierres s’allument la nuit, mais la porte reste close.
 
