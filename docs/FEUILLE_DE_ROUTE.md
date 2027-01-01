@@ -88,7 +88,7 @@ La **Route des Pétales** est la première, et le modèle des suivantes. Aucune 
 | **Mécanismes nouveaux (fait, v0.15.0)** | — | Gorge et Ruches resserrées ; courant, brume, cascades | glace du Bois des Songes, croûte des Galeries, rondes des Mines | — |
 | **Intérieurs par pays, Gouffre (fait, v0.16.0)** | 11 maisons ouvertes | — | Gouffre et Seuil de Minuit | 2 |
 | **4 (fait : Baie-des-Grues, v0.17.0 ; Route des Digues, v0.19.0 ; Fangeline, v0.21.0 ; Grands Fûts, Trois-Chemins et Grand Vent, v0.22.0 ; Route des Carriers et Rochelande, v0.23.0 ; Caverne de Cristal, v0.24.0 ; Route des Tremblants, v0.25.0 ; Serre oubliée, v0.26.0)** | Baie-des-Grues, Fangeline, Rochelande | 5 routes du sud-est | carrefour des Trois-Chemins, Caverne de Cristal, Serre oubliée | 11 |
-| **5 (en cours : Nid-du-Vent et la Route des Nuages, v0.27.0)** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
+| **5 (en cours : Nid-du-Vent et la Route des Nuages, v0.27.0 ; Névé et Aubegivre, v0.28.0)** | Nid-du-Vent, Aubegivre | 4 routes du nord-est | Mont Carillon, Lac gelé, Grotte bleue ; puis la fin de l'histoire | 10 |
 | **6** | les 5 villes d'après l'histoire | 3 routes | Île aux Brumes | 9 |
 
 ## Les lieux des légendaires

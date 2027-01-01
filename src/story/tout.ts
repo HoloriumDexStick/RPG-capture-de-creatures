@@ -5,6 +5,6 @@ import './acte2';
 import './acte3';
 import './acte4';
 import './sud';
-import './ouest'; import './est'; import './cimes';
+import './ouest'; import './est'; import './cimes'; import './neve';
 import './maisons'; import './gouffre';
 import './libre';

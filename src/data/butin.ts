@@ -22,6 +22,7 @@ const RAYONS: Record<string, string[]> = {
   baie: ['abysse', 'eveil', 'echo', 'gourde', 'reserve', 'ruban', 'cape', 'plume_hate', 'ecorce', 'sou', 'breloque_onde', 'breloque_rafale', 'breloque_venin'],
   marais: ['eveil', 'echo', 'abysse', 'racine', 'coquille', 'fiole_cou', 'cape', 'loupe', 'gourde', 'sou', ...AROMES, 'breloque_venin', 'breloque_seve', 'breloque_songe', 'breloque_ombre'],
   nid: ['heures', 'eveil', 'echo', 'felure', 'abysse', 'cape', 'foulard', 'plume_hate', 'gourde', 'grelot', 'monocle', 'miroir', ...SANGLES, 'breloque_rafale', 'breloque_roche'],
+  aubegivre: ['heures', 'eveil', 'echo', 'felure', 'abysse', 'encens', 'foulard', 'cape', 'gourde', 'grelot', 'pendule', 'double_anneau', 'medaille', ...SANGLES, 'breloque_givre', 'breloque_lueur', 'breloque_songe'],
   rochelande: ['felure', 'echo', 'abysse', 'heures', 'marteau', 'loupe', 'medaille', 'pendule', 'double_anneau', 'ancre', 'gourde', ...SANGLES, 'breloque_roche', 'breloque_lueur', 'breloque_ombre'],
   belleanse: ['abysse', 'heures', 'ancre', 'reserve', 'plume_hate', 'miroir', 'loupe', 'gourde', 'grelot', 'breloque_lueur', 'breloque_onde', 'breloque_rafale'],
   ambrelune: ['heures', 'eveil', 'felure', 'loupe', 'gourde', 'racine', 'foulard', 'cape', 'montre', 'sou', 'miroir', ...AROMES, 'breloque_roche', 'breloque_venin', 'breloque_songe'],

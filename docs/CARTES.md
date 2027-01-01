@@ -132,6 +132,12 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.27.0 | un grand arbre devant un cor | aucun arbre haut devant un cor, un coffre ou un panneau | `cartes` pour coffres et panneaux ; à l’œil pour un cor |
 | v0.27.0 | des nuages calculés à chaque image, trop lourds | préparer le relief une fois, puis le faire glisser (`tapis` dans `nuees.ts`) | à l’œil |
 | v0.27.1 | des nuages comme un drap froissé, coupés net contre la roche | une matière molle se peint en volumes entiers (corps, bourgeons, ombre de contact), et des nuages debout cachent le raccord avec la falaise | à l’œil, de jour, au couchant et de nuit |
+| v0.28.0 | les blocs d’une salle de boule de neige déplacés ou effacés par le décor semé au hasard | poser les pièces d’une énigme après `done()`, marquées `salle` | `énigmes` (chaque boule doit combler une faille) |
+| v0.28.0 | deux rues au même escalier qui ne se touchent pas | au pied et en haut d’un escalier, ajouter une plaque de chaque niveau à la liste de `tailler` | `cartes`, `progression` |
+| v0.28.0 | un plancher de glace en miroir dont on ne pouvait plus ressortir | une salle en miroir a deux sorties et une entrée large de trois cases ; chercher les colonnes avec le retour compris | `énigmes` (« piège le Veilleur ») |
+| v0.28.0 | un escalier posé au bord de la glace, que l’on ne pouvait pas gravir | la première marche accueille celui qui s’arrête devant | `énigmes`, puis à l’essai en jeu |
+| v0.28.0 | un bord de baie gelée bleu nuit, coupé droit | le lit d’un étang toujours gelé est en `glace`, et la glace passe sous la berge | à l’œil |
+| v0.28.0 | des coraux et des buissons verts dans la neige | `houx_neige` et `serac_bas` les remplacent dans le biome `neige` | à l’œil |
 
 ## À reprendre
 

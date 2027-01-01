@@ -36,7 +36,7 @@ export function lisiere(m: MapData, P: number): PropInst[] {
   for (const p of m.props) if ((p.r ?? 0) > .2 && BORDURE.has(p.id)) for (const x0 of S(p.x, m.w)) for (const z0 of S(p.z, m.h)) { if (x0 === p.x && z0 === p.z) continue; const u = noise2(x0 * 3.1, z0 * 2.7, 92) - .5, v = noise2(x0 * 2.3, z0 * 3.7, 93) - .5, dehors = x0 !== p.x, x = dehors ? G(x0 + u * 2, m.w) : x0 + u * 3, z = z0 !== p.z ? G(z0 + v * 2, m.h) : z0 + v * 3, i = k(x, z); if (m.water[i] || [-1.2, 0, 1.2].some(d => m.path[k(x + d, z)] === 1 || m.path[k(x, z + d)] === 1)) continue; L.push({ ...p, id: p.id === 'geant_songe' ? 'onirique_cime' : p.id, s: (p.s ?? 1) * (1 + u * .4), x, z, y: m.height[i] * LV, r: 0 }); }
   return L;
 }
-const BORDURE = new Set(['chene', 'chene2', 'automne', 'bouleau', 'cerisier', 'pin', 'pin_neige', 'saule', 'saule_noir', 'mort', 'charbon', 'palmier', 'onirique', 'glycine', 'arbre_lune', 'geant_songe', 'onirique_cime', 'lune_cime', 'buisson_reve', 'buisson', 'buisson_baies', 'ajonc', 'buisson_sec', 'rocher', 'rocher2', 'rocher_gres', 'rocher_craie', 'rocher_neige', 'rocher_lave']);
+const BORDURE = new Set(['chene', 'chene2', 'automne', 'bouleau', 'cerisier', 'pin', 'pin_neige', 'saule', 'saule_noir', 'mort', 'charbon', 'palmier', 'onirique', 'glycine', 'arbre_lune', 'geant_songe', 'onirique_cime', 'lune_cime', 'buisson_reve', 'buisson', 'buisson_baies', 'ajonc', 'buisson_sec', 'rocher', 'rocher2', 'rocher_gres', 'rocher_craie', 'rocher_neige', 'rocher_lave', 'pin_enfoui', 'houx_neige']);
 /** profil d'une pente à dévaler : t = 0 au bord du haut, 1 au pied */
 export const pente = (t: number) => 1 - t * t * (3 - 2 * t);
 /** pente glissante : on la dévale depuis la case haute (x, z) vers dir, sans pouvoir remonter */

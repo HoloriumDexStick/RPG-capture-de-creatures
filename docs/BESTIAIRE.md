@@ -70,7 +70,7 @@ Vesprelle · Minuitaure · Chronimbe
 | 29 | **Limaphare** | Lumière / Eau | rare | gardien | 88 / 50 / 104 / 88 / 86 / 30 | 6 | — | Récif de Nacre, Passe des Courants, Lacs de la Caverne, Thermes de Cendre |
 | 30 | **Marcaillou** | Roche | commun | joueur | 50 / 54 / 58 / 28 / 38 / 44 | 3 | Sangliroc (niveau 22)<br>Sanglacial (avec Cœur de givre) | Plaine des Rosées, Grotte de la cascade, Plateau des Pétales, Passage des Racines, Gouffre, anneau des fougères, Route de la Gorge, Grotte des Échos, fond de la Grotte des Échos, Mines de Hautécaille, Crêtes d’Ardoise, Sommet des Crêtes, Gorges rousses, Route des Ajoncs, Route de la Corniche, Route des Grands Fûts, Route des Carriers, Route des Nuages, Caverne de Cristal |
 | 31 | **Sangliroc** | Roche | peu commun | agressif | 92 / 104 / 98 / 44 / 62 / 58 | 5 | — | Mines de Hautécaille, Crêtes d’Ardoise, Sommet des Crêtes, Gorges rousses |
-| 32 | **Sanglacial** | Glace / Roche | rare | agressif | 88 / 96 / 92 / 66 / 76 / 64 | 5 | — | Névé d’Aubegivre *(à venir)* |
+| 32 | **Sanglacial** | Glace / Roche | rare | agressif | 88 / 96 / 92 / 66 / 76 / 64 | 5 | — | Névé d’Aubegivre |
 | 33 | **Abeillon** | Vol / Poison | commun | agressif | 40 / 54 / 40 / 42 / 38 / 66 | 2 | Ruchelle (niveau 21) | Plaine des Rosées, Vergers de Rosépine, Route des Pétales, Plateau des Pétales, Route des Ajoncs, Trois-Chemins, Parc de la Serre oubliée, Grande serre *(à venir)* — aube, zénith |
 | 34 | **Ruchelle** | Poison / Lumière | peu commun | gardien | 78 / 64 / 84 / 88 / 82 / 60 | 4 | — | Trois-Chemins — aube, zénith |
 | 35 | **Suiechat** | Feu / Obscur | peu commun | joueur | 44 / 52 / 40 / 50 / 42 / 66 | 2 | Fumatou (niveau 25) | Plaine des Rosées, Vergers de Rosépine, manoir de la Gorge, Route des Scories, Galeries de braise — crépuscule, nuit |
@@ -116,13 +116,13 @@ Vesprelle · Minuitaure · Chronimbe
 | 75 | **Taurogne** | Feu / Roche | rare | agressif | 106 / 112 / 98 / 66 / 68 / 52 | 6 | — | Galeries de braise, Cœur de braise |
 | 76 | **Fourmilave** | Feu / Rouage | peu commun | paisible | 84 / 88 / 82 / 72 / 66 / 62 | 4 | — | Gouffre, anneau des racines, Route des Scories, Galeries de braise, Cœur de braise |
 | 77 | **Flambrose** | Feu / Vol | rare | paisible | 70 / 56 / 58 / 98 / 76 / 94 | 3 | — | Thermes de Cendre, Galeries de braise, Cœur de braise |
-| 78 | **Manchotte** | Glace | commun | joueur | 54 / 46 / 52 / 48 / 50 / 42 | 3 | Empergel (niveau 29) | Névé d’Aubegivre *(à venir)* |
-| 79 | **Empergel** | Glace | rare | gardien | 92 / 78 / 96 / 88 / 92 / 52 | 5 | — | Névé d’Aubegivre *(à venir)* |
-| 80 | **Lapivre** | Glace | commun | fuyard | 44 / 46 / 42 / 50 / 46 / 68 | 2 | Lièvrost (niveau 28, à l’aube) | Route des Nuages, Névé d’Aubegivre *(à venir)* |
-| 81 | **Lièvrost** | Glace / Rêve | rare | gardien | 74 / 72 / 64 / 100 / 80 / 106 | 3 | — | Névé d’Aubegivre *(à venir)*, Jardin des Songes — aube |
-| 82 | **Mammouflon** | Glace / Normal | commun | paisible | 66 / 60 / 56 / 36 / 48 / 34 | 3 | Mastoneige (niveau 31) | Névé d’Aubegivre *(à venir)* |
-| 83 | **Mastoneige** | Glace / Normal | épique | gardien | 122 / 108 / 96 / 56 / 74 / 46 | 6 | — | Névé d’Aubegivre *(à venir)* |
-| 84 | **Renardore** | Glace / Lumière | épique | fuyard | 76 / 64 / 68 / 106 / 90 / 108 | 4 | — | Névé d’Aubegivre *(à venir)* — nuit |
+| 78 | **Manchotte** | Glace | commun | joueur | 54 / 46 / 52 / 48 / 50 / 42 | 3 | Empergel (niveau 29) | Névé d’Aubegivre |
+| 79 | **Empergel** | Glace | rare | gardien | 92 / 78 / 96 / 88 / 92 / 52 | 5 | — | Névé d’Aubegivre |
+| 80 | **Lapivre** | Glace | commun | fuyard | 44 / 46 / 42 / 50 / 46 / 68 | 2 | Lièvrost (niveau 28, à l’aube) | Route des Nuages, Névé d’Aubegivre |
+| 81 | **Lièvrost** | Glace / Rêve | rare | gardien | 74 / 72 / 64 / 100 / 80 / 106 | 3 | — | Névé d’Aubegivre, Jardin des Songes — aube |
+| 82 | **Mammouflon** | Glace / Normal | commun | paisible | 66 / 60 / 56 / 36 / 48 / 34 | 3 | Mastoneige (niveau 31) | Névé d’Aubegivre |
+| 83 | **Mastoneige** | Glace / Normal | épique | gardien | 122 / 108 / 96 / 56 / 74 / 46 | 6 | — | Névé d’Aubegivre |
+| 84 | **Renardore** | Glace / Lumière | épique | fuyard | 76 / 64 / 68 / 106 / 90 / 108 | 4 | — | Névé d’Aubegivre — nuit |
 | 85 | **Furéclair** | Foudre | peu commun | joueur | 42 / 54 / 38 / 54 / 42 / 72 | 2 | Tonnermine (niveau 27) | Crêtes d’Ardoise, Sommet des Crêtes, Route des Nuages — crépuscule |
 | 86 | **Tonnermine** | Foudre | rare | agressif | 72 / 88 / 62 / 96 / 70 / 118 | 3 | — | Sommet des Crêtes — crépuscule |
 | 87 | **Cervolant** | Foudre / Vol | rare | joueur | 66 / 58 / 54 / 96 / 72 / 102 | 3 | — | Crêtes d’Ardoise, Sommet des Crêtes, Route des Ajoncs, Route de la Corniche, Baie-des-Grues, Route des Nuages, Route du Grand Vent, Route du Grand Vent, la côte |

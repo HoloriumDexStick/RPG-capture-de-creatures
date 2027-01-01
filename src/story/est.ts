@@ -1,5 +1,5 @@
 // Le sud-est : les Grands Fûts, Trois-Chemins, le Grand Vent, Baie-des-Grues, la Route des Digues, Fangeline.
-import { def } from './scripts'; import { S, nbSceaux } from '../core/state'; import { rayon } from '../data/butin'; import type { Game } from './game'; import { make } from '../creatures/creature'; import { cry } from '../core/audio'; import { ici } from '../core/heure';
+import { def } from './scripts'; import { S, nbSceaux, has } from '../core/state'; import { rayon } from '../data/butin'; import type { Game } from './game'; import { make } from '../creatures/creature'; import { cry } from '../core/audio'; import { ici } from '../core/heure';
 const F = () => S.g.flags;
 /** l'heure de la partie, en toutes lettres */
 const dite = () => { const h = Math.floor(ici.heure ?? S.g.hour) % 24, n = h % 12; return h === 0 ? 'minuit' : h === 12 ? 'midi' : ['', 'une heure', 'deux heures', 'trois heures', 'quatre heures', 'cinq heures', 'six heures', 'sept heures', 'huit heures', 'neuf heures', 'dix heures', 'onze heures'][n] + (h < 5 ? ' du matin' : h < 12 ? ' du matin' : h < 18 ? ' de l’après-midi' : ' du soir'); };
@@ -82,7 +82,7 @@ def({
     if (!(await g.confirm('Affronter Célestin ?'))) return t('Je vous en prie. Prenez une chaise. Il n’y a pas de chaise. Prenez votre temps, alors.'); if (!(await g.duel('g_venin'))) return;
     await t('Vous savez ce qui me fait peur ? Pas le poison. Le poison, on sait ce qu’il veut.', 'C’est de ne plus sentir le goût des choses. Vous m’avez rassuré.'); await g.seal('sceau_brume');
     await t('Et maintenant, si votre ami le veut bien…'); await g.look(53.5, 39, 900); await g.say(null, 'Un petit feu vert monte vers la grande lanterne. Il tourne une fois autour. Il frappe au verre. Puis il entre.'); g.sound('aura'); F().mr_leve = 1; const p = g.w.p; await g.fade(async () => { await g.w.load('marais', p.x, p.z, 'n'); }); await g.look(53.5, 38.6, 1200); await g.say(null, 'Tout s’éclaire, d’un coup. La brume hésite, se plie, et rentre dans l’étang comme un chat dans son panier.'); await g.say(null, 'D’un quai à l’autre, des gens se regardent. Quelqu’un dit bonjour.'); await g.look(null);
-    await t('Merci. Avec ce Sceau, les nappes de brume s’écarteront devant vous. Soyez poli avec elles. Elles n’ont pas beaucoup d’amis.'); await g.quest('brume', 2); S.g.suivi = 'cadran'; },
+    await t('Merci. Avec ce Sceau, les nappes de brume s’écarteront devant vous. Soyez poli avec elles. Elles n’ont pas beaucoup d’amis.'); await g.quest('brume', 2); await g.quest('cadran', has('sceau_givre') ? 12 : 11); S.g.suivi = 'cadran'; },
   // ---- Route des Grands Fûts
   async arrivee_futs(g) { F().vu_futs = 1; await g.look(58, 51, 1300); await g.say(null, 'La forêt continue. Mais au bout de la route, le sol s’arrête, et le vieux pont n’est plus là.'); await g.look(39.5, 15.5, 1200); await g.say(null, 'Au bord des ravins, de très grands arbres morts tiennent encore debout. Plus pour longtemps, on dirait.'); await g.look(null); },
   async hermeline(g, n) {

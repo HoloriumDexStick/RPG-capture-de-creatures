@@ -3,7 +3,7 @@ import { MB, R, E, or, and, Shape } from '../../world/builder'; import { P, soup
  * Nid-du-Vent : un village sur sept rochers, en anneau autour d'un trou plein de nuages. On passe de l'un à l'autre par des ponts suspendus.
  *  - la rue fait le tour : porte de l'ouest, gîte et bergerie en haut, boutique à l'est, ateliers de laine en bas ;
  *  - au milieu, l'Aiguille : la Veilleuse et le grand mât des cerfs-volants, reliés aux deux rives. C'est la traversée, l'autre chemin ;
- *  - la Porte des Neiges, à l'est, reste fermée tant que la tempête dure.
+ *  - la Porte des Neiges, à l'est, s'ouvre quand la tempête tombe : après le duel contre Naël, la garde sonne la cloche.
  */
 export const nid = () => {
   const b = new MB('nid', 'Nid-du-Vent', 'cimes', 72, 62, { ground: 'alpage', side: 'f_cime', music: 'village', sub: 'Tenez la rampe, et votre chapeau', seed: 1193, amb: 'vent' });
@@ -30,8 +30,8 @@ export const nid = () => {
   sylve(b, place, [['arolle', 4], ['rocher', 3], ['genevrier', 5]], [['genevrier', 5], ['rocher2', 3], ['etoile_neige', 2]]);
   const neige: [number, number][] = []; b.each((x, z) => x === 69 && est(x, z), (i, x, z) => { if (!M.solid[i]) neige.push([x, z]); }); b.porte('nd_neige', 'porte_neige', 'grille', neige);
   b.scatter([['etoile_neige', 5], ['fleurs_b', 2], ['fleurs', 1], ['herbe2', 4]], .15, undefined, { on: ['alpage'], gap: 0 }).scatter([['rocher2', 4], ['genevrier', 3], ['etoile_neige', 2]], .22, pied(b), { edge: true, on: ['alpage', 'eboulis'] });
-  b.sign(5, 32, 'NID-DU-VENT\nSept rochers, cinq ponts.\nTenez la rampe.').sign(11, 29, 'Tout droit : l’Aiguille, et l’autre rive.\nEn haut : gîte et bergerie.\nEn bas : la laine.').sign(67, 27, 'PORTE DES NEIGES\nFermée : tempête sur le Névé d’Aubegivre.').sign(43, 54, 'LE BALCON\nUn pont, un banc, et rien d’autre à faire.');
-  b.warp(0, 32, .8, 6, 'nuages', 109.4, 16, 'o');
+  b.sign(5, 32, 'NID-DU-VENT\nSept rochers, cinq ponts.\nTenez la rampe.').sign(11, 29, 'Tout droit : l’Aiguille, et l’autre rive.\nEn haut : gîte et bergerie.\nEn bas : la laine.').sign(67, 27, 'PORTE DES NEIGES\nEst : Névé d’Aubegivre.\nOuverte quand la cloche sonne.').sign(43, 54, 'LE BALCON\nUn pont, un banc, et rien d’autre à faire.');
+  b.warp(0, 32, .8, 6, 'nuages', 109.4, 16, 'o').warp(71.2, 21, .8, 7, 'neige', 2.6, 15.5, 'e');
   b.npc({ id: 'bergere_nd', look: 'villageoise:2', x: 44, z: 11, dir: 's', talk: 'bergere_nd' }).npc({ id: 'cordier_nd', look: 'pecheur:3', x: 26, z: 48, dir: 's', talk: 'cordier_nd' }).npc({ id: 'gosse_nd', look: 'enfant_b:4', x: 32, z: 30, dir: 'n', talk: 'gosse_nd', move: 'flane' }).npc({ id: 'garde_nd', look: 'garde:2', x: 68, z: 22, dir: 's', talk: 'garde_nd' }).npc({ id: 'fileuse_nd', look: 'ancienne:2', x: 46, z: 51, dir: 's', talk: 'fileuse_nd' }).npc({ id: 'nael_nd', look: 'rival', x: 66, z: 25, dir: 'e', talk: 'nael_nid', show: '!nael_nid' }).npc({ id: 'rn7', look: 'fauconniere:4', x: 22, z: 54, dir: 'n', trainer: 'rn7', sight: 4 });
   b.chest('nd1', 29, 58, 'poussiere', 4).chest('nd2', 41, 6, 'plume_or', 1).chest('nd3', 10, 12, 'baume', 3).chest('ndh1', 33, 56, 'perle', 1, true);
   b.trigger(4, 31, 2, 8, 'arrivee_nid', { cond: '!vu_nid' }).trigger(62, 23, 2, 7, 'nael_nid', { cond: '!nael_nid' });

@@ -16,9 +16,9 @@ export const REGIONS: Region[] = [
   { id: 'gorge', nom: 'Route de la Gorge', x: 423, y: 200, r: 34, niv: '9-15', route: true, liens: [['foret']] },
   { id: 'foret', nom: 'Sylvombre', x: 477, y: 204, r: 56, niv: '8-16', liens: [['grotte', [486, 170], [474, 152]], ['futs', [472, 222], [463, 226]]] },
   { id: 'grotte', nom: 'Grotte des Échos', x: 462, y: 142, r: 32, niv: '12-17', liens: [['cretes', [464, 112]]] },
-  { id: 'cretes', nom: 'Crêtes d’Ardoise', x: 462, y: 84, r: 58, niv: '15-22', liens: [['neige', [492, 110], [560, 112]], ['nuages', [482, 72], [494, 66]]] },
+  { id: 'cretes', nom: 'Crêtes d’Ardoise', x: 462, y: 84, r: 58, niv: '15-22', liens: [['neige', [492, 110], [534, 107]], ['nuages', [482, 72], [494, 66]]] },
   { id: 'nuages', nom: 'Route des Nuages', x: 505, y: 60, r: 32, niv: '32-35', route: true, liens: [['nid']] },
-  { id: 'nid', nom: 'Nid-du-Vent', x: 543, y: 56, r: 32, niv: '', liens: [['neige', [566, 74], [582, 90]]] },
+  { id: 'nid', nom: 'Nid-du-Vent', x: 543, y: 56, r: 32, niv: '', liens: [['neige', [556, 74], [545, 86]]] },
   { id: 'dunes', nom: 'Route des Dunes', x: 144, y: 176, r: 44, niv: '22-27', route: true, liens: [['ambrelune']] },
   { id: 'ambrelune', nom: 'Ambrelune', x: 80, y: 176, r: 48, niv: '', liens: [['scories']] },
   { id: 'scories', nom: 'Route des Scories', x: 76, y: 227, r: 44, niv: '25-32', route: true, liens: [['fournaise']] },
@@ -42,7 +42,8 @@ export const REGIONS: Region[] = [
   { id: 'rochelande', nom: 'Rochelande', x: 491, y: 248, r: 34, niv: '28-31', liens: [['cristal']] },
   { id: 'cristal', nom: 'Caverne de Cristal', x: 486, y: 233, r: 22, niv: '29-34', liens: [] },
   { id: 'fournaise', nom: 'Fournaise', x: 70, y: 280, r: 58, niv: '30-36', liens: [] },
-  { id: 'neige', nom: 'Névé d’Aubegivre', x: 592, y: 112, r: 54, niv: '36-42', liens: [] },
+  { id: 'neige', nom: 'Névé d’Aubegivre', x: 578, y: 108, r: 44, niv: '36-42', route: true, liens: [['aubegivre']] },
+  { id: 'aubegivre', nom: 'Aubegivre', x: 597, y: 149, r: 34, niv: '', liens: [] },
   { id: 'ruines', nom: 'Le Grand Cadran', x: 112, y: 62, r: 34, niv: '42-48', liens: [] },
 ];
 export const REG_OF: Record<string, string> = {};

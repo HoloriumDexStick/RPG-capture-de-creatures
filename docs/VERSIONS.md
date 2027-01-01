@@ -67,7 +67,21 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.25.0 | `c4bf7a1` |
 | v0.26.0 | `fb94b10` |
 | v0.27.0 | `ca67b60` |
-| v0.27.1 | dernier commit de la branche |
+| v0.27.1 | `6751ce9` |
+| v0.28.0 | dernier commit de la branche |
+
+## v0.28.0 — Le Névé et Aubegivre
+
+La Porte des Neiges s’ouvre après le duel contre Naël.
+
+- **Le Névé d’Aubegivre** : une grande route de neige, trois escaliers, une glissade, quatre crevasses, trois recoins scellés, un refuge, huit dresseurs.
+- **Un mécanisme nouveau, la boule de neige** : on la pousse, elle roule jusqu’au premier obstacle. Elle grossit sur la neige fraîche, pas sur la neige tassée. Assez grosse, elle bouche une crevasse. On la montre d’abord en facile, puis trois fois en plus dur. Une boule perdue revient à sa place.
+- **Aubegivre** : un port pris dans la glace, autour d’une baie gelée que l’on traverse en glissant. Un gîte, une boutique, trois maisons ouvertes. Un pays nouveau pour les intérieurs : pin miel, boiseries rouges, lits à carreaux.
+- **La Nef de glace** : un plancher gelé, sept colonnes en miroir, neuf glissades au moins pour atteindre Ansgar devant ses orgues. Il garde le septième Sceau. On peut toujours redescendre.
+- **Une quête nouvelle** : les trois cloches du Névé.
+- Le feu du col d’Hautécaille devient un vrai raccourci : on peut maintenant l’aborder par l’autre côté.
+- Décor de combat de neige refait : pins, blocs de glace, houx.
+- Pas encore fait : la suite de l’histoire après le septième Sceau.
 
 ## v0.27.1 — De vrais nuages
 
