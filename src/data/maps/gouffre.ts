@@ -75,7 +75,7 @@ export const seuil = () => {
   b.prop('porte_minuit', 21.5, 5.3, { r: 0, rot: 0, show: '!h:nuit' }).prop('porte_minuit_on', 21.5, 5.3, { r: 0, rot: 0, show: 'h:nuit' }); b.each(R(17, 4, 9, 2), i => { m.solid[i] = 1; });
   b.props('borne', [[18, 47], [24, 47], [18, 36], [24, 36], [18, 25], [24, 25], [17, 10], [25, 10]]).prop('gisement2', 8.5, 29.5, { s: .8 }).prop('gisement2', 34.5, 29.5, { s: .8, flip: true }).props('stalagmite', [[7, 31], [35, 31]]);
   for (const z of [22, 32, 42]) for (const x of [9.5, 33.5]) b.light(x, z, 1.4, 0x4a78e8, 7, 8); b.light(21.5, 8, 4, 0x6a9cff, 11, 10);
-  b.warp(20, 50.2, 3, .8, 'gouffre', 43.5, 51.6, 's').trigger(19, 6, 5, 2, 'porte_minuit').sign(16, 12, 'Quatre statues, quatre visages : une feuille, un soleil, une plume, une corne. La dernière est la seule que la poussière n’a pas touchée.');
+  b.warp(20, 50.2, 3, .8, 'gouffre', 43.5, 51.6, 's').trigger(19, 6, 5, 1, 'porte_minuit').warp(19, 6, 5, .7, 'jours', 56.5, 115.6, 'n', { cond: 'porte_ouverte & h:nuit' }).sign(16, 12, 'Quatre statues, quatre visages : une feuille, un soleil, une plume, une corne. La dernière est la seule que la poussière n’a pas touchée.');
   b.chest('seu1', 7, 30, 'grelot_clair', 1).chest('seu2', 35, 30, 'elixir_royal', 1); void mur; b.each(R(16, 53, 11, 1), i => { m.height[i] = 2; }); /* le seuil descend jusqu'au jour, sans marche noire */
   return b.spawn(20, 48).done();
 };

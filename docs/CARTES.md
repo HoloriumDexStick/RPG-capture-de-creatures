@@ -163,6 +163,12 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.33.0 | le récif du large dessinait un cadre bien droit | son épaisseur varie beaucoup, il avance et recule dans la mer | pan par pan |
 | v0.33.0 | en épaississant le récif du large, le seul chenal vers la première île s'est bouché | un chenal d'arrivée est tracé exprès, et l'on relance `énigmes` après toute retouche du récif | `énigmes` : tout s'atteint depuis l'arrivée |
 | v0.33.0 | une rangée de pierres de rattrapage coupait la scène finale | la nef et les paliers de la dernière salle sont dégagés avant de finir | à l'œil |
+| v0.34.0 | quatre villages posés en carré, deux par deux : un plan en miroir | on décale chaque lieu en hauteur et en largeur, et les chemins serpentent entre eux | vue d'ensemble |
+| v0.34.0 | un morceau de ville recopié coupait ses maisons : l'une flottait dans le vide, une autre disparaissait | une maison recopiée est entière, avec une case devant sa porte, ou elle n'est pas là ; on avance le sol sous celles qui comptent (`souvenir`) | `cartes`, et à l'œil |
+| v0.34.0 | un décor de combat au nom faux coupait le combat dès la première seconde, sans rien dire | chaque décor de combat est construit et vérifié | `combats` : décors |
+| v0.34.0 | les maisons d'un décor de combat n'étaient jamais dessinées | tout nouveau décor de combat est regardé dans un vrai combat | vue du joueur |
+| v0.34.0 | un pont de lumière s'arrêtait une case avant la rive ; personne ne l'avait vu, l'autre chemin restait ouvert | chaque pont est contrôlé à ses deux bouts, et traversé à pied | `énigmes` : deux rives |
+| v0.34.0 | une dalle à atteindre, cachée par un réverbère | rien de haut dans les deux cases devant une dalle | `énigmes` : dalle cachée |
 
 ## À reprendre
 

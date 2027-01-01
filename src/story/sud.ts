@@ -28,7 +28,7 @@ def({
   async somnours(g) {
     if (F().somnours_vu) return; g.sound('surprise'); await g.say(null, 'Un Somnours, énorme et rond, dort au pied de l’arbre. À chaque souffle, l’herbe s’incline, et un peu de sommeil roule jusqu’à la ville.');
     if (!(await g.confirm('Le réveiller ?'))) return; await g.say(null, 'Il ouvre un œil. Puis l’autre. Il n’a pas l’air d’avoir fini sa nuit.');
-    const r = await g.fight({ foes: [make('Somnours', 24, { prisme: false })], wild: true }); if (r.r === 'lose') return g.lost(); F().somnours_vu = 1; await g.fade(() => g.w.refreshNpcs());
+    const r = await g.fight({ foes: [make('Somnours', 24, { prisme: false })], wild: true }); if (r.r === 'lose') return; F().somnours_vu = 1; await g.fade(() => g.w.refreshNpcs());
     await g.say(null, r.r === 'caught' ? 'Dans la lanterne, il s’est déjà rendormi. Tout doucement, cette fois. Pour lui seul.' : 'Le Somnours bâille, se retourne, et s’en va finir sa nuit plus loin, là où il ne gênera personne.'); g.sound('aura'); await g.say(null, 'Le bois s’éclaircit d’un ton. Au loin, une cloche sonne à Saulnoy. Puis des voix. Beaucoup de voix, toutes en retard.'); await g.quest('songes', 4); g.w.safe = 2; },
   // ---- Saulnoy
   async arrivee_saulnoy(g) { await g.say(null, 'Une ville toute ronde autour de ses bassins. Pas un bruit. Des gens se tiennent debout, au milieu de la rue, les yeux fermés.'); await g.look(34, 30, 1400); await g.look(null); await g.quest('songes', 1); },

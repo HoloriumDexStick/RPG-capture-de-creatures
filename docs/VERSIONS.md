@@ -74,7 +74,19 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.31.0 | [`06eab0824d`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/06eab0824d5732badcc0ae043cc0a7e4f704c6d3) |
 | v0.31.1 | [`24c171a7fd`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/24c171a7fd3da16a7ad82a6e190dd79e2d8ea626) |
 | v0.32.0 | [`3ab3b58844`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/3ab3b5884484e3657dce1c6f6bba800b1783e20b) |
-| v0.33.0 | dernier commit de la branche |
+| v0.33.0 | [`d10dfae81c`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/d10dfae81cfee3b6e34eeb5121b2c5cb0a3ec5f2) |
+| v0.34.0 | dernier commit de la branche |
+
+## v0.34.0 — Le Labyrinthe des Jours passés
+
+- **Un lieu légendaire : Minuitaure, l'Heure de minuit.** Au fond du Gouffre, la porte du Seuil ne s'ouvre que la nuit, une fois l'énigme des cinq anneaux résolue.
+- **Le Labyrinthe des Jours passés** : Rosépine, Saulnoy, Ambrelune et Grand-Midi, tels que tu les as connus, mais à l'envers, sans personne, toutes fenêtres éteintes, posés sur une mer de nuages. Chaque morceau est tiré de la vraie carte.
+- **Un mécanisme nouveau, l'ombre de minuit** : elle fait un pas à chacun des tiens, en miroir ou à l'inverse. Il faut se servir des murs pour la mener sur les dalles de lune ; alors un pont de lumière s'ouvre. Si elle te touche, tu reviens à l'entrée de la salle, sans rien perdre. Quatre salles, de plus en plus longues.
+- **Clairval, à minuit** : la place du village, vide. Une seule fenêtre est allumée, celle de ta maison. Minuitaure attend près du puits. S'il t'échappe, tu peux revenir.
+- Cinq coffres, deux trésors cachés, deux obstacles, des Nimbes de niveau 42 à 46, une musique neuve : l'air du village, joué à l'envers et au ralenti.
+- **Défaite contre une légende** : la scène du réveil se jouait deux fois et l'on perdait des éclats deux fois. Corrigé pour les sept combats de légende.
+- **Les combats montrent enfin les maisons** quand le décor en a. Un nouveau contrôle vérifie tous les décors de combat.
+- **Éditeur** : la pièce « ombre de minuit », qui dit tout de suite si la salle a une solution et en combien de pas.
 
 ## v0.33.0 — Les Piliers du Couchant
 
