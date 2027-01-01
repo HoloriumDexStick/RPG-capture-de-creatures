@@ -131,6 +131,7 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.27.0 | une crête nue et toute droite autour des combes | la semer de genévriers et de rochers, à écarts inégaux | à l’œil |
 | v0.27.0 | un grand arbre devant un cor | aucun arbre haut devant un cor, un coffre ou un panneau | `cartes` pour coffres et panneaux ; à l’œil pour un cor |
 | v0.27.0 | des nuages calculés à chaque image, trop lourds | préparer le relief une fois, puis le faire glisser (`tapis` dans `nuees.ts`) | à l’œil |
+| v0.27.1 | des nuages comme un drap froissé, coupés net contre la roche | une matière molle se peint en volumes entiers (corps, bourgeons, ombre de contact), et des nuages debout cachent le raccord avec la falaise | à l’œil, de jour, au couchant et de nuit |
 
 ## À reprendre
 

@@ -66,7 +66,15 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.24.2 | `7cf954a` |
 | v0.25.0 | `c4bf7a1` |
 | v0.26.0 | `fb94b10` |
-| v0.27.0 | dernier commit de la branche |
+| v0.27.0 | `ca67b60` |
+| v0.27.1 | dernier commit de la branche |
+
+## v0.27.1 — De vrais nuages
+
+- **La mer de nuages et le troupeau sont redessinés** : des cumulus en chou-fleur, peints d’avance boule après boule, avec leurs ombres lavande. Avant, on aurait dit un drap froissé.
+- Des bancs de nuages se tassent au pied des falaises, d’autres passent lentement au large, et quelques petits dépassent du troupeau.
+- Ils rosissent au couchant et bleuissent la nuit.
+- Ils demandent aussi bien moins de travail à la carte graphique.
 
 ## v0.27.0 — Nid-du-Vent, au-dessus des nuages
 

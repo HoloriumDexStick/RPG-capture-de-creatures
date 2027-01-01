@@ -7,7 +7,7 @@ const pack = { creature: dir('assets/creature'), marche: dir('assets/marche'), h
 // planches de combat : un fichier par espèce, chargé seulement quand elle entre en scène (balise <script> : fonctionne aussi par double-clic)
 const slug = n => n.normalize('NFD').replace(/[^\w]/g, ''), J = f => JSON.parse(fs.readFileSync(p(f))); fs.rmSync(p('dist/nimbes/'), { recursive: true, force: true }); fs.mkdirSync(p('dist/nimbes/')); let po = 0;
 for (const n in pack.meta.acteurs) { const t = `(globalThis.NIMBES_PLANCHES??={})[${JSON.stringify(n)}]=${JSON.stringify({ f: b64(`assets/acteur/${n}.png`), d: b64(`assets/acteur/dos_${n}.png`), rf: J(`assets/acteur/${n}.json`), rd: J(`assets/acteur/dos_${n}.json`) })};`; po += t.length; fs.writeFileSync(p(`dist/nimbes/${slug(n)}.js`), t); }
-pack.monde = b64('assets/monde.png'); pack.large = b64('assets/large.png'); for (const f of ['logo', 'ui', 'icons', 'pictos', 'vignettes', 'signes']) if (fs.existsSync(p(`assets/${f}.png`))) pack[f] = b64(`assets/${f}.png`);
+pack.monde = b64('assets/monde.png'); pack.large = b64('assets/large.png'); for (const f of ['logo', 'ui', 'icons', 'pictos', 'vignettes', 'signes', 'nuages']) if (fs.existsSync(p(`assets/${f}.png`))) pack[f] = b64(`assets/${f}.png`);
 // cartes faites avec l'éditeur : tout fichier posé dans cartes/ entre dans le jeu
 pack.cartes = fs.existsSync(p('cartes/')) ? fs.readdirSync(p('cartes/')).filter(f => f.endsWith('.json')).sort().map(f => fs.readFileSync(p('cartes/' + f), 'utf8')) : [];
 // images des Nimbes et des personnages : plusieurs fichiers de 16 Mo au plus (un hébergeur refuse les fichiers trop gros)
