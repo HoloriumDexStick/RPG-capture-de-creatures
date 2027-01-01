@@ -26,7 +26,16 @@ export async function decode(v: Vox) {
   const sn = SP.length / 12, cat = <T extends Float32Array | Int8Array | Uint8Array | Uint32Array>(A: T, add: number) => { const r = new (A.constructor as any)(A.length + add) as T; r.set(A as any); return r; }, P2 = cat(P, SP.length), I2 = cat(I, sn * 6); P2.set(SP, P.length); for (let i = n; i < n + sn; i++) { const e = i * 4, t = i * 6; I2[t] = e; I2[t + 1] = e + 1; I2[t + 2] = e + 2; I2[t + 3] = e; I2[t + 4] = e + 2; I2[t + 5] = e + 3; }
   const g = new THREE.BufferGeometry(); g.userData = { plein: n * 6, ombre: sn * 6 }; g.setDrawRange(0, n * 6); g.setAttribute('position', new THREE.BufferAttribute(P2, 3)); g.setAttribute('normal', new THREE.BufferAttribute(cat(N, sn * 16), 4, true)); g.setAttribute('aC', new THREE.BufferAttribute(cat(C, sn * 16), 4, true)); g.setAttribute('aO', new THREE.BufferAttribute(cat(A, sn * 4), 1, true)); g.setIndex(new THREE.BufferAttribute(I2, 1)); g.computeBoundingSphere(); return g;
 }
-export const geoOf = (id: string) => { let g = geos.get(id); if (!g) geos.set(id, g = decode(PACK.vox[id])); return g; };
+/** dernier passage où chaque décor a servi, et sa taille en octets : au-delà d'un budget, les plus anciens sont oubliés puis redécodés au besoin */
+const servi = new Map<string, number>(), poids = new Map<string, number>(); let passage = 0;
+const pese = (g: THREE.BufferGeometry) => Object.values(g.attributes).reduce((n, a) => n + (a.array as Float32Array).byteLength, g.index?.array.byteLength ?? 0);
+const BUDGET = 160e6;
+/** à appeler une fois la carte quittée retirée de la scène, avant de bâtir la suivante */
+export function allege() {
+  let n = 0; for (const v of poids.values()) n += v; for (const [k] of [...servi].sort((a, b) => a[1] - b[1])) { if (n < BUDGET || servi.get(k)! >= passage - 1) break; const id = k.slice(1), P = poids.get(k); if (P === undefined) continue; n -= P; servi.delete(k); poids.delete(k); if (k[0] === 'c') { cards.get(id)?.dispose(); cards.delete(id); } else { void geos.get(id)?.then(g => g.dispose()); geos.delete(id); } }
+  passage++;
+}
+export const geoOf = (id: string) => { const k = 'v' + id; servi.set(k, passage); let g = geos.get(id); if (!g) { geos.set(id, g = decode(PACK.vox[id])); void g.then(q => poids.set(k, pese(q)), () => 0); } return g; };
 /** végétation basse modelée : elle ondule au vent et s'écarte devant le Veilleur */
 export const SOUPLE = new Set(['linaigrette', 'roseaux', 'algues', 'fougere', 'fleurs', 'fleurs_b', 'fleurs_r']);
 /** ce qui flotte dans l'air monte et descend doucement, chacun à son heure */
@@ -63,7 +72,7 @@ const cards = new Map<string, THREE.BufferGeometry>();
 const PALMES = 22.5; let essences = 0;
 /** bouquet : place, taille, normale, clarté, dessin, et l'essence si elle diffère de celle de l'arbre */
 export type Carte = number[];
-function cardGeo(id: string) { let g = cards.get(id); if (!g) { const v = PACK.vox[id]; cards.set(id, g = cartes(v.c!, v.e!)); } return g; }
+function cardGeo(id: string) { const k = 'c' + id; servi.set(k, passage); let g = cards.get(id); if (!g) { const v = PACK.vox[id]; cards.set(id, g = cartes(v.c!, v.e!)); poids.set(k, pese(g)); } return g; }
 /** des bouquets d'une même essence (rangée `e` de l'image des feuillages) en un seul maillage */
 export function cartes(L: Carte[], e: number) {
   const n = L.length, rows = essences + PALMES, P = new Float32Array(n * 12), N = new Float32Array(n * 12), T = new Float32Array(n * 8), K = new Float32Array(n * 16), I: number[] = [];

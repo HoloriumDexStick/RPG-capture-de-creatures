@@ -34,7 +34,7 @@ export const salines = () => {
   b.enigme('levier', 'sa_l1', 42, 15, { txt: 'Un levier de fonte. La chaîne plonge dans l’eau, et reparaît à la vanne d’à côté.' }).porte('sa_v1', 'e_sa_l1', 'vanne', [[36, 9], [36, 10], [36, 11]]);
   b.enigme('levier', 'sa_l2', 50, 22, { txt: 'Une seule chaîne pour deux vannes : quand l’une se lève, l’autre retombe.' }).porte('sa_v2', 'e_sa_l2', 'vanne', [[44, 23], [44, 24]]).porte('sa_v3', '!e_sa_l2 & e_sa_l3', 'vanne', [[24, 36], [25, 36]]);
   b.enigme('levier', 'sa_l3', 31, 33, { txt: 'La grande vanne du sud. Rien ne bouge, tant que celle du milieu est levée.' }).porte('sa_v4', 'e_sa_l3', 'vanne', [[32, 36], [33, 36]]).porte('sa_v5', 'e_sa_l1 & e_sa_l2 & e_sa_l3', 'vanne', [[52, 31], [52, 32]]);
-  digue(32, 38, 2, 4); digue(24, 38, 2, 2); digue(50, 28, 5, 2); digue(55, 36, 2, 4); /* la vanne aux trois leviers mène droit à celle du remblai */
+  digue(32, 38, 2, 4); digue(24, 38, 2, 2); digue(50, 26, 5, 3); digue(55, 36, 2, 4); /* la vanne aux trois leviers mène droit à celle du remblai */
   b.zone(1, 'salines', and(or(E(74, 5, 4, 2, .3), E(56, 9, 4, 2, .2), E(66, 15, 4, 3, .3), E(75, 27, 3, 4, .3), E(60, 30, 2, 3, .3), E(76, 41, 4, 2.4, .3), E(68, 38.4, 4, 1.4, .2), E(8, 15, 3, 3, .3), E(9, 38, 3, 4, .3), E(46, 44.6, 5, 1.6, .3), E(20, 44.6, 4, 1.6, .3), E(6, 21, 2, 3, .2)), not(eau)), ['herbe_seche', 'herbe']).zone(2, 'plage', eau);
   clairiere(b, or(E(6, 8, 3, 2.6), E(9, 29, 3.4, 3), E(79, 44.6, 2, 1.6), E(70, 29.6, 3.4, 2)));
   const saline = and(E(30, 4.6, 5.6, 3), (_x, z) => z > 2 && z < 7); b.cascade('sa_c', 29, 9, saline, 'e').path([[31, 9], [32, 9]], 1); b.paint((x, z) => z > 8 && z < 14 && x > 23 && x < 33 && !!b.m.water[b.i(x, z)] && !b.m.ramp[b.i(x, z)], 'sable'); /* un seul fond, du pied de la chute au grand bassin */
@@ -47,7 +47,7 @@ export const salines = () => {
   b.warp(68, 0, 5, .8, 'saulnoy', 30.5, 57.4, 'n').warp(27, 47.2, 5, .8, 'lagune', 48.5, 2.4, 's');
   b.npc({ id: 'saunier_sa', look: 'fermier:2', x: 48, z: 6, dir: 's', talk: 'saunier_salines' }).npc({ id: 'compteuse_sa', look: 'ancienne:2', x: 10, z: 31, dir: 's', talk: 'compteuse_salines' });
   b.npc({ id: 'sa1', look: 'pecheur:3', x: 48, z: 12, dir: 'n', trainer: 'sa_1', sight: 3 }).npc({ id: 'sa2x', look: 'villageoise:2', x: 25, z: 22, dir: 'n', trainer: 'sa_2', sight: 3 }).npc({ id: 'sa3x', look: 'enfant_b:4', x: 78, z: 17, dir: 's', trainer: 'sa_3', sight: 3 }).npc({ id: 'sa4', look: 'montagnard:3', x: 72, z: 29, dir: 'o', trainer: 'sa_4', sight: 3 }).npc({ id: 'sa5', look: 'garde:3', x: 31, z: 40, dir: 's', trainer: 'sa_5', sight: 7 });
-  b.chest('sal1', 5, 8, 'or', 2).chest('sal2', 54, 28, 'eclat_sagesse', 2).chest('sal3', 24, 39, 'perle', 1).chest('sal4', 69, 27, 'elixir', 1).chest('sal5', 10, 32, 'infusion', 2).chest('sal6', 79, 45, 'abysse', 3).chest('sal7', 27, 5, 'elixir_royal', 2).chest('salh1', 33, 13, 'perle', 1, true).chest('salh2', 7, 21, 'poussiere', 2, true).chest('salh3', 71, 14, 'nectar', 2, true);
+  b.chest('sal1', 5, 8, 'or', 2).chest('sal2', 54, 27, 'eclat_sagesse', 2).chest('sal3', 24, 39, 'perle', 1).chest('sal4', 69, 27, 'elixir', 1).chest('sal5', 10, 32, 'infusion', 2).chest('sal6', 79, 45, 'abysse', 3).chest('sal7', 27, 5, 'elixir_royal', 2).chest('salh1', 33, 13, 'perle', 1, true).chest('salh2', 7, 21, 'poussiere', 2, true).chest('salh3', 71, 14, 'nectar', 2, true);
   combler(b, 70, 3, [['ajonc', 4], ['pin', 2]]);
   return b.spawn(70, 3).done();
 };

@@ -71,7 +71,16 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.28.0 | `b0bc40c` |
 | v0.29.0 | [`00fd5901de`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/00fd5901de99dcdea04ec75762db2f01b04cc44e) |
 | v0.30.0 | [`444be186d4`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/444be186d4e60bc13796e6d9aba8175cef024964) |
-| v0.31.0 | dernier commit de la branche |
+| v0.31.0 | [`06eab0824d`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/06eab0824d5732badcc0ae043cc0a7e4f704c6d3) |
+| v0.31.1 | dernier commit de la branche |
+
+## v0.31.1 — Grand audit : mémoire, fluidité, brume
+
+- **Mémoire** : le jeu gardait chaque décor déjà vu, jusqu'à 1,1 Go après les 168 cartes. Il oublie maintenant les plus anciens et les recharge au besoin : environ 450 Mo, quelle que soit la durée de la partie.
+- **Fluidité** : les ombres font la moitié du travail de la carte graphique. Sur un ordinateur qui peine, elles ne sont refaites qu'une image sur deux ; sur un ordinateur rapide, rien ne change.
+- **Brume de Fangeline** : elle s'effiloche autour des buttes et des quais au lieu d'en découper le bord à la règle.
+- **Tous les duels** : les 236 dresseurs, Gardiens et rivaux ont été affrontés pour de vrai dans le moteur de combat, jusqu'à la dernière réplique : aucune erreur, aucun blocage.
+- **Salines** : la digue du coffre est plus large, et le filet d'eau d'une seule case a disparu.
 
 ## v0.31.0 — Grand audit : l'histoire, les énigmes, les grottes
 
