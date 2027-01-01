@@ -1,4 +1,4 @@
-import { MB, R, E, or, not, and, N, ruban, Shape } from '../../world/builder'; import { P, souple, etage, boiser, bord, pied, clairiere, combler, devale, barre, strates, niche, crevasse } from './outils';
+import { G } from '../../core/assets'; import { MB, R, E, or, not, and, N, ruban, Shape } from '../../world/builder'; import { P, souple, etage, boiser, bord, pied, clairiere, combler, devale, barre, strates, niche, crevasse } from './outils';
 const CENDRE: [string, number][] = [['rocher_lave', 4], ['charbon', 2], ['rocher2', 5]];
 /**
  * Fournaise : une ville de forgerons sur le flanc du volcan, coupée en deux par une coulée de lave qui sort d'une gueule de roche, tout en haut.
@@ -85,6 +85,8 @@ export const galeries_fond = () => {
   b.warp(51, 57.2, 7, .8, 'lagune', 20.5, 39.4, 's').sign(56, 52, 'Nord : Galeries de braise, et Fournaise au-dessus.\nLe feu du passage ne laisse passer personne.');
   b.npc({ id: 'ga3', look: 'montagnard:3', x: 37, z: 36, dir: 'n', trainer: 'ga3', sight: 3 }).npc({ id: 'et16', look: 'eteigneur', x: 31, z: 14, dir: 's', trainer: 'et16', talk: 'capitaine_braise', sight: 4, show: '!t_et16' });
   b.trigger(28, 11, 7, 3, 'coeur_volcan', { cond: 't_et16 & q:souffle<3' });
-  b.chest('gf1', 4, 20, 'or', 3).chest('gf2', 25, 37, 'braisette', 3).chest('gf6', 56, 46, 'griffe_ivoire', 1).chest('gf3', 59, 33, 'brasier', 1).chest('gf4', 31, 9, 'astrale', 1).chest('gf5', 33, 15, 'eclat_sagesse', 4).chest('gfh1', 9, 37, 'perle', 2, true);
+  b.chest('gf1', 4, 20, 'or', 3).chest('gf2', 25, 37, 'braisette', 3).chest('gf6', 56, 46, 'griffe_ivoire', 1).chest('gf3', 59, 33, 'brasier', 1).chest('gf4', 36, 12, 'astrale', 1).chest('gf5', 33, 15, 'eclat_sagesse', 4).chest('gfh1', 9, 37, 'perle', 2, true);
+  // la porte au soleil : on la voit dès la première visite, elle attend midi
+  b.each(or(R(30, 7, 4, 1), R(28, 8, 8, 2)), i => { b.m.solid[i] = 0; b.m.height[i] = 5; b.m.ground[i] = G('pierre'); }); for (const [id, k] of [['porte_soleil', '!gc_zenith'], ['porte_soleil_on', 'gc_zenith']]) b.prop(id, 32, 8, { rot: 0, flip: false, show: k }); b.warp(30.5, 8.7, 3, .6, 'zenith', 53, 93.2, 'n', { cond: 'gc_zenith' }).trigger(31, 9, 2, 1, 'porte_midi', { cond: '!gc_zenith & !vu_porte_midi' });
   return b.spawn(10, 9).pli([[34, 28, 40, 36, 50]]).done();
 };

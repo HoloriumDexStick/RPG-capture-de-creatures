@@ -72,7 +72,17 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.29.0 | [`00fd5901de`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/00fd5901de99dcdea04ec75762db2f01b04cc44e) |
 | v0.30.0 | [`444be186d4`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/444be186d4e60bc13796e6d9aba8175cef024964) |
 | v0.31.0 | [`06eab0824d`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/06eab0824d5732badcc0ae043cc0a7e4f704c6d3) |
-| v0.31.1 | dernier commit de la branche |
+| v0.31.1 | [`24c171a7fd`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/24c171a7fd3da16a7ad82a6e190dd79e2d8ea626) |
+| v0.32.0 | dernier commit de la branche |
+
+## v0.32.0 — La Salle sans Ombre
+
+- **Un nouveau lieu légendaire**, au cœur du volcan : l'Escalier de Midi, puis la Salle sans Ombre, où attend **Zénithar** (niveau 45). L'entrée est au fond des Galeries de braise : une porte ronde, gravée d'un soleil, qui s'ouvre quand la grande aiguille du Cadran a été mise sur midi. Le Père Mâchefer, à Fournaise, en parle.
+- **Un mécanisme nouveau : la lave fige à l'ombre.** Un grand miroir couche toutes les ombres de la montagne du même côté ; au pied de chaque obélisque, la lave prend, et l'on marche dessus. Un obélisque à six anneaux donne six pas, et il y en a de moins en moins à mesure que l'on monte. Certains roulent et se poussent.
+- **Dernier palier** : un rayon à guider de miroir en miroir jusqu'à une fleur ; un pont de lumière s'allume alors au-dessus de la lave. Un calcul essaie tous les réglages de la carte : on peut toujours revenir sur ses pas, et toujours réussir.
+- **La dernière salle** n'a aucune ombre, sauf une, immense, sans personne pour la porter. Elle se lève. Le combat a son propre décor, en plein midi ; si l'on perd ou si l'on part, Zénithar attend.
+- **À trouver en route** : sept coffres, deux dresseurs, une Veilleuse, une gnomoniste, un raccourci qui se gagne et une grotte derrière un rocher fêlé.
+- **Parties enregistrées** : sauvegarder sur un radeau ou un pont de nuage qui bouge ensuite pouvait faire reprendre la partie dans l'eau ou dans un mur. On reprend maintenant sur la rive.
 
 ## v0.31.1 — Grand audit : mémoire, fluidité, brume
 

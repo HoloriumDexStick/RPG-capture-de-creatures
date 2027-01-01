@@ -51,7 +51,7 @@ export const barre = (b: MB, s: Shape, sauf: [number, number][], L: [string, num
 export const escalier = (b: MB, x: number, sens: 'haut' | 'bas', to: string, tx: number, tz: number) => { alcove(b, x); return b.prop('escalier_' + sens, x + .5, 3.72, { r: 0, rot: 0 }).warp(x + .1, 3.2, .8, .7, to, tx, tz, 'n', { sound: 'porte' }); };
 /** grotte à plusieurs étages : chaque forme est une terrasse à son niveau (la dernière l'emporte) ; la paroi suit le niveau du sol voisin */
 export function strates(b: MB, L: [Shape, number][]): Shape {
-  const m = b.m, sol: Shape = (x, z) => x > 0 && z >= 0 && x < b.W - 1 && L.some(([s]) => s(x, z)); for (const [s, h] of L) b.level((x, z) => sol(x, z) && s(x, z), h);
+  const m = b.m, sol = fige(b, (x, z) => x > 0 && z >= 0 && x < b.W - 1 && L.some(([s]) => s(x, z))); for (const [s, h] of L) b.level((x, z) => sol(x, z) && s(x, z), h);
   // une paroi monte haut derrière et sur les côtés, mais reste basse devant : elle ne cache jamais le héros
   const H = (x: number, z: number) => b.in(x, z) && sol(x, z) ? m.height[b.i(x, z)] : 0; b.each((x, z) => !sol(x, z), (i, x, z) => { const n = Math.max(H(x, z - 1), H(x, z - 2), H(x, z - 3)), s = Math.max(H(x, z + 1), H(x, z + 2)); let c = 0; for (let j = -2; j <= 2; j++) for (let k = -2; k <= 2; k++) c = Math.max(c, H(x + k, z + j)); m.solid[i] = 1; m.height[i] = n ? Math.max(n + 1, s && s + 2) : c ? c + 3 : 4; m.ground[i] = b.void(); }); return sol;
 }
@@ -74,6 +74,8 @@ export function tailler(b: MB, L: [Shape, number][], toit: (x: number, z: number
   b.each((x, z) => !H0[b.i(x, z)], (i, x, z) => { for (let j = -3; j <= 1; j++) for (let k = -1; k <= 1; k++) if (at(x + k, z + j)) return; const bord = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => b.in(x + a, z + c) && m.height[b.i(x + a, z + c)] < m.height[i]); if (!bord && b.r.chance(.3)) b.prop(b.r.weighted(semis(x, z).map(([id, w]) => ({ id, w }))).id, x + .5 + (b.r.next() - .5) * .5, z + .5 + (b.r.next() - .5) * .5, { s: .95 + b.r.next() * .3 }); });
   return sol;
 }
+/** une forme calculée une fois pour toutes, case par case : indispensable quand on la relit souvent */
+export const fige = (b: MB, s: Shape): Shape => { const V = new Uint8Array(b.W * b.H); b.each(s, i => { V[i] = 1; }); return (x, z) => b.in(x, z) ? !!V[b.i(x, z)] : s(x, z); };
 /** échelle de grotte : une niche dans la paroi du nord, (x, z) = la niche ; on arrive et on repart par la case juste devant */
 export function niche(b: MB, x: number, z: number, sens: 'haut' | 'bas', to: string, tx: number, tz: number) {
   const m = b.m, h = m.height[b.i(x, z + 1)]; b.each((X, Z) => X >= x - 2 && X <= x + 2 && Z >= z - 4 && Z <= z, i => { m.solid[i] = 1; m.height[i] = h + 3; m.ground[i] = b.void(); m.water[i] = 0; }); b.each((X, Z) => X >= x - 1 && X <= x + 1 && Z > z && Z < z + 4 && m.height[b.i(X, Z)] === h, i => { m.path[i] = 1; });

@@ -83,14 +83,14 @@ Vesprelle · Minuitaure · Chronimbe
 | 42 | **Foretaupe** | Rouage / Roche | rare | agressif | 84 / 110 / 96 / 48 / 60 / 62 | 5 | — | Mines de Hautécaille, Route des Carriers, Caverne de Cristal |
 | 43 | **Quartzille** | Lumière / Roche | peu commun | timide | 44 / 38 / 58 / 56 / 56 / 46 | 3 | Prismosaure (avec Prisme pur) | Grotte de la cascade, Grotte des Échos, fond de la Grotte des Échos, Mines de Hautécaille, Gorges rousses, Trois-Chemins, le quatrième chemin, Route des Carriers, Caverne de Cristal, La Gorge du chant |
 | 44 | **Prismosaure** | Lumière / Roche | épique | gardien | 80 / 66 / 98 / 108 / 94 / 56 | 6 | — | Par évolution |
-| 45 | **Scaraboule** | Roche | commun | paisible | 46 / 58 / 62 / 34 / 44 / 38 | 3 | Scarasol (niveau 27, à midi (zénith)) | Route des Dunes, Gorges rousses, Tombeau des Sabliers, Route des Scories — aube, zénith |
-| 46 | **Scarasol** | Roche / Feu | rare | gardien | 80 / 98 / 102 / 74 / 76 / 52 | 6 | — | Gorges rousses, Tombeau des Sabliers, Route des Scories — aube, zénith |
+| 45 | **Scaraboule** | Roche | commun | paisible | 46 / 58 / 62 / 34 / 44 / 38 | 3 | Scarasol (niveau 27, à midi (zénith)) | Route des Dunes, Gorges rousses, Tombeau des Sabliers, Route des Scories, undefined — aube, zénith |
+| 46 | **Scarasol** | Roche / Feu | rare | gardien | 80 / 98 / 102 / 74 / 76 / 52 | 6 | — | Gorges rousses, Tombeau des Sabliers, Route des Scories, undefined — aube, zénith |
 | 47 | **Gerboisable** | Normal / Vol | peu commun | fuyard | 56 / 74 / 54 / 48 / 56 / 112 | 2 | — | Route des Dunes, Gorges rousses, Route des Salines |
 | 48 | **Chacirage** | Rêve / Feu | rare | rôdeur | 68 / 72 / 60 / 94 / 74 / 96 | 3 | — | Route des Dunes, Tombeau des Sabliers, Route des Scories, Thermes de Cendre — crépuscule, nuit |
 | 49 | **Cactipic** | Plante | commun | timide | 52 / 56 / 56 / 40 / 46 / 32 | 3 | Saguerrier (niveau 28) | Route des Dunes, Gorges rousses |
-| 50 | **Saguerrier** | Plante / Roche | rare | gardien | 90 / 106 / 88 / 58 / 72 / 56 | 5 | — | Route des Dunes, Route des Scories |
+| 50 | **Saguerrier** | Plante / Roche | rare | gardien | 90 / 106 / 88 / 58 / 72 / 56 | 5 | — | Route des Dunes, Route des Scories, undefined |
 | 51 | **Sabrelin** | Poison | commun | agressif | 44 / 58 / 42 / 46 / 42 / 62 | 2 | Cobrazier (niveau 27) | Route des Dunes, Gorges rousses, Tombeau des Sabliers, Route des Scories |
-| 52 | **Cobrazier** | Poison / Feu | rare | agressif | 78 / 88 / 70 / 98 / 74 / 80 | 4 | — | Route des Dunes, Tombeau des Sabliers, Route des Scories |
+| 52 | **Cobrazier** | Poison / Feu | rare | agressif | 78 / 88 / 70 / 98 / 74 / 80 | 4 | — | Route des Dunes, Tombeau des Sabliers, Route des Scories, undefined |
 | 53 | **Pincoffre** | Eau / Rouage | commun | timide | 46 / 58 / 66 / 30 / 46 / 34 | 3 | Crabastion (niveau 26) | Route des Salines, Route de la Corniche, Île du Phare vieux, Côte de Nacre, Récif de Nacre, Baie-des-Grues, Route du Grand Vent, la côte |
 | 54 | **Crabastion** | Eau / Rouage | rare | gardien | 82 / 100 / 116 / 48 / 78 / 40 | 6 | — | Récif de Nacre, Passe des Courants |
 | 55 | **Médusine** | Eau / Foudre | commun | paisible | 48 / 32 / 42 / 58 / 58 / 50 | 2 | Médorage (niveau 28) | petits lacs des Cimes, Gouffre, anneau noyé, étangs du sud et de l’ouest, Côte de Nacre, Récif de Nacre, Grotte des Abysses, Passe des Courants — crépuscule, nuit |
@@ -112,10 +112,10 @@ Vesprelle · Minuitaure · Chronimbe
 | 71 | **Feufollaire** | Obscur / Feu | rare | rôdeur | 70 / 50 / 72 / 112 / 88 / 78 | 4 | — | Fond du Gouffre, Marais de Fangeline, Cœur de braise — nuit |
 | 72 | **Nénufée** | Plante / Rêve | peu commun | joueur | 50 / 32 / 48 / 60 / 60 / 46 | 3 | Lotusine (lien ≥ 120) | Gouffre, anneau luisant, Cœur de Sylvombre, Route des Saules, Bois des Songes, Étangs des Tremblants, Bassins de carrière, Route des Digues, Marais de Fangeline, Grande serre *(à venir)*, Jardin des Songes — aube, zénith |
 | 73 | **Lotusine** | Plante / Rêve | épique | paisible | 82 / 54 / 76 / 108 / 104 / 72 | 4 | — | Étangs des Tremblants, Bassins de carrière, Jardin des Songes |
-| 74 | **Veaulcan** | Feu / Roche | commun | paisible | 58 / 58 / 58 / 40 / 44 / 34 | 3 | Taurogne (niveau 30) | Route des Scories, Galeries de braise, Cœur de braise |
+| 74 | **Veaulcan** | Feu / Roche | commun | paisible | 58 / 58 / 58 / 40 / 44 / 34 | 3 | Taurogne (niveau 30) | Route des Scories, Galeries de braise, Cœur de braise, undefined |
 | 75 | **Taurogne** | Feu / Roche | rare | agressif | 106 / 112 / 98 / 66 / 68 / 52 | 6 | — | Galeries de braise, Cœur de braise |
-| 76 | **Fourmilave** | Feu / Rouage | peu commun | paisible | 84 / 88 / 82 / 72 / 66 / 62 | 4 | — | Gouffre, anneau des racines, Route des Scories, Galeries de braise, Cœur de braise |
-| 77 | **Flambrose** | Feu / Vol | rare | paisible | 70 / 56 / 58 / 98 / 76 / 94 | 3 | — | Thermes de Cendre, Galeries de braise, Cœur de braise |
+| 76 | **Fourmilave** | Feu / Rouage | peu commun | paisible | 84 / 88 / 82 / 72 / 66 / 62 | 4 | — | Gouffre, anneau des racines, Route des Scories, Galeries de braise, Cœur de braise, undefined |
+| 77 | **Flambrose** | Feu / Vol | rare | paisible | 70 / 56 / 58 / 98 / 76 / 94 | 3 | — | Thermes de Cendre, Galeries de braise, Cœur de braise, undefined |
 | 78 | **Manchotte** | Glace | commun | joueur | 54 / 46 / 52 / 48 / 50 / 42 | 3 | Empergel (niveau 29) | Névé d’Aubegivre |
 | 79 | **Empergel** | Glace | rare | gardien | 92 / 78 / 96 / 88 / 92 / 52 | 5 | — | Névé d’Aubegivre |
 | 80 | **Lapivre** | Glace | commun | fuyard | 44 / 46 / 42 / 50 / 46 / 68 | 2 | Lièvrost (niveau 28, à l’aube) | Route des Nuages, Névé d’Aubegivre |
@@ -127,8 +127,8 @@ Vesprelle · Minuitaure · Chronimbe
 | 86 | **Tonnermine** | Foudre | rare | agressif | 72 / 88 / 62 / 96 / 70 / 118 | 3 | — | Sommet des Crêtes — crépuscule |
 | 87 | **Cervolant** | Foudre / Vol | rare | joueur | 66 / 58 / 54 / 96 / 72 / 102 | 3 | — | Crêtes d’Ardoise, Sommet des Crêtes, Route des Ajoncs, Route de la Corniche, Baie-des-Grues, Route des Nuages, Route du Grand Vent, Route du Grand Vent, la côte |
 | 88 | **Gravelin** | Roche / Rouage | commun | gardien | 50 / 52 / 70 / 34 / 46 / 26 | 4 | Mégalourd (niveau 32) | fond de la Grotte des Échos, Mines de Hautécaille, Tombeau des Sabliers, Route des Carriers, Caverne de Cristal, La Gorge du chant, Cœur de braise, Grand Cadran |
-| 89 | **Mégalourd** | Roche / Rouage | épique | gardien | 100 / 114 / 128 / 62 / 76 / 28 | 6 | — | La Gorge du chant, Cœur de braise, Grand Cadran |
-| 90 | **Tictaquin** | Rouage | peu commun | joueur | 44 / 46 / 54 / 48 / 48 / 56 | 3 | Horlogarde (12 Nimbes brisés) | Gouffre, anneau luisant, Fond du Gouffre, Tombeau des Sabliers, Trois-Chemins, le quatrième chemin, La Gorge du chant, Grand Cadran |
+| 89 | **Mégalourd** | Roche / Rouage | épique | gardien | 100 / 114 / 128 / 62 / 76 / 28 | 6 | — | La Gorge du chant, Cœur de braise, undefined, Grand Cadran |
+| 90 | **Tictaquin** | Rouage | peu commun | joueur | 44 / 46 / 54 / 48 / 48 / 56 | 3 | Horlogarde (12 Nimbes brisés) | Gouffre, anneau luisant, Fond du Gouffre, Tombeau des Sabliers, Trois-Chemins, le quatrième chemin, La Gorge du chant, undefined, Grand Cadran |
 | 91 | **Horlogarde** | Rouage / Lumière | épique | gardien | 82 / 94 / 100 / 90 / 84 / 68 | 6 | — | Grand Cadran |
 | 92 | **Encrelet** | Obscur / Eau | peu commun | timide | 46 / 42 / 44 / 60 / 50 / 58 | 2 | Calligrieuvre (niveau 30) | Gouffre, anneau luisant, Fond du Gouffre, Grotte des Abysses, Passe des Courants, La Gorge du chant, Grand Cadran, Jardin des Songes |
 | 93 | **Calligrieuvre** | Obscur / Rêve | épique | gardien | 80 / 58 / 72 / 114 / 92 / 74 | 4 | — | Grotte des Abysses, Grand Cadran |

@@ -1,0 +1,9 @@
+// Ombres posées à plat sur un sol : celle d'un obélisque, celle d'un Nimbe plus grand que nature.
+import * as THREE from 'three';
+import { planche, image } from '../core/assets';
+const TEINTE = '#2a1030';
+const plat = (c: HTMLCanvasElement, w: number, h: number, o: number) => { const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; const g = new THREE.PlaneGeometry(w, h); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: o, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.renderOrder = 1; return m; };
+/** une case de l'ombre d'un obélisque, le long de X ; la dernière finit en pointe */
+export function voileOmbre(fin: 0 | 1) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d')!; x.fillStyle = TEINTE; for (let i = 0; i < 64; i++) { const u = i / 63, l = fin ? i < 26 ? 22 : Math.max(0, 27 * (1 - (i - 26) / 30)) : 22; if (l > 0) x.fillRect(i, Math.round(32 - l), 1, Math.round(l * 2)); void u; } const g = new THREE.Group(), m = plat(c, 1, 1, .46); m.position.y = .012; g.add(m); return g; }
+/** l'ombre d'un Nimbe, prise sur son propre dessin : `w` cases de large */
+export async function ombreDe(nom: string, w: number) { const P = await planche(nom), [x, y, a, b] = P.rf[0], im = await image(P.f), c = document.createElement('canvas'); c.width = a; c.height = b; const k = c.getContext('2d')!; k.drawImage(im, x, y, a, b, 0, 0, a, b); const d = k.getImageData(0, 0, a, b), v = [1, 3, 5].map((_, i) => parseInt(TEINTE.slice(1 + i * 2, 3 + i * 2), 16)); for (let i = 0; i < d.data.length; i += 4) { const o = d.data[i + 3] > 100; for (let j = 0; j < 3; j++) d.data[i + j] = v[j]; d.data[i + 3] = o ? 255 : 0; } k.putImageData(d, 0, 0); const m = plat(c, w, w * b / a, .62); m.position.y = .02; return m; }

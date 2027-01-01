@@ -43,6 +43,7 @@ export const REGIONS: Region[] = [
   { id: 'cristal', nom: 'Caverne de Cristal', x: 486, y: 233, r: 22, niv: '29-34', liens: [] },
   { id: 'fournaise', nom: 'Fournaise', x: 70, y: 280, r: 58, niv: '30-36', liens: [] },
   { id: 'neige', nom: 'Névé d’Aubegivre', x: 578, y: 108, r: 44, niv: '36-42', route: true, liens: [['aubegivre']] },
+  { id: 'zenith', nom: 'L’Escalier de Midi', x: 104, y: 263, r: 20, niv: '41-45', liens: [] },
   { id: 'aubegivre', nom: 'Aubegivre', x: 597, y: 149, r: 34, niv: '', liens: [['verger_verre']] },
   { id: 'verger_verre', nom: 'Le Verger de Verre', x: 600, y: 162, r: 22, niv: '41-45', liens: [] },
   { id: 'cadran', nom: 'Le Grand Cadran', x: 112, y: 62, r: 34, niv: '44-50', liens: [] },

@@ -61,6 +61,7 @@ export const TABLES: Record<string, Enc[]> = {
   thermes: T([28, 32], 'Têtarseau:20 Coquiluit:16 Vasouille:14 Flambrose:12 Chacirage:12 Cabrioche:12 Libellame:10 Limaphare:4 Alligorge:3', { Têtarseau: { eau: true }, Coquiluit: {} }),
   volcan: T([30, 34], 'Veaulcan:28 Suiechat:18 Fourmilave:20 Chuchauve:12 Flambrose:8 Fumatou:6 Taurogne:4 Murmurion:4'),
   braises: T([32, 36], 'Veaulcan:26 Fourmilave:24 Flambrose:16 Gravelin:12 Tisonnet:1 Fumatou:6 Taurogne:6 Feufollaire:5 Mégalourd:2'),
+  midi: T([41, 44], 'Veaulcan:24 Scaraboule:18 Fourmilave:18 Flambrose:14 Tictaquin:10 Scarasol:6 Saguerrier:4 Cobrazier:4 Mégalourd:2', { Tictaquin: { h: undefined } }),
   neige: T([36, 42], 'Manchotte:24 Lapivre:22 Mammouflon:20 Sanglacial:6 Empergel:5 Renardore:3 Lièvrost:4 Mastoneige:3'),
   ruines: T([42, 48], 'Gravelin:20 Tictaquin:20 Cadranuit:12 Encrelet:12 Mégalourd:5 Horlogarde:3 Masquerin:9 Calligrieuvre:4 Vesperoup:6'),
   parc: T([29, 32], 'Grignotin:16 Champidou:20 Roselane:18 Abeillon:14 Hiboulette:12 Loirgueil:12 Mousselin:3 Cocolampe:5'),

@@ -152,6 +152,11 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.31.0 | un ruisseau coupé par un chemin tracé après le pont | tracer les chemins, puis l'eau, puis le pont | `cartes` : flaque isolée |
 | v0.31.0 | le bord d'une terrasse de grotte tranché à la règle | rebord de roche irrégulier dans `terrain.ts` | à l'œil |
 | v0.31.0 | deux cartes qui donnent le même nom à un obstacle ou à une scène | préfixe propre à chaque carte | `histoire` |
+| v0.32.0 | une paroi dressée devant la première case d'un chemin d'ombre | la roche au sud d'un passage reste à sa hauteur, jamais relevée après coup | vue du joueur |
+| v0.32.0 | une terrasse rétrécie qui perd le chemin arrivant par l'escalier | relancer le calcul de l'énigme après **chaque** retouche de la forme | `énigmes` : trésor et miroir atteints |
+| v0.32.0 | un combat éclairé de nuit dans une salle où il est toujours midi | la lumière du combat suit celle de la carte (`soleil`) | à l'œil |
+| v0.32.0 | un pont de lumière allumé, mais infranchissable : le calcul disait oui, le jeu disait non | traverser **à pied**, dans le vrai jeu, chaque passage qu'une énigme ouvre, jusqu'à la carte suivante | au clavier |
+| v0.32.0 | une forme recalculée des millions de fois : trente secondes pour ouvrir la carte | `fige` calcule la forme une fois | `cartes` : temps d'ouverture |
 
 ## À reprendre
 
