@@ -48,7 +48,7 @@ export const nuages = () => {
   const sur = (k: number, f: Shape): Shape => (x, z) => f(x, z) && h(x, z) === k && !M.water[b.i(x, z)], etang = E(19.6, 64.6, 3.8, 2.6, .2);
   // les herbes hautes des alpages, et les Nimbes de la mare
   const pre = or(sur(3, or(E(19, 60.4, 5, 2, .25), E(28, 60, 3, 2.4, .25), E(11, 65, 2.6, 2.6, .2), E(33, 79, 4, 2, .2))), sur(5, or(E(57, 65, 4, 3, .25), E(62, 57.4, 3, 2.4, .25), E(29.6, 26, 3, 2, .2), E(17, 43, 2, 3, .2))), sur(7, or(E(58, 21.4, 4, 2, .2), E(76, 23.6, 4, 2, .2), E(105, 21, 3, 2, .2))), sur(1, or(E(92, 70, 3.4, 2.6, .2), E(94, 63, 2.4, 2.4, .2))));
-  b.zone(1, 'nuages', pre, ['herbe', 'herbe2']).zone(2, 'mare', etang);
+  b.zone(1, 'nuages', pre, ['herbe', 'herbe2']).zone(2, 'mare_cimes', etang);
   const coins = or(sur(3, or(E(13, 56.6, 4, 3, .2), E(8, 71, 3, 2, .1), E(24, 65, 2.4, 2, .1))), sur(5, or(ilot, quai, E(37, 41, 3, 2.4, .1), E(27, 25, 3, 2.4, .1), R(32, 36, 7, 5))), sur(7, or(E(62, 17, 4, 2.4, .1), E(80, 9, 2.6, 2, .1), E(103, 30, 3, 2.4, .1), E(100, 21, 3, 3, .1))), sur(1, E(96, 59, 3, 3, .1)));
   sylve(b, or(coins, palier, etang), CRETE, BAS);
   b.each(R(80, 63, 9, 13), (i, x, z) => { if (h(x, z) !== 5 || C(x, z)) return; M.ground[i] = G('eboulis'); M.path[i] = 0; M.zone[i] = 0; M.solid[i] = 1; });

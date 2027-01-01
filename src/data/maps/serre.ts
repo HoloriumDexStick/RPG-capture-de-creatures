@@ -38,7 +38,7 @@ export const grande_serre = () => {
   M(1, 19, 45); M(2, 47, 41); M(3, 17, 32); M(4, 51, 24); M(5, 20, 24);
   L('ab', 23, 47); L('ad', 15, 44); L('bc', 36, 46); L('cf', 49, 37); L('di', 19, 34); L('ij', 32, 34); L('dn', 9, 34); L('kg', 22, 23); L('gk', 29, 22); bac('f', 51, 26); bac('d', 13, 33);
   // la grille de l'ouest ne s'ouvre que d'en haut
-  b.enigme('levier', 'gs_l', 8, 24, { txt: 'Un levier de fonte, sous la mousse. Il tient la grille d’en bas.' }).porte('gs_g', 'e_gs_l', 'grille', [[9, 28], [10, 28], [11, 28]]);
+  b.enigme('levier', 'gs_l', 8, 24, { txt: 'Un levier de fonte, sous la mousse. Il tient la grille d’en bas.' }).porte('gs_g', 'e_gs_l', 'grille', [[8, 28], [9, 28], [10, 28], [11, 28]]);
   b.warp(15, 61.2, 6, .8, 'serre', 41, 29, 's').warp(42, 4, 2, .8, 'jardin_songes', 20, 45.4, 'n');
   V.murs(b, (x, z) => z > 59 || x > 40 && x < 45 && z < 6);
   // le sas du jardin : un couloir de verre qui s'en va vers le nord

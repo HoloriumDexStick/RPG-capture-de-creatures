@@ -4,8 +4,9 @@ export const cascade = () => {
   const b = new MB('cascade', 'Grotte de la Cascade', 'grotte', 34, 36, { ground: 'grotte', side: 'f_grotte', music: 'grotte', sub: 'Derrière l’eau, une autre lumière', seed: 219, base: 4, dark: .5, indoor: true, amb: 'grotte' });
   const lac = or(E(15, 16.5, 5, 3.6, .2), R(14, 10, 3, 5)), haut = or(E(26, 9, 5.4, 4.6, .2), R(20, 6, 5, 6), R(23, 11, 7, 4)), corniche = R(9, 5, 11, 5), ouest = or(E(6, 11, 4.4, 3.6, .15), R(4, 6, 5, 9));
   const sol = strates(b, [[or(R(12, 27, 7, 9), E(15, 25, 8, 4.6, .2), E(15, 18, 10, 7.6, .2), R(20, 15, 10, 7), R(25, 19, 5, 17), R(4, 14, 5, 7)), 1], [haut, 3], [ouest, 3], [corniche, 5]]);
-  b.lake(and(lac, (x, z) => z > 9), 'galets', 'pierre').each(R(14, 5, 3, 5), i => { b.m.water[i] = 1; b.m.path[i] = 0; }).bridge(14, 6, 3, 2);
-  b.path([[15, 34], [15, 26], [8, 22], [6, 18]], 2, 'pierre').path([[15, 26], [22, 21], [27, 21], [27, 34]], 2, 'pierre').path([[6, 12], [9, 7], [22, 7], [26, 9]], 2, 'pierre');
+  b.lake(and(lac, (x, z) => z > 9), 'galets', 'pierre');
+  b.path([[15, 34], [15, 26], [8, 22], [6, 18]], 2, 'pierre').path([[15, 26], [22, 21], [27, 21], [27, 34]], 2, 'pierre').path([[6, 12], [9, 7], [22, 7], [26, 9]], 2, 'pierre'); // le ruisseau sort de la roche, passe sous le pont et tombe d'un seul front
+  b.each(R(14, 5, 3, 5), i => { b.m.water[i] = 1; b.m.path[i] = 0; }).bridge(14, 6, 3, 2);
   b.stairs(5, 15, 'n', 2).stairs(8, 7, 'e', 2).stairs(20, 7, 'o', 2); devale(b, 26, 11);
   b.gisement('', [[11, 25, 1.1], [6, 20, .9], [30, 8, 1.1], [18, 6, .9]]).props('torche', [[12, 30], [25, 30], [10, 5]]);
   b.zone(1, 'cascade', and(sol, not(or(lac, R(12, 30, 7, 6), R(25, 28, 5, 8), R(13, 4, 5, 7))))).scatter([['stalagmite', 4], ['rocher2', 2]], .08, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 4], ['champi_bleu', 1]], .08, sol, { gap: 1 });
@@ -32,7 +33,7 @@ export const grotte = () => {
   niche(b, 36, 17, 'haut', 'grotte_haut', 9.5, 30.4); niche(b, 54, 6, 'haut', 'grotte_haut', 41.5, 7.4); niche(b, 8, 37, 'bas', 'grotte_bas', 9.5, 17.4); niche(b, 8, 9, 'bas', 'grotte_bas', 43.5, 7.4);
   b.props('torche', [[30, 53], [44, 40], [49, 4]]).props('lampe_mine', [[35, 44], [45, 30], [45, 4]]);
   b.gisement('', [[22, 39, 1.1], [54, 43, 1.3], [49, 27, 1], [27, 33, .8], [24, 7, 1.1], [5, 12, .9], [52, 12, .9]]);
-  b.zone(1, 'grotte', and(sol, or(E(15, 40, 8, 5), E(49, 43, 9, 5), E(43, 24, 8, 6), E(29, 8, 7, 4), E(18, 27, 13, 8), E(32, 44, 9, 5)))).zone(2, 'mare', and(lac, bas));
+  b.zone(1, 'grotte', and(sol, or(E(15, 40, 8, 5), E(49, 43, 9, 5), E(43, 24, 8, 6), E(29, 8, 7, 4), E(18, 27, 13, 8), E(32, 44, 9, 5)))).zone(2, 'mare_bois', and(lac, bas));
   b.scatter([['stalagmite', 5], ['rocher', 1], ['rocher2', 3]], .1, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 4], ['champi_bleu', 1]], .06, sol, { gap: 1 });
   b.beacon('grotte', 32, 45).sign(34, 50, 'Grotte des Échos. Sud : Sylvombre. Nord : Crêtes d’Ardoise.\nGrille baissée : passer par les hautes galeries.');
   b.warp(29, 57.2, 7, .8, 'foret', 64.5, 2.2, 's').warp(44, 0, 6, .8, 'cretes', 24, 71.2, 'n');
@@ -69,7 +70,7 @@ export const grotte_bas = () => {
   b.block('gb_o', 'rocher_fele', [[43, 17], [44, 17]]).each(and(sol, R(37, 17, 14, 1)), (i, x) => { if (x < 43 || x > 44) { b.m.solid[i] = 1; b.m.height[i] = 4; b.m.ground[i] = b.void(); } });
   niche(b, 9, 16, 'haut', 'grotte', 8.5, 38.4); niche(b, 43, 6, 'haut', 'grotte', 8.5, 10.4);
   b.gisement('', [[6, 20, .9], [25, 21, .9], [40, 27, .9], [47, 13, 1], [31, 11, .8]]).props('champi_bleu', [[32, 30], [35, 27], [22, 37], [46, 10]]);
-  b.zone(1, 'profondeurs', and(sol, not(or(lac, abri, ouest, corniche)))).zone(2, 'mare', and(lac, bas)).scatter([['stalagmite', 6], ['rocher2', 3]], .1, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 3], ['champi_bleu', 2]], .08, sol, { gap: 1 });
+  b.zone(1, 'profondeurs', and(sol, not(or(lac, abri, ouest, corniche)))).zone(2, 'mare_bois', and(lac, bas)).scatter([['stalagmite', 6], ['rocher2', 3]], .1, sol, { gap: 1, sep: 1 }).scatter([['petits_champi', 3], ['champi_bleu', 2]], .08, sol, { gap: 1 });
   b.npc({ id: 'gr4', look: 'archiviste', x: 29, z: 34, dir: 's', trainer: 'gr4', sight: 3 }).chest('gb1', 24, 11, 'coeur_givre', 1).chest('gb2', 15, 19, 'prisme_pur', 1).chest('gb3', 38, 29, 'gourde', 1).chest('gb4', 46, 9, 'argent', 3);
   return b.spawn(9, 19).pli([]).done();
 };

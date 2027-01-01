@@ -82,7 +82,7 @@ export const coeur = () => {
   for (const [n, x, z] of [['aube', 13, 11], ['zenith', 16, 8], ['soir', 24, 8], ['nuit', 27, 11]] as [string, number, number][]) b.prop(`heure_${n}_on`, x + .5, z + .5, { r: .74 });
   for (const [x, z, c] of [[20, 9, 0xffe2a0], [20, 20, 0xc8d4ff], [20, 34, 0xa8b8ff], [20, 48, 0xa8b8ff], [20, 59, 0xfff0c8]] as [number, number, number][]) b.light(x + .5, z + .5, 4, c, 12, 11); for (const [x, z] of [[10, 34], [10, 48], [31, 41], [30, 54]]) b.light(x, z, 2, 0xffb860, 9, 9);
   b.npc({ id: 'noctar', look: 'noctar', x: 20, z: 10, dir: 'n', talk: 'noctar_fin', show: '!fin' }).npc({ id: 'chronimbe_c', look: '', x: 20, z: 10, dir: 's', talk: 'chronimbe', creature: 'Chronimbe', size: 2.2, show: 'fin & !chronimbe_pris' });
-  b.warp(18, 61.2, 5, .8, 'cadran', 46.5, 14.4, 's'); b.trigger(17, 14, 7, 2, 'noctar_fin', { cond: '!fin' }).trigger(16, 54, 9, 3, 'arrivee_coeur', { cond: '!vu_coeur' });
+  b.warp(18, 61.2, 5, .8, 'cadran', 46.5, 14.4, 's'); b.trigger(17, 14, 7, 2, 'noctar_fin', { cond: '!fin' }).trigger(16, 54, 9, 3, 'arrivee_coeur', { cond: '!vu_gc_coeur' });
   b.spawn(20, 59).done();
   // les fosses et leurs rouages : creusés après coup, sinon elles seraient comblées comme un recoin sans issue
   b.each(fosse, i => { M.height[i] = 0; M.solid[i] = 1; M.ground[i] = G('email'); });

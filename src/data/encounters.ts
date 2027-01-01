@@ -5,6 +5,8 @@ const J: Phase[] = ['aube', 'zenith'], N: Phase[] = ['crepuscule', 'nuit'], T = 
 export const TABLES: Record<string, Enc[]> = {
   plaine: T([3, 6], 'Grignotin:28 Plumiau:26 Chenillume:18 Abeillon:16 Têtarseau:8 Louvio:10 Hiboulette:12 Marcaillou:6 Suiechat:3', { Louvio: { h: N } }),
   mare: T([4, 8], 'Têtarseau:40 Coquiluit:20 Lotlune:1', { Têtarseau: { eau: true } }),
+  mare_bois: T([10, 14], 'Têtarseau:36 Coquiluit:24 Lotlune:2', { Têtarseau: { eau: true } }),
+  mare_cimes: T([30, 34], 'Têtarseau:24 Coquiluit:22 Médusine:14 Lotlune:3', { Têtarseau: { eau: true }, Médusine: { eau: true, h: N } }),
   cascade: T([7, 10], 'Chuchauve:30 Têtarseau:22 Coquiluit:22 Marcaillou:18 Quartzille:3'),
   verger: T([6, 9], 'Abeillon:26 Grignotin:20 Chenillume:18 Plumiau:18 Champidou:8 Louvio:12 Hiboulette:14 Suiechat:8 Loirgueil:3'),
   petales: T([8, 10], 'Abeillon:22 Plumiau:20 Chenillume:18 Grignotin:14 Champidou:14 Louvio:12 Hiboulette:12 Loirgueil:6'),
@@ -37,7 +39,7 @@ export const TABLES: Record<string, Enc[]> = {
   ile_phare: T([24, 27], 'Pincoffre:22 Coquiluit:20 Follette:14 Lanterlotte:12 Plumiau:16 Tortîlot:8', { Lanterlotte: { h: N }, Follette: { h: N } }),
   plage: T([19, 25], 'Pincoffre:28 Coquiluit:18 Tortîlot:10 Têtarseau:8 Hippocorail:14 Médusine:18 Plumiau:10', { Hippocorail: { eau: true }, Médusine: { eau: true, h: N }, Tortîlot: {} }),
   recif: T([24, 30], 'Hippocorail:26 Médusine:22 Pincoffre:18 Tortîlot:14 Poulalgue:6 Chevalgue:2 Limaphare:5 Crabastion:4 Médorage:3', Object.fromEntries('Hippocorail Médusine Tortîlot Poulalgue Chevalgue Médorage'.split(' ').map(k => [k, { eau: true }]))),
-  abysse: T([27, 33], 'Lanterlotte:32 Chuchauve:12 Médusine:14 Encrelet:18 Lanterreur:7 Abyssaire:2 Murmurion:8 Calligrieuvre:1', { Médusine: { h: undefined } }),
+  abysse: T([21, 25], 'Lanterlotte:32 Chuchauve:12 Médusine:14 Encrelet:18 Lanterreur:7 Abyssaire:2 Murmurion:8 Calligrieuvre:1', { Médusine: { h: undefined } }),
   passe: T([25, 29], 'Hippocorail:20 Médusine:20 Tortîlot:18 Poulalgue:14 Encrelet:12 Chevalgue:4 Limaphare:5 Crabastion:3 Médorage:4', Object.fromEntries('Hippocorail Médusine Tortîlot Poulalgue Encrelet Chevalgue Limaphare Crabastion Médorage'.split(' ').map(k => [k, { eau: true }]))),
   baie: T([25, 28], 'Plumiau:18 Loirgueil:14 Cabrioche:14 Libellame:16 Roselane:12 Pincoffre:14 Louvio:10 Cervolant:4'),
   futs: T([24, 28], 'Loirgueil:20 Hiboulette:16 Champidou:16 Louvio:14 Marcaillou:12 Grignotin:10 Cocolampe:6 Mycélion:4 Sylvaïeul:2', { Hiboulette: { h: N } }),

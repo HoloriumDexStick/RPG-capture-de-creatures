@@ -37,7 +37,7 @@ def({
   async coeur_lucioles(g) { F().lu_coeur = 1; await g.look(30.5, 9.5); g.sound('aura'); await g.say(null, 'Le Cœur du bois. Toutes les lucioles du pays semblent s’être donné rendez-vous sous cet arbre.', undefined); await g.say(null, 'Il fait nuit, et pourtant tu vois chaque feuille.'); await g.look(null); },
   // ---- Grand-Midi
   async portier(g, n) {
-    const q = g.q('heure'), t = (...L: string[]) => g.talk(n!, 'Portier Ponctuel', ...L); if (q >= 3 || S.g.bag.sceau_seve) return t('Il est l’heure qu’il est, et tu le sais. Passe donc.');
+    const q = g.q('heure'), t = (...L: string[]) => g.talk(n!, 'Portier Ponctuel', ...L); if (q >= 3 || S.g.bag.sceau_seve && !q) return t('Il est l’heure qu’il est, et tu le sais. Passe donc.');
     if (!q) { await t('Halte. Cette porte ouvre à l’heure juste. Or nous avons quatre horloges, et elles donnent quatre heures.', 'Une seule est juste. Chaque quartier a son horloger : va les écouter tous les quatre.', 'Attention : un seul des quatre dit la vérité. Les trois autres mentent. C’est une vieille querelle.'); return g.quest('heure', 1); }
     if (q === 1) return t(`Un seul horloger dit vrai. Une seule horloge est juste. Écoute-les tous les quatre, puis reviens. (${HORLOGERS.filter(h => F()['hq_' + h]).length} sur 4)`);
     const r = await g.ask<string>('Portier Ponctuel', 'Alors ? Quelle horloge est juste ?', [...HORLOGERS.map(h => [NOM_H[h], h] as [string, string]), ['Relire mon carnet', 'carnet'], ['Je réfléchis', '']], n!.d.look, '');

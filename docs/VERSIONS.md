@@ -70,7 +70,23 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.27.1 | `6751ce9` |
 | v0.28.0 | `b0bc40c` |
 | v0.29.0 | [`00fd5901de`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/00fd5901de99dcdea04ec75762db2f01b04cc44e) |
-| v0.30.0 | dernier commit de la branche |
+| v0.30.0 | [`444be186d4`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/444be186d4e60bc13796e6d9aba8175cef024964) |
+| v0.31.0 | dernier commit de la branche |
+
+## v0.31.0 — Grand audit : l'histoire, les énigmes, les grottes
+
+- **Un joueur automatique** part d'une nouvelle partie et va jusqu'au générique, trois fois, par trois chemins différents : il visite les 168 cartes, joue les scènes, mène toutes les quêtes et gagne les sept Sceaux (`node tools/test.mjs histoire`). Les 602 scènes qu'il a rencontrées ont ensuite été rejouées dans le vrai jeu (combats gagnés d'office).
+- **Histoire réparée** :
+  - six personnages disaient les répliques d'un autre, et la quête du cerf-volant ne pouvait pas se finir ;
+  - le journal pouvait annoncer une étape trop tôt (les anciennes parties sont corrigées à l'ouverture), et l'Archiviste donnait de vieux conseils ;
+  - la quête de l'heure pouvait devenir impossible après le premier Sceau ;
+  - l'arrivée à Fournaise était sautée si l'on venait par la mer.
+- **Chemins bouchés rouverts** : un gisement de cristaux fermait, à pied, la galerie est de la Grotte des Marées, donc la suite de l'histoire ; un tas de sel fermait une digue des Salines ; onze coffres et habitants étaient pris dans une falaise.
+- **Énigmes que l'on pouvait contourner** : croûte tiède des Galeries de braise, racines du Bois aux Lucioles, première vanne des Salines, grille de la grande serre. La vanne aux trois leviers ouvre enfin un vrai raccourci.
+- **Ronces et rochers fêlés** : ceux de Rochelande et des Gorges rousses partageaient le même souvenir ; en ouvrir un ouvrait l'autre.
+- **Grottes** : le bord des terrasses est un rebord de roche irrégulier, plus un trait à la règle. Le ruisseau de la Grotte de la Cascade passe sous son pont, et la chute de lave des Galeries tombe dans un bassin.
+- **Niveaux** : les mares de Sylvombre, des Échos, des Crêtes et des Cimes suivent leur région au lieu de rester au niveau 4 à 8 ; la Grotte des Marées, trop forte pour son moment, redescend de 27-33 à 21-25.
+- **Nouveaux contrôles** : un levier s'atteint à pied, une porte ferme vraiment quelque chose, aucun nom de scène, de souvenir ou d'obstacle n'est utilisé deux fois, aucune flaque oubliée.
 
 ## v0.30.0 — Le Grand Cadran, et la fin de l'histoire
 

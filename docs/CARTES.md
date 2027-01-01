@@ -146,6 +146,12 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.30.0 | des ronces contournées par un couloir d’une case | prolonger le mur jusqu’au bord du vide | `progression` (« ne ferme rien ») |
 | v0.30.0 | des fosses rebouchées toutes seules dans une salle sombre | les creuser après `done()` | à l’œil |
 | v0.30.0 | un combat de fin dans un décor de grotte ordinaire | un lieu unique a son arène (`LIEUX` dans `arenas.ts`) | à l’œil |
+| v0.31.0 | un coffre ou un habitant pris dans la falaise, une fois la carte pliée | `niches` le ramène sur une case libre et visible | `cartes` : à hauteur de main |
+| v0.31.0 | un gisement ou un tas de sel posé au milieu d'un passage de deux cases | un objet plein se pose contre une paroi, jamais dans un goulet | `énigmes` : tout levier s'atteint à pied |
+| v0.31.0 | un anneau de lave ouvert par le pli, une porte plus étroite que son passage | vérifier le tour complet **après** le pli ; la porte couvre tout le passage | `énigmes` : « se contourne » |
+| v0.31.0 | un ruisseau coupé par un chemin tracé après le pont | tracer les chemins, puis l'eau, puis le pont | `cartes` : flaque isolée |
+| v0.31.0 | le bord d'une terrasse de grotte tranché à la règle | rebord de roche irrégulier dans `terrain.ts` | à l'œil |
+| v0.31.0 | deux cartes qui donnent le même nom à un obstacle ou à une scène | préfixe propre à chaque carte | `histoire` |
 
 ## À reprendre
 

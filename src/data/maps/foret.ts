@@ -27,7 +27,7 @@ export const foret = () => {
   b.mass(or(R(4, 5, 80, 4), R(74, 27, 6, 3), R(78, 29, 8, 4), R(73, 33, 4, 13), R(73, 45, 13, 2)), BOIS);
   b.saut(39, 13, 2, 'e');
   b.zone(1, 'foret', and(or(E(36, 29, 4, 3, .3), E(58, 28, 3.6, 2.6, .3), E(80, 37, 3, 3, .3), E(13, 58, 5, 3.4, .3), E(18, 53, 3, 2.4, .3), E(56, 63, 4, 3, .3), E(60, 47, 4, 2.4, .3)), not(riv)), ['fougere', 'herbe', 'fougere']);
-  b.zone(2, 'coeur', and(or(E(15, 16, 4, 4, .3), E(35, 18, 4, 3, .3), E(77, 11, 4, 3, .3), E(71, 57, 5, 3, .3)), not(riv)), ['fougere', 'herbe2']).zone(3, 'mare', riv);
+  b.zone(2, 'coeur', and(or(E(15, 16, 4, 4, .3), E(35, 18, 4, 3, .3), E(77, 11, 4, 3, .3), E(71, 57, 5, 3, .3)), not(riv)), ['fougere', 'herbe2']).zone(3, 'mare_bois', riv);
   b.each(creux, i => { b.m.solid[i] = 0; b.m.path[i] ||= 2; });
   sylve(b, or(creux, E(24, 16, 9.4, 6.6), R(3, 38, 40, 8), E(24, 44, 6, 4), E(50, 12, 3, 2), E(31, 9, 2, 1.6)), BOIS, [['fougere', 4], ['buisson', 4], ['petits_champi', 2], ['champignon', 1]]);
   barre(b, R(10, 68, 11, 2), [[14, 68], [15, 68], [16, 68], [14, 69], [15, 69], [16, 69]], [['buisson', 3], ['fougere', 2]]);

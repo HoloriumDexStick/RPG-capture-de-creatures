@@ -33,7 +33,7 @@ export const fournaise = () => {
   b.warp(35, 0, 5, .8, 'scories', 38.5, 89.4, 'n');
   b.npc({ id: 'petronille', look: 'g_braise', x: 63, z: 10, dir: 's', talk: 'petronille' }).npc({ id: 'fo_ap', look: 'forgeronne', x: 24, z: 50, dir: 's', talk: 'forgeronne_fournaise' }).npc({ id: 'fo_vi', look: 'villageoise:2', x: 33, z: 29, dir: 'o', talk: 'habitante_fournaise' }).npc({ id: 'fo_en', look: 'enfant_a:3', x: 26, z: 31, talk: 'enfant_fournaise', move: 'flane' }).npc({ id: 'fo_an', look: 'ancien:3', x: 41, z: 10, dir: 's', talk: 'ancien_fournaise' }).npc({ id: 'fx1', look: 'forgeron', x: 16, z: 62, dir: 'e', trainer: 'fx1', sight: 4 });
   b.block('fo_r', 'rocher_fele', [[13, 7], [13, 8]]).block('fo_f', 'feu', [[71, 56], [70, 56], [69, 56]]).chest('fou1', 7, 8, 'heures', 4).chest('fou2', 71, 61, 'griffe_ivoire', 1).chest('fou3', 73, 23, 'argent', 5).chest('fou4', 45, 60, 'eclat_sagesse', 3).chest('fouh1', 8, 63, 'perle', 1, true).chest('fouh2', 57, 7, 'plume_or', 1, true);
-  b.trigger(34, 7, 9, 2, 'arrivee_fournaise', { cond: 'q:souffle==0' });
+  b.trigger(34, 7, 9, 2, 'arrivee_fournaise', { cond: '!vu_fournaise' });
   combler(b, 37, 4, CENDRE);
   return b.spawn(37, 4).pli([[50, 34, 40, 40, 55], [22, 52, 24, 20, -40]], [55, 5, 72, 18]).done();
 };
@@ -46,7 +46,7 @@ const gale = (id: string, name: string, w: number, h: number, sub: string, seed:
  */
 export const galeries = () => {
   const b = gale('galeries', 'Galeries de braise', 64, 54, 'La montagne retient son souffle', 947);
-  const langue: Shape = (x, z) => z === 41 && x > 19 && x < 23, lac = or(E(31, 27, 9, 5.4, .14), E(12, 46, 4, 2.6, .1), E(52, 44, 4.4, 3, .1), and(R(20, 36, 3, 12), not(langue)), R(36, 16, 4, 20), R(38, 7, 3, 7)), bas = or(R(26, 38, 12, 16), E(31, 38, 11, 5, .2), E(14, 42, 9, 6, .2), R(18, 39, 10, 5), E(50, 41, 9, 6, .2), R(38, 38, 8, 5)), milieu = or(E(9, 28, 6, 7, .2), R(6, 33, 7, 5), R(12, 20, 8, 6), E(31, 27, 14, 9.4, .14), R(42, 26, 8, 4), E(54, 27, 6, 6, .2)), haut = or(E(12, 11, 8, 5, .2), R(2, 7, 6, 8), R(18, 8, 26, 5), E(49, 11, 9, 5, .2), R(9, 14, 6, 8), R(52, 14, 6, 8));
+  const langue: Shape = (x, z) => z === 41 && x > 19 && x < 23, lac = or(E(31, 27, 9, 5.4, .14), /* l'anneau reste fermé au sud de l'îlot, même une fois la carte pliée */ E(34.5, 30, 5, 3, .08), /* la chute de lave s'étale dans un bassin */ E(39.5, 36.4, 4, 2.3, .1), E(12, 46, 4, 2.6, .1), E(52, 44, 4.4, 3, .1), and(R(20, 36, 3, 12), not(langue)), R(36, 16, 4, 20), R(38, 7, 3, 7)), bas = or(R(26, 38, 12, 16), E(31, 38, 11, 5, .2), E(14, 42, 9, 6, .2), R(18, 39, 10, 5), E(50, 41, 9, 6, .2), R(38, 38, 8, 5)), milieu = or(E(9, 28, 6, 7, .2), R(6, 33, 7, 5), R(12, 20, 8, 6), E(31, 27, 14, 9.4, .14), R(42, 26, 8, 4), E(54, 27, 6, 6, .2)), haut = or(E(12, 11, 8, 5, .2), R(2, 7, 6, 8), R(18, 8, 26, 5), E(49, 11, 9, 5, .2), R(9, 14, 6, 8), R(52, 14, 6, 8));
   const sol = strates(b, [[bas, 1], [milieu, 3], [haut, 5]]); b.lave(and(lac, sol));
   b.path([[31, 52], [31, 40], [14, 40], [9, 36], [9, 28], [14, 23], [12, 15], [13, 11], [49, 11]], 2, 'pierre').path([[31, 40], [48, 40]], 2, 'pierre').path([[54, 18], [54, 27], [46, 28]], 2, 'pierre').path([[18, 23], [24, 20], [28, 20]], 2, 'pierre');
   b.stairs(8, 37, 'n', 2).stairs(11, 20, 'n', 2).stairs(54, 20, 'n', 2);

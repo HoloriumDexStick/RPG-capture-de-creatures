@@ -13,7 +13,7 @@ async function matin(g: Game) {
     g.w.lookAt = { x: 29, z: 24 }; await g.quest('cadran', 14); g.w.hud.show(false); await generique(t => { g.w.lookAt = { x: 20 + 26 * t, z: 9 + 26 * Math.sin(t * 3.1) }; }); g.w.hud.show(true); await g.look(null, 0, 300); g.music(g.w.m.music); save();
     await g.talk(null, 'Maëlle, à sa fenêtre', 'Le tic-tac est revenu ! Mais j’en entends un deuxième, très loin, derrière l’anneau. Il ne vient pas de l’horloge.', 'Quelque chose, là-haut, s’est réveillé avec elle. Si tu as encore des jambes, va donc voir le Cœur. Sans courir.'); }
 def({
-  matin_clairval: matin,
+
   // ---- l'anneau de Clairval
   async anneau(g) {
     const n = nbSceaux(); if (F().anneau_ouvert) return;
@@ -38,7 +38,7 @@ def({
     await t('Une dernière fois. Pas pour gagner. Pour être sûr que tu sais ce que tu fais.'); if (!(await g.duel('sa5'))) return; F().gc_nael = 1;
     await t('Oui. Tu sais ce que tu fais.', 'Moi, je vais faire un truc que je ne fais jamais. Je vais attendre au bon endroit.'); await g.say(null, 'Il défait le ruban noir, le roule en boule, et le met dans sa poche. Puis il se place sous l’oiseau, et il ouvre les bras.'); await t('Va. Remets-la en marche. Je suis prêt.', 'Enfin. Compte jusqu’à trois, quand même.'); save(); },
   // ---- le Cœur
-  async arrivee_coeur(g) { F().vu_coeur = 1; await g.look(20, 40, 1300); await g.say(null, 'Les rouages tournent, en bas. Mais leur bruit s’arrête au bord de l’allée, comme s’il n’osait pas entrer.'); await g.look(20, 9, 2000); await g.say(null, 'Tout au fond, le balancier du monde. Il est penché, et il ne retombe pas. Quelqu’un le tient d’une seule main.'); await g.look(null); },
+  async arrivee_coeur(g) { F().vu_gc_coeur = 1; await g.look(20, 40, 1300); await g.say(null, 'Les rouages tournent, en bas. Mais leur bruit s’arrête au bord de l’allée, comme s’il n’osait pas entrer.'); await g.look(20, 9, 2000); await g.say(null, 'Tout au fond, le balancier du monde. Il est penché, et il ne retombe pas. Quelqu’un le tient d’une seule main.'); await g.look(null); },
   async noctar_fin(g, n) {
     if (F().fin) return; const q = n ?? g.npc('noctar')!, t = (...L: string[]) => g.talk(q, 'Noctar', ...L); await g.look(20, 9, 700);
     if (!F().vu_noctar) { F().vu_noctar = 1; await t('Entre. Essuie tes pieds. C’est idiot, mais j’y tiens.', 'Sept Sceaux. Je n’avais pas prévu cela. Je n’avais prévu aucune suite, à vrai dire. C’était tout l’intérêt.'); await g.say(null, 'Il ne se retourne pas. Le balancier tire sur son bras, doucement, comme un enfant qui veut partir.');

@@ -1,5 +1,5 @@
 // Le Névé d'Aubegivre et la ville où l'on attend l'aube : Ansgar, la dernière Heure.
-import { def } from './scripts'; import { make } from '../creatures/creature'; import { cry } from '../core/audio'; import { S, nbSceaux } from '../core/state'; import { rayon } from '../data/butin'; import type { Game } from './game';
+import { def } from './scripts'; import { etape } from '../data/quests'; import { make } from '../creatures/creature'; import { cry } from '../core/audio'; import { S, nbSceaux } from '../core/state'; import { rayon } from '../data/butin'; import type { Game } from './game';
 const F = () => S.g.flags;
 /** les cloches du chemin, muettes depuis qu'elles ont gelé */
 async function cloche(g: Game, k: number) {
@@ -21,7 +21,7 @@ def({
     await t('Hm. Tu as attendu, avant ton dernier coup. Un battement. Pas plus.', 'C’est toute la différence entre le froid et l’hiver. L’hiver sait qu’il va finir.'); await g.seal('sceau_givre');
     g.sound('orgue'); await g.look(18.5, 6, 900); await g.say(null, 'Derrière lui, un tuyau se met à vibrer. Puis un autre. Une seule note, très basse, qui bouge enfin.'); await g.look(null);
     await t('La voilà. Elle a changé de note.', 'Avec ce Sceau, tu peux geler une cascade d’un souffle. Ça fait un escalier. Ne saute pas dessus.');
-    if (nbSceaux() >= 7) { await t('C’était la dernière Heure. Les sept sont à toi.', 'Le Grand Cadran est au nord de Clairval. Il va t’ouvrir. Je ne sais pas s’il sera content.', 'Un garçon est passé, avec un ruban noir. Il n’a rien demandé. Il a seulement regardé la mer, et il a dit : « Pardon. » Il y allait, lui aussi.'); await g.quest('cadran', 12); S.g.suivi = 'cadran'; }
+    if (nbSceaux() >= 7) { await t('C’était la dernière Heure. Les sept sont à toi.', 'Le Grand Cadran est au nord de Clairval. Il va t’ouvrir. Je ne sais pas s’il sera content.', 'Un garçon est passé, avec un ruban noir. Il n’a rien demandé. Il a seulement regardé la mer, et il a dit : « Pardon. » Il y allait, lui aussi.'); await g.quest('cadran', etape()); S.g.suivi = 'cadran'; }
     else await t('Une Heure te manque encore : celle de la Brume, à Fangeline. La brume, c’est de la glace qui n’a pas su se décider.'); },
   async veilleuse_au(g, n) { await g.talk(n!, 'Grand-mère Solveig', 'Je m’assois ici tous les jours avant l’aube. Je lui garde une place.', 'Avant, elle arrivait à l’heure. Je lui disais bonjour, elle rougissait. On était amies.', ...(F().t_g_givre ? ['Ce matin, la glace a chanté. Trois secondes. J’ai remis mon beau châle.'] : ['Maintenant elle traîne. Je ne lui en veux pas. Moi aussi, j’ai du mal à me lever.'])); },
   gosse_au: async (g, n) => { await g.talk(n!, 'Sigrid', 'Sur la baie, tu pars, et tu ne décides plus. C’est comme grandir, dit papa.', 'Il y a un coffre au milieu. Je le vois tous les jours. Je passe devant tous les jours.'); },
