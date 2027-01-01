@@ -19,6 +19,7 @@ export function petales(ps: Particles, a: { x: number; z: number }, y: number, d
   for (let n = 15 * dt; n > 0; n--) if (Math.random() < n) ps.add({ x: a.x + rnd(-12, 12), y: y + rnd(9, 14), z: a.z + rnd(1, 7), vx: rnd(-.3, .5), vy: rnd(-1.3, -.8), vz: rnd(0, .35), sway: rnd(.6, 1.3), life: rnd(9, 13), floor: y + .04, size: rnd(.12, .21), c: ORS[Math.random() * 3 | 0], glow: .45 });
   for (let n = 7 * dt; n > 0; n--) if (Math.random() < n) ps.add({ x: a.x + rnd(-9, 9), y: y + .1, z: a.z + rnd(2, 9), vx: 0, vy: rnd(.5, 1.1), vz: 0, sway: .4, life: rnd(5, 9), size: rnd(.08, .14), c: ORS[3], glow: 1.4 });
 }
+const RAIN = new THREE.Color('#b8b0e8');
 /** Ambiance propre au biome autour du point p. */
 export function ambient(ps: Particles, biome: string, p: THREE.Vector3, night: number, dt: number, dens = 1) {
   const e = (rate: number, f: () => P) => { let n = rate * dens * dt; while (n > 0) { if (Math.random() < n) ps.add(f()); n--; } }, X = () => p.x + rnd(-13, 13), Z = () => p.z + rnd(-10, 7), y = p.y;
@@ -39,6 +40,7 @@ export function ambient(ps: Particles, biome: string, p: THREE.Vector3, night: n
     case 'cristal': e(9, () => ({ x: X(), y: y + rnd(.3, 4), z: Z(), vx: .04, vy: -.05, vz: 0, sway: .12, life: 6, size: .05, c: new THREE.Color(['#58c8ff', '#8a9cff', '#d88aff'][Math.random() * 3 | 0]), glow: 1.3 })); break;
     case 'grotte': e(6, () => ({ x: X(), y: y + rnd(.3, 4), z: Z(), vx: .05, vy: -.08, vz: 0, sway: .1, life: 6, size: .045, c: DUST, glow: .6 })); break;
     case 'cimes': /* flocons de laine que le vent emporte */ e(9, () => ({ x: X() - 5, y: y + rnd(.3, 4), z: Z(), vx: rnd(1.1, 2.4), vy: rnd(-.12, .14), vz: rnd(-.1, .2), sway: .5, life: 6, size: rnd(.04, .09), c: SNOW })); ff(); break;
+    case 'orage': /* la pluie, couchée par le vent, et ses éclaboussures sur la pierre */ e(150, () => ({ x: X() - 2, y: y + rnd(3, 8), z: Z(), vx: 2.2, vy: -15, vz: .6, life: .5, size: .028, stretch: 13, c: RAIN, glow: .35 })); e(34, () => ({ x: X(), y: y + .06, z: Z(), vx: rnd(-.5, .5), vy: rnd(.8, 1.4), vz: 0, g: 7, life: .22, size: .05, c: RAIN, glow: .4 })); break;
     case 'montagne': e(6, () => ({ x: X() - 4, y: y + rnd(.5, 5), z: Z(), vx: rnd(1, 2.4), vy: -.1, vz: 0, sway: .3, life: 5, size: .05, c: SNOW })); break;
     case 'ruines': e(9, () => ({ x: X(), y: y + rnd(0, 3), z: Z(), vx: 0, vy: rnd(.1, .35), vz: 0, sway: .2, life: 6, size: .06, c: GOLD, glow: 1 })); break;
   }

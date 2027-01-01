@@ -42,6 +42,8 @@ export const lagune = () => {
   b.npc({ id: 'nael3', look: 'rival', x: 36, z: 43, dir: 'o', trainer: 'sa3', sight: 6, show: 'q:maree>=3 & !t_sa3' });
   b.chest('la1', 8, 41, 'loupe', 1).chest('la2', 101, 48, 'monocle', 1).chest('la3', 88, 7, 'elixir', 1).chest('la4', 38, 26, 'grelot', 1).chest('la5', 22, 73, 'coeur_givre', 1).chest('la6', 94, 77, 'eclat_sagesse', 2).chest('la7', 53, 76, 'perle', 1).chest('lah1', 44, 7, 'poussiere', 2, true).chest('lah2', 102, 27, 'perle', 1, true).chest('lah3', 26, 47, 'nectar', 3, true);
   b.trigger(45, 5, 7, 3, 'arrivee_lagune', { cond: 'q:maree==0' });
+  // au sud, le récif laisse un passage vers la mer d'orage ; tant que le Cadran ne s'est pas ouvert, la houle ramène
+  b.each((x, z) => z > 90 && Math.abs(x - 28.5 - Math.sin(z * .6) * 1.2) < 3.4, i => { b.m.solid[i] = 0; b.m.zone[i] = 0; }); b.m.props = b.m.props.filter(p => !(p.z > 90 && Math.abs(p.x - 29 - Math.sin(p.z * .6) * 1.2) < 4)); b.warp(25, 99.2, 7, .8, 'piliers', 72, 2.2, 's', { cond: 'gc_soir', msg: 'La houle se lève d’un coup et te repousse, sans méchanceté. Au loin, la foudre tombe toujours au même endroit.' });
   return b.spawn(48, 3).pli([[54, 32, 84, 50, -26], [30, 36, 30, 30, 45]], [62, 57, 82, 75]).done();
 };
 /** Grotte des Marées : bassins immobiles, deux galeries qui montent en terrasses, la conque vide tout en haut ; le bassin de l'est garde son îlot pour qui sait voguer. */

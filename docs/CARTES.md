@@ -157,6 +157,12 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.32.0 | un combat éclairé de nuit dans une salle où il est toujours midi | la lumière du combat suit celle de la carte (`soleil`) | à l'œil |
 | v0.32.0 | un pont de lumière allumé, mais infranchissable : le calcul disait oui, le jeu disait non | traverser **à pied**, dans le vrai jeu, chaque passage qu'une énigme ouvre, jusqu'à la carte suivante | au clavier |
 | v0.32.0 | une forme recalculée des millions de fois : trente secondes pour ouvrir la carte | `fige` calcule la forme une fois | `cartes` : temps d'ouverture |
+| v0.33.0 | un sommet dessiné, avec ses escaliers, mais impossible à gravir : la marche du haut ne touchait pas son étage | un étage commence une case **derrière** le haut de l'escalier ; poser les escaliers du haut vers le bas | `cartes` : personnage inaccessible |
+| v0.33.0 | des récifs pleins mais invisibles : on bute sur de l'eau | toute case fermée en mer porte un récif dessiné (`recifs`) | vue du joueur |
+| v0.33.0 | un éclair contourné par la terrasse d'à côté | un passage gardé va d'un bord à l'autre du couloir, piliers compris | `énigmes` : chaque éclair ferme vraiment |
+| v0.33.0 | le récif du large dessinait un cadre bien droit | son épaisseur varie beaucoup, il avance et recule dans la mer | pan par pan |
+| v0.33.0 | en épaississant le récif du large, le seul chenal vers la première île s'est bouché | un chenal d'arrivée est tracé exprès, et l'on relance `énigmes` après toute retouche du récif | `énigmes` : tout s'atteint depuis l'arrivée |
+| v0.33.0 | une rangée de pierres de rattrapage coupait la scène finale | la nef et les paliers de la dernière salle sont dégagés avant de finir | à l'œil |
 
 ## À reprendre
 

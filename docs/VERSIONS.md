@@ -73,7 +73,17 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.30.0 | [`444be186d4`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/444be186d4e60bc13796e6d9aba8175cef024964) |
 | v0.31.0 | [`06eab0824d`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/06eab0824d5732badcc0ae043cc0a7e4f704c6d3) |
 | v0.31.1 | [`24c171a7fd`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/24c171a7fd3da16a7ad82a6e190dd79e2d8ea626) |
-| v0.32.0 | dernier commit de la branche |
+| v0.32.0 | [`3ab3b58844`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/3ab3b5884484e3657dce1c6f6bba800b1783e20b) |
+| v0.33.0 | dernier commit de la branche |
+
+## v0.33.0 — Les Piliers du Couchant
+
+- **Un nouveau lieu légendaire**, en pleine mer : les Piliers du Couchant, puis le Reposoir du Soir, au-dessus des nuages, où se pose **Vesprelle** (niveau 45). On y va à la nage, par le sud de la Côte, quand la grande aiguille du Cadran a été mise sur le soir.
+- **Un mécanisme nouveau : la foudre.** Deux piliers se renvoient un éclair. Des anneaux s'allument un à un : quand ils brillent tous, l'éclair part, puis tout s'éteint et l'on passe. Entre deux éclairs, une pierre sèche met à l'abri. Touché, on revient à la dernière pierre sèche, sans rien perdre.
+- **Le cuivre** : là où l'éclair ne s'arrête jamais, un bloc de cuivre poussé dans son logement l'avale pour de bon. Un calcul vérifie que chaque passage se fait au pas de course, et qu'aucun éclair ne se contourne.
+- **Un pays à lui** : des orgues de roche noire à six pans, une mer d'orage sous la pluie, des récifs qui ferment le large, une musique qui s'éteint en montant.
+- **Le sommet** se tait. Un gros nuage violet y dort. Ce n'est pas un nuage. Le combat a son propre décor ; si l'on perd ou si l'on part, Vesprelle attend.
+- **À trouver en route** : des coffres, trois dresseurs, une Veilleuse, une vieille qui étudie la foudre, des îlots à l'écart, un raccourci qui se gagne et un trésor derrière des rochers fêlés.
 
 ## v0.32.0 — La Salle sans Ombre
 

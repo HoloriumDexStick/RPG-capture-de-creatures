@@ -40,6 +40,11 @@ export function merDeNuages(m: MapData, sol: number) {
     else if (r > .972) { let libre = true; for (let j = -3; j < 3 && libre; j++) for (let i = -4; i < 5; i++) if (!n(x + i, z + j)) { libre = false; break; } if (libre) D.push({ x: x + .5, y, z: z + .5, n: 2 + (e * 97 | 0) % 4, s: .9 + e * .7, amp: 1.1, v: .07 }); } }
   if (D.length) g.add(debout(D, { value: 1 })); return g;
 }
+/** le nuage que personne n'a vu bouger : des cumulus violets serrés en un seul long corps, ourlés de braise par-dessous */
+export function nuageDuSoir(x: number, y: number, z: number, s: number) {
+  const D: Debout[] = [], I: [number, number, number, number, number][] = [[-3.4, .9, -.5, 3, .95], [3.3, 1, -.5, 2, .95], [-1.7, 1.5, -.3, 5, 1.05], [1.6, 1.55, -.25, 4, 1.05], [0, .5, 0, 5, 1.35], [-2.9, .1, .2, 4, .8], [2.8, .15, .25, 5, .8], [-.7, -.2, .45, 2, .95], [1.1, -.25, .5, 3, .8], [-4.9, .5, .1, 1, 1], [4.8, .55, .1, 0, 1]]; for (const [a, b, c, n, k] of I) D.push({ x: x + a * s, y: y + b * s, z: z + c * s, n, s: k * s, amp: .12, v: .16 });
+  const m = debout(D, { value: 1 }), M = m.material as THREE.ShaderMaterial; M.fragmentShader = `varying vec2 u; varying float vN; uniform sampler2D uImg; uniform float uTime; ${COUL} void main(){ if(textureLod(uImg,u,0.).a<.5) discard; float w1=textureLod(uImg,u+vec2(0.,6./864.),0.).a; /* ourlet de braise, sur le dessus */ float h=lu(u).r; vec3 c=h>.97?vec3(.46,.28,.52):h>.90?vec3(.37,.22,.47):h>.80?vec3(.28,.16,.40):vec3(.20,.11,.33); c=mix(c,vec3(.82,.42,.46),step(.97,h)*step(w1,.16)); float e=step(.985,fract(sin(floor(uTime*7.)*12.9+vN*31.)*437.)); c=mix(c,vec3(.95,.86,1.),e*.55); c=pow(c,vec3(2.2)); gl_FragColor=vec4(c,1.); }`; m.renderOrder = 2; return m;
+}
 /** rideau de cumulus derrière une arène au-dessus du ciel : trois rangs, du plus lointain au plus proche, qui montent vers les bords */
 export function rideau(w: number, y: number) {
   const D: Debout[] = []; for (const [z, pas, s, bas] of [[-3.5, 3.4, 2.3, .9], [-.6, 2.9, 1.8, .1], [3.3, 1.7, .72, 2]]) for (let x = -6; x < w + 6; x += pas) { const r = hash2(Math.round(x * 7), Math.round(z * 7), 61), c = Math.abs(x - w / 2) / (w / 2); D.push({ x: x + r * pas * .6, y: y + bas + c * c * .8 + r * .5, z: z + r * .8 + (z > 0 ? c * c * 3.6 : 0), n: 2 + (r * 97 | 0) % 4, s: s * (.8 + r * .5), amp: .35, v: .12 }); } return debout(D, { value: 1 });

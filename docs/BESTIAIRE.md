@@ -91,12 +91,12 @@ Vesprelle · Minuitaure · Chronimbe
 | 50 | **Saguerrier** | Plante / Roche | rare | gardien | 90 / 106 / 88 / 58 / 72 / 56 | 5 | — | Route des Dunes, Route des Scories, undefined |
 | 51 | **Sabrelin** | Poison | commun | agressif | 44 / 58 / 42 / 46 / 42 / 62 | 2 | Cobrazier (niveau 27) | Route des Dunes, Gorges rousses, Tombeau des Sabliers, Route des Scories |
 | 52 | **Cobrazier** | Poison / Feu | rare | agressif | 78 / 88 / 70 / 98 / 74 / 80 | 4 | — | Route des Dunes, Tombeau des Sabliers, Route des Scories, undefined |
-| 53 | **Pincoffre** | Eau / Rouage | commun | timide | 46 / 58 / 66 / 30 / 46 / 34 | 3 | Crabastion (niveau 26) | Route des Salines, Route de la Corniche, Île du Phare vieux, Côte de Nacre, Récif de Nacre, Baie-des-Grues, Route du Grand Vent, la côte |
-| 54 | **Crabastion** | Eau / Rouage | rare | gardien | 82 / 100 / 116 / 48 / 78 / 40 | 6 | — | Récif de Nacre, Passe des Courants |
-| 55 | **Médusine** | Eau / Foudre | commun | paisible | 48 / 32 / 42 / 58 / 58 / 50 | 2 | Médorage (niveau 28) | petits lacs des Cimes, Gouffre, anneau noyé, étangs du sud et de l’ouest, Côte de Nacre, Récif de Nacre, Grotte des Abysses, Passe des Courants — crépuscule, nuit |
-| 56 | **Médorage** | Foudre / Eau | rare | agressif | 84 / 50 / 72 / 110 / 96 / 74 | 4 | — | Récif de Nacre, Passe des Courants — crépuscule, nuit |
-| 57 | **Hippocorail** | Eau | peu commun | fuyard | 48 / 50 / 52 / 48 / 50 / 56 | 3 | Poulalgue (niveau 24) | Côte de Nacre, Récif de Nacre, Passe des Courants |
-| 58 | **Poulalgue** | Eau / Plante | peu commun | joueur | 64 / 68 / 64 / 62 / 64 / 74 | 4 | Chevalgue (niveau 36) | Récif de Nacre, Passe des Courants |
+| 53 | **Pincoffre** | Eau / Rouage | commun | timide | 46 / 58 / 66 / 30 / 46 / 34 | 3 | Crabastion (niveau 26) | Route des Salines, Route de la Corniche, Île du Phare vieux, Côte de Nacre, Récif de Nacre, Baie-des-Grues, Route du Grand Vent, la côte, undefined |
+| 54 | **Crabastion** | Eau / Rouage | rare | gardien | 82 / 100 / 116 / 48 / 78 / 40 | 6 | — | Récif de Nacre, Passe des Courants, undefined |
+| 55 | **Médusine** | Eau / Foudre | commun | paisible | 48 / 32 / 42 / 58 / 58 / 50 | 2 | Médorage (niveau 28) | petits lacs des Cimes, Gouffre, anneau noyé, étangs du sud et de l’ouest, Côte de Nacre, Récif de Nacre, Grotte des Abysses, Passe des Courants, undefined — crépuscule, nuit |
+| 56 | **Médorage** | Foudre / Eau | rare | agressif | 84 / 50 / 72 / 110 / 96 / 74 | 4 | — | Récif de Nacre, Passe des Courants, undefined — crépuscule, nuit |
+| 57 | **Hippocorail** | Eau | peu commun | fuyard | 48 / 50 / 52 / 48 / 50 / 56 | 3 | Poulalgue (niveau 24) | Côte de Nacre, Récif de Nacre, Passe des Courants, undefined |
+| 58 | **Poulalgue** | Eau / Plante | peu commun | joueur | 64 / 68 / 64 / 62 / 64 / 74 | 4 | Chevalgue (niveau 36) | Récif de Nacre, Passe des Courants, undefined |
 | 59 | **Chevalgue** | Eau / Plante | rare | gardien | 82 / 90 / 78 / 78 / 80 / 92 | 4 | — | Récif de Nacre, Passe des Courants |
 | 60 | **Lanterlotte** | Obscur / Eau | peu commun | rôdeur | 50 / 56 / 46 / 54 / 46 / 48 | 3 | Lanterreur (niveau 29) | Gouffre, anneau noyé, Île du Phare vieux, Grotte des Abysses, Lacs de la Caverne |
 | 61 | **Lanterreur** | Obscur / Eau | rare | rôdeur | 74 / 80 / 62 / 72 / 58 / 54 | 4 | Abyssaire (niveau 40) | Grotte des Abysses |
@@ -123,8 +123,8 @@ Vesprelle · Minuitaure · Chronimbe
 | 82 | **Mammouflon** | Glace / Normal | commun | paisible | 66 / 60 / 56 / 36 / 48 / 34 | 3 | Mastoneige (niveau 31) | Névé d’Aubegivre |
 | 83 | **Mastoneige** | Glace / Normal | épique | gardien | 122 / 108 / 96 / 56 / 74 / 46 | 6 | — | Névé d’Aubegivre |
 | 84 | **Renardore** | Glace / Lumière | épique | fuyard | 76 / 64 / 68 / 106 / 90 / 108 | 4 | — | Névé d’Aubegivre — nuit |
-| 85 | **Furéclair** | Foudre | peu commun | joueur | 42 / 54 / 38 / 54 / 42 / 72 | 2 | Tonnermine (niveau 27) | Crêtes d’Ardoise, Sommet des Crêtes, Route des Nuages — crépuscule |
-| 86 | **Tonnermine** | Foudre | rare | agressif | 72 / 88 / 62 / 96 / 70 / 118 | 3 | — | Sommet des Crêtes — crépuscule |
+| 85 | **Furéclair** | Foudre | peu commun | joueur | 42 / 54 / 38 / 54 / 42 / 72 | 2 | Tonnermine (niveau 27) | Crêtes d’Ardoise, Sommet des Crêtes, Route des Nuages, undefined — crépuscule |
+| 86 | **Tonnermine** | Foudre | rare | agressif | 72 / 88 / 62 / 96 / 70 / 118 | 3 | — | Sommet des Crêtes, undefined — crépuscule |
 | 87 | **Cervolant** | Foudre / Vol | rare | joueur | 66 / 58 / 54 / 96 / 72 / 102 | 3 | — | Crêtes d’Ardoise, Sommet des Crêtes, Route des Ajoncs, Route de la Corniche, Baie-des-Grues, Route des Nuages, Route du Grand Vent, Route du Grand Vent, la côte |
 | 88 | **Gravelin** | Roche / Rouage | commun | gardien | 50 / 52 / 70 / 34 / 46 / 26 | 4 | Mégalourd (niveau 32) | fond de la Grotte des Échos, Mines de Hautécaille, Tombeau des Sabliers, Route des Carriers, Caverne de Cristal, La Gorge du chant, Cœur de braise, Grand Cadran |
 | 89 | **Mégalourd** | Roche / Rouage | épique | gardien | 100 / 114 / 128 / 62 / 76 / 28 | 6 | — | La Gorge du chant, Cœur de braise, undefined, Grand Cadran |
