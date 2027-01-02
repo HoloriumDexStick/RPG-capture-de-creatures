@@ -77,7 +77,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.33.0 | [`d10dfae81c`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/d10dfae81cfee3b6e34eeb5121b2c5cb0a3ec5f2) |
 | v0.34.0 | [`85a5055427`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/85a50554279e0eb33dcb2b4f8478ef007c6c4452) |
 | v0.34.1 | [`3ea8d5d496`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/3ea8d5d496bfb4bdb5c4a8808b0b703459c332dc) |
-| v0.34.2 | dernier commit de la branche |
+| v0.34.2 | [`9b4822d0ce`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/9b4822d0ce0b9beb9faf14a751be9c36090f2fa8) |
+| v0.34.3 | dernier commit de la branche |
+
+## v0.34.3 — La vraie vapeur partout, à toute heure
+
+- **Tous les nuages sont en vraie vapeur** : Route des Nuages, Nid-du-Vent, Grand Cadran, Reposoir. Blancs et azur le jour, roses le soir, bleu de lune la nuit, avec les étoiles dans les trouées.
+- **Le troupeau de nuages** sur lequel on marche aussi : plein, effiloché au bord, creusé sous les pas ; quand un cor l'appelle ailleurs, il se défait en lambeaux.
+- **Le nuage de Vesprelle** et le fond du combat au Grand Cadran suivent. L'ancien dessin en boules est retiré.
 
 ## v0.34.2 — Des nuages en vraie vapeur
 

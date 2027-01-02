@@ -1,6 +1,6 @@
 """mer de nuages en vraie vapeur -> assets/vapeur.png. Usage : python3 tools/art/vapeur.py (environ une minute)
-Rien n'est peint : un volume de vapeur est calculé tranche par tranche, la lune le traverse de haut en bas, puis le regard de la caméra (39°).
-Rouge : lumière de la lune ; vert : lueur du ciel ; bleu : épaisseur (0 = trouée). En haut le tapis, qui se répète tous les 40 pas ; dessous, six nuages seuls."""
+Rien n'est peint : un volume de vapeur est calculé tranche par tranche, la lumière le traverse de haut en bas, puis le regard de la caméra (39°).
+Rouge : lumière du soleil ou de la lune ; vert : lueur du ciel ; bleu : épaisseur (0 = trouée). En haut le tapis, qui se répète tous les 40 pas ; dessous, six nuages seuls."""
 import numpy as np, os, sys
 from multiprocessing import Pool
 from scipy.spatial import cKDTree
