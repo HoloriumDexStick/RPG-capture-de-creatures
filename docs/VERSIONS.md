@@ -75,7 +75,13 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.31.1 | [`24c171a7fd`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/24c171a7fd3da16a7ad82a6e190dd79e2d8ea626) |
 | v0.32.0 | [`3ab3b58844`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/3ab3b5884484e3657dce1c6f6bba800b1783e20b) |
 | v0.33.0 | [`d10dfae81c`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/d10dfae81cfee3b6e34eeb5121b2c5cb0a3ec5f2) |
-| v0.34.0 | dernier commit de la branche |
+| v0.34.0 | [`85a5055427`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/85a50554279e0eb33dcb2b4f8478ef007c6c4452) |
+| v0.34.1 | dernier commit de la branche |
+
+## v0.34.1 — Les nuages de minuit
+
+- **La mer de nuages du Labyrinthe et de Clairval à minuit est refaite** : huit bleus de nuit au lieu d'une nappe pâle, des creux presque noirs, un liseré de lune sur les sommets, des trouées où l'on voit les étoiles en dessous, et de très gros nuages entre les villages. Les chemins et les villages ressortent enfin.
+- Les nuages des autres cartes ne changent pas.
 
 ## v0.34.0 — Le Labyrinthe des Jours passés
 

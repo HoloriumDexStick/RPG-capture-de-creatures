@@ -169,6 +169,7 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.34.0 | les maisons d'un décor de combat n'étaient jamais dessinées | tout nouveau décor de combat est regardé dans un vrai combat | vue du joueur |
 | v0.34.0 | un pont de lumière s'arrêtait une case avant la rive ; personne ne l'avait vu, l'autre chemin restait ouvert | chaque pont est contrôlé à ses deux bouts, et traversé à pied | `énigmes` : deux rives |
 | v0.34.0 | une dalle à atteindre, cachée par un réverbère | rien de haut dans les deux cases devant une dalle | `énigmes` : dalle cachée |
+| v0.34.1 | des nuages de jour simplement teintés en bleu la nuit : une nappe pâle, plus claire que les villages | la nuit a ses propres couleurs ; le fond reste toujours plus sombre que les chemins et les lieux | vue du joueur et vue d'en haut |
 
 ## À reprendre
 
