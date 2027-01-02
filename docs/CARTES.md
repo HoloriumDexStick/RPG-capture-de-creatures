@@ -170,6 +170,7 @@ Une ligne par problème, qu’il vienne du propriétaire ou d’un contrôle. On
 | v0.34.0 | un pont de lumière s'arrêtait une case avant la rive ; personne ne l'avait vu, l'autre chemin restait ouvert | chaque pont est contrôlé à ses deux bouts, et traversé à pied | `énigmes` : deux rives |
 | v0.34.0 | une dalle à atteindre, cachée par un réverbère | rien de haut dans les deux cases devant une dalle | `énigmes` : dalle cachée |
 | v0.34.1 | des nuages de jour simplement teintés en bleu la nuit : une nappe pâle, plus claire que les villages | la nuit a ses propres couleurs ; le fond reste toujours plus sombre que les chemins et les lieux | vue du joueur et vue d'en haut |
+| v0.34.2 | des nuages en boules cernées d'un trait : un dessin animé, pas des nuages | un nuage est un volume : lumière qui le traverse, bord flou et effiloché, masses très inégales (`vapeur.py`) ; jamais de contour | vue du joueur ; le test `données` compare l'image à ses mesures |
 
 ## À reprendre
 

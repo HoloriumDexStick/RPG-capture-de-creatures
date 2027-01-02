@@ -76,7 +76,14 @@ Chaque version a reçu son tag Git annoté au moment de sa sortie. L’environne
 | v0.32.0 | [`3ab3b58844`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/3ab3b5884484e3657dce1c6f6bba800b1783e20b) |
 | v0.33.0 | [`d10dfae81c`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/d10dfae81cfee3b6e34eeb5121b2c5cb0a3ec5f2) |
 | v0.34.0 | [`85a5055427`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/85a50554279e0eb33dcb2b4f8478ef007c6c4452) |
-| v0.34.1 | dernier commit de la branche |
+| v0.34.1 | [`3ea8d5d496`](https://github.com/HoloriumDexStick/RPG-capture-de-creatures/tree/3ea8d5d496bfb4bdb5c4a8808b0b703459c332dc) |
+| v0.34.2 | dernier commit de la branche |
+
+## v0.34.2 — Des nuages en vraie vapeur
+
+- **Les nuages de minuit sont refaits à zéro** (Labyrinthe des Jours passés, Clairval à minuit). Plus rien n'est dessiné boule par boule : un volume de vapeur est calculé, la lune le traverse, les bords s'effilochent et les creux s'assombrissent d'eux-mêmes. Les étoiles se voient dans les trouées, et entre les lambeaux.
+- La vapeur se tasse au pied des falaises sans jamais être coupée par un chemin ni le cacher.
+- Les nuages des autres cartes ne changent pas.
 
 ## v0.34.1 — Les nuages de minuit
 
